@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetCheckerIpRangesResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><CheckerIpRanges><member>__Member__</member><member>__Member__</member></CheckerIpRanges></GetCheckerIpRangesResponse>

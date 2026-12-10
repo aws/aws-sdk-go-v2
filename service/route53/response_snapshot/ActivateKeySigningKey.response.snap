@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ActivateKeySigningKeyResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><ChangeInfo><Comment>__Comment__</Comment><Id>__Id__</Id><Status>PENDING</Status><SubmittedAt>2000-01-01T00:00:00Z</SubmittedAt></ChangeInfo></ActivateKeySigningKeyResponse>

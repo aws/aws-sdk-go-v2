@@ -1,0 +1,4 @@
+400
+Content-Type: application/xml
+
+<ErrorResponse><Error><Code>InvalidChangeBatch</Code><message>__Message__</message><messages><Message>__Member__</Message><Message>__Member__</Message></messages></Error></ErrorResponse>

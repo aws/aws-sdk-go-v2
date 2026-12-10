@@ -1,0 +1,6 @@
+200
+Content-Type: application/xml
+X-Amz-Object-Version-Id: __ObjectVersionId__
+X-Amz-Request-Charged: requester
+
+<ListObjectAnnotationsOutput xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><AnnotationCount>1</AnnotationCount><AnnotationPrefix>__AnnotationPrefix__</AnnotationPrefix><Annotations><AnnotationEntry><AnnotationName>__AnnotationName__</AnnotationName><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ETag>__ETag__</ETag><LastModified>2000-01-01T00:00:00Z</LastModified><ReplicationStatus>COMPLETE</ReplicationStatus><Size>1</Size></AnnotationEntry><AnnotationEntry><AnnotationName>__AnnotationName__</AnnotationName><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ETag>__ETag__</ETag><LastModified>2000-01-01T00:00:00Z</LastModified><ReplicationStatus>COMPLETE</ReplicationStatus><Size>1</Size></AnnotationEntry></Annotations><Bucket>__Bucket__</Bucket><ContinuationToken>__ContinuationToken__</ContinuationToken><Key>__Key__</Key><MaxAnnotationResults>1</MaxAnnotationResults><NextContinuationToken>__NextContinuationToken__</NextContinuationToken></ListObjectAnnotationsOutput>

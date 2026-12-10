@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListStorageLensGroupsResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><NextToken>__NextToken__</NextToken><StorageLensGroup><HomeRegion>__HomeRegion__</HomeRegion><Name>__Name__</Name><StorageLensGroupArn>__StorageLensGroupArn__</StorageLensGroupArn></StorageLensGroup><StorageLensGroup><HomeRegion>__HomeRegion__</HomeRegion><Name>__Name__</Name><StorageLensGroupArn>__StorageLensGroupArn__</StorageLensGroupArn></StorageLensGroup></ListStorageLensGroupsResult>

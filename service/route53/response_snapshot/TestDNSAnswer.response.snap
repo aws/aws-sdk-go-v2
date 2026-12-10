@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<TestDNSAnswerResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><Nameserver>__Nameserver__</Nameserver><Protocol>__Protocol__</Protocol><RecordData><RecordDataEntry>__Member__</RecordDataEntry><RecordDataEntry>__Member__</RecordDataEntry></RecordData><RecordName>__RecordName__</RecordName><RecordType>SOA</RecordType><ResponseCode>__ResponseCode__</ResponseCode></TestDNSAnswerResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<MetricsConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Filter><Prefix>__MetricsFilterMemberPrefix__</Prefix></Filter><Id>__Id__</Id></MetricsConfiguration>

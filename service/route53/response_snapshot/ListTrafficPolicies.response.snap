@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListTrafficPoliciesResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><IsTruncated>true</IsTruncated><MaxItems>1</MaxItems><TrafficPolicyIdMarker>__TrafficPolicyIdMarker__</TrafficPolicyIdMarker><TrafficPolicySummaries><TrafficPolicySummary><Id>__Id__</Id><LatestVersion>1</LatestVersion><Name>__Name__</Name><TrafficPolicyCount>1</TrafficPolicyCount><Type>SOA</Type></TrafficPolicySummary><TrafficPolicySummary><Id>__Id__</Id><LatestVersion>1</LatestVersion><Name>__Name__</Name><TrafficPolicyCount>1</TrafficPolicyCount><Type>SOA</Type></TrafficPolicySummary></TrafficPolicySummaries></ListTrafficPoliciesResponse>

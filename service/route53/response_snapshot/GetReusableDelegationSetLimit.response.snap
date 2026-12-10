@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetReusableDelegationSetLimitResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><Count>1</Count><Limit><Type>MAX_ZONES_BY_REUSABLE_DELEGATION_SET</Type><Value>1</Value></Limit></GetReusableDelegationSetLimitResponse>

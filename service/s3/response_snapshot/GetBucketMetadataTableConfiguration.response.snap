@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetBucketMetadataTableConfigurationResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Error><ErrorCode>__ErrorCode__</ErrorCode><ErrorMessage>__ErrorMessage__</ErrorMessage></Error><MetadataTableConfigurationResult><S3TablesDestinationResult><TableArn>__TableArn__</TableArn><TableBucketArn>__TableBucketArn__</TableBucketArn><TableName>__TableName__</TableName><TableNamespace>__TableNamespace__</TableNamespace></S3TablesDestinationResult></MetadataTableConfigurationResult><Status>__Status__</Status></GetBucketMetadataTableConfigurationResult>

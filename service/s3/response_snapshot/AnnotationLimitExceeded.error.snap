@@ -1,0 +1,4 @@
+400
+Content-Type: application/xml
+
+<Error><Code>AnnotationLimitExceeded</Code><Message>__Message__</Message></Error>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetAccessPointScopeResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><Scope><Permissions><Permission>GetObject</Permission><Permission>GetObject</Permission></Permissions><Prefixes><Prefix>__Member__</Prefix><Prefix>__Member__</Prefix></Prefixes></Scope></GetAccessPointScopeResult>
