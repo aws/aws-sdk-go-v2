@@ -1,3 +1,7 @@
+# v1.26.0 (2026-12-10)
+
+* **Feature**: AWS Private CA Connector for Active Directory now supports FIPS endpoints in the AWS GovCloud (US-East) and AWS GovCloud (US-West) Regions.
+
 # v1.25.0 (2026-12-09)
 
 * **Feature**: Build the legacy endpoint partition tables and region regular expressions lazily on first use instead of at package initialization, which reduces startup allocations and binary size.

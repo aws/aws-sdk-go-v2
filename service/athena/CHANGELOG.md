@@ -1,3 +1,7 @@
+# v1.71.0 (2026-12-10)
+
+* **Feature**: Marks the AuthToken fields returned by GetSessionEndpoint and CreatePresignedNotebookUrl as sensitive, so SDKs and the AWS CLI no longer print the session token in logs or default output.
+
 # v1.70.0 (2026-12-09)
 
 * **Feature**: Build the legacy endpoint partition tables and region regular expressions lazily on first use instead of at package initialization, which reduces startup allocations and binary size.

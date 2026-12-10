@@ -1,3 +1,7 @@
+# v1.11.0 (2026-12-10)
+
+* **Feature**: Adds the StartPartnerAvailabilitySearch, GetPartnerAvailabilitySearch, and ListPartnerAvailabilitySearches APIs, which let you find Last Mile partners that offer connectivity at a given address.
+
 # v1.10.0 (2026-12-09)
 
 * **Feature**: Build the legacy endpoint partition tables and region regular expressions lazily on first use instead of at package initialization, which reduces startup allocations and binary size.

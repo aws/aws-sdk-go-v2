@@ -1,3 +1,7 @@
+# v1.91.0 (2026-12-10)
+
+* **Feature**: Adds APIs to create, get, list, and cancel ingestion jobs, and to create, get, list, and delete ingestion streams, for ingesting data from Amazon S3 into Amazon OpenSearch Service.
+
 # v1.90.0 (2026-12-09)
 
 * **Feature**: Build the legacy endpoint partition tables and region regular expressions lazily on first use instead of at package initialization, which reduces startup allocations and binary size.

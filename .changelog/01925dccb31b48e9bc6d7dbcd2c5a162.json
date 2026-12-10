@@ -1,8 +1,0 @@
-{
-    "id": "01925dcc-b31b-48e9-bc6d-7dbcd2c5a162",
-    "type": "feature",
-    "description": "AWS Private CA Connector for Active Directory now supports FIPS endpoints in the AWS GovCloud (US-East) and AWS GovCloud (US-West) Regions.",
-    "modules": [
-        "service/pcaconnectorad"
-    ]
-}

@@ -1,3 +1,7 @@
+# v1.86.1 (2026-12-10)
+
+* No change notes available for this release.
+
 # v1.86.0 (2026-12-09)
 
 * **Feature**: Adds subscribedLocation (account ID and Region) support for identity-based subscriptions. Adds defaultSubscribedLocation to CreateSubscriptionRequest and subscribedLocation to CreateSubscriptionGrant, and returns them in the subscription, subscription request, and subscription grant APIs.

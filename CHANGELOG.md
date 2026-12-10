@@ -1,3 +1,38 @@
+# Release (2026-12-10)
+
+## General Highlights
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/athena`: [v1.71.0](service/athena/CHANGELOG.md#v1710-2026-12-10)
+  * **Feature**: Marks the AuthToken fields returned by GetSessionEndpoint and CreatePresignedNotebookUrl as sensitive, so SDKs and the AWS CLI no longer print the session token in logs or default output.
+* `github.com/aws/aws-sdk-go-v2/service/dsql`: [v1.25.0](service/dsql/CHANGELOG.md#v1250-2026-12-10)
+  * **Feature**: Adds support for point-in-time recovery (PITR) in Amazon Aurora DSQL. Create a new cluster from an existing or deleted cluster at a chosen point in time within the configured retention window of 1-35 days.
+* `github.com/aws/aws-sdk-go-v2/service/ec2`: [v1.354.0](service/ec2/CHANGELOG.md#v13540-2026-12-10)
+  * **Feature**: Adding new reserved volume parameters
+* `github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2`: [v1.67.0](service/elasticloadbalancingv2/CHANGELOG.md#v1670-2026-12-10)
+  * **Feature**: This release adds support for QUIC connection ID encryption on Network Load Balancer target groups. When you create a QUIC target group, you can have your targets encrypt the server ID in QUIC connection IDs using keys that Elastic Load Balancing manages in AWS Secrets Manager.
+* `github.com/aws/aws-sdk-go-v2/service/endusermessaging`: [v1.2.0](service/endusermessaging/CHANGELOG.md#v120-2026-12-10)
+  * **Feature**: AWS End User Messaging now supports agreements. Use ListAgreements and GetAgreement to view terms, and CreateAgreementAcceptance, GetAgreementAcceptance, ListAgreementAcceptances, UpdateAgreementAcceptance, and DeleteAgreementAcceptance to manage your acceptance.
+* `github.com/aws/aws-sdk-go-v2/service/inspector2`: [v1.67.0](service/inspector2/CHANGELOG.md#v1670-2026-12-10)
+  * **Feature**: Amazon Inspector adds support for AWS Lambda package and code scanning for Node.js 26.x, and code scanning for Node.js 24.x.
+* `github.com/aws/aws-sdk-go-v2/service/interconnect`: [v1.11.0](service/interconnect/CHANGELOG.md#v1110-2026-12-10)
+  * **Feature**: Adds the StartPartnerAvailabilitySearch, GetPartnerAvailabilitySearch, and ListPartnerAvailabilitySearches APIs, which let you find Last Mile partners that offer connectivity at a given address.
+* `github.com/aws/aws-sdk-go-v2/service/marketplaceagreement`: [v1.35.0](service/marketplaceagreement/CHANGELOG.md#v1350-2026-12-10)
+  * **Feature**: This release adds invoiceDescription and invoiceId to the AWS Marketplace payment request APIs. Variable payment terms now return paymentRequestApprovalStrategies. GetAgreementRequestApprovalPlans returns the policySource of each buyer approval plan, and organization admins can now call it.
+* `github.com/aws/aws-sdk-go-v2/service/marketplacediscovery`: [v1.16.0](service/marketplacediscovery/CHANGELOG.md#v1160-2026-12-10)
+  * **Feature**: GetOffer API now returns seller compliance documents by country, GetOfferTerms API adds payment request approval strategies to variable payment terms, and ListFulfillmentOptions API adds RTB Fabric Module, ECR Public, Data as a Service, and VPC SSE Connect fulfillment options.
+* `github.com/aws/aws-sdk-go-v2/service/omics`: [v1.62.0](service/omics/CHANGELOG.md#v1620-2026-12-10)
+  * **Feature**: Adds the manifestLogStream field to the logLocation returned by GetRun. It names the CloudWatch Logs log stream that holds the run manifest.
+* `github.com/aws/aws-sdk-go-v2/service/opensearch`: [v1.91.0](service/opensearch/CHANGELOG.md#v1910-2026-12-10)
+  * **Feature**: Adds APIs to create, get, list, and cancel ingestion jobs, and to create, get, list, and delete ingestion streams, for ingesting data from Amazon S3 into Amazon OpenSearch Service.
+* `github.com/aws/aws-sdk-go-v2/service/pcaconnectorad`: [v1.26.0](service/pcaconnectorad/CHANGELOG.md#v1260-2026-12-10)
+  * **Feature**: AWS Private CA Connector for Active Directory now supports FIPS endpoints in the AWS GovCloud (US-East) and AWS GovCloud (US-West) Regions.
+* `github.com/aws/aws-sdk-go-v2/service/s3vectors`: [v1.20.0](service/s3vectors/CHANGELOG.md#v1200-2026-12-10)
+  * **Feature**: Amazon S3 Vectors now supports server access logging, providing you detailed records of the requests made to your vector buckets.
+* `github.com/aws/aws-sdk-go-v2/service/socialmessaging`: [v1.25.0](service/socialmessaging/CHANGELOG.md#v1250-2026-12-10)
+  * **Feature**: AWS End User Messaging Social now supports WhatsApp business usernames. Use UpdateWhatsAppUsername, ListWhatsAppUsernameSuggestions, and DeleteWhatsAppUsername to set, suggest, and remove a username. GetLinkedWhatsAppBusinessAccountPhoneNumber now returns the phone number's username.
+
 # Release (2026-12-09)
 
 ## General Highlights

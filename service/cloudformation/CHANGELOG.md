@@ -1,3 +1,7 @@
+# v1.88.1 (2026-12-10)
+
+* No change notes available for this release.
+
 # v1.88.0 (2026-12-09)
 
 * **Feature**: Adds the PutTypePolicy, GetTypePolicy, and DeleteTypePolicy APIs. An AWS Organizations management account can use them to share a private CloudFormation resource type with accounts and organizational units in its organization.

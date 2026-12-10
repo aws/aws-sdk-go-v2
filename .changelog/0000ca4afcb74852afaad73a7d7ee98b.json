@@ -1,8 +1,0 @@
-{
-    "id": "0000ca4a-fcb7-4852-afaa-d73a7d7ee98b",
-    "type": "documentation",
-    "description": "Fixes the CreateExportJob and ListExportJobs examples, adds a UTC time zone to the StartDate and EndDate values, and corrects the CreatedTimestamp value.",
-    "modules": [
-        "service/sesv2"
-    ]
-}

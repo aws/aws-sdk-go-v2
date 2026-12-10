@@ -1,8 +1,0 @@
-{
-    "id": "70d5cb90-13b4-4618-91ff-55823a705ade",
-    "type": "feature",
-    "description": "Amazon Inspector adds support for AWS Lambda package and code scanning for Node.js 26.x, and code scanning for Node.js 24.x.",
-    "modules": [
-        "service/inspector2"
-    ]
-}

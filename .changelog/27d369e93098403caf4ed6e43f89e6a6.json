@@ -1,8 +1,0 @@
-{
-    "id": "27d369e9-3098-403c-af4e-d6e43f89e6a6",
-    "type": "feature",
-    "description": "Amazon S3 Vectors now supports server access logging, providing you detailed records of the requests made to your vector buckets.",
-    "modules": [
-        "service/s3vectors"
-    ]
-}

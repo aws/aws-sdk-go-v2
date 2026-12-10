@@ -1,3 +1,7 @@
+# v1.107.1 (2026-12-10)
+
+* No change notes available for this release.
+
 # v1.107.0 (2026-12-09)
 
 * **Feature**: Adds support for worker node Certificate Authorities (CA) cluster insights.
