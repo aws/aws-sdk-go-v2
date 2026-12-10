@@ -578,3 +578,112 @@ func TestCredentialsCache_RecoverableWhileValid(t *testing.T) {
 		}
 	})
 }
+
+// fixedProvider returns the same credentials (or error) on every Retrieve and uses the refresh
+// lifecycle.
+type fixedProvider struct {
+	creds Credentials
+	err   error
+	calls int32
+}
+
+func (p *fixedProvider) Retrieve(context.Context) (Credentials, error) {
+	atomic.AddInt32(&p.calls, 1)
+	return p.creds, p.err
+}
+
+func (p *fixedProvider) UsesRefreshLifecycle() bool { return true }
+
+// TestCredentialsCache_NoExpirationInvalidation covers SEP revision 10: invalidation applies to
+// credentials obtained without an expiration, routing them through the mandatory refresh and failure
+// handling, while the "a refresh without an expiration is a failed refresh" rule still keys off what
+// the source originally returned (obtainedWithoutExpiration), not the expiration invalidation set.
+func TestCredentialsCache_NoExpirationInvalidation(t *testing.T) {
+	now := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	origNow := sdk.NowTime
+	defer func() { sdk.NowTime = origNow }()
+	sdk.NowTime = func() time.Time { return now }
+
+	// seedNoExpiration stores AKID-1 obtained without an expiration.
+	seedNoExpiration := func(p *lifecycleRefresher) {
+		p.creds.Store(&cacheEntry{
+			creds:                     Credentials{AccessKeyID: "AKID-1", SecretAccessKey: "S", CanExpire: false},
+			obtainedWithoutExpiration: true,
+		})
+	}
+
+	t.Run("invalidated no-expiration creds are mandatory-refreshed and a no-expiration replacement is accepted", func(t *testing.T) {
+		provider := &fixedProvider{creds: Credentials{AccessKeyID: "AKID-2", SecretAccessKey: "S", CanExpire: false}}
+		cache := NewCredentialsCache(provider)
+		p := cache.refresher.(*lifecycleRefresher)
+		seedNoExpiration(p)
+
+		cache.InvalidateCredentials(Credentials{AccessKeyID: "AKID-1"})
+
+		got, err := cache.Retrieve(context.Background())
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if atomic.LoadInt32(&provider.calls) != 1 {
+			t.Fatalf("expected the source to be contacted once, got %d calls", provider.calls)
+		}
+		if got.AccessKeyID != "AKID-2" {
+			t.Errorf("expected the no-expiration replacement AKID-2, got %q", got.AccessKeyID)
+		}
+		entry := p.creds.Load()
+		if entry.creds.CanExpire || !entry.obtainedWithoutExpiration {
+			t.Errorf("replacement should be tracked as obtained without an expiration, got CanExpire=%v obtainedWithoutExpiration=%v",
+				entry.creds.CanExpire, entry.obtainedWithoutExpiration)
+		}
+		if p.invalidatedAccessKeyIDs != nil {
+			t.Errorf("a successful refresh should clear recorded rejections, got %v", p.invalidatedAccessKeyIDs)
+		}
+	})
+
+	t.Run("a refresh returning the same rejected no-expiration key is a failed refresh with a 60-90s backoff", func(t *testing.T) {
+		provider := &fixedProvider{creds: Credentials{AccessKeyID: "AKID-1", SecretAccessKey: "S", CanExpire: false}}
+		cache := NewCredentialsCache(provider)
+		p := cache.refresher.(*lifecycleRefresher)
+		seedNoExpiration(p)
+
+		cache.InvalidateCredentials(Credentials{AccessKeyID: "AKID-1"})
+
+		got, err := cache.Retrieve(context.Background())
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if got.AccessKeyID != "AKID-1" {
+			t.Errorf("expected the rejected creds to be kept, got %q", got.AccessKeyID)
+		}
+		entry := p.creds.Load()
+		backoff := entry.nextRefreshAllowedAt.Sub(now)
+		if backoff < refreshBackoffFloor || backoff >= refreshBackoffUpperFloor {
+			t.Errorf("expected a 60-90s backoff for rejected creds, got %v", backoff)
+		}
+		if _, rejected := p.invalidatedAccessKeyIDs["AKID-1"]; !rejected {
+			t.Errorf("a failed refresh should keep the rejected key recorded, got %v", p.invalidatedAccessKeyIDs)
+		}
+	})
+
+	t.Run("without invalidation a refresh without an expiration still fails when the cached creds were obtained with one", func(t *testing.T) {
+		provider := &fixedProvider{creds: Credentials{AccessKeyID: "AKID-2", SecretAccessKey: "S", CanExpire: false}}
+		cache := NewCredentialsCache(provider)
+		p := cache.refresher.(*lifecycleRefresher)
+		// Seed AKID-1 obtained WITH an expiration, already expired so the next retrieve refreshes it.
+		p.creds.Store(&cacheEntry{
+			creds:          Credentials{AccessKeyID: "AKID-1", SecretAccessKey: "S", CanExpire: true, Expires: now.Add(-time.Second)},
+			advisoryWindow: 15 * time.Minute,
+		})
+
+		got, err := cache.Retrieve(context.Background())
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if got.AccessKeyID != "AKID-1" {
+			t.Errorf("expected the cached creds to be kept after a failed refresh, got %q", got.AccessKeyID)
+		}
+		if p.creds.Load().nextRefreshAllowedAt.IsZero() {
+			t.Error("expected a refresh backoff to be set")
+		}
+	})
+}

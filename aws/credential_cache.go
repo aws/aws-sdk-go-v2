@@ -95,6 +95,13 @@ type cacheEntry struct {
 	advisoryWindow       time.Duration
 	nextRefreshAllowedAt time.Time
 
+	// obtainedWithoutExpiration records whether the credential source returned these credentials
+	// without an expiration. It reflects what the source returned, is set on every successful fetch and
+	// refresh, and invalidation never changes it. A refresh response without an expiration is a failed
+	// refresh only when the cached credentials were obtained with an expiration, so this is decided from
+	// obtainedWithoutExpiration rather than the expiration invalidation may have set.
+	obtainedWithoutExpiration bool
+
 	err          error
 	errExpiresAt time.Time
 }
@@ -451,14 +458,18 @@ func (p *lifecycleRefresher) singleRetrieve(ctx context.Context) (Credentials, e
 	}
 
 	// On a refresh of existing credentials, a result that is already expired, or that lacks an
-	// expiration the cached credentials had, is a failed refresh. On the initial fetch there are no
-	// credentials to fall back on, so even already-expired credentials are cached and returned.
+	// expiration the cached credentials were obtained with, is a failed refresh. On the initial fetch
+	// there are no credentials to fall back on, so even already-expired credentials are cached and
+	// returned.
 	if hasCreds {
 		if newCreds.CanExpire && !newCreds.Expires.After(now) {
 			return p.failedRefresh(ctx, currCreds, now,
 				errors.New("credential source returned already-expired credentials"))
 		}
-		if currCreds.creds.CanExpire && !newCreds.CanExpire {
+		// Decided from what the source originally returned (obtainedWithoutExpiration), not from the
+		// expiration invalidation may have set, so credentials obtained without an expiration can still
+		// be replaced by another response without one.
+		if !currCreds.obtainedWithoutExpiration && !newCreds.CanExpire {
 			return p.failedRefresh(ctx, currCreds, now,
 				errors.New("credential source returned credentials without an expiration"))
 		}
@@ -467,8 +478,9 @@ func (p *lifecycleRefresher) singleRetrieve(ctx context.Context) (Credentials, e
 	// Successful refresh: clear any recorded rejections and cache the new credentials.
 	p.invalidatedAccessKeyIDs = nil
 	p.creds.Store(&cacheEntry{
-		creds:          newCreds,
-		advisoryWindow: p.advisoryWindowFor(now, newCreds),
+		creds:                     newCreds,
+		advisoryWindow:            p.advisoryWindowFor(now, newCreds),
+		obtainedWithoutExpiration: !newCreds.CanExpire,
 	})
 	return newCreds, nil
 }
@@ -504,9 +516,10 @@ func (p *lifecycleRefresher) invalidate() {
 }
 
 // invalidateCredentials handles a service rejecting the cached credentials. It records the rejected
-// access key ID so a refresh that returns it again is treated as a failed refresh, expires the cached
-// credentials so the next retrieve refreshes them, and shortens an active long backoff so the retry
-// is not delayed beyond the 60-90s band for expired credentials.
+// access key ID so a refresh that returns it again is treated as a failed refresh, marks the cached
+// credentials expired so the next retrieve runs a mandatory refresh - including credentials obtained
+// without an expiration - and shortens an active long backoff so the retry is not delayed beyond the
+// 60-90s band for expired credentials.
 func (p *lifecycleRefresher) invalidateCredentials(rejected Credentials) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
@@ -521,7 +534,7 @@ func (p *lifecycleRefresher) invalidateCredentials(rejected Credentials) {
 	p.invalidatedAccessKeyIDs[rejected.AccessKeyID] = struct{}{}
 
 	now := sdk.NowTime()
-	next := v.withExpiration(now)
+	next := v.withInvalidatedExpiration(now)
 	if !v.nextRefreshAllowedAt.IsZero() && v.nextRefreshAllowedAt.Sub(now) > refreshBackoffUpperFloor {
 		next = next.withBackoff(now.Add(refreshBackoff(next.creds, now)))
 	}
@@ -567,9 +580,13 @@ func (e *cacheEntry) withBackoff(until time.Time) *cacheEntry {
 	return &next
 }
 
-// withExpiration returns a copy of the cached credentials with the expiration set to t.
-func (e *cacheEntry) withExpiration(t time.Time) *cacheEntry {
+// withInvalidatedExpiration returns a copy of the cached credentials marked expired as of t, so the
+// next retrieve runs a mandatory refresh. It sets CanExpire too, so credentials obtained without an
+// expiration also follow the mandatory refresh path once invalidated. obtainedWithoutExpiration is
+// left unchanged, so the refresh-result checks still reflect what the source returned.
+func (e *cacheEntry) withInvalidatedExpiration(t time.Time) *cacheEntry {
 	next := *e
+	next.creds.CanExpire = true
 	next.creds.Expires = t
 	return &next
 }
