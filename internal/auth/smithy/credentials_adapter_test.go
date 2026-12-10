@@ -46,9 +46,9 @@ func TestCredentialsProviderAdapter_InvalidateIdentity(t *testing.T) {
 			err:            &smithy.GenericAPIError{Code: "ExpiredTokenException"},
 			wantInvalidate: true,
 		},
-		"unmodeled InvalidToken invalidates": {
+		"unmodeled InvalidToken is not a trigger": {
 			err:            &smithy.GenericAPIError{Code: "InvalidToken"},
-			wantInvalidate: true,
+			wantInvalidate: false,
 		},
 		"wrapped unmodeled error invalidates": {
 			err: &smithy.OperationError{

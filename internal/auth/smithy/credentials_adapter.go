@@ -55,7 +55,7 @@ func (v *CredentialsProviderAdapter) InvalidateIdentity(_ context.Context, ident
 		return
 	}
 	switch apiErr.ErrorCode() {
-	case "ExpiredToken", "ExpiredTokenException", "InvalidToken":
+	case "ExpiredToken", "ExpiredTokenException":
 		// Authentication failures meaning the signing credentials are no longer valid.
 	default:
 		return
