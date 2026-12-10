@@ -28,6 +28,10 @@ type withIsErrorRetryable struct {
 	Retryable IsErrorRetryable
 }
 
+func (r *withIsErrorRetryable) throttleMetrics() IsErrorThrottle {
+	return getThrottleMetrics(r.RetryerV2)
+}
+
 func (r *withIsErrorRetryable) IsErrorRetryable(err error) bool {
 	if v := r.Retryable.IsErrorRetryable(err); v != aws.UnknownTernary {
 		return v.Bool()
@@ -49,6 +53,10 @@ type withMaxAttempts struct {
 	Max int
 }
 
+func (w *withMaxAttempts) throttleMetrics() IsErrorThrottle {
+	return getThrottleMetrics(w.RetryerV2)
+}
+
 func (w *withMaxAttempts) MaxAttempts() int {
 	return w.Max
 }
@@ -68,6 +76,10 @@ type withMaxBackoffDelay struct {
 	backoff *ExponentialJitterBackoff
 }
 
+func (r *withMaxBackoffDelay) throttleMetrics() IsErrorThrottle {
+	return getThrottleMetrics(r.RetryerV2)
+}
+
 func (r *withMaxBackoffDelay) RetryDelay(attempt int, err error) (time.Duration, error) {
 	return r.backoff.BackoffDelay(attempt, err)
 }
@@ -85,6 +97,10 @@ type withLongPolling struct {
 
 func (w *withLongPolling) IsLongPolling() bool { return true }
 
+func (w *withLongPolling) throttleMetrics() IsErrorThrottle {
+	return getThrottleMetrics(w.RetryerV2)
+}
+
 type wrappedAsRetryerV2 struct {
 	aws.Retryer
 }
@@ -96,6 +112,25 @@ func wrapAsRetryerV2(r aws.Retryer) aws.RetryerV2 {
 	}
 
 	return v
+}
+
+func (w wrappedAsRetryerV2) throttleMetrics() IsErrorThrottle {
+	return getThrottleMetrics(w.Retryer)
+}
+
+// throttleMetricsRetryer is implemented by the retryers in this package. A
+// non-nil throttle check enables the client.call.throttles metric.
+type throttleMetricsRetryer interface {
+	throttleMetrics() IsErrorThrottle
+}
+
+// getThrottleMetrics returns the retryer's throttle check for the
+// client.call.throttles metric, or nil if the retryer doesn't enable it.
+func getThrottleMetrics(r aws.Retryer) IsErrorThrottle {
+	if v, ok := r.(throttleMetricsRetryer); ok {
+		return v.throttleMetrics()
+	}
+	return nil
 }
 
 func (w wrappedAsRetryerV2) GetAttemptToken(context.Context) (func(error) error, error) {

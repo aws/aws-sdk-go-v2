@@ -86,6 +86,10 @@ func NewAdaptiveMode(optFns ...func(*AdaptiveModeOptions)) *AdaptiveMode {
 	}
 }
 
+func (a *AdaptiveMode) throttleMetrics() IsErrorThrottle {
+	return getThrottleMetrics(a.retryer)
+}
+
 // IsErrorRetryable returns if the failed attempt is retryable. This check
 // should determine if the error can be retried, or if the error is
 // terminal.

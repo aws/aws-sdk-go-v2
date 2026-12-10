@@ -188,6 +188,12 @@ type StandardOptions struct {
 	// Throttling errors always use 1s. Defaults to 50ms if zero. Ignored when
 	// Backoff is set.
 	BaseDelay time.Duration
+
+	// RecordThrottleMetrics enables the client.call.throttles metric: the
+	// number of attempts that failed with an error the Throttles checks
+	// classify as a throttle, including attempts that were later retried
+	// successfully. Disabled by default.
+	RecordThrottleMetrics bool
 }
 
 // RateLimiter provides the interface for limiting the rate of attempt retries
@@ -237,6 +243,15 @@ func NewStandard(fnOpts ...func(*StandardOptions)) *Standard {
 		retryable: IsErrorRetryables(o.Retryables),
 		throttle:  IsErrorThrottles(o.Throttles),
 	}
+}
+
+// throttleMetrics returns the throttle check for the client.call.throttles
+// metric, or nil if the metric is disabled.
+func (s *Standard) throttleMetrics() IsErrorThrottle {
+	if !s.options.RecordThrottleMetrics {
+		return nil
+	}
+	return s.throttle
 }
 
 // MaxAttempts returns the maximum number of attempts that can be made for a

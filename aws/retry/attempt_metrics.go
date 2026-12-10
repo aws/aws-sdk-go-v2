@@ -10,11 +10,13 @@ import (
 type attemptMetrics struct {
 	Attempts metrics.Int64Counter
 	Errors   metrics.Int64Counter
+	// Throttles is nil unless the retryer enables the metric.
+	Throttles metrics.Int64Counter
 
 	AttemptDuration metrics.Float64Histogram
 }
 
-func newAttemptMetrics(meter metrics.Meter) (*attemptMetrics, error) {
+func newAttemptMetrics(meter metrics.Meter, throttles bool) (*attemptMetrics, error) {
 	m := &attemptMetrics{}
 	var err error
 
@@ -31,6 +33,15 @@ func newAttemptMetrics(meter metrics.Meter) (*attemptMetrics, error) {
 	})
 	if err != nil {
 		return nil, err
+	}
+	if throttles {
+		m.Throttles, err = meter.Int64Counter("client.call.throttles", func(o *metrics.InstrumentOptions) {
+			o.UnitLabel = "{attempt}"
+			o.Description = "The number of attempts that failed with a throttling error, including attempts that were retried"
+		})
+		if err != nil {
+			return nil, err
+		}
 	}
 	m.AttemptDuration, err = meter.Float64Histogram("client.call.attempt_duration", func(o *metrics.InstrumentOptions) {
 		o.UnitLabel = "s"

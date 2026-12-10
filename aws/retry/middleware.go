@@ -107,7 +107,8 @@ func (r *Attempt) HandleFinalize(ctx context.Context, in smithymiddle.FinalizeIn
 	maxAttempts := r.retryer.MaxAttempts()
 	releaseRetryToken := nopRelease
 
-	retryMetrics, err := newAttemptMetrics(r.OperationMeter)
+	throttle := getThrottleMetrics(r.retryer)
+	retryMetrics, err := newAttemptMetrics(r.OperationMeter, throttle != nil)
 	if err != nil {
 		return out, metadata, err
 	}
@@ -143,6 +144,9 @@ func (r *Attempt) HandleFinalize(ctx context.Context, in smithymiddle.FinalizeIn
 			retryMetrics.Errors.Add(ctx, 1, withOperationMetadata(ctx), func(o *metrics.RecordMetricOptions) {
 				o.Properties.Set("exception.type", errorType(err))
 			})
+			if throttle != nil && throttle.IsErrorThrottle(err).Bool() {
+				retryMetrics.Throttles.Add(ctx, 1, withOperationMetadata(ctx))
+			}
 		}
 
 		span.End()
