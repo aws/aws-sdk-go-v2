@@ -269,6 +269,7 @@ var eYS3U,
 	ebKES,
 	eJHXP, eLjLm, eCxFb,
 	eeXPE, eqHW8,
+	eTWse,
 	eP96T,
 	eBosH, e9U6u,
 	edXyc, emfJ5, ezgTo, e3dAR, e7eJF, eEznz, enD3P, eoou1, evGu1, eP9NB, e8ScW, eMDdg,
@@ -373,7 +374,7 @@ var eYS3U,
 	eKqsW, ejPr9, eLdQj, elRUl, eaL4p, ej0b3, eBcmV, eeSSE, ekQwr, eXZRF, eUGYb, eeZSF, eP8oD, e0X1x, eAk7Z,
 	eifnG,
 	eOGK2,
-	ey83J, eCUCT, eQdhR,
+	ey83J, eCUCT, eQdhR, ehY17,
 	ewiCy,
 	eT3uL,
 	eep8g,
@@ -971,6 +972,7 @@ var itRC7 = n("ListAnnotationStoreVersionsFilter")
 var ibKES = n("ListToken")
 var iJHXP = n("ListVariantImportJobsFilter")
 var ieXPE = n("ListVariantStoresFilter")
+var iTWse = n("ManifestLogStream")
 var iP96T = n("Md5")
 var iBosH = n("MultipartReadSetUploadList")
 var idXyc = n("MultipartReadSetUploadListItem")
@@ -1921,7 +1923,7 @@ var mlnGd = l(&sQ12w)
 var mAS0G = l(&sHR9A, &stgio, &sMdvZ, &s36Zv, &sTQqf, &srBcN, &slOWv, &sCGNx)
 var mKI4l = l(&snHOd)
 var mKqsW = lh(&hKqsW, &sjPr9, &sLdQj, &slRUl, &saL4p, &sj0b3, &sBcmV, &seSSE, &skQwr, &sXZRF, &sUGYb, &seZSF, &sP8oD, &s0X1x, &sAk7Z)
-var my83J = l(&sCUCT, &sQdhR)
+var my83J = l(&sCUCT, &sQdhR, &shY17)
 var mxK9L = l(&seTkU, &sIZW2)
 var mxtth = l(&scokv, &soRMl, &soA0j, &swotO, &s6EW1, &sug80, &sWdUt, &sLOag)
 var m1I5y = l(&s2cU8)
@@ -2797,6 +2799,7 @@ var sLjLm = f("status", &iK2Xb, nil, nil, ks, &eLjLm)
 var sCxFb = f("storeName", &pString, nil, nil, ks, &eCxFb)
 var seXPE = s(&ieXPE, &meXPE, nil, kT, &eeXPE)
 var sqHW8 = f("status", &icHAQ, nil, nil, ks, &eqHW8)
+var sTWse = s(&iTWse, nil, nil, ks, &eTWse)
 var sP96T = s(&iP96T, nil, nil, ks, &eP96T)
 var sBosH = s(&iBosH, &mBosH, nil, kL, &eBosH)
 var s9U6u = f("member", &idXyc, &mdXyc, nil, kT, &e9U6u)
@@ -3049,6 +3052,7 @@ var sOGK2 = s(&iOGK2, nil, nil, ks, &eOGK2)
 var sy83J = s(&iy83J, &my83J, nil, kT, &ey83J)
 var sCUCT = f("engineLogStream", &iKhgj, nil, nil, ks, &eCUCT)
 var sQdhR = f("runLogStream", &iwiCy, nil, nil, ks, &eQdhR)
+var shY17 = f("manifestLogStream", &iTWse, nil, nil, ks, &ehY17)
 var swiCy = s(&iwiCy, nil, nil, ks, &ewiCy)
 var sT3uL = s(&iT3uL, nil, nil, ks, &eT3uL)
 var sep8g = s(&iep8g, nil, nil, ks, &eep8g)
@@ -5183,6 +5187,8 @@ var ListVariantImportJobsFilter_storeName = &sCxFb
 var ListVariantStoresFilter = &seXPE
 var ListVariantStoresFilter_status = &sqHW8
 
+var _ManifestLogStream = &sTWse
+
 var _Md5 = &sP96T
 
 var _MultipartReadSetUploadList = &sBosH
@@ -5539,6 +5545,7 @@ var _RunLogLevel = &sOGK2
 var RunLogLocation = &sy83J
 var RunLogLocation_engineLogStream = &sCUCT
 var RunLogLocation_runLogStream = &sQdhR
+var RunLogLocation_manifestLogStream = &shY17
 
 var _RunLogStream = &swiCy
 

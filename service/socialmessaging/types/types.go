@@ -2043,6 +2043,14 @@ type WhatsAppPhoneNumberDetail struct {
 	// processed.
 	DataLocalizationRegion *string
 
+	// The business username of the phone number. Omitted when the phone number has no
+	// username.
+	Username *string
+
+	// The status of the phone number's username: approved or reserved . Omitted when
+	// the phone number has no username.
+	UsernameStatus *string
+
 	noSmithyDocumentSerde
 }
 
@@ -2077,6 +2085,12 @@ func (v *WhatsAppPhoneNumberDetail) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.QualityRating != nil {
 		s.WriteString(schemas.WhatsAppPhoneNumberDetail_qualityRating, *v.QualityRating)
 	}
+	if v.Username != nil {
+		s.WriteString(schemas.WhatsAppPhoneNumberDetail_username, *v.Username)
+	}
+	if v.UsernameStatus != nil {
+		s.WriteString(schemas.WhatsAppPhoneNumberDetail_usernameStatus, *v.UsernameStatus)
+	}
 }
 func (v *WhatsAppPhoneNumberDetail) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WhatsAppPhoneNumberDetail, func(s *smithy.Schema) error {
@@ -2105,6 +2119,12 @@ func (v *WhatsAppPhoneNumberDetail) Deserialize(d smithy.ShapeDeserializer) erro
 		case schemas.WhatsAppPhoneNumberDetail_qualityRating:
 			v.QualityRating = new(string)
 			return d.ReadString(schemas.WhatsAppPhoneNumberDetail_qualityRating, v.QualityRating)
+		case schemas.WhatsAppPhoneNumberDetail_username:
+			v.Username = new(string)
+			return d.ReadString(schemas.WhatsAppPhoneNumberDetail_username, v.Username)
+		case schemas.WhatsAppPhoneNumberDetail_usernameStatus:
+			v.UsernameStatus = new(string)
+			return d.ReadString(schemas.WhatsAppPhoneNumberDetail_usernameStatus, v.UsernameStatus)
 		}
 		return nil
 	})

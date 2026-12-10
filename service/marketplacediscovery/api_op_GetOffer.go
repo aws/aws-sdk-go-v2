@@ -99,6 +99,9 @@ type GetOfferOutput struct {
 	// This member is required.
 	SellerOfRecord *types.SellerInformation
 
+	// The identifier of the existing agreement that this offer would amend.
+	AmendmentAgreementId *string
+
 	// The date and time when the offer became available to you.
 	AvailableFromTime *time.Time
 
@@ -117,6 +120,9 @@ type GetOfferOutput struct {
 	// The identifier of the existing agreement that this offer would replace.
 	ReplacementAgreementId *string
 
+	// Compliance documents provided by the seller.
+	SellerComplianceDocuments map[string][]types.SellerComplianceDocument
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -132,6 +138,9 @@ func (v *GetOfferOutput) Serialize(s smithy.ShapeSerializer) {
 func (v *GetOfferOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AgreementProposalId != nil {
 		s.WriteString(schemas.GetOfferOutput_agreementProposalId, *v.AgreementProposalId)
+	}
+	if v.AmendmentAgreementId != nil {
+		s.WriteString(schemas.GetOfferOutput_amendmentAgreementId, *v.AmendmentAgreementId)
 	}
 	if v.AssociatedEntities != nil {
 		serializeOfferAssociatedEntityList(s, schemas.GetOfferOutput_associatedEntities, v.AssociatedEntities)
@@ -165,6 +174,9 @@ func (v *GetOfferOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ReplacementAgreementId != nil {
 		s.WriteString(schemas.GetOfferOutput_replacementAgreementId, *v.ReplacementAgreementId)
 	}
+	if v.SellerComplianceDocuments != nil {
+		serializeSellerComplianceDocumentMap(s, schemas.GetOfferOutput_sellerComplianceDocuments, v.SellerComplianceDocuments)
+	}
 	if v.SellerOfRecord != nil {
 		s.WriteStruct(schemas.GetOfferOutput_sellerOfRecord)
 		v.SellerOfRecord.SerializeMembers(s)
@@ -177,6 +189,9 @@ func (v *GetOfferOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetOfferOutput_agreementProposalId:
 			v.AgreementProposalId = new(string)
 			return d.ReadString(schemas.GetOfferOutput_agreementProposalId, v.AgreementProposalId)
+		case schemas.GetOfferOutput_amendmentAgreementId:
+			v.AmendmentAgreementId = new(string)
+			return d.ReadString(schemas.GetOfferOutput_amendmentAgreementId, v.AmendmentAgreementId)
 		case schemas.GetOfferOutput_associatedEntities:
 			return deserializeOfferAssociatedEntityList(d, schemas.GetOfferOutput_associatedEntities, &v.AssociatedEntities)
 		case schemas.GetOfferOutput_availableFromTime:
@@ -205,6 +220,8 @@ func (v *GetOfferOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetOfferOutput_replacementAgreementId:
 			v.ReplacementAgreementId = new(string)
 			return d.ReadString(schemas.GetOfferOutput_replacementAgreementId, v.ReplacementAgreementId)
+		case schemas.GetOfferOutput_sellerComplianceDocuments:
+			return deserializeSellerComplianceDocumentMap(d, schemas.GetOfferOutput_sellerComplianceDocuments, &v.SellerComplianceDocuments)
 		case schemas.GetOfferOutput_sellerOfRecord:
 			v.SellerOfRecord = &types.SellerInformation{}
 			return v.SellerOfRecord.Deserialize(d)

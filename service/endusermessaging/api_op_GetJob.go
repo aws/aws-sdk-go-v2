@@ -54,9 +54,8 @@ func (v *GetJobInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
-// Information about an async job tracked by the service. GetJob returns the full
-// Job , which may grow detail-only fields that are not part of the JobSummary
-// list view.
+// Describes an asynchronous job that the service tracks. GetJob returns all of
+// the details of a job.
 type GetJobOutput struct {
 
 	// The time when the resource was created, in Unix epoch time.

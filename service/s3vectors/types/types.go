@@ -442,6 +442,78 @@ func (v *ListOutputVector) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Describes where logs are stored and the prefix that Amazon S3 assigns to all
+// log object keys for a vector bucket.
+type LoggingEnabled struct {
+
+	// The name of the general purpose bucket that logs are delivered to. The bucket
+	// must be in the same Amazon Web Services Region and owned by the same Amazon Web
+	// Services account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS
+	// default encryption and can't have S3 Object Lock enabled.
+	//
+	// The bucket also can't have Requester Pays enabled. S3 Vectors doesn't check for
+	// Requester Pays when you enable or update logging. If the target bucket has
+	// Requester Pays enabled, log records can't be delivered and are lost.
+	//
+	// You can deliver logs from multiple vector buckets to the same target bucket. In
+	// this case, choose a different targetPrefix for each vector bucket so that you
+	// can tell their log objects apart.
+	//
+	// This member is required.
+	TargetBucket *string
+
+	// The key format of the log objects. Log object keys are always partitioned by
+	// date.
+	//
+	// This member is required.
+	TargetObjectKeyFormat *TargetObjectKeyFormat
+
+	// The prefix for the keys of the log objects that are delivered to the target
+	// bucket. Specify an empty string if you don't want to add a prefix. The prefix
+	// can be up to 800 bytes in UTF-8 encoding.
+	//
+	// This member is required.
+	TargetPrefix *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LoggingEnabled) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LoggingEnabled)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LoggingEnabled) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TargetBucket != nil {
+		s.WriteString(schemas.LoggingEnabled_targetBucket, *v.TargetBucket)
+	}
+	if v.TargetObjectKeyFormat != nil {
+		s.WriteStruct(schemas.LoggingEnabled_targetObjectKeyFormat)
+		v.TargetObjectKeyFormat.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetPrefix != nil {
+		s.WriteString(schemas.LoggingEnabled_targetPrefix, *v.TargetPrefix)
+	}
+}
+func (v *LoggingEnabled) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LoggingEnabled, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LoggingEnabled_targetBucket:
+			v.TargetBucket = new(string)
+			return d.ReadString(schemas.LoggingEnabled_targetBucket, v.TargetBucket)
+		case schemas.LoggingEnabled_targetObjectKeyFormat:
+			v.TargetObjectKeyFormat = &TargetObjectKeyFormat{}
+			return v.TargetObjectKeyFormat.Deserialize(d)
+		case schemas.LoggingEnabled_targetPrefix:
+			v.TargetPrefix = new(string)
+			return d.ReadString(schemas.LoggingEnabled_targetPrefix, v.TargetPrefix)
+		}
+		return nil
+	})
+}
+
 // The metadata configuration for a vector index.
 type MetadataConfiguration struct {
 
@@ -544,6 +616,49 @@ func (v *MetadataConfigurationDelete) Deserialize(d smithy.ShapeDeserializer) er
 		switch s {
 		case schemas.MetadataConfigurationDelete_textSearchConfigurations:
 			return deserializeTextSearchConfigurationKeys(d, schemas.MetadataConfigurationDelete_textSearchConfigurations, &v.TextSearchConfigurations)
+		}
+		return nil
+	})
+}
+
+// Amazon S3 keys for log objects are partitioned in the following format:
+// [DestinationPrefix][SourceAccountId]/[SourceRegion]/[SourceBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+//
+// DestinationPrefix is the value of targetPrefix , and SourceBucket is the name
+// of the source vector bucket.
+type PartitionedPrefix struct {
+
+	// The date to use for the log object key partitions. Valid values are EventTime ,
+	// the time that the requests in the log were made, and DeliveryTime , the time
+	// that the log was delivered.
+	//
+	// This member is required.
+	PartitionDateSource PartitionDateSource
+
+	noSmithyDocumentSerde
+}
+
+func (v *PartitionedPrefix) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartitionedPrefix)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartitionedPrefix) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PartitionDateSource != "" {
+		s.WriteString(schemas.PartitionedPrefix_partitionDateSource, string(v.PartitionDateSource))
+	}
+}
+func (v *PartitionedPrefix) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartitionedPrefix, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartitionedPrefix_partitionDateSource:
+			var ev string
+			if err := d.ReadString(schemas.PartitionedPrefix_partitionDateSource, &ev); err != nil {
+				return err
+			}
+			v.PartitionDateSource = PartitionDateSource(ev)
+			return nil
 		}
 		return nil
 	})
@@ -784,6 +899,41 @@ func (v *QueryText) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The key format of the log objects. Only partitionedPrefix is supported.
+type TargetObjectKeyFormat struct {
+
+	// Partitions log object keys by date.
+	//
+	// This member is required.
+	PartitionedPrefix *PartitionedPrefix
+
+	noSmithyDocumentSerde
+}
+
+func (v *TargetObjectKeyFormat) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetObjectKeyFormat)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TargetObjectKeyFormat) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PartitionedPrefix != nil {
+		s.WriteStruct(schemas.TargetObjectKeyFormat_partitionedPrefix)
+		v.PartitionedPrefix.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TargetObjectKeyFormat) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TargetObjectKeyFormat, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TargetObjectKeyFormat_partitionedPrefix:
+			v.PartitionedPrefix = &PartitionedPrefix{}
+			return v.PartitionedPrefix.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A full-text search configuration for a single metadata key.
 type TextSearchConfiguration struct {
 
@@ -1001,6 +1151,41 @@ func (v *VectorBucket) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.VectorBucket_vectorBucketName:
 			v.VectorBucketName = new(string)
 			return d.ReadString(schemas.VectorBucket_vectorBucketName, v.VectorBucketName)
+		}
+		return nil
+	})
+}
+
+// The server access logging status of a vector bucket. To enable logging, specify
+// loggingEnabled . To disable logging, specify an empty vectorBucketLoggingStatus .
+type VectorBucketLoggingStatus struct {
+
+	// Where logs for the vector bucket are delivered and how the log objects are
+	// named. Must be populated to enable logging.
+	LoggingEnabled *LoggingEnabled
+
+	noSmithyDocumentSerde
+}
+
+func (v *VectorBucketLoggingStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VectorBucketLoggingStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VectorBucketLoggingStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LoggingEnabled != nil {
+		s.WriteStruct(schemas.VectorBucketLoggingStatus_loggingEnabled)
+		v.LoggingEnabled.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *VectorBucketLoggingStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VectorBucketLoggingStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VectorBucketLoggingStatus_loggingEnabled:
+			v.LoggingEnabled = &LoggingEnabled{}
+			return v.LoggingEnabled.Deserialize(d)
 		}
 		return nil
 	})

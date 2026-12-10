@@ -17,8 +17,8 @@ import (
 // end of the connection should attach. You can see a list of the available
 // Environments by calling ListEnvironments
 //
-// The Attach Point specifies where within the AWS Network your connection will
-// logically connect.
+// The AttachPoint specifies where within the Amazon Web Services Network your connection
+// will logically connect.
 //
 // After a successful call to this method, the resulting Connection will return an
 // Activation Key which will need to be brought to the specific partner's portal to
@@ -40,7 +40,7 @@ func (c *Client) CreateConnection(ctx context.Context, params *CreateConnectionI
 
 type CreateConnectionInput struct {
 
-	// The Attach Point to which the connection should be associated."
+	// The AttachPoint to which the connection should be associated.
 	//
 	// This member is required.
 	AttachPoint types.AttachPoint

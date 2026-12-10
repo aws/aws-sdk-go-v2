@@ -14,6 +14,12 @@ import (
 // Retrieves the requested attributes for a listing, including case studies and
 // trust center information. The operation returns results in pages. Use nextToken
 // to retrieve the next page.
+//
+// Do not depend on the order of attribute types in the response. The order does
+// not follow the order of the values in attributeTypes . The service does not
+// guarantee any order between attribute types, and the order can change without
+// notice. You should identify each entry by the attribute type it contains instead
+// of relying on its position in the list.
 func (c *Client) ListListingAttributes(ctx context.Context, params *ListListingAttributesInput, optFns ...func(*Options)) (*ListListingAttributesOutput, error) {
 	if params == nil {
 		params = &ListListingAttributesInput{}
@@ -50,6 +56,9 @@ type ListListingAttributesInput struct {
 	// TRUST_CENTER_SOURCE Trust center sources associated with the listing.
 	//
 	// TRUST_CENTER_UPDATE Trust center updates associated with the listing.
+	//
+	// The order of these values does not control the order of attribute types in the
+	// response.
 	//
 	// This member is required.
 	AttributeTypes []types.ListingAttributeType
@@ -107,6 +116,8 @@ func (v *ListListingAttributesInput) SerializeMembers(s smithy.ShapeSerializer) 
 type ListListingAttributesOutput struct {
 
 	// The requested attributes. Each entry contains one attribute type.
+	//
+	// The order of attribute types in this list is not guaranteed.
 	//
 	// This member is required.
 	ListingAttributes []types.ListingAttributeResults

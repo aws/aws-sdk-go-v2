@@ -88,6 +88,12 @@ type GetAgreementPaymentRequestOutput struct {
 	// The detailed description of the payment request, if provided.
 	Description *string
 
+	// The description included on the invoice for the payment request.
+	InvoiceDescription *string
+
+	// The unique identifier of the invoice generated for the payment request.
+	InvoiceId *string
+
 	// The descriptive name of the payment request.
 	Name *string
 
@@ -147,6 +153,12 @@ func (v *GetAgreementPaymentRequestOutput) SerializeMembers(s smithy.ShapeSerial
 	if v.Description != nil {
 		s.WriteString(schemas.GetAgreementPaymentRequestOutput_description, *v.Description)
 	}
+	if v.InvoiceDescription != nil {
+		s.WriteString(schemas.GetAgreementPaymentRequestOutput_invoiceDescription, *v.InvoiceDescription)
+	}
+	if v.InvoiceId != nil {
+		s.WriteString(schemas.GetAgreementPaymentRequestOutput_invoiceId, *v.InvoiceId)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.GetAgreementPaymentRequestOutput_name, *v.Name)
 	}
@@ -184,6 +196,12 @@ func (v *GetAgreementPaymentRequestOutput) Deserialize(d smithy.ShapeDeserialize
 		case schemas.GetAgreementPaymentRequestOutput_description:
 			v.Description = new(string)
 			return d.ReadString(schemas.GetAgreementPaymentRequestOutput_description, v.Description)
+		case schemas.GetAgreementPaymentRequestOutput_invoiceDescription:
+			v.InvoiceDescription = new(string)
+			return d.ReadString(schemas.GetAgreementPaymentRequestOutput_invoiceDescription, v.InvoiceDescription)
+		case schemas.GetAgreementPaymentRequestOutput_invoiceId:
+			v.InvoiceId = new(string)
+			return d.ReadString(schemas.GetAgreementPaymentRequestOutput_invoiceId, v.InvoiceId)
 		case schemas.GetAgreementPaymentRequestOutput_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.GetAgreementPaymentRequestOutput_name, v.Name)

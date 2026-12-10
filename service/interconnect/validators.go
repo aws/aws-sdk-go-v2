@@ -5,6 +5,7 @@ package interconnect
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/interconnect/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
@@ -129,6 +130,26 @@ func (m *validateOpGetEnvironment) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetPartnerAvailabilitySearch struct {
+}
+
+func (*validateOpGetPartnerAvailabilitySearch) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetPartnerAvailabilitySearch) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetPartnerAvailabilitySearchInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetPartnerAvailabilitySearchInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListAttachPoints struct {
 }
 
@@ -164,6 +185,26 @@ func (m *validateOpListTagsForResource) HandleInitialize(ctx context.Context, in
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListTagsForResourceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpStartPartnerAvailabilitySearch struct {
+}
+
+func (*validateOpStartPartnerAvailabilitySearch) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartPartnerAvailabilitySearch) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartPartnerAvailabilitySearchInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartPartnerAvailabilitySearchInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -253,12 +294,20 @@ func addOpGetEnvironmentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetEnvironment{}, middleware.After)
 }
 
+func addOpGetPartnerAvailabilitySearchValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetPartnerAvailabilitySearch{}, middleware.After)
+}
+
 func addOpListAttachPointsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListAttachPoints{}, middleware.After)
 }
 
 func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListTagsForResource{}, middleware.After)
+}
+
+func addOpStartPartnerAvailabilitySearchValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartPartnerAvailabilitySearch{}, middleware.After)
 }
 
 func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
@@ -271,6 +320,33 @@ func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUpdateConnectionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateConnection{}, middleware.After)
+}
+
+func validateAddress(v *types.Address) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Address"}
+	if v.Street == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Street"))
+	}
+	if v.Locality == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Locality"))
+	}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if v.PostalCode == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PostalCode"))
+	}
+	if v.Country == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Country"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
 }
 
 func validateOpAcceptConnectionProposalInput(v *AcceptConnectionProposalInput) error {
@@ -372,6 +448,21 @@ func validateOpGetEnvironmentInput(v *GetEnvironmentInput) error {
 	}
 }
 
+func validateOpGetPartnerAvailabilitySearchInput(v *GetPartnerAvailabilitySearchInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetPartnerAvailabilitySearchInput"}
+	if v.SearchIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SearchIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListAttachPointsInput(v *ListAttachPointsInput) error {
 	if v == nil {
 		return nil
@@ -394,6 +485,25 @@ func validateOpListTagsForResourceInput(v *ListTagsForResourceInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListTagsForResourceInput"}
 	if v.Arn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStartPartnerAvailabilitySearchInput(v *StartPartnerAvailabilitySearchInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartPartnerAvailabilitySearchInput"}
+	if v.Address == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Address"))
+	} else if v.Address != nil {
+		if err := validateAddress(v.Address); err != nil {
+			invalidParams.AddNested("Address", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

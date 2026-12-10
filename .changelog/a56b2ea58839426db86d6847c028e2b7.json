@@ -1,0 +1,8 @@
+{
+    "id": "a56b2ea5-8839-426d-b86d-6847c028e2b7",
+    "type": "feature",
+    "description": "This release adds support for QUIC connection ID encryption on Network Load Balancer target groups. When you create a QUIC target group, you can have your targets encrypt the server ID in QUIC connection IDs using keys that Elastic Load Balancing manages in AWS Secrets Manager.",
+    "modules": [
+        "service/elasticloadbalancingv2"
+    ]
+}

@@ -40,18 +40,24 @@ func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
 	return smithy.SchemaMembers{List: list, Hash: h}
 }
 
-var eUzco,
+var ekXJX,
+	eUzco,
 	enNsb,
 	e1XAB,
 	e6j76,
 	e4ST6,
+	eQART,
 	ep4Uo,
 	eJmx2,
 	eLqUa,
+	er6oP,
+	e9EZf,
 	e0BKJ,
 	evPUg,
 	ep1Pl,
 	e7Jes,
+	eotc9,
+	eXViS,
 	eDKKJ,
 	ejNPs,
 	eveWg,
@@ -61,6 +67,7 @@ var eUzco,
 	eZzsl,
 	eTF9d,
 	edZFM,
+	em283,
 	e2UXU,
 	euD9D,
 	ejYWP,
@@ -68,9 +75,21 @@ var eUzco,
 	exUqU,
 	eMIpD,
 	ebt6K,
+	eGYEf,
+	erCgz, e1Wp3, eeGO3, ebbCg,
 	erhKV, eeVOu,
+	eBZdS, emAYj, ee9o4, eeTBp, eMLyr, eV1u7, eMOd1, ePxi0,
+	eIxRj, eVwfV, eYIKW, euEqg, edKVu, ej3nD, e51QI, etSzl, eNNIh, ekWcN, eH1BB, eaY5Q,
+	ebOEX, erdKj,
+	e3htb, e2c4x,
+	eii9U,
+	ensSL, ehseu, eHHpn, eV6Sc,
+	eKX74,
+	eFfnU,
 	e5dau,
 	eFxoi,
+	e4vtH,
+	eWIKK,
 	eEtWq,
 	eQ23f,
 	eqvui, eH5mH, e8Tfl, e2cTX, eVQKG, ehDjz, eM8iz,
@@ -100,6 +119,11 @@ var eUzco,
 	eJfke, eF4Nq, eg4dg,
 	eA59D,
 	eJ3O9,
+	eq2Rq, e8uYa, eZYjm,
+	eWXeG, eYLE4,
+	eaAOg,
+	eRotc,
+	ePBpc, e4atd,
 	eHpGg,
 	ew1MU, eFXmQ,
 	eu8fd,
@@ -174,6 +198,8 @@ var eUzco,
 	e41eF, e68iG, eYxlx, ebbpW, eD42z,
 	e6so7, ejP32, e57mP,
 	eUqTS,
+	ebpph, e9w2i, e6vbO,
+	eoPH3, eXM3B,
 	eidaM, emmMi, eVEl8, e6bGa,
 	ezAM6, eOBHZ,
 	eTw9B, e5dui, eWlCk, eeMoj, eRKoC, eCTXe,
@@ -184,12 +210,18 @@ var eUzco,
 	eO66e, esmKU,
 	e2qqK, eqvmg, eoiga, ecNUL, eXsHc,
 	ehnhS, e97sW,
+	eWKYE, egc9M,
+	eR1Zs,
 	eSUmq, eo8tK, e5otv,
 	eo2Wb, e0bfW, e6PP8,
 	exkdp, eW2Mp,
 	eoOWV, eaD79, eIR16,
 	ehDMC, eSVQn,
 	en5hh,
+	efCIm, ex8ie, eqdk8,
+	eQWsg, eF1Ub,
+	eQ91T, eAfJC, e0mYl,
+	eoEg4, e9aCS,
 	e03Z3, eD0A1, erEdE,
 	eVfDt, eWk6l, e5L3v, eFBrE, eS1Hu, eMoKc, eUxng, eB0Lf, eRuME, eftFl, e2uQv,
 	eei5U, e8F0o,
@@ -198,6 +230,10 @@ var eUzco,
 	eLr36, ejtgZ, eNrF3, e0pwQ, etv9c, exCV3, eHbVB, erfuK, erbvI, euBFE,
 	exUoe, efNX1,
 	e5QdX, e1ed0,
+	eHrne, eXHVQ, euHD1, eq4UG,
+	ec93S, eY5B7, e44As,
+	eG3CQ, ecKAF, eQQxo, e9fcd,
+	eoiZm, egdNq, eB6uR,
 	e8ycg, eytOf, eC1XE, eC54r,
 	eeA75, eHdji, eEPSr,
 	eLlH6, edfWI, esf4V,
@@ -216,6 +252,8 @@ var eUzco,
 	eSplO,
 	esgWv, era5Z, etH3x,
 	eXYR6,
+	eqkDw, eC55x, e8Vvu, eKvLe,
+	eSY5f, eb1wb,
 	eFcAr, eifPM, eXu2N, en3ga, egvaN, e01No, emODn,
 	e38et, ebgzp, enij6, eh4Op, ewHav, eqO1Q, eXx56, eYt04, eeD7A, ebmQS,
 	eQs4p, e5e00, eOnjj, evRAu, eErCB, eK33T,
@@ -229,18 +267,24 @@ var eUzco,
 	eOLto, eyn0a, eqnOG, eSdDy,
 	exe1R, eN4Wh smithy.SchemaExtensions
 
+var ikXJX = n("CreateAgreementAcceptance")
 var iUzco = n("CreateBrandProfile")
 var inNsb = n("CreateBrandProfileAttributes")
 var i1XAB = n("CreateBrandProfileFromRegistration")
 var i6j76 = n("CreateNotifyCodeConfiguration")
 var i4ST6 = n("CreateRegistrationsFromBrandProfile")
+var iQART = n("DeleteAgreementAcceptance")
 var ip4Uo = n("DeleteBrandProfile")
 var iJmx2 = n("DeleteBrandProfileAttribute")
 var iLqUa = n("DeleteNotifyCodeConfiguration")
+var ir6oP = n("GetAgreement")
+var i9EZf = n("GetAgreementAcceptance")
 var i0BKJ = n("GetBrandProfile")
 var ivPUg = n("GetBrandProfileAttribute")
 var ip1Pl = n("GetJob")
 var i7Jes = n("GetNotifyCodeConfiguration")
+var iotc9 = n("ListAgreementAcceptances")
+var iXViS = n("ListAgreements")
 var iDKKJ = n("ListBrandProfileAttributes")
 var ijNPs = n("ListBrandProfiles")
 var iveWg = n("ListJobs")
@@ -250,6 +294,7 @@ var iM9Sf = n("ListTagsForResource")
 var iZzsl = n("SendNotifyCodeVerification")
 var iTF9d = n("TagResource")
 var idZFM = n("UntagResource")
+var im283 = n("UpdateAgreementAcceptance")
 var i2UXU = n("UpdateBrandProfile")
 var iuD9D = n("UpdateBrandProfileAttribute")
 var ijYWP = n("UpdateBrandProfileFromRegistration")
@@ -257,9 +302,21 @@ var i6PRP = n("UpdateNotifyCodeConfiguration")
 var ixUqU = n("UpdateRegistrationsFromBrandProfile")
 var iMIpD = n("ValidateNotifyCodeVerification")
 var ibt6K = n("EndUserMessaging")
+var iGYEf = n("AcceptanceIdOrArn")
+var irCgz = n("AcceptanceStatus")
 var irhKV = n("AccessDeniedException")
+var iBZdS = n("Agreement")
+var iIxRj = n("AgreementAcceptance")
+var ibOEX = n("AgreementAcceptanceList")
+var i3htb = n("AgreementList")
+var iii9U = n("AgreementName")
+var insSL = n("AgreementStatus")
+var iKX74 = n("AgreementUrl")
+var iFfnU = n("AgreementVersion")
 var i5dau = n("AmazonResourceName")
 var iFxoi = n("AttachmentBody")
+var i4vtH = n("AwsAccountId")
+var iWIKK = n("AwsRegion")
 var iEtWq = n("BrandProfileAttributeCategory")
 var iQ23f = n("BrandProfileAttributeDescription")
 var iqvui = n("BrandProfileAttributeInput")
@@ -289,6 +346,11 @@ var i6eOx = n("DestinationCountryParameterKey")
 var iJfke = n("DestinationCountryParameters")
 var iA59D = n("DestinationCountryParameterValue")
 var iJ3O9 = n("DestinationIdentity")
+var iq2Rq = n("Filter")
+var iWXeG = n("FilterList")
+var iaAOg = n("FilterName")
+var iRotc = n("FilterValue")
+var iPBpc = n("FilterValueList")
 var iHpGg = n("InlineTemplateBody")
 var iw1MU = n("InternalServerException")
 var iu8fd = n("JobErrorCode")
@@ -363,6 +425,8 @@ var ixdbc = n("VoiceMessageBodyTextType")
 var i41eF = n("VoiceParameters")
 var i6so7 = n("WhatsAppParameters")
 var iUqTS = n("WhatsAppTemplateName")
+var ibpph = n("CreateAgreementAcceptanceInput")
+var ioPH3 = n("CreateAgreementAcceptanceOutput")
 var iidaM = n("CreateBrandProfileAttributesInput")
 var izAM6 = n("CreateBrandProfileAttributesOutput")
 var iTw9B = n("CreateBrandProfileFromRegistrationInput")
@@ -373,12 +437,18 @@ var iC7ro = n("CreateNotifyCodeConfigurationInput")
 var iO66e = n("CreateNotifyCodeConfigurationOutput")
 var i2qqK = n("CreateRegistrationsFromBrandProfileInput")
 var ihnhS = n("CreateRegistrationsFromBrandProfileOutput")
+var iWKYE = n("DeleteAgreementAcceptanceInput")
+var iR1Zs = n("DeleteAgreementAcceptanceOutput")
 var iSUmq = n("DeleteBrandProfileAttributeInput")
 var io2Wb = n("DeleteBrandProfileAttributeOutput")
 var ixkdp = n("DeleteBrandProfileInput")
 var ioOWV = n("DeleteBrandProfileOutput")
 var ihDMC = n("DeleteNotifyCodeConfigurationInput")
 var in5hh = n("DeleteNotifyCodeConfigurationOutput")
+var ifCIm = n("GetAgreementAcceptanceInput")
+var iQWsg = n("GetAgreementAcceptanceOutput")
+var iQ91T = n("GetAgreementInput")
+var ioEg4 = n("GetAgreementOutput")
 var i03Z3 = n("GetBrandProfileAttributeInput")
 var iVfDt = n("GetBrandProfileAttributeOutput")
 var iei5U = n("GetBrandProfileInput")
@@ -387,6 +457,10 @@ var iePw1 = n("GetJobInput")
 var iLr36 = n("Job")
 var ixUoe = n("GetNotifyCodeConfigurationInput")
 var i5QdX = n("GetNotifyCodeConfigurationOutput")
+var iHrne = n("ListAgreementAcceptancesInput")
+var ic93S = n("ListAgreementAcceptancesOutput")
+var iG3CQ = n("ListAgreementsInput")
+var ioiZm = n("ListAgreementsOutput")
 var i8ycg = n("ListBrandProfileAttributesInput")
 var ieA75 = n("ListBrandProfileAttributesOutput")
 var iLlH6 = n("ListBrandProfilesInput")
@@ -405,6 +479,8 @@ var iC116 = n("TagResourceInput")
 var iSplO = n("TagResourceOutput")
 var isgWv = n("UntagResourceInput")
 var iXYR6 = n("UntagResourceOutput")
+var iqkDw = n("UpdateAgreementAcceptanceInput")
+var iSY5f = n("UpdateAgreementAcceptanceOutput")
 var iFcAr = n("UpdateBrandProfileAttributeInput")
 var i38et = n("UpdateBrandProfileAttributeOutput")
 var iQs4p = n("UpdateBrandProfileFromRegistrationInput")
@@ -417,114 +493,143 @@ var iySYc = n("UpdateRegistrationsFromBrandProfileInput")
 var iSaoh = n("UpdateRegistrationsFromBrandProfileOutput")
 var iOLto = n("ValidateNotifyCodeVerificationInput")
 var ixe1R = n("ValidateNotifyCodeVerificationOutput")
+var pUnit = p("Unit")
 var pString = p("String")
 var pTimestamp = p("Timestamp")
-var pUnit = p("Unit")
 var pBoolean = p("Boolean")
 var pInteger = p("Integer")
 var pLong = p("Long")
 var pBlob = p("Blob")
 
 var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brand-profiles",
+	URI:  "/v1/agreement-acceptances",
 	Code: 200}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brand-profiles/{brandProfileId}/attributes",
-	Code: 200}}, DirectMask: 0x2}
-var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brand-profiles/create-from-registration",
-	Code: 200}}, DirectMask: 0x2}
-var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/notify-code-configurations",
-	Code: 200}}, DirectMask: 0x2}
-var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brand-profiles/{brandProfileId}/create-registrations",
-	Code: 200}}, DirectMask: 0x2}
-var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/brand-profiles/{brandProfileId+}",
-	Code: 200}}, DirectMask: 0x2}
-var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}",
-	Code: 200}}, DirectMask: 0x2}
-var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/notify-code-configurations/{notifyCodeConfigurationId+}",
-	Code: 200}}, DirectMask: 0x2}
-var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brand-profiles/{brandProfileId+}",
-	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}",
-	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/jobs/{jobId}",
-	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/notify-code-configurations/{notifyCodeConfigurationId+}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brand-profiles/{brandProfileId}/attributes",
-	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/brand-profiles",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/jobs",
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/brand-profiles/{brandProfileId}/attributes",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/brand-profiles/create-from-registration",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/notify-code-configurations",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/brand-profiles/{brandProfileId}/registrations",
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/brand-profiles/{brandProfileId}/create-registrations",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/tags/{resourceArn}",
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/agreement-acceptances/{acceptanceId+}",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/notify-code-verifications/send",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v1/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/brand-profiles/{brandProfileId+}",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}",
 	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/brand-profiles/{brandProfileId}/update-from-registration",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/notify-code-configurations/{notifyCodeConfigurationId+}",
 	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/agreements/{agreementName}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/agreement-acceptances/{acceptanceId+}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brand-profiles/{brandProfileId+}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/jobs/{jobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/notify-code-configurations/{notifyCodeConfigurationId+}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/agreement-acceptances/list",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/agreements/list",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brand-profiles/{brandProfileId}/attributes",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brand-profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/notify-code-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/brand-profiles/{brandProfileId}/registrations",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/notify-code-verifications/send",
+	Code: 200}}, DirectMask: 0x2}
 var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/agreement-acceptances/{acceptanceId+}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/brand-profiles/{brandProfileId+}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/brand-profiles/{brandProfileId}/update-from-registration",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/notify-code-configurations/{notifyCodeConfigurationId+}",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/brand-profiles/{brandProfileId}/update-registrations",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/notify-code-verifications/validate",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t36 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "brandProfileId"}}, DirectMask: 0x10}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "operationType"}}, DirectMask: 0x10}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x4}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeAgreement"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "agreementVersion"}}, DirectMask: 0x10}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "brandProfileId"}}, DirectMask: 0x10}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "operationType"}}, DirectMask: 0x10}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
+var mrCgz = l(&s1Wp3, &seGO3, &sbbCg)
 var mrhKV = l(&seVOu)
+var mBZdS = l(&smAYj, &se9o4, &seTBp, &sMLyr, &sV1u7, &sMOd1, &sPxi0)
+var mIxRj = lh(&hIxRj, &sVwfV, &sYIKW, &suEqg, &sdKVu, &sj3nD, &s51QI, &stSzl, &sNNIh, &skWcN, &sH1BB, &saY5Q)
+var mbOEX = l(&srdKj)
+var m3htb = l(&s2c4x)
+var mnsSL = l(&shseu, &sHHpn, &sV6Sc)
 var mqvui = l(&sH5mH, &s8Tfl, &s2cTX, &sVQKG, &shDjz, &sM8iz)
 var msvPe = l(&sCrx1)
 var mxhqu = l(&s6qVp, &srtwA, &slVbN)
@@ -540,6 +645,9 @@ var mLFV6 = l(&stGkt, &sAMRh, &smAl5)
 var mrXRE = l(&sXdI4, &suFRI, &srLQn)
 var mWcAG = l(&sV9sS, &sQxpY)
 var mJfke = l(&sF4Nq, &sg4dg)
+var mq2Rq = l(&s8uYa, &sZYjm)
+var mWXeG = l(&sYLE4)
+var mPBpc = l(&s4atd)
 var mw1MU = l(&sFXmQ)
 var mmfvF = l(&stg2i, &s48qI, &sGXV3)
 var mmYQg = l(&sRNbI)
@@ -580,6 +688,8 @@ var mcDHS = l(&siZo7, &sfSMz)
 var mxdbc = l(&sNO4U, &sW7K5)
 var m41eF = l(&s68iG, &sYxlx, &sbbpW, &sD42z)
 var m6so7 = l(&sjP32, &s57mP)
+var mbpph = l(&s9w2i, &s6vbO)
+var moPH3 = l(&sXM3B)
 var midaM = l(&smmMi, &sVEl8, &s6bGa)
 var mzAM6 = l(&sOBHZ)
 var mTw9B = l(&s5dui, &sWlCk, &seMoj, &sRKoC, &sCTXe)
@@ -590,11 +700,16 @@ var mC7ro = l(&sjxD8, &s6iSq, &sQDF9, &sgIVH, &sXwZR, &swr6H)
 var mO66e = l(&ssmKU)
 var m2qqK = l(&sqvmg, &soiga, &scNUL, &sXsHc)
 var mhnhS = l(&s97sW)
+var mWKYE = l(&sgc9M)
 var mSUmq = l(&so8tK, &s5otv)
 var mo2Wb = l(&s0bfW, &s6PP8)
 var mxkdp = l(&sW2Mp)
 var moOWV = l(&saD79, &sIR16)
 var mhDMC = l(&sSVQn)
+var mfCIm = l(&sx8ie, &sqdk8)
+var mQWsg = l(&sF1Ub)
+var mQ91T = l(&sAfJC, &s0mYl)
+var moEg4 = l(&s9aCS)
 var m03Z3 = l(&sD0A1, &srEdE)
 var mVfDt = lh(&hVfDt, &sWk6l, &s5L3v, &sFBrE, &sS1Hu, &sMoKc, &sUxng, &sB0Lf, &sRuME, &sftFl, &s2uQv)
 var mei5U = l(&s8F0o)
@@ -603,6 +718,10 @@ var mePw1 = l(&so1pj)
 var mLr36 = lh(&hLr36, &sjtgZ, &sNrF3, &s0pwQ, &stv9c, &sxCV3, &sHbVB, &srfuK, &srbvI, &suBFE)
 var mxUoe = l(&sfNX1)
 var m5QdX = l(&s1ed0)
+var mHrne = l(&sXHVQ, &suHD1, &sq4UG)
+var mc93S = l(&sY5B7, &s44As)
+var mG3CQ = l(&scKAF, &sQQxo, &s9fcd)
+var moiZm = l(&sgdNq, &sB6uR)
 var m8ycg = l(&sytOf, &sC1XE, &sC54r)
 var meA75 = l(&sHdji, &sEPSr)
 var mLlH6 = l(&sdfWI, &ssf4V)
@@ -619,6 +738,8 @@ var mti7S = lh(&hti7S, &svDkR, &sHbvo, &svHJM, &sQISy, &s9r0u, &spOM3, &sT74w, &
 var mVvtP = l(&sjP8H, &sk8zu)
 var mC116 = l(&ssAPj, &sYvO8)
 var msgWv = l(&sra5Z, &stH3x)
+var mqkDw = l(&sC55x, &s8Vvu, &sKvLe)
+var mSY5f = l(&sb1wb)
 var mFcAr = l(&sifPM, &sXu2N, &sn3ga, &sgvaN, &s01No, &smODn)
 var m38et = lh(&h38et, &sbgzp, &snij6, &sh4Op, &swHav, &sqO1Q, &sXx56, &sYt04, &seD7A, &sbmQS)
 var mQs4p = l(&s5e00, &sOnjj, &svRAu, &sErCB, &sK33T)
@@ -632,6 +753,10 @@ var mSaoh = l(&sD9ED)
 var mOLto = l(&syn0a, &sqnOG, &sSdDy)
 var mxe1R = l(&sN4Wh)
 
+var hIxRj = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 6, 0, 8, 0, 11, 4, 0, 0, 0, 0, 5, 1,
+	0, 7, 9, 0, 0, 3, 0, 10,
+}}
 var hd2x4 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 8, 0, 4, 0, 0, 0, 0, 0, 5, 0, 6, 0, 1, 9, 0, 0, 0, 0, 0, 0, 0, 2, 7,
 	3, 0, 0, 0, 0, 0, 0, 0,
@@ -653,60 +778,105 @@ var h38et = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	5, 0, 8, 0, 0, 4, 3, 9,
 }}
 
-var sUzco = s(&iUzco, nil, &t1, kO, &eUzco)
-var snNsb = s(&inNsb, nil, &t2, kO, &enNsb)
-var s1XAB = s(&i1XAB, nil, &t3, kO, &e1XAB)
-var s6j76 = s(&i6j76, nil, &t4, kO, &e6j76)
-var s4ST6 = s(&i4ST6, nil, &t5, kO, &e4ST6)
-var sp4Uo = s(&ip4Uo, nil, &t6, kO, &ep4Uo)
-var sJmx2 = s(&iJmx2, nil, &t7, kO, &eJmx2)
-var sLqUa = s(&iLqUa, nil, &t8, kO, &eLqUa)
-var s0BKJ = s(&i0BKJ, nil, &t9, kO, &e0BKJ)
-var svPUg = s(&ivPUg, nil, &t10, kO, &evPUg)
-var sp1Pl = s(&ip1Pl, nil, &t11, kO, &ep1Pl)
-var s7Jes = s(&i7Jes, nil, &t12, kO, &e7Jes)
-var sDKKJ = s(&iDKKJ, nil, &t13, kO, &eDKKJ)
-var sjNPs = s(&ijNPs, nil, &t14, kO, &ejNPs)
-var sveWg = s(&iveWg, nil, &t15, kO, &eveWg)
-var syzCW = s(&iyzCW, nil, &t16, kO, &eyzCW)
-var shsFS = s(&ihsFS, nil, &t17, kO, &ehsFS)
-var sM9Sf = s(&iM9Sf, nil, &t18, kO, &eM9Sf)
-var sZzsl = s(&iZzsl, nil, &t19, kO, &eZzsl)
-var sTF9d = s(&iTF9d, nil, &t20, kO, &eTF9d)
-var sdZFM = s(&idZFM, nil, &t21, kO, &edZFM)
-var s2UXU = s(&i2UXU, nil, &t22, kO, &e2UXU)
-var suD9D = s(&iuD9D, nil, &t23, kO, &euD9D)
-var sjYWP = s(&ijYWP, nil, &t24, kO, &ejYWP)
-var s6PRP = s(&i6PRP, nil, &t25, kO, &e6PRP)
-var sxUqU = s(&ixUqU, nil, &t26, kO, &exUqU)
-var sMIpD = s(&iMIpD, nil, &t27, kO, &eMIpD)
+var skXJX = s(&ikXJX, nil, &t1, kO, &ekXJX)
+var sUzco = s(&iUzco, nil, &t2, kO, &eUzco)
+var snNsb = s(&inNsb, nil, &t3, kO, &enNsb)
+var s1XAB = s(&i1XAB, nil, &t4, kO, &e1XAB)
+var s6j76 = s(&i6j76, nil, &t5, kO, &e6j76)
+var s4ST6 = s(&i4ST6, nil, &t6, kO, &e4ST6)
+var sQART = s(&iQART, nil, &t7, kO, &eQART)
+var sp4Uo = s(&ip4Uo, nil, &t8, kO, &ep4Uo)
+var sJmx2 = s(&iJmx2, nil, &t9, kO, &eJmx2)
+var sLqUa = s(&iLqUa, nil, &t10, kO, &eLqUa)
+var sr6oP = s(&ir6oP, nil, &t11, kO, &er6oP)
+var s9EZf = s(&i9EZf, nil, &t12, kO, &e9EZf)
+var s0BKJ = s(&i0BKJ, nil, &t13, kO, &e0BKJ)
+var svPUg = s(&ivPUg, nil, &t14, kO, &evPUg)
+var sp1Pl = s(&ip1Pl, nil, &t15, kO, &ep1Pl)
+var s7Jes = s(&i7Jes, nil, &t16, kO, &e7Jes)
+var sotc9 = s(&iotc9, nil, &t17, kO, &eotc9)
+var sXViS = s(&iXViS, nil, &t18, kO, &eXViS)
+var sDKKJ = s(&iDKKJ, nil, &t19, kO, &eDKKJ)
+var sjNPs = s(&ijNPs, nil, &t20, kO, &ejNPs)
+var sveWg = s(&iveWg, nil, &t21, kO, &eveWg)
+var syzCW = s(&iyzCW, nil, &t22, kO, &eyzCW)
+var shsFS = s(&ihsFS, nil, &t23, kO, &ehsFS)
+var sM9Sf = s(&iM9Sf, nil, &t24, kO, &eM9Sf)
+var sZzsl = s(&iZzsl, nil, &t25, kO, &eZzsl)
+var sTF9d = s(&iTF9d, nil, &t26, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t27, kO, &edZFM)
+var sm283 = s(&im283, nil, &t28, kO, &em283)
+var s2UXU = s(&i2UXU, nil, &t29, kO, &e2UXU)
+var suD9D = s(&iuD9D, nil, &t30, kO, &euD9D)
+var sjYWP = s(&ijYWP, nil, &t31, kO, &ejYWP)
+var s6PRP = s(&i6PRP, nil, &t32, kO, &e6PRP)
+var sxUqU = s(&ixUqU, nil, &t33, kO, &exUqU)
+var sMIpD = s(&iMIpD, nil, &t34, kO, &eMIpD)
 var sbt6K = s(&ibt6K, nil, nil, kV, &ebt6K)
-var srhKV = s(&irhKV, &mrhKV, &t28, kT, &erhKV)
+var sGYEf = s(&iGYEf, nil, nil, ks, &eGYEf)
+var srCgz = s(&irCgz, &mrCgz, nil, ke, &erCgz)
+var s1Wp3 = f("ACCEPTED", &pUnit, nil, nil, kT, &e1Wp3)
+var seGO3 = f("WITHDRAWN", &pUnit, nil, nil, kT, &eeGO3)
+var sbbCg = f("REVOKED", &pUnit, nil, nil, kT, &ebbCg)
+var srhKV = s(&irhKV, &mrhKV, &t35, kT, &erhKV)
 var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sBZdS = s(&iBZdS, &mBZdS, nil, kT, &eBZdS)
+var smAYj = f("agreementName", &iii9U, nil, nil, ks, &emAYj)
+var se9o4 = f("agreementVersion", &iFfnU, nil, nil, ks, &ee9o4)
+var seTBp = f("agreementUrl", &iKX74, nil, &t36, ks, &eeTBp)
+var sMLyr = f("agreementStatus", &insSL, &mnsSL, nil, ke, &eMLyr)
+var sV1u7 = f("archivedAt", &pTimestamp, nil, nil, kt, &eV1u7)
+var sMOd1 = f("effectiveAt", &pTimestamp, nil, nil, kt, &eMOd1)
+var sPxi0 = f("expiresAt", &pTimestamp, nil, nil, kt, &ePxi0)
+var sIxRj = s(&iIxRj, &mIxRj, nil, kT, &eIxRj)
+var sVwfV = f("acceptanceId", &iGYEf, nil, nil, ks, &eVwfV)
+var sYIKW = f("acceptanceArn", &i5dau, nil, nil, ks, &eYIKW)
+var suEqg = f("accountId", &i4vtH, nil, nil, ks, &euEqg)
+var sdKVu = f("homeRegion", &iWIKK, nil, nil, ks, &edKVu)
+var sj3nD = f("acceptanceStatus", &irCgz, &mrCgz, nil, ke, &ej3nD)
+var s51QI = f("agreementName", &iii9U, nil, nil, ks, &e51QI)
+var stSzl = f("acceptedAgreementVersion", &iFfnU, nil, nil, ks, &etSzl)
+var sNNIh = f("agreement", &iBZdS, &mBZdS, nil, kT, &eNNIh)
+var skWcN = f("createdAt", &pTimestamp, nil, nil, kt, &ekWcN)
+var sH1BB = f("updatedAt", &pTimestamp, nil, nil, kt, &eH1BB)
+var saY5Q = f("tags", &ivT8A, &mvT8A, nil, kL, &eaY5Q)
+var sbOEX = s(&ibOEX, &mbOEX, nil, kL, &ebOEX)
+var srdKj = f("member", &iIxRj, &mIxRj, nil, kT, &erdKj)
+var s3htb = s(&i3htb, &m3htb, nil, kL, &e3htb)
+var s2c4x = f("member", &iBZdS, &mBZdS, nil, kT, &e2c4x)
+var sii9U = s(&iii9U, nil, nil, ks, &eii9U)
+var snsSL = s(&insSL, &mnsSL, nil, ke, &ensSL)
+var shseu = f("ACTIVE", &pUnit, nil, nil, kT, &ehseu)
+var sHHpn = f("INACTIVE", &pUnit, nil, nil, kT, &eHHpn)
+var sV6Sc = f("ARCHIVED", &pUnit, nil, nil, kT, &eV6Sc)
+var sKX74 = s(&iKX74, nil, &t37, ks, &eKX74)
+var sFfnU = s(&iFfnU, nil, nil, ks, &eFfnU)
 var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
-var sFxoi = s(&iFxoi, nil, &t29, kb, &eFxoi)
+var sFxoi = s(&iFxoi, nil, &t37, kb, &eFxoi)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sWIKK = s(&iWIKK, nil, nil, ks, &eWIKK)
 var sEtWq = s(&iEtWq, nil, nil, ks, &eEtWq)
-var sQ23f = s(&iQ23f, nil, &t29, ks, &eQ23f)
+var sQ23f = s(&iQ23f, nil, &t37, ks, &eQ23f)
 var sqvui = s(&iqvui, &mqvui, nil, kT, &eqvui)
-var sH5mH = f("attributeName", &ibceD, nil, &t30, ks, &eH5mH)
+var sH5mH = f("attributeName", &ibceD, nil, &t36, ks, &eH5mH)
 var s8Tfl = f("attributeType", &i4gsN, &m4gsN, nil, ke, &e8Tfl)
-var s2cTX = f("attributeValue", &iA4wH, nil, &t30, ks, &e2cTX)
-var sVQKG = f("attachmentBody", &iFxoi, nil, &t30, kb, &eVQKG)
-var shDjz = f("description", &iQ23f, nil, &t30, ks, &ehDjz)
+var s2cTX = f("attributeValue", &iA4wH, nil, &t36, ks, &e2cTX)
+var sVQKG = f("attachmentBody", &iFxoi, nil, &t36, kb, &eVQKG)
+var shDjz = f("description", &iQ23f, nil, &t36, ks, &ehDjz)
 var sM8iz = f("category", &iEtWq, nil, nil, ks, &eM8iz)
 var ssvPe = s(&isvPe, &msvPe, nil, kL, &esvPe)
 var sCrx1 = f("member", &iqvui, &mqvui, nil, kT, &eCrx1)
-var sbceD = s(&ibceD, nil, &t29, ks, &ebceD)
+var sbceD = s(&ibceD, nil, &t37, ks, &ebceD)
 var sxhqu = s(&ixhqu, &mxhqu, nil, kT, &exhqu)
-var s6qVp = f("attributeName", &ibceD, nil, &t30, ks, &e6qVp)
+var s6qVp = f("attributeName", &ibceD, nil, &t36, ks, &e6qVp)
 var srtwA = f("attributeType", &i4gsN, &m4gsN, nil, ke, &ertwA)
-var slVbN = f("mediaDownloadUrl", &iMxGq, nil, &t30, ks, &elVbN)
+var slVbN = f("mediaDownloadUrl", &iMxGq, nil, &t36, ks, &elVbN)
 var sesz6 = s(&iesz6, &mesz6, nil, kL, &eesz6)
 var sN6jo = f("member", &ixhqu, &mxhqu, nil, kT, &eN6jo)
 var spyVH = s(&ipyVH, &mpyVH, nil, kT, &epyVH)
-var stEhi = f("attributeName", &ibceD, nil, &t30, ks, &etEhi)
+var stEhi = f("attributeName", &ibceD, nil, &t36, ks, &etEhi)
 var snjPY = f("attributeType", &i4gsN, &m4gsN, nil, ke, &enjPY)
-var soZq1 = f("description", &iQ23f, nil, &t30, ks, &eoZq1)
+var soZq1 = f("description", &iQ23f, nil, &t36, ks, &eoZq1)
 var sGEbr = f("category", &iEtWq, nil, nil, ks, &eGEbr)
 var siGni = f("createdAt", &pTimestamp, nil, nil, kt, &eiGni)
 var sQuQ0 = f("updatedAt", &pTimestamp, nil, nil, kt, &eQuQ0)
@@ -716,7 +886,7 @@ var s4gsN = s(&i4gsN, &m4gsN, nil, ke, &e4gsN)
 var slWuK = f("TEXT", &pUnit, nil, nil, kT, &elWuK)
 var sAUUQ = f("IMAGE", &pUnit, nil, nil, kT, &eAUUQ)
 var sIaoR = f("DOCUMENT", &pUnit, nil, nil, kT, &eIaoR)
-var sA4wH = s(&iA4wH, nil, &t29, ks, &eA4wH)
+var sA4wH = s(&iA4wH, nil, &t37, ks, &eA4wH)
 var sy39x = s(&iy39x, nil, nil, ks, &ey39x)
 var sEAvU = s(&iEAvU, &mEAvU, nil, kT, &eEAvU)
 var skSWJ = f("brandProfileId", &iy39x, nil, nil, ks, &ekSWJ)
@@ -734,7 +904,7 @@ var s6mST = f("text", &iXhna, &mXhna, nil, kT, &e6mST)
 var sTX2g = f("voice", &i41eF, &m41eF, nil, kT, &eTX2g)
 var sfdwX = f("notify", &isgEP, &msgEP, nil, kT, &efdwX)
 var sQyHh = f("whatsApp", &i6so7, &m6so7, nil, kT, &eQyHh)
-var sMQq9 = s(&iMQq9, nil, &t29, ks, &eMQq9)
+var sMQq9 = s(&iMQq9, nil, &t37, ks, &eMQq9)
 var sHYKl = s(&iHYKl, &mHYKl, nil, kT, &eHYKl)
 var sWW6l = f("codeType", &iLFV6, &mLFV6, nil, ke, &eWW6l)
 var sTKxW = f("codeLength", &ixy4q, nil, nil, ki, &eTKxW)
@@ -746,23 +916,32 @@ var stGkt = f("NUMERIC", &pUnit, nil, nil, kT, &etGkt)
 var sAMRh = f("ALPHA", &pUnit, nil, nil, kT, &eAMRh)
 var smAl5 = f("ALPHANUMERIC", &pUnit, nil, nil, kT, &emAl5)
 var smrqU = s(&imrqU, nil, nil, ks, &emrqU)
-var srXRE = s(&irXRE, &mrXRE, &t31, kT, &erXRE)
+var srXRE = s(&irXRE, &mrXRE, &t38, kT, &erXRE)
 var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
 var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
 var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
-var saoOx = s(&iaoOx, nil, &t29, ks, &eaoOx)
+var saoOx = s(&iaoOx, nil, &t37, ks, &eaoOx)
 var sWcAG = s(&iWcAG, &mWcAG, nil, kM, &eWcAG)
-var sV9sS = f("key", &iaoOx, nil, &t30, ks, &eV9sS)
-var sQxpY = f("value", &iIH7y, nil, &t30, ks, &eQxpY)
-var sIH7y = s(&iIH7y, nil, &t29, ks, &eIH7y)
+var sV9sS = f("key", &iaoOx, nil, &t36, ks, &eV9sS)
+var sQxpY = f("value", &iIH7y, nil, &t36, ks, &eQxpY)
+var sIH7y = s(&iIH7y, nil, &t37, ks, &eIH7y)
 var s6eOx = s(&i6eOx, nil, nil, ks, &e6eOx)
 var sJfke = s(&iJfke, &mJfke, nil, kM, &eJfke)
 var sF4Nq = f("key", &i6eOx, nil, nil, ks, &eF4Nq)
-var sg4dg = f("value", &iA59D, nil, &t30, ks, &eg4dg)
-var sA59D = s(&iA59D, nil, &t29, ks, &eA59D)
-var sJ3O9 = s(&iJ3O9, nil, &t29, ks, &eJ3O9)
-var sHpGg = s(&iHpGg, nil, &t29, ks, &eHpGg)
-var sw1MU = s(&iw1MU, &mw1MU, &t32, kT, &ew1MU)
+var sg4dg = f("value", &iA59D, nil, &t36, ks, &eg4dg)
+var sA59D = s(&iA59D, nil, &t37, ks, &eA59D)
+var sJ3O9 = s(&iJ3O9, nil, &t37, ks, &eJ3O9)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var s8uYa = f("name", &iaAOg, nil, nil, ks, &e8uYa)
+var sZYjm = f("values", &iPBpc, &mPBpc, nil, kL, &eZYjm)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var saAOg = s(&iaAOg, nil, nil, ks, &eaAOg)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sPBpc = s(&iPBpc, &mPBpc, nil, kL, &ePBpc)
+var s4atd = f("member", &iRotc, nil, nil, ks, &e4atd)
+var sHpGg = s(&iHpGg, nil, &t37, ks, &eHpGg)
+var sw1MU = s(&iw1MU, &mw1MU, &t39, kT, &ew1MU)
 var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
 var su8fd = s(&iu8fd, nil, nil, ks, &eu8fd)
 var sF3vW = s(&iF3vW, nil, nil, ks, &eF3vW)
@@ -803,7 +982,7 @@ var sGqzc = f("member", &id2x4, &md2x4, nil, kT, &eGqzc)
 var svN3g = s(&ivN3g, nil, nil, ks, &evN3g)
 var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
 var sTbs4 = s(&iTbs4, nil, nil, ki, &eTbs4)
-var sMxGq = s(&iMxGq, nil, &t29, ks, &eMxGq)
+var sMxGq = s(&iMxGq, nil, &t37, ks, &eMxGq)
 var s52jg = s(&i52jg, nil, nil, ks, &e52jg)
 var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
 var sMCHD = s(&iMCHD, &mMCHD, nil, ke, &eMCHD)
@@ -847,11 +1026,11 @@ var s0Cdq = s(&i0Cdq, nil, nil, ks, &e0Cdq)
 var sX0Kk = s(&iX0Kk, nil, nil, ks, &eX0Kk)
 var skCFx = s(&ikCFx, &mkCFx, nil, kL, &ekCFx)
 var s63Cj = f("member", &iX0Kk, nil, nil, ks, &e63Cj)
-var svunP = s(&ivunP, &mvunP, &t33, kT, &evunP)
+var svunP = s(&ivunP, &mvunP, &t40, kT, &evunP)
 var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
 var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
 var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
-var s0a0b = s(&i0a0b, &m0a0b, &t34, kT, &e0a0b)
+var s0a0b = s(&i0a0b, &m0a0b, &t41, kT, &e0a0b)
 var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
 var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
 var sPmoZ = f("ACTIVE", &pUnit, nil, nil, kT, &ePmoZ)
@@ -869,9 +1048,9 @@ var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
 var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
 var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
 var sXhna = s(&iXhna, &mXhna, nil, kT, &eXhna)
-var sZZnz = f("inlineTemplateBody", &iHpGg, nil, &t30, ks, &eZZnz)
+var sZZnz = f("inlineTemplateBody", &iHpGg, nil, &t36, ks, &eZZnz)
 var sGcVp = f("destinationCountryParameters", &iJfke, &mJfke, nil, kM, &eGcVp)
-var sOkKV = s(&iOkKV, &mOkKV, &t35, kT, &eOkKV)
+var sOkKV = s(&iOkKV, &mOkKV, &t42, kT, &eOkKV)
 var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
 var sUUIF = s(&iUUIF, &mUUIF, nil, kT, &eUUIF)
 var sgKTL = f("text", &iAd4m, &mAd4m, nil, kT, &egKTL)
@@ -885,19 +1064,19 @@ var sG4ZV = f("validityPeriodMinutes", &inY1C, nil, nil, ki, &eG4ZV)
 var sGcG7 = f("maxAttempts", &iTbs4, nil, nil, ki, &eGcG7)
 var sHHyI = s(&iHHyI, &mHHyI, nil, kM, &eHHyI)
 var sH4CM = f("key", &i6eOx, nil, nil, ks, &eH4CM)
-var s3u7e = f("value", &iA59D, nil, &t30, ks, &e3u7e)
-var sMItl = s(&iMItl, nil, &t29, ks, &eMItl)
+var s3u7e = f("value", &iA59D, nil, &t36, ks, &e3u7e)
+var sMItl = s(&iMItl, nil, &t37, ks, &eMItl)
 var siQ2p = s(&iiQ2p, nil, nil, ks, &eiQ2p)
 var s0oDU = s(&i0oDU, &m0oDU, nil, kT, &e0oDU)
 var ssgqu = f("notifyTemplateId", &iRTEB, nil, nil, ks, &esgqu)
 var ssxur = f("voiceId", &iESzn, nil, nil, ks, &esxur)
 var sRTEB = s(&iRTEB, nil, nil, ks, &eRTEB)
 var sAd4m = s(&iAd4m, &mAd4m, nil, kT, &eAd4m)
-var svUtm = f("inlineTemplateBody", &iMItl, nil, &t30, ks, &evUtm)
+var svUtm = f("inlineTemplateBody", &iMItl, nil, &t36, ks, &evUtm)
 var seeXv = f("destinationCountryParameters", &iHHyI, &mHHyI, nil, kM, &eeeXv)
 var sESzn = s(&iESzn, nil, nil, ks, &eESzn)
 var siol4 = s(&iiol4, &miol4, nil, kT, &eiol4)
-var sGeIs = f("inlineTemplateBody", &iMItl, nil, &t30, ks, &eGeIs)
+var sGeIs = f("inlineTemplateBody", &iMItl, nil, &t36, ks, &eGeIs)
 var sdAQP = f("languageCode", &iiQ2p, nil, nil, ks, &edAQP)
 var scv1y = f("voiceId", &iESzn, nil, nil, ks, &ecv1y)
 var sLcf5 = f("voiceMessageBodyTextType", &ixdbc, &mxdbc, nil, ke, &eLcf5)
@@ -905,7 +1084,7 @@ var s03Ix = s(&i03Ix, &m03Ix, nil, kT, &e03Ix)
 var s0GNb = f("whatsAppTemplateName", &idmgS, nil, nil, ks, &e0GNb)
 var sOI9B = f("languageCode", &iiQ2p, nil, nil, ks, &eOI9B)
 var sdmgS = s(&idmgS, nil, nil, ks, &edmgS)
-var sOfYK = s(&iOfYK, &mOfYK, &t36, kT, &eOfYK)
+var sOfYK = s(&iOfYK, &mOfYK, &t43, kT, &eOfYK)
 var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
 var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
 var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
@@ -914,7 +1093,7 @@ var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
 var sin10 = s(&iin10, &min10, nil, kL, &ein10)
 var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
 var snY1C = s(&inY1C, nil, nil, ki, &enY1C)
-var snhvv = s(&inhvv, nil, &t29, ks, &enhvv)
+var snhvv = s(&inhvv, nil, &t37, ks, &enhvv)
 var sVYh0 = s(&iVYh0, nil, nil, ks, &eVYh0)
 var scDHS = s(&icDHS, &mcDHS, nil, ke, &ecDHS)
 var siZo7 = f("VALID", &pUnit, nil, nil, kT, &eiZo7)
@@ -924,7 +1103,7 @@ var sxdbc = s(&ixdbc, &mxdbc, nil, ke, &exdbc)
 var sNO4U = f("TEXT", &pUnit, nil, nil, kT, &eNO4U)
 var sW7K5 = f("SSML", &pUnit, nil, nil, kT, &eW7K5)
 var s41eF = s(&i41eF, &m41eF, nil, kT, &e41eF)
-var s68iG = f("inlineTemplateBody", &iHpGg, nil, &t30, ks, &e68iG)
+var s68iG = f("inlineTemplateBody", &iHpGg, nil, &t36, ks, &e68iG)
 var sYxlx = f("languageCode", &ivN3g, nil, nil, ks, &eYxlx)
 var sbbpW = f("voiceId", &im5uy, nil, nil, ks, &ebbpW)
 var sD42z = f("voiceMessageBodyTextType", &ixdbc, &mxdbc, nil, ke, &eD42z)
@@ -932,10 +1111,15 @@ var s6so7 = s(&i6so7, &m6so7, nil, kT, &e6so7)
 var sjP32 = f("whatsAppTemplateName", &iUqTS, nil, nil, ks, &ejP32)
 var s57mP = f("languageCode", &ivN3g, nil, nil, ks, &e57mP)
 var sUqTS = s(&iUqTS, nil, nil, ks, &eUqTS)
+var sbpph = s(&ibpph, &mbpph, nil, kT, &ebpph)
+var s9w2i = f("agreementName", &iii9U, nil, nil, ks, &e9w2i)
+var s6vbO = f("tags", &ivT8A, &mvT8A, nil, kL, &e6vbO)
+var soPH3 = s(&ioPH3, &moPH3, nil, kT, &eoPH3)
+var sXM3B = f("agreementAcceptance", &iIxRj, &mIxRj, nil, kT, &eXM3B)
 var sidaM = s(&iidaM, &midaM, nil, kT, &eidaM)
-var smmMi = f("brandProfileId", &iy39x, nil, &t37, ks, &emmMi)
+var smmMi = f("brandProfileId", &iy39x, nil, &t44, ks, &emmMi)
 var sVEl8 = f("attributes", &isvPe, &msvPe, nil, kL, &eVEl8)
-var s6bGa = f("clientToken", &iMQq9, nil, &t30, ks, &e6bGa)
+var s6bGa = f("clientToken", &iMQq9, nil, &t36, ks, &e6bGa)
 var szAM6 = s(&izAM6, &mzAM6, nil, kT, &ezAM6)
 var sOBHZ = f("attributes", &iesz6, &mesz6, nil, kL, &eOBHZ)
 var sTw9B = s(&iTw9B, &mTw9B, nil, kT, &eTw9B)
@@ -943,12 +1127,12 @@ var s5dui = f("registrationId", &i0Cdq, nil, nil, ks, &e5dui)
 var sWlCk = f("brandProfileName", &ipHsZ, nil, nil, ks, &eWlCk)
 var seMoj = f("smartMatch", &pBoolean, nil, nil, kz, &eeMoj)
 var sRKoC = f("tags", &ivT8A, &mvT8A, nil, kL, &eRKoC)
-var sCTXe = f("clientToken", &iMQq9, nil, &t30, ks, &eCTXe)
+var sCTXe = f("clientToken", &iMQq9, nil, &t36, ks, &eCTXe)
 var sCCSL = s(&iCCSL, &mCCSL, nil, kT, &eCCSL)
 var smdFF = f("results", &iHECk, &mHECk, nil, kL, &emdFF)
 var sEPI8 = s(&iEPI8, &mEPI8, nil, kT, &eEPI8)
 var s6NBz = f("brandProfileName", &ipHsZ, nil, nil, ks, &e6NBz)
-var sZpuV = f("clientToken", &iMQq9, nil, &t30, ks, &eZpuV)
+var sZpuV = f("clientToken", &iMQq9, nil, &t36, ks, &eZpuV)
 var sahc8 = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &eahc8)
 var sHrzu = f("tags", &ivT8A, &mvT8A, nil, kL, &eHrzu)
 var se8gR = s(&ie8gR, &me8gR, nil, kT, &ee8gR)
@@ -965,47 +1149,60 @@ var sjxD8 = f("notifyCodeConfigurationName", &iABX9, nil, nil, ks, &ejxD8)
 var s6iSq = f("codeConfigurationParameters", &iHYKl, &mHYKl, nil, kT, &e6iSq)
 var sQDF9 = f("channelParameters", &iT5DY, &mT5DY, nil, kT, &eQDF9)
 var sgIVH = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &egIVH)
-var sXwZR = f("clientToken", &iMQq9, nil, &t30, ks, &eXwZR)
+var sXwZR = f("clientToken", &iMQq9, nil, &t36, ks, &eXwZR)
 var swr6H = f("tags", &ivT8A, &mvT8A, nil, kL, &ewr6H)
 var sO66e = s(&iO66e, &mO66e, nil, kT, &eO66e)
 var ssmKU = f("notifyCodeConfiguration", &i5iUD, &m5iUD, nil, kT, &esmKU)
 var s2qqK = s(&i2qqK, &m2qqK, nil, kT, &e2qqK)
-var sqvmg = f("brandProfileId", &iy39x, nil, &t37, ks, &eqvmg)
+var sqvmg = f("brandProfileId", &iy39x, nil, &t44, ks, &eqvmg)
 var soiga = f("registrationTypes", &ikCFx, &mkCFx, nil, kL, &eoiga)
 var scNUL = f("smartMatch", &pBoolean, nil, nil, kz, &ecNUL)
-var sXsHc = f("clientToken", &iMQq9, nil, &t30, ks, &eXsHc)
+var sXsHc = f("clientToken", &iMQq9, nil, &t36, ks, &eXsHc)
 var shnhS = s(&ihnhS, &mhnhS, nil, kT, &ehnhS)
 var s97sW = f("results", &iHECk, &mHECk, nil, kL, &e97sW)
+var sWKYE = s(&iWKYE, &mWKYE, nil, kT, &eWKYE)
+var sgc9M = f("acceptanceId", &iGYEf, nil, &t44, ks, &egc9M)
+var sR1Zs = s(&iR1Zs, nil, nil, kT, &eR1Zs)
 var sSUmq = s(&iSUmq, &mSUmq, nil, kT, &eSUmq)
-var so8tK = f("brandProfileId", &iy39x, nil, &t37, ks, &eo8tK)
-var s5otv = f("attributeName", &ibceD, nil, &t38, ks, &e5otv)
+var so8tK = f("brandProfileId", &iy39x, nil, &t44, ks, &eo8tK)
+var s5otv = f("attributeName", &ibceD, nil, &t45, ks, &e5otv)
 var so2Wb = s(&io2Wb, &mo2Wb, nil, kT, &eo2Wb)
 var s0bfW = f("brandProfileId", &iy39x, nil, nil, ks, &e0bfW)
-var s6PP8 = f("attributeName", &ibceD, nil, &t30, ks, &e6PP8)
+var s6PP8 = f("attributeName", &ibceD, nil, &t36, ks, &e6PP8)
 var sxkdp = s(&ixkdp, &mxkdp, nil, kT, &exkdp)
-var sW2Mp = f("brandProfileId", &iy39x, nil, &t37, ks, &eW2Mp)
+var sW2Mp = f("brandProfileId", &iy39x, nil, &t44, ks, &eW2Mp)
 var soOWV = s(&ioOWV, &moOWV, nil, kT, &eoOWV)
 var saD79 = f("brandProfileId", &iy39x, nil, nil, ks, &eaD79)
 var sIR16 = f("brandProfileArn", &i5dau, nil, nil, ks, &eIR16)
 var shDMC = s(&ihDMC, &mhDMC, nil, kT, &ehDMC)
-var sSVQn = f("notifyCodeConfigurationId", &i8PwQ, nil, &t37, ks, &eSVQn)
+var sSVQn = f("notifyCodeConfigurationId", &i8PwQ, nil, &t44, ks, &eSVQn)
 var sn5hh = s(&in5hh, nil, nil, kT, &en5hh)
+var sfCIm = s(&ifCIm, &mfCIm, nil, kT, &efCIm)
+var sx8ie = f("acceptanceId", &iGYEf, nil, &t44, ks, &ex8ie)
+var sqdk8 = f("includeAgreement", &pBoolean, nil, &t46, kz, &eqdk8)
+var sQWsg = s(&iQWsg, &mQWsg, nil, kT, &eQWsg)
+var sF1Ub = f("agreementAcceptance", &iIxRj, &mIxRj, nil, kT, &eF1Ub)
+var sQ91T = s(&iQ91T, &mQ91T, nil, kT, &eQ91T)
+var sAfJC = f("agreementName", &iii9U, nil, &t44, ks, &eAfJC)
+var s0mYl = f("agreementVersion", &iFfnU, nil, &t47, ks, &e0mYl)
+var soEg4 = s(&ioEg4, &moEg4, nil, kT, &eoEg4)
+var s9aCS = f("agreement", &iBZdS, &mBZdS, nil, kT, &e9aCS)
 var s03Z3 = s(&i03Z3, &m03Z3, nil, kT, &e03Z3)
-var sD0A1 = f("brandProfileId", &iy39x, nil, &t37, ks, &eD0A1)
-var srEdE = f("attributeName", &ibceD, nil, &t38, ks, &erEdE)
+var sD0A1 = f("brandProfileId", &iy39x, nil, &t44, ks, &eD0A1)
+var srEdE = f("attributeName", &ibceD, nil, &t45, ks, &erEdE)
 var sVfDt = s(&iVfDt, &mVfDt, nil, kT, &eVfDt)
-var sWk6l = f("attributeName", &ibceD, nil, &t30, ks, &eWk6l)
+var sWk6l = f("attributeName", &ibceD, nil, &t36, ks, &eWk6l)
 var s5L3v = f("attributeType", &i4gsN, &m4gsN, nil, ke, &e5L3v)
-var sFBrE = f("attributeValue", &iA4wH, nil, &t30, ks, &eFBrE)
-var sS1Hu = f("description", &iQ23f, nil, &t30, ks, &eS1Hu)
+var sFBrE = f("attributeValue", &iA4wH, nil, &t36, ks, &eFBrE)
+var sS1Hu = f("description", &iQ23f, nil, &t36, ks, &eS1Hu)
 var sMoKc = f("category", &iEtWq, nil, nil, ks, &eMoKc)
 var sUxng = f("mediaContentType", &pString, nil, nil, ks, &eUxng)
 var sB0Lf = f("mediaSizeBytes", &pLong, nil, nil, kl, &eB0Lf)
-var sRuME = f("mediaDownloadUrl", &iMxGq, nil, &t30, ks, &eRuME)
+var sRuME = f("mediaDownloadUrl", &iMxGq, nil, &t36, ks, &eRuME)
 var sftFl = f("createdAt", &pTimestamp, nil, nil, kt, &eftFl)
 var s2uQv = f("updatedAt", &pTimestamp, nil, nil, kt, &e2uQv)
 var sei5U = s(&iei5U, &mei5U, nil, kT, &eei5U)
-var s8F0o = f("brandProfileId", &iy39x, nil, &t37, ks, &e8F0o)
+var s8F0o = f("brandProfileId", &iy39x, nil, &t44, ks, &e8F0o)
 var sgupb = s(&igupb, &mgupb, nil, kT, &egupb)
 var s8Tr2 = f("brandProfileId", &iy39x, nil, nil, ks, &e8Tr2)
 var sjWFK = f("brandProfileArn", &i5dau, nil, nil, ks, &ejWFK)
@@ -1015,7 +1212,7 @@ var sRigf = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &eRigf)
 var sbYDu = f("createdAt", &pTimestamp, nil, nil, kt, &ebYDu)
 var sQEdc = f("updatedAt", &pTimestamp, nil, nil, kt, &eQEdc)
 var sePw1 = s(&iePw1, &mePw1, nil, kT, &eePw1)
-var so1pj = f("jobId", &i00Ac, nil, &t37, ks, &eo1pj)
+var so1pj = f("jobId", &i00Ac, nil, &t44, ks, &eo1pj)
 var sLr36 = s(&iLr36, &mLr36, nil, kT, &eLr36)
 var sjtgZ = f("jobId", &i00Ac, nil, nil, ks, &ejtgZ)
 var sNrF3 = f("status", &iuDlJ, &muDlJ, nil, ke, &eNrF3)
@@ -1027,51 +1224,65 @@ var srfuK = f("errorCode", &iu8fd, nil, nil, ks, &erfuK)
 var srbvI = f("errorMessage", &iF3vW, nil, nil, ks, &erbvI)
 var suBFE = f("resources", &imYQg, &mmYQg, nil, kL, &euBFE)
 var sxUoe = s(&ixUoe, &mxUoe, nil, kT, &exUoe)
-var sfNX1 = f("notifyCodeConfigurationId", &i8PwQ, nil, &t37, ks, &efNX1)
+var sfNX1 = f("notifyCodeConfigurationId", &i8PwQ, nil, &t44, ks, &efNX1)
 var s5QdX = s(&i5QdX, &m5QdX, nil, kT, &e5QdX)
 var s1ed0 = f("notifyCodeConfiguration", &i5iUD, &m5iUD, nil, kT, &e1ed0)
+var sHrne = s(&iHrne, &mHrne, nil, kT, &eHrne)
+var sXHVQ = f("maxResults", &iXYwW, nil, nil, ki, &eXHVQ)
+var suHD1 = f("nextToken", &iEW8R, nil, nil, ks, &euHD1)
+var sq4UG = f("filters", &iWXeG, &mWXeG, nil, kL, &eq4UG)
+var sc93S = s(&ic93S, &mc93S, nil, kT, &ec93S)
+var sY5B7 = f("agreementAcceptances", &ibOEX, &mbOEX, nil, kL, &eY5B7)
+var s44As = f("nextToken", &iEW8R, nil, nil, ks, &e44As)
+var sG3CQ = s(&iG3CQ, &mG3CQ, nil, kT, &eG3CQ)
+var scKAF = f("maxResults", &iXYwW, nil, nil, ki, &ecKAF)
+var sQQxo = f("nextToken", &iEW8R, nil, nil, ks, &eQQxo)
+var s9fcd = f("filters", &iWXeG, &mWXeG, nil, kL, &e9fcd)
+var soiZm = s(&ioiZm, &moiZm, nil, kT, &eoiZm)
+var sgdNq = f("agreements", &i3htb, &m3htb, nil, kL, &egdNq)
+var sB6uR = f("nextToken", &iEW8R, nil, nil, ks, &eB6uR)
 var s8ycg = s(&i8ycg, &m8ycg, nil, kT, &e8ycg)
-var sytOf = f("brandProfileId", &iy39x, nil, &t37, ks, &eytOf)
-var sC1XE = f("nextToken", &iEW8R, nil, &t39, ks, &eC1XE)
-var sC54r = f("maxResults", &iXYwW, nil, &t40, ki, &eC54r)
+var sytOf = f("brandProfileId", &iy39x, nil, &t44, ks, &eytOf)
+var sC1XE = f("nextToken", &iEW8R, nil, &t48, ks, &eC1XE)
+var sC54r = f("maxResults", &iXYwW, nil, &t49, ki, &eC54r)
 var seA75 = s(&ieA75, &meA75, nil, kT, &eeA75)
 var sHdji = f("brandProfileAttributes", &isycs, &msycs, nil, kL, &eHdji)
 var sEPSr = f("nextToken", &iEW8R, nil, nil, ks, &eEPSr)
 var sLlH6 = s(&iLlH6, &mLlH6, nil, kT, &eLlH6)
-var sdfWI = f("nextToken", &iEW8R, nil, &t39, ks, &edfWI)
-var ssf4V = f("maxResults", &iXYwW, nil, &t40, ki, &esf4V)
+var sdfWI = f("nextToken", &iEW8R, nil, &t48, ks, &edfWI)
+var ssf4V = f("maxResults", &iXYwW, nil, &t49, ki, &esf4V)
 var s0oZc = s(&i0oZc, &m0oZc, nil, kT, &e0oZc)
 var shAsd = f("brandProfiles", &ihkpI, &mhkpI, nil, kL, &ehAsd)
 var sSumP = f("nextToken", &iEW8R, nil, nil, ks, &eSumP)
 var s5E3k = s(&i5E3k, &m5E3k, nil, kT, &e5E3k)
-var s3ymj = f("maxResults", &iXYwW, nil, &t40, ki, &e3ymj)
-var snUB7 = f("nextToken", &iEW8R, nil, &t39, ks, &enUB7)
-var skYjj = f("status", &iuDlJ, &muDlJ, &t41, ke, &ekYjj)
-var sMj7W = f("brandProfileId", &iy39x, nil, &t42, ks, &eMj7W)
-var sKqFV = f("operationType", &iE9CU, nil, &t43, ks, &eKqFV)
+var s3ymj = f("maxResults", &iXYwW, nil, &t49, ki, &e3ymj)
+var snUB7 = f("nextToken", &iEW8R, nil, &t48, ks, &enUB7)
+var skYjj = f("status", &iuDlJ, &muDlJ, &t50, ke, &ekYjj)
+var sMj7W = f("brandProfileId", &iy39x, nil, &t51, ks, &eMj7W)
+var sKqFV = f("operationType", &iE9CU, nil, &t52, ks, &eKqFV)
 var sBTe2 = s(&iBTe2, &mBTe2, nil, kT, &eBTe2)
 var sasUa = f("jobs", &i0nmi, &m0nmi, nil, kL, &easUa)
 var s67PZ = f("nextToken", &iEW8R, nil, nil, ks, &e67PZ)
 var sQLVn = s(&iQLVn, &mQLVn, nil, kT, &eQLVn)
-var sc8Ev = f("maxResults", &iXYwW, nil, &t40, ki, &ec8Ev)
-var sxcqf = f("nextToken", &iEW8R, nil, &t39, ks, &excqf)
+var sc8Ev = f("maxResults", &iXYwW, nil, &t49, ki, &ec8Ev)
+var sxcqf = f("nextToken", &iEW8R, nil, &t48, ks, &excqf)
 var s4ZxO = s(&i4ZxO, &m4ZxO, nil, kT, &e4ZxO)
 var sJDpi = f("notifyCodeConfigurations", &ig0bv, &mg0bv, nil, kL, &eJDpi)
 var sgpJP = f("nextToken", &iEW8R, nil, nil, ks, &egpJP)
 var som9R = s(&iom9R, &mom9R, nil, kT, &eom9R)
-var sjf4e = f("brandProfileId", &iy39x, nil, &t37, ks, &ejf4e)
-var s8Va8 = f("maxResults", &iXYwW, nil, &t40, ki, &e8Va8)
-var sJ9SI = f("nextToken", &iEW8R, nil, &t39, ks, &eJ9SI)
+var sjf4e = f("brandProfileId", &iy39x, nil, &t44, ks, &ejf4e)
+var s8Va8 = f("maxResults", &iXYwW, nil, &t49, ki, &e8Va8)
+var sJ9SI = f("nextToken", &iEW8R, nil, &t48, ks, &eJ9SI)
 var s0mo1 = s(&i0mo1, &m0mo1, nil, kT, &e0mo1)
 var sLEI3 = f("registrationAssociations", &iD0Kl, &mD0Kl, nil, kL, &eLEI3)
 var stUKP = f("nextToken", &iEW8R, nil, nil, ks, &etUKP)
 var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
-var sbcjk = f("resourceArn", &i5dau, nil, &t37, ks, &ebcjk)
+var sbcjk = f("resourceArn", &i5dau, nil, &t44, ks, &ebcjk)
 var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
 var s1hHY = f("tags", &ivT8A, &mvT8A, nil, kL, &e1hHY)
 var sti7S = s(&iti7S, &mti7S, nil, kT, &eti7S)
 var svDkR = f("channel", &iMCHD, &mMCHD, nil, ke, &evDkR)
-var sHbvo = f("destinationIdentity", &iJ3O9, nil, &t30, ks, &eHbvo)
+var sHbvo = f("destinationIdentity", &iJ3O9, nil, &t36, ks, &eHbvo)
 var svHJM = f("originationIdentity", &iDCSJ, nil, nil, ks, &evHJM)
 var sQISy = f("notifyCodeConfiguration", &i8PwQ, nil, nil, ks, &eQISy)
 var s9r0u = f("overrideChannelParameters", &iT5DY, &mT5DY, nil, kT, &e9r0u)
@@ -1083,40 +1294,46 @@ var sVvtP = s(&iVvtP, &mVvtP, nil, kT, &eVvtP)
 var sjP8H = f("verificationId", &iVYh0, nil, nil, ks, &ejP8H)
 var sk8zu = f("messageId", &i52jg, nil, nil, ks, &ek8zu)
 var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
-var ssAPj = f("resourceArn", &i5dau, nil, &t37, ks, &esAPj)
+var ssAPj = f("resourceArn", &i5dau, nil, &t44, ks, &esAPj)
 var sYvO8 = f("tags", &ivT8A, &mvT8A, nil, kL, &eYvO8)
 var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
 var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
-var sra5Z = f("resourceArn", &i5dau, nil, &t37, ks, &era5Z)
-var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t44, kL, &etH3x)
+var sra5Z = f("resourceArn", &i5dau, nil, &t44, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t53, kL, &etH3x)
 var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sqkDw = s(&iqkDw, &mqkDw, nil, kT, &eqkDw)
+var sC55x = f("acceptanceId", &iGYEf, nil, &t44, ks, &eC55x)
+var s8Vvu = f("acceptanceStatus", &irCgz, &mrCgz, nil, ke, &e8Vvu)
+var sKvLe = f("acceptedAgreementVersion", &iFfnU, nil, nil, ks, &eKvLe)
+var sSY5f = s(&iSY5f, &mSY5f, nil, kT, &eSY5f)
+var sb1wb = f("agreementAcceptance", &iIxRj, &mIxRj, nil, kT, &eb1wb)
 var sFcAr = s(&iFcAr, &mFcAr, nil, kT, &eFcAr)
-var sifPM = f("brandProfileId", &iy39x, nil, &t37, ks, &eifPM)
-var sXu2N = f("attributeName", &ibceD, nil, &t38, ks, &eXu2N)
-var sn3ga = f("attributeValue", &iA4wH, nil, &t30, ks, &en3ga)
+var sifPM = f("brandProfileId", &iy39x, nil, &t44, ks, &eifPM)
+var sXu2N = f("attributeName", &ibceD, nil, &t45, ks, &eXu2N)
+var sn3ga = f("attributeValue", &iA4wH, nil, &t36, ks, &en3ga)
 var sgvaN = f("attachmentBody", &pBlob, nil, nil, kb, &egvaN)
-var s01No = f("description", &iQ23f, nil, &t30, ks, &e01No)
+var s01No = f("description", &iQ23f, nil, &t36, ks, &e01No)
 var smODn = f("category", &iEtWq, nil, nil, ks, &emODn)
 var s38et = s(&i38et, &m38et, nil, kT, &e38et)
-var sbgzp = f("attributeName", &ibceD, nil, &t30, ks, &ebgzp)
+var sbgzp = f("attributeName", &ibceD, nil, &t36, ks, &ebgzp)
 var snij6 = f("attributeType", &i4gsN, &m4gsN, nil, ke, &enij6)
-var sh4Op = f("attributeValue", &iA4wH, nil, &t30, ks, &eh4Op)
-var swHav = f("description", &iQ23f, nil, &t30, ks, &ewHav)
+var sh4Op = f("attributeValue", &iA4wH, nil, &t36, ks, &eh4Op)
+var swHav = f("description", &iQ23f, nil, &t36, ks, &ewHav)
 var sqO1Q = f("category", &iEtWq, nil, nil, ks, &eqO1Q)
 var sXx56 = f("mediaContentType", &pString, nil, nil, ks, &eXx56)
 var sYt04 = f("mediaSizeBytes", &pLong, nil, nil, kl, &eYt04)
 var seD7A = f("createdAt", &pTimestamp, nil, nil, kt, &eeD7A)
 var sbmQS = f("updatedAt", &pTimestamp, nil, nil, kt, &ebmQS)
 var sQs4p = s(&iQs4p, &mQs4p, nil, kT, &eQs4p)
-var s5e00 = f("brandProfileId", &iy39x, nil, &t37, ks, &e5e00)
+var s5e00 = f("brandProfileId", &iy39x, nil, &t44, ks, &e5e00)
 var sOnjj = f("registrationId", &i0Cdq, nil, nil, ks, &eOnjj)
 var svRAu = f("smartMatch", &pBoolean, nil, nil, kz, &evRAu)
 var sErCB = f("onAttributeConflict", &iM66r, &mM66r, nil, ke, &eErCB)
-var sK33T = f("clientToken", &iMQq9, nil, &t30, ks, &eK33T)
+var sK33T = f("clientToken", &iMQq9, nil, &t36, ks, &eK33T)
 var siBV1 = s(&iiBV1, &miBV1, nil, kT, &eiBV1)
 var spbIb = f("results", &iHECk, &mHECk, nil, kL, &epbIb)
 var sgw5x = s(&igw5x, &mgw5x, nil, kT, &egw5x)
-var sRswI = f("brandProfileId", &iy39x, nil, &t37, ks, &eRswI)
+var sRswI = f("brandProfileId", &iy39x, nil, &t44, ks, &eRswI)
 var sjvmg = f("brandProfileName", &ipHsZ, nil, nil, ks, &ejvmg)
 var shoJU = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &ehoJU)
 var s6Oht = s(&i6Oht, &m6Oht, nil, kT, &e6Oht)
@@ -1128,7 +1345,7 @@ var s6aRs = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &e6aRs)
 var sMSEC = f("createdAt", &pTimestamp, nil, nil, kt, &eMSEC)
 var smw7I = f("updatedAt", &pTimestamp, nil, nil, kt, &emw7I)
 var sj9TF = s(&ij9TF, &mj9TF, nil, kT, &ej9TF)
-var s8v26 = f("notifyCodeConfigurationId", &i8PwQ, nil, &t37, ks, &e8v26)
+var s8v26 = f("notifyCodeConfigurationId", &i8PwQ, nil, &t44, ks, &e8v26)
 var sdheI = f("notifyCodeConfigurationName", &iABX9, nil, nil, ks, &edheI)
 var sx6TV = f("codeConfigurationParameters", &iKoVS, &mKoVS, nil, kT, &ex6TV)
 var sk9ml = f("channelParameters", &iUUIF, &mUUIF, nil, kT, &ek9ml)
@@ -1136,19 +1353,21 @@ var stMAM = f("deletionProtectionEnabled", &pBoolean, nil, nil, kz, &etMAM)
 var sABAx = s(&iABAx, &mABAx, nil, kT, &eABAx)
 var samQ1 = f("notifyCodeConfiguration", &i5iUD, &m5iUD, nil, kT, &eamQ1)
 var sySYc = s(&iySYc, &mySYc, nil, kT, &eySYc)
-var sJ74T = f("brandProfileId", &iy39x, nil, &t37, ks, &eJ74T)
+var sJ74T = f("brandProfileId", &iy39x, nil, &t44, ks, &eJ74T)
 var swmWI = f("registrationIds", &iKcXo, &mKcXo, nil, kL, &ewmWI)
 var slRho = f("smartMatch", &pBoolean, nil, nil, kz, &elRho)
 var sYcTN = f("onAttributeConflict", &iM66r, &mM66r, nil, ke, &eYcTN)
-var s8qDM = f("clientToken", &iMQq9, nil, &t30, ks, &e8qDM)
+var s8qDM = f("clientToken", &iMQq9, nil, &t36, ks, &e8qDM)
 var sSaoh = s(&iSaoh, &mSaoh, nil, kT, &eSaoh)
 var sD9ED = f("results", &iHECk, &mHECk, nil, kL, &eD9ED)
 var sOLto = s(&iOLto, &mOLto, nil, kT, &eOLto)
-var syn0a = f("destinationIdentity", &iJ3O9, nil, &t30, ks, &eyn0a)
+var syn0a = f("destinationIdentity", &iJ3O9, nil, &t36, ks, &eyn0a)
 var sqnOG = f("referenceId", &iF4W8, nil, nil, ks, &eqnOG)
-var sSdDy = f("code", &inhvv, nil, &t30, ks, &eSdDy)
+var sSdDy = f("code", &inhvv, nil, &t36, ks, &eSdDy)
 var sxe1R = s(&ixe1R, &mxe1R, nil, kT, &exe1R)
 var sN4Wh = f("status", &icDHS, &mcDHS, nil, ke, &eN4Wh)
+
+var CreateAgreementAcceptance = &skXJX
 
 var CreateBrandProfile = &sUzco
 
@@ -1160,11 +1379,17 @@ var CreateNotifyCodeConfiguration = &s6j76
 
 var CreateRegistrationsFromBrandProfile = &s4ST6
 
+var DeleteAgreementAcceptance = &sQART
+
 var DeleteBrandProfile = &sp4Uo
 
 var DeleteBrandProfileAttribute = &sJmx2
 
 var DeleteNotifyCodeConfiguration = &sLqUa
+
+var GetAgreement = &sr6oP
+
+var GetAgreementAcceptance = &s9EZf
 
 var GetBrandProfile = &s0BKJ
 
@@ -1173,6 +1398,10 @@ var GetBrandProfileAttribute = &svPUg
 var GetJob = &sp1Pl
 
 var GetNotifyCodeConfiguration = &s7Jes
+
+var ListAgreementAcceptances = &sotc9
+
+var ListAgreements = &sXViS
 
 var ListBrandProfileAttributes = &sDKKJ
 
@@ -1192,6 +1421,8 @@ var TagResource = &sTF9d
 
 var UntagResource = &sdZFM
 
+var UpdateAgreementAcceptance = &sm283
+
 var UpdateBrandProfile = &s2UXU
 
 var UpdateBrandProfileAttribute = &suD9D
@@ -1206,12 +1437,62 @@ var ValidateNotifyCodeVerification = &sMIpD
 
 var _EndUserMessaging = &sbt6K
 
+var _AcceptanceIdOrArn = &sGYEf
+
+var AcceptanceStatus = &srCgz
+var AcceptanceStatus_ACCEPTED = &s1Wp3
+var AcceptanceStatus_WITHDRAWN = &seGO3
+var AcceptanceStatus_REVOKED = &sbbCg
+
 var AccessDeniedException = &srhKV
 var AccessDeniedException_message = &seVOu
+
+var Agreement = &sBZdS
+var Agreement_agreementName = &smAYj
+var Agreement_agreementVersion = &se9o4
+var Agreement_agreementUrl = &seTBp
+var Agreement_agreementStatus = &sMLyr
+var Agreement_archivedAt = &sV1u7
+var Agreement_effectiveAt = &sMOd1
+var Agreement_expiresAt = &sPxi0
+
+var AgreementAcceptance = &sIxRj
+var AgreementAcceptance_acceptanceId = &sVwfV
+var AgreementAcceptance_acceptanceArn = &sYIKW
+var AgreementAcceptance_accountId = &suEqg
+var AgreementAcceptance_homeRegion = &sdKVu
+var AgreementAcceptance_acceptanceStatus = &sj3nD
+var AgreementAcceptance_agreementName = &s51QI
+var AgreementAcceptance_acceptedAgreementVersion = &stSzl
+var AgreementAcceptance_agreement = &sNNIh
+var AgreementAcceptance_createdAt = &skWcN
+var AgreementAcceptance_updatedAt = &sH1BB
+var AgreementAcceptance_tags = &saY5Q
+
+var _AgreementAcceptanceList = &sbOEX
+var _AgreementAcceptanceList_member = &srdKj
+
+var _AgreementList = &s3htb
+var _AgreementList_member = &s2c4x
+
+var _AgreementName = &sii9U
+
+var AgreementStatus = &snsSL
+var AgreementStatus_ACTIVE = &shseu
+var AgreementStatus_INACTIVE = &sHHpn
+var AgreementStatus_ARCHIVED = &sV6Sc
+
+var _AgreementUrl = &sKX74
+
+var _AgreementVersion = &sFfnU
 
 var _AmazonResourceName = &s5dau
 
 var _AttachmentBody = &sFxoi
+
+var _AwsAccountId = &s4vtH
+
+var _AwsRegion = &sWIKK
 
 var _BrandProfileAttributeCategory = &sEtWq
 
@@ -1317,6 +1598,20 @@ var _DestinationCountryParameters_value = &sg4dg
 var _DestinationCountryParameterValue = &sA59D
 
 var _DestinationIdentity = &sJ3O9
+
+var Filter = &sq2Rq
+var Filter_name = &s8uYa
+var Filter_values = &sZYjm
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var _FilterName = &saAOg
+
+var _FilterValue = &sRotc
+
+var _FilterValueList = &sPBpc
+var _FilterValueList_member = &s4atd
 
 var _InlineTemplateBody = &sHpGg
 
@@ -1563,6 +1858,13 @@ var WhatsAppParameters_languageCode = &s57mP
 
 var _WhatsAppTemplateName = &sUqTS
 
+var CreateAgreementAcceptanceInput = &sbpph
+var CreateAgreementAcceptanceInput_agreementName = &s9w2i
+var CreateAgreementAcceptanceInput_tags = &s6vbO
+
+var CreateAgreementAcceptanceOutput = &soPH3
+var CreateAgreementAcceptanceOutput_agreementAcceptance = &sXM3B
+
 var CreateBrandProfileAttributesInput = &sidaM
 var CreateBrandProfileAttributesInput_brandProfileId = &smmMi
 var CreateBrandProfileAttributesInput_attributes = &sVEl8
@@ -1617,6 +1919,11 @@ var CreateRegistrationsFromBrandProfileInput_clientToken = &sXsHc
 var CreateRegistrationsFromBrandProfileOutput = &shnhS
 var CreateRegistrationsFromBrandProfileOutput_results = &s97sW
 
+var DeleteAgreementAcceptanceInput = &sWKYE
+var DeleteAgreementAcceptanceInput_acceptanceId = &sgc9M
+
+var DeleteAgreementAcceptanceOutput = &sR1Zs
+
 var DeleteBrandProfileAttributeInput = &sSUmq
 var DeleteBrandProfileAttributeInput_brandProfileId = &so8tK
 var DeleteBrandProfileAttributeInput_attributeName = &s5otv
@@ -1636,6 +1943,20 @@ var DeleteNotifyCodeConfigurationInput = &shDMC
 var DeleteNotifyCodeConfigurationInput_notifyCodeConfigurationId = &sSVQn
 
 var DeleteNotifyCodeConfigurationOutput = &sn5hh
+
+var GetAgreementAcceptanceInput = &sfCIm
+var GetAgreementAcceptanceInput_acceptanceId = &sx8ie
+var GetAgreementAcceptanceInput_includeAgreement = &sqdk8
+
+var GetAgreementAcceptanceOutput = &sQWsg
+var GetAgreementAcceptanceOutput_agreementAcceptance = &sF1Ub
+
+var GetAgreementInput = &sQ91T
+var GetAgreementInput_agreementName = &sAfJC
+var GetAgreementInput_agreementVersion = &s0mYl
+
+var GetAgreementOutput = &soEg4
+var GetAgreementOutput_agreement = &s9aCS
 
 var GetBrandProfileAttributeInput = &s03Z3
 var GetBrandProfileAttributeInput_brandProfileId = &sD0A1
@@ -1684,6 +2005,24 @@ var GetNotifyCodeConfigurationInput_notifyCodeConfigurationId = &sfNX1
 
 var GetNotifyCodeConfigurationOutput = &s5QdX
 var GetNotifyCodeConfigurationOutput_notifyCodeConfiguration = &s1ed0
+
+var ListAgreementAcceptancesInput = &sHrne
+var ListAgreementAcceptancesInput_maxResults = &sXHVQ
+var ListAgreementAcceptancesInput_nextToken = &suHD1
+var ListAgreementAcceptancesInput_filters = &sq4UG
+
+var ListAgreementAcceptancesOutput = &sc93S
+var ListAgreementAcceptancesOutput_agreementAcceptances = &sY5B7
+var ListAgreementAcceptancesOutput_nextToken = &s44As
+
+var ListAgreementsInput = &sG3CQ
+var ListAgreementsInput_maxResults = &scKAF
+var ListAgreementsInput_nextToken = &sQQxo
+var ListAgreementsInput_filters = &s9fcd
+
+var ListAgreementsOutput = &soiZm
+var ListAgreementsOutput_agreements = &sgdNq
+var ListAgreementsOutput_nextToken = &sB6uR
 
 var ListBrandProfileAttributesInput = &s8ycg
 var ListBrandProfileAttributesInput_brandProfileId = &sytOf
@@ -1762,6 +2101,14 @@ var UntagResourceInput_resourceArn = &sra5Z
 var UntagResourceInput_tagKeys = &stH3x
 
 var UntagResourceOutput = &sXYR6
+
+var UpdateAgreementAcceptanceInput = &sqkDw
+var UpdateAgreementAcceptanceInput_acceptanceId = &sC55x
+var UpdateAgreementAcceptanceInput_acceptanceStatus = &s8Vvu
+var UpdateAgreementAcceptanceInput_acceptedAgreementVersion = &sKvLe
+
+var UpdateAgreementAcceptanceOutput = &sSY5f
+var UpdateAgreementAcceptanceOutput_agreementAcceptance = &sb1wb
 
 var UpdateBrandProfileAttributeInput = &sFcAr
 var UpdateBrandProfileAttributeInput_brandProfileId = &sifPM

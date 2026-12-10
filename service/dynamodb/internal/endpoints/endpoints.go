@@ -286,6 +286,9 @@ func defaultPartitions() endpoints.Partitions {
 						Region: "sa-east-1",
 					}: endpoints.Endpoint{},
 					endpoints.EndpointKey{
+						Region: "sa-west-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
 						Region: "us-east-1",
 					}: endpoints.Endpoint{},
 					endpoints.EndpointKey{

@@ -24,6 +24,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 )
 
 const serdeRespSSPrefix = "response_snapshot"
@@ -378,6 +379,102 @@ func TestCheckResponseSnapshot_GetEnvironment(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetPartnerAvailabilitySearch(t *testing.T) {
+	want := &GetPartnerAvailabilitySearchOutput{
+		Metadata: &types.PartnerAvailabilitySearchMetadata{
+			Id:        ptr.String("__Id__"),
+			Status:    types.SearchStatus("PENDING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Address: &types.Address{
+				Street:        ptr.String("__Street__"),
+				AddressNumber: ptr.String("__AddressNumber__"),
+				Locality:      ptr.String("__Locality__"),
+				Region:        ptr.String("__Region__"),
+				PostalCode:    ptr.String("__PostalCode__"),
+				Country:       ptr.String("__Country__"),
+			},
+		},
+		Results: []types.PartnerAvailabilitySearchResult{
+			{
+				PartnerId:   ptr.String("__PartnerId__"),
+				PartnerName: ptr.String("__PartnerName__"),
+				CanonicalAddress: &types.Address{
+					Street:        ptr.String("__Street__"),
+					AddressNumber: ptr.String("__AddressNumber__"),
+					Locality:      ptr.String("__Locality__"),
+					Region:        ptr.String("__Region__"),
+					PostalCode:    ptr.String("__PostalCode__"),
+					Country:       ptr.String("__Country__"),
+				},
+				AvailableBandwidths: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Status: ptr.String("__Status__"),
+				EstimatedInstallationTime: &types.EstimatedInstallationTime{
+					Min:  ptr.Int32(1),
+					Max:  ptr.Int32(1),
+					Unit: types.EstimatedInstallationTimeUnit("CALENDAR_DAYS"),
+				},
+				PortTypes: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Sla:                ptr.Float64(1.0),
+				PartnerPortal:      ptr.String("__PartnerPortal__"),
+				MoreInformationUri: ptr.String("__MoreInformationUri__"),
+			},
+			{
+				PartnerId:   ptr.String("__PartnerId__"),
+				PartnerName: ptr.String("__PartnerName__"),
+				CanonicalAddress: &types.Address{
+					Street:        ptr.String("__Street__"),
+					AddressNumber: ptr.String("__AddressNumber__"),
+					Locality:      ptr.String("__Locality__"),
+					Region:        ptr.String("__Region__"),
+					PostalCode:    ptr.String("__PostalCode__"),
+					Country:       ptr.String("__Country__"),
+				},
+				AvailableBandwidths: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Status: ptr.String("__Status__"),
+				EstimatedInstallationTime: &types.EstimatedInstallationTime{
+					Min:  ptr.Int32(1),
+					Max:  ptr.Int32(1),
+					Unit: types.EstimatedInstallationTimeUnit("CALENDAR_DAYS"),
+				},
+				PortTypes: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Sla:                ptr.Float64(1.0),
+				PartnerPortal:      ptr.String("__PartnerPortal__"),
+				MoreInformationUri: ptr.String("__MoreInformationUri__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetPartnerAvailabilitySearch.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetPartnerAvailabilitySearch(context.Background(), &GetPartnerAvailabilitySearchInput{
+		SearchIdentifier: ptr.String("__SearchIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetPartnerAvailabilitySearch.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListAttachPoints(t *testing.T) {
 	want := &ListAttachPointsOutput{
 		AttachPoints: []types.AttachPointDescriptor{
@@ -557,6 +654,44 @@ func TestCheckResponseSnapshot_ListEnvironments(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListPartnerAvailabilitySearches(t *testing.T) {
+	want := &ListPartnerAvailabilitySearchesOutput{
+		Items: []types.PartnerAvailabilitySearchSummary{
+			{
+				Id:        ptr.String("__Id__"),
+				Status:    types.SearchStatus("PENDING"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Id:        ptr.String("__Id__"),
+				Status:    types.SearchStatus("PENDING"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListPartnerAvailabilitySearches.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListPartnerAvailabilitySearches(context.Background(), &ListPartnerAvailabilitySearchesInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListPartnerAvailabilitySearches.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListTagsForResource(t *testing.T) {
 	want := &ListTagsForResourceOutput{
 		Tags: map[string]string{
@@ -579,6 +714,46 @@ func TestCheckResponseSnapshot_ListTagsForResource(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListTagsForResource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StartPartnerAvailabilitySearch(t *testing.T) {
+	want := &StartPartnerAvailabilitySearchOutput{
+		Id: ptr.String("__Id__"),
+		CanonicalAddress: &types.Address{
+			Street:        ptr.String("__Street__"),
+			AddressNumber: ptr.String("__AddressNumber__"),
+			Locality:      ptr.String("__Locality__"),
+			Region:        ptr.String("__Region__"),
+			PostalCode:    ptr.String("__PostalCode__"),
+			Country:       ptr.String("__Country__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartPartnerAvailabilitySearch.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartPartnerAvailabilitySearch(context.Background(), &StartPartnerAvailabilitySearchInput{
+		Address: &types.Address{
+			Street:        ptr.String("__Street__"),
+			AddressNumber: ptr.String("__AddressNumber__"),
+			Locality:      ptr.String("__Locality__"),
+			Region:        ptr.String("__Region__"),
+			PostalCode:    ptr.String("__PostalCode__"),
+			Country:       ptr.String("__Country__"),
+		},
+		Bandwidth:   ptr.String("__Bandwidth__"),
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartPartnerAvailabilitySearch.response", err)
 	}
 }
 
@@ -711,6 +886,41 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "AccessDeniedException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ConflictException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AcceptConnectionProposal(context.Background(), &AcceptConnectionProposalInput{
+		AttachPoint: &types.AttachPointMemberDirectConnectGateway{
+			Value: "__AttachPointMemberDirectConnectGateway__",
+		},
+		ActivationKey: ptr.String("__ActivationKey__"),
+		Description:   ptr.String("__Description__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ConflictException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ConflictException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ConflictException.error", err)
 	}
 }
 

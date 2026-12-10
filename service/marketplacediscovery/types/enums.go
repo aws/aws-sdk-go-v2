@@ -92,6 +92,10 @@ const (
 	FulfillmentOptionTypeSaas                     FulfillmentOptionType = "SAAS"
 	FulfillmentOptionTypeSagemakerAlgorithm       FulfillmentOptionType = "SAGEMAKER_ALGORITHM"
 	FulfillmentOptionTypeSagemakerModel           FulfillmentOptionType = "SAGEMAKER_MODEL"
+	FulfillmentOptionTypeRtbModule                FulfillmentOptionType = "RTB_MODULE"
+	FulfillmentOptionTypeEcrPublic                FulfillmentOptionType = "ECR_PUBLIC"
+	FulfillmentOptionTypeDataAsAService           FulfillmentOptionType = "DATA_AS_A_SERVICE"
+	FulfillmentOptionTypeAwsVpcSseConnect         FulfillmentOptionType = "AWS_VPC_SSE_CONNECT"
 )
 
 // Values returns all known values for FulfillmentOptionType. Note that this can
@@ -112,6 +116,10 @@ func (FulfillmentOptionType) Values() []FulfillmentOptionType {
 		"SAAS",
 		"SAGEMAKER_ALGORITHM",
 		"SAGEMAKER_MODEL",
+		"RTB_MODULE",
+		"ECR_PUBLIC",
+		"DATA_AS_A_SERVICE",
+		"AWS_VPC_SSE_CONNECT",
 	}
 }
 
@@ -275,6 +283,7 @@ const (
 	PurchaseOptionBadgeTypeFutureDated      PurchaseOptionBadgeType = "FUTURE_DATED"
 	PurchaseOptionBadgeTypeReplacementOffer PurchaseOptionBadgeType = "REPLACEMENT_OFFER"
 	PurchaseOptionBadgeTypeAutoRenew        PurchaseOptionBadgeType = "AUTO_RENEW"
+	PurchaseOptionBadgeTypeAmendment        PurchaseOptionBadgeType = "AMENDMENT"
 )
 
 // Values returns all known values for PurchaseOptionBadgeType. Note that this can
@@ -287,6 +296,7 @@ func (PurchaseOptionBadgeType) Values() []PurchaseOptionBadgeType {
 		"FUTURE_DATED",
 		"REPLACEMENT_OFFER",
 		"AUTO_RENEW",
+		"AMENDMENT",
 	}
 }
 
@@ -576,6 +586,28 @@ func (SelectorType) Values() []SelectorType {
 	}
 }
 
+type SellerComplianceDocumentType string
+
+// Enum values for SellerComplianceDocumentType
+const (
+	SellerComplianceDocumentTypeInNoPermanentEstablishmentDeclaration SellerComplianceDocumentType = "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION"
+	SellerComplianceDocumentTypeInTaxResidencyCertificate             SellerComplianceDocumentType = "IN_TAX_RESIDENCY_CERTIFICATE"
+	SellerComplianceDocumentTypeInForm41                              SellerComplianceDocumentType = "IN_FORM_41"
+)
+
+// Values returns all known values for SellerComplianceDocumentType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SellerComplianceDocumentType) Values() []SellerComplianceDocumentType {
+	return []SellerComplianceDocumentType{
+		"IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION",
+		"IN_TAX_RESIDENCY_CERTIFICATE",
+		"IN_FORM_41",
+	}
+}
+
 type SellerEngagementContentType string
 
 // Enum values for SellerEngagementContentType
@@ -762,5 +794,27 @@ func (ValidationExceptionReason) Values() []ValidationExceptionReason {
 		"INVALID_PAGINATION_TOKEN",
 		"MALFORMED_REQUEST_PARAMETERS",
 		"PAGINATION_LIMIT_EXCEEDED",
+	}
+}
+
+type VariablePaymentRequestApprovalStrategy string
+
+// Enum values for VariablePaymentRequestApprovalStrategy
+const (
+	VariablePaymentRequestApprovalStrategyAutoApproveOnCreation   VariablePaymentRequestApprovalStrategy = "AUTO_APPROVE_ON_CREATION"
+	VariablePaymentRequestApprovalStrategyAutoApproveOnExpiration VariablePaymentRequestApprovalStrategy = "AUTO_APPROVE_ON_EXPIRATION"
+	VariablePaymentRequestApprovalStrategyWaitForApproval         VariablePaymentRequestApprovalStrategy = "WAIT_FOR_APPROVAL"
+)
+
+// Values returns all known values for VariablePaymentRequestApprovalStrategy.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VariablePaymentRequestApprovalStrategy) Values() []VariablePaymentRequestApprovalStrategy {
+	return []VariablePaymentRequestApprovalStrategy{
+		"AUTO_APPROVE_ON_CREATION",
+		"AUTO_APPROVE_ON_EXPIRATION",
+		"WAIT_FOR_APPROVAL",
 	}
 }

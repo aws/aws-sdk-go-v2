@@ -368,6 +368,7 @@ func TestCheckResponseSnapshot_GetOffer(t *testing.T) {
 		},
 		AgreementProposalId:    ptr.String("__AgreementProposalId__"),
 		ReplacementAgreementId: ptr.String("__ReplacementAgreementId__"),
+		AmendmentAgreementId:   ptr.String("__AmendmentAgreementId__"),
 		PricingModel: &types.PricingModel{
 			PricingModelType: types.PricingModelType("USAGE"),
 			DisplayName:      ptr.String("__DisplayName__"),
@@ -380,6 +381,22 @@ func TestCheckResponseSnapshot_GetOffer(t *testing.T) {
 			{
 				DisplayName: ptr.String("__DisplayName__"),
 				BadgeType:   types.PurchaseOptionBadgeType("PRIVATE_PRICING"),
+			},
+		},
+		SellerComplianceDocuments: map[string][]types.SellerComplianceDocument{
+			"key0": {
+				{
+					ContentType:  types.ResourceContentType("EMAIL"),
+					Value:        ptr.String("__Value__"),
+					DisplayName:  ptr.String("__DisplayName__"),
+					DocumentType: types.SellerComplianceDocumentType("IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION"),
+				},
+				{
+					ContentType:  types.ResourceContentType("EMAIL"),
+					Value:        ptr.String("__Value__"),
+					DisplayName:  ptr.String("__DisplayName__"),
+					DocumentType: types.SellerComplianceDocumentType("IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION"),
+				},
 			},
 		},
 	}

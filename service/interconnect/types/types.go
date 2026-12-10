@@ -6,9 +6,99 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/interconnect/schemas"
 	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
+	"time"
 )
 
-// Identifies an attach point to use with a Connection.
+// A physical street address.
+type Address struct {
+
+	// The ISO 3166 two-letter or three-letter country code.
+	//
+	// This member is required.
+	Country *string
+
+	// The city or locality.
+	//
+	// This member is required.
+	Locality *string
+
+	// The postal code.
+	//
+	// This member is required.
+	PostalCode *string
+
+	// The state, province or region.
+	//
+	// This member is required.
+	Region *string
+
+	// The street name.
+	//
+	// This member is required.
+	Street *string
+
+	// The building or street number.
+	AddressNumber *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Address) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Address)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Address) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AddressNumber != nil {
+		s.WriteString(schemas.Address_addressNumber, *v.AddressNumber)
+	}
+	if v.Country != nil {
+		s.WriteString(schemas.Address_country, *v.Country)
+	}
+	if v.Locality != nil {
+		s.WriteString(schemas.Address_locality, *v.Locality)
+	}
+	if v.PostalCode != nil {
+		s.WriteString(schemas.Address_postalCode, *v.PostalCode)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.Address_region, *v.Region)
+	}
+	if v.Street != nil {
+		s.WriteString(schemas.Address_street, *v.Street)
+	}
+}
+func (v *Address) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Address, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Address_addressNumber:
+			v.AddressNumber = new(string)
+			return d.ReadString(schemas.Address_addressNumber, v.AddressNumber)
+		case schemas.Address_country:
+			v.Country = new(string)
+			return d.ReadString(schemas.Address_country, v.Country)
+		case schemas.Address_locality:
+			v.Locality = new(string)
+			return d.ReadString(schemas.Address_locality, v.Locality)
+		case schemas.Address_postalCode:
+			v.PostalCode = new(string)
+			return d.ReadString(schemas.Address_postalCode, v.PostalCode)
+		case schemas.Address_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.Address_region, v.Region)
+		case schemas.Address_street:
+			v.Street = new(string)
+			return d.ReadString(schemas.Address_street, v.Street)
+		}
+		return nil
+	})
+}
+
+// A generalization of an Amazon Web Services network location to which a Connection can be
+// attached.
+//
+// Currently, the only supported type of AttachPoint is a DirectConnect Gateway.
 //
 // The following types satisfy this interface:
 //
@@ -61,7 +151,8 @@ type AttachPointDescriptor struct {
 	// This member is required.
 	Name *string
 
-	// The type of this AttachPoint, which will dictate the syntax of the identifier.
+	// The type of identifier for the AttachPoint, which will dictate the syntax of
+	// the identifier.
 	//
 	// Current types include:
 	//
@@ -151,11 +242,11 @@ func (v *Bandwidths) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The object describing the provided connectivity from the AWS region to the
-// partner location.
+// The object describing the provided connectivity from the Amazon Web Services
+// region to the partner location.
 type Connection struct {
 
-	// The Activation Key associated to this connection.
+	// The Activation Key associated to this Connection.
 	//
 	// This member is required.
 	ActivationKey *string
@@ -165,22 +256,22 @@ type Connection struct {
 	// This member is required.
 	Arn *string
 
-	// The Attach Point to which the connection should be associated."
+	// The Attach Point to which the Connection should be associated.
 	//
 	// This member is required.
 	AttachPoint AttachPoint
 
-	// The specific selected bandwidth of this connection.
+	// The specific selected bandwidth of this Connection.
 	//
 	// This member is required.
 	Bandwidth *string
 
-	// A descriptive name for the connection.
+	// A descriptive name for the Connection.
 	//
 	// This member is required.
 	Description *string
 
-	// The specific Environment this connection is placed upon.
+	// The specific Environment this Connection is placed upon.
 	//
 	// This member is required.
 	EnvironmentId *string
@@ -205,8 +296,8 @@ type Connection struct {
 	// This member is required.
 	Provider Provider
 
-	// An identifier used by both AWS and the remote partner to identify the specific
-	// connection.
+	// An identifier used by both Amazon Web Services and the remote partner to
+	// identify the specific Connection.
 	//
 	// This member is required.
 	SharedId *string
@@ -215,10 +306,10 @@ type Connection struct {
 	//   until the Connection is accepted on the Partner portal.
 	//
 	//   - pending : The connection has been accepted and is being provisioned between
-	//   AWS and the Partner.
+	//   Amazon Web Services and the Partner.
 	//
-	//   - available : The connection has been fully provisioned between AWS and the
-	//   Partner.
+	//   - available : The connection has been fully provisioned between Amazon Web
+	//   Services and the Partner.
 	//
 	//   - deleting : The connection is being deleted.
 	//
@@ -236,7 +327,7 @@ type Connection struct {
 	// This member is required.
 	Type *string
 
-	// The billing tier this connection is currently assigned.
+	// The billing tier this Connection is currently assigned.
 	BillingTier *int32
 
 	// The tags on the Connection
@@ -360,7 +451,7 @@ type ConnectionSummary struct {
 	// This member is required.
 	Arn *string
 
-	// The Attach Point to which the connection should be associated.
+	// The Attach Point to which the Connection should be associated.
 	//
 	// This member is required.
 	AttachPoint AttachPoint
@@ -395,8 +486,8 @@ type ConnectionSummary struct {
 	// This member is required.
 	Provider Provider
 
-	// An identifier used by both AWS and the remote partner to identify the specific
-	// connection.
+	// An identifier used by both Amazon Web Services and the remote partner to
+	// identify the specific Connection.
 	//
 	// This member is required.
 	SharedId *string
@@ -405,10 +496,10 @@ type ConnectionSummary struct {
 	//   until the Connection is accepted on the Partner portal.
 	//
 	//   - pending : The connection has been accepted and is being provisioned between
-	//   AWS and the Partner.
+	//   Amazon Web Services and the Partner.
 	//
-	//   - available : The connection has been fully provisioned between AWS and the
-	//   Partner.
+	//   - available : The connection has been fully provisioned between Amazon Web
+	//   Services and the Partner.
 	//
 	//   - deleting : The connection is being deleted.
 	//
@@ -426,7 +517,7 @@ type ConnectionSummary struct {
 	// This member is required.
 	Type *string
 
-	// The billing tier this connection is currently assigned.
+	// The billing tier this Connection is currently assigned.
 	BillingTier *int32
 
 	noSmithyDocumentSerde
@@ -522,13 +613,13 @@ func (v *ConnectionSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Defines the logical topology that an AWS Interconnect Connection is created
-// upon.
+// Defines the logical topology that an Amazon Web Services Interconnect Connection is
+// created upon.
 //
 // Specifically, an Environment defines the partner The remote Cloud Service
 // Provider of this resource. or The remote Last Mile Provider of this resource.
-// and the region or location specification to which an AWS Interconnect Connection
-// can be made.
+// and the region or location specification to which an Amazon Web Services
+// Interconnect Connection can be made.
 type Environment struct {
 
 	// The sets of bandwidths that are available and supported on this environment.
@@ -652,7 +743,378 @@ func (v *Environment) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Describes the respective AWS Interconnect Partner organization.
+// Contains the estimated range of time for a partner to install connectivity at
+// the searched address, expressed as a low and high value with a unit.
+type EstimatedInstallationTime struct {
+
+	// The high end of the estimated range.
+	//
+	// This member is required.
+	Max *int32
+
+	// The low end of the estimated range.
+	//
+	// This member is required.
+	Min *int32
+
+	// The unit of the range. Possible values:
+	//
+	//   - CALENDAR_DAYS – Calendar days.
+	//
+	//   - BUSINESS_DAYS – Business days.
+	//
+	//   - WEEKS – Weeks.
+	//
+	// This member is required.
+	Unit EstimatedInstallationTimeUnit
+
+	noSmithyDocumentSerde
+}
+
+func (v *EstimatedInstallationTime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EstimatedInstallationTime)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EstimatedInstallationTime) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Max != nil {
+		s.WriteInt32(schemas.EstimatedInstallationTime_max, *v.Max)
+	}
+	if v.Min != nil {
+		s.WriteInt32(schemas.EstimatedInstallationTime_min, *v.Min)
+	}
+	if v.Unit != "" {
+		s.WriteString(schemas.EstimatedInstallationTime_unit, string(v.Unit))
+	}
+}
+func (v *EstimatedInstallationTime) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EstimatedInstallationTime, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EstimatedInstallationTime_max:
+			v.Max = new(int32)
+			return d.ReadInt32(schemas.EstimatedInstallationTime_max, v.Max)
+		case schemas.EstimatedInstallationTime_min:
+			v.Min = new(int32)
+			return d.ReadInt32(schemas.EstimatedInstallationTime_min, v.Min)
+		case schemas.EstimatedInstallationTime_unit:
+			var ev string
+			if err := d.ReadString(schemas.EstimatedInstallationTime_unit, &ev); err != nil {
+				return err
+			}
+			v.Unit = EstimatedInstallationTimeUnit(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains metadata about a partner availability search, including its
+// identifier, status, searched address, and timestamps.
+type PartnerAvailabilitySearchMetadata struct {
+
+	// The standardized Address that was searched.
+	//
+	// This member is required.
+	Address *Address
+
+	// The time the search started.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The identifier of the search.
+	//
+	// This member is required.
+	Id *string
+
+	// The status of the search. Possible values:
+	//
+	//   - PENDING – The search is running and is waiting for partners to respond.
+	//
+	//   - COMPLETE – All partners responded.
+	//
+	//   - PARTIAL – Some partners responded and some did not.
+	//
+	//   - FAILED – No partner responded.
+	//
+	// This member is required.
+	Status SearchStatus
+
+	// The time the search was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PartnerAvailabilitySearchMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartnerAvailabilitySearchMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartnerAvailabilitySearchMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Address != nil {
+		s.WriteStruct(schemas.PartnerAvailabilitySearchMetadata_address)
+		v.Address.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PartnerAvailabilitySearchMetadata_createdAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.PartnerAvailabilitySearchMetadata_id, *v.Id)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PartnerAvailabilitySearchMetadata_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PartnerAvailabilitySearchMetadata_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PartnerAvailabilitySearchMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartnerAvailabilitySearchMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartnerAvailabilitySearchMetadata_address:
+			v.Address = &Address{}
+			return v.Address.Deserialize(d)
+		case schemas.PartnerAvailabilitySearchMetadata_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PartnerAvailabilitySearchMetadata_createdAt, v.CreatedAt)
+		case schemas.PartnerAvailabilitySearchMetadata_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.PartnerAvailabilitySearchMetadata_id, v.Id)
+		case schemas.PartnerAvailabilitySearchMetadata_status:
+			var ev string
+			if err := d.ReadString(schemas.PartnerAvailabilitySearchMetadata_status, &ev); err != nil {
+				return err
+			}
+			v.Status = SearchStatus(ev)
+			return nil
+		case schemas.PartnerAvailabilitySearchMetadata_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PartnerAvailabilitySearchMetadata_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// The connectivity that one partner offers at the searched address.
+type PartnerAvailabilitySearchResult struct {
+
+	// The bandwidths the partner offers at the address.
+	//
+	// This member is required.
+	AvailableBandwidths []string
+
+	// The Address as standardized by the partner.
+	//
+	// This member is required.
+	CanonicalAddress *Address
+
+	// The identifier of the partner.
+	//
+	// This member is required.
+	PartnerId *string
+
+	// The name of the partner.
+	//
+	// This member is required.
+	PartnerName *string
+
+	// The partner's coverage at the address. Possible values:
+	//
+	//   - ON_NET – The address is on the partner's network.
+	//
+	//   - NEAR_BY_FACILITY – The partner has a facility near the address.
+	//
+	//   - AVAILABLE – The partner can provide connectivity at the address.
+	//
+	//   - NOT_AVAILABLE – The partner cannot provide connectivity at the address.
+	//
+	// This member is required.
+	Status *string
+
+	// The EstimatedInstallationTime for the partner to install connectivity at the address.
+	EstimatedInstallationTime *EstimatedInstallationTime
+
+	// A link to more information from the partner about connectivity at the address.
+	MoreInformationUri *string
+
+	// A link to the partner's portal, where you can order connectivity at the address.
+	PartnerPortal *string
+
+	// The port types the partner offers at the address.
+	PortTypes []string
+
+	// The partner's service level agreement (SLA), as an availability percentage. For
+	// example, 99.95 .
+	Sla *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *PartnerAvailabilitySearchResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartnerAvailabilitySearchResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartnerAvailabilitySearchResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailableBandwidths != nil {
+		serializeBandwidthList(s, schemas.PartnerAvailabilitySearchResult_availableBandwidths, v.AvailableBandwidths)
+	}
+	if v.CanonicalAddress != nil {
+		s.WriteStruct(schemas.PartnerAvailabilitySearchResult_canonicalAddress)
+		v.CanonicalAddress.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EstimatedInstallationTime != nil {
+		s.WriteStruct(schemas.PartnerAvailabilitySearchResult_estimatedInstallationTime)
+		v.EstimatedInstallationTime.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MoreInformationUri != nil {
+		s.WriteString(schemas.PartnerAvailabilitySearchResult_moreInformationUri, *v.MoreInformationUri)
+	}
+	if v.PartnerId != nil {
+		s.WriteString(schemas.PartnerAvailabilitySearchResult_partnerId, *v.PartnerId)
+	}
+	if v.PartnerName != nil {
+		s.WriteString(schemas.PartnerAvailabilitySearchResult_partnerName, *v.PartnerName)
+	}
+	if v.PartnerPortal != nil {
+		s.WriteString(schemas.PartnerAvailabilitySearchResult_partnerPortal, *v.PartnerPortal)
+	}
+	if v.PortTypes != nil {
+		serializePortTypeList(s, schemas.PartnerAvailabilitySearchResult_portTypes, v.PortTypes)
+	}
+	if v.Sla != nil {
+		s.WriteFloat64(schemas.PartnerAvailabilitySearchResult_sla, *v.Sla)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.PartnerAvailabilitySearchResult_status, *v.Status)
+	}
+}
+func (v *PartnerAvailabilitySearchResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartnerAvailabilitySearchResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartnerAvailabilitySearchResult_availableBandwidths:
+			return deserializeBandwidthList(d, schemas.PartnerAvailabilitySearchResult_availableBandwidths, &v.AvailableBandwidths)
+		case schemas.PartnerAvailabilitySearchResult_canonicalAddress:
+			v.CanonicalAddress = &Address{}
+			return v.CanonicalAddress.Deserialize(d)
+		case schemas.PartnerAvailabilitySearchResult_estimatedInstallationTime:
+			v.EstimatedInstallationTime = &EstimatedInstallationTime{}
+			return v.EstimatedInstallationTime.Deserialize(d)
+		case schemas.PartnerAvailabilitySearchResult_moreInformationUri:
+			v.MoreInformationUri = new(string)
+			return d.ReadString(schemas.PartnerAvailabilitySearchResult_moreInformationUri, v.MoreInformationUri)
+		case schemas.PartnerAvailabilitySearchResult_partnerId:
+			v.PartnerId = new(string)
+			return d.ReadString(schemas.PartnerAvailabilitySearchResult_partnerId, v.PartnerId)
+		case schemas.PartnerAvailabilitySearchResult_partnerName:
+			v.PartnerName = new(string)
+			return d.ReadString(schemas.PartnerAvailabilitySearchResult_partnerName, v.PartnerName)
+		case schemas.PartnerAvailabilitySearchResult_partnerPortal:
+			v.PartnerPortal = new(string)
+			return d.ReadString(schemas.PartnerAvailabilitySearchResult_partnerPortal, v.PartnerPortal)
+		case schemas.PartnerAvailabilitySearchResult_portTypes:
+			return deserializePortTypeList(d, schemas.PartnerAvailabilitySearchResult_portTypes, &v.PortTypes)
+		case schemas.PartnerAvailabilitySearchResult_sla:
+			v.Sla = new(float64)
+			return d.ReadFloat64(schemas.PartnerAvailabilitySearchResult_sla, v.Sla)
+		case schemas.PartnerAvailabilitySearchResult_status:
+			v.Status = new(string)
+			return d.ReadString(schemas.PartnerAvailabilitySearchResult_status, v.Status)
+		}
+		return nil
+	})
+}
+
+// Contains summary information about a partner availability search: its
+// identifier, status, and timestamps. For more information about the searched
+// address, see GetPartnerAvailabilitySearch.
+type PartnerAvailabilitySearchSummary struct {
+
+	// The time the search started.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The identifier of the search.
+	//
+	// This member is required.
+	Id *string
+
+	// The status of the search. Possible values:
+	//
+	//   - PENDING – The search is running and is waiting for partners to respond.
+	//
+	//   - COMPLETE – All partners responded.
+	//
+	//   - PARTIAL – Some partners responded and some did not.
+	//
+	//   - FAILED – No partner responded.
+	//
+	// This member is required.
+	Status SearchStatus
+
+	// The time the search was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PartnerAvailabilitySearchSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartnerAvailabilitySearchSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartnerAvailabilitySearchSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PartnerAvailabilitySearchSummary_createdAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.PartnerAvailabilitySearchSummary_id, *v.Id)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PartnerAvailabilitySearchSummary_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PartnerAvailabilitySearchSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PartnerAvailabilitySearchSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartnerAvailabilitySearchSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartnerAvailabilitySearchSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PartnerAvailabilitySearchSummary_createdAt, v.CreatedAt)
+		case schemas.PartnerAvailabilitySearchSummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.PartnerAvailabilitySearchSummary_id, v.Id)
+		case schemas.PartnerAvailabilitySearchSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.PartnerAvailabilitySearchSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = SearchStatus(ev)
+			return nil
+		case schemas.PartnerAvailabilitySearchSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PartnerAvailabilitySearchSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Describes the respective Amazon Web Services Interconnect Partner organization.
 //
 // The following types satisfy this interface:
 //

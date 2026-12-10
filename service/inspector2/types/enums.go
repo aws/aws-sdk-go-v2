@@ -2571,6 +2571,7 @@ const (
 	RuntimeRuby33       Runtime = "RUBY_3_3"
 	RuntimeDotnet8      Runtime = "DOTNET_8"
 	RuntimeNodejs20X    Runtime = "NODEJS_20_X"
+	RuntimeNodejs26X    Runtime = "NODEJS_26_X"
 )
 
 // Values returns all known values for Runtime. Note that this can be expanded in
@@ -2611,6 +2612,7 @@ func (Runtime) Values() []Runtime {
 		"RUBY_3_3",
 		"DOTNET_8",
 		"NODEJS_20_X",
+		"NODEJS_26_X",
 	}
 }
 

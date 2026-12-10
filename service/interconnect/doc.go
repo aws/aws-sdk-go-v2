@@ -3,6 +3,6 @@
 // Package interconnect provides the API client, operations, and parameter types
 // for Interconnect.
 //
-// Provides managed connections between your AWS network resources and select
-// partner network resources.
+// Provides managed connections between your Amazon Web Services network resources
+// and select partner network resources.
 package interconnect

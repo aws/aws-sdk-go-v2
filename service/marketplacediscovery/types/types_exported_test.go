@@ -17,17 +17,26 @@ func ExampleFulfillmentOption_outputUsage() {
 	case *types.FulfillmentOptionMemberApiFulfillmentOption:
 		_ = v.Value // Value is types.ApiFulfillmentOption
 
+	case *types.FulfillmentOptionMemberAwsVpcSseConnectFulfillmentOption:
+		_ = v.Value // Value is types.AwsVpcSseConnectFulfillmentOption
+
 	case *types.FulfillmentOptionMemberCloudFormationFulfillmentOption:
 		_ = v.Value // Value is types.CloudFormationFulfillmentOption
 
 	case *types.FulfillmentOptionMemberContainerFulfillmentOption:
 		_ = v.Value // Value is types.ContainerFulfillmentOption
 
+	case *types.FulfillmentOptionMemberDataAsAServiceFulfillmentOption:
+		_ = v.Value // Value is types.DataAsAServiceFulfillmentOption
+
 	case *types.FulfillmentOptionMemberDataExchangeFulfillmentOption:
 		_ = v.Value // Value is types.DataExchangeFulfillmentOption
 
 	case *types.FulfillmentOptionMemberEc2ImageBuilderComponentFulfillmentOption:
 		_ = v.Value // Value is types.Ec2ImageBuilderComponentFulfillmentOption
+
+	case *types.FulfillmentOptionMemberEcrPublicFulfillmentOption:
+		_ = v.Value // Value is types.EcrPublicFulfillmentOption
 
 	case *types.FulfillmentOptionMemberEksAddOnFulfillmentOption:
 		_ = v.Value // Value is types.EksAddOnFulfillmentOption
@@ -37,6 +46,9 @@ func ExampleFulfillmentOption_outputUsage() {
 
 	case *types.FulfillmentOptionMemberProfessionalServicesFulfillmentOption:
 		_ = v.Value // Value is types.ProfessionalServicesFulfillmentOption
+
+	case *types.FulfillmentOptionMemberRtbModuleFulfillmentOption:
+		_ = v.Value // Value is types.RtbModuleFulfillmentOption
 
 	case *types.FulfillmentOptionMemberSaasFulfillmentOption:
 		_ = v.Value // Value is types.SaasFulfillmentOption
@@ -58,7 +70,6 @@ func ExampleFulfillmentOption_outputUsage() {
 
 var _ *types.HelmFulfillmentOption
 var _ *types.AmazonMachineImageFulfillmentOption
-var _ *types.DataExchangeFulfillmentOption
 var _ *types.Ec2ImageBuilderComponentFulfillmentOption
 var _ *types.EksAddOnFulfillmentOption
 var _ *types.SaasFulfillmentOption
@@ -66,8 +77,13 @@ var _ *types.ApiFulfillmentOption
 var _ *types.ProfessionalServicesFulfillmentOption
 var _ *types.SageMakerAlgorithmFulfillmentOption
 var _ *types.ContainerFulfillmentOption
+var _ *types.RtbModuleFulfillmentOption
 var _ *types.SageMakerModelFulfillmentOption
 var _ *types.CloudFormationFulfillmentOption
+var _ *types.EcrPublicFulfillmentOption
+var _ *types.DataExchangeFulfillmentOption
+var _ *types.DataAsAServiceFulfillmentOption
+var _ *types.AwsVpcSseConnectFulfillmentOption
 
 func ExampleListingAttributeResults_outputUsage() {
 	var union types.ListingAttributeResults

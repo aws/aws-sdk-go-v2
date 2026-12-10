@@ -125,6 +125,34 @@ func serializeEnvironmentList(s smithy.ShapeSerializer, schema *smithy.Schema, v
 	s.CloseList()
 }
 
+func serializePartnerAvailabilitySearchResultList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PartnerAvailabilitySearchResult) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePartnerAvailabilitySearchSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PartnerAvailabilitySearchSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePortTypeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -212,6 +240,71 @@ func deserializeEnvironmentList(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 
 		vv = types.Environment{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePartnerAvailabilitySearchResultList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PartnerAvailabilitySearchResult) error {
+	*v = make([]types.PartnerAvailabilitySearchResult, 0)
+	var vv types.PartnerAvailabilitySearchResult
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PartnerAvailabilitySearchResult
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.PartnerAvailabilitySearchResult{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePartnerAvailabilitySearchSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PartnerAvailabilitySearchSummary) error {
+	*v = make([]types.PartnerAvailabilitySearchSummary, 0)
+	var vv types.PartnerAvailabilitySearchSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PartnerAvailabilitySearchSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.PartnerAvailabilitySearchSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePortTypeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 

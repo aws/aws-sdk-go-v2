@@ -32,7 +32,40 @@ func (c *Client) SearchFacets(ctx context.Context, params *SearchFacetsInput, op
 type SearchFacetsInput struct {
 
 	// The facet types to retrieve. If you omit this field or leave it empty, the
-	// service returns all available facets.
+	// service returns all available facets. The values for each facet type are as
+	// follows:
+	//
+	// AVERAGE_CUSTOMER_RATING Average customer ratings. To filter by rating, use
+	// MIN_AVERAGE_CUSTOMER_RATING and MAX_AVERAGE_CUSTOMER_RATING .
+	//
+	// CATEGORY Category identifiers.
+	//
+	// CERTIFICATES Certification identifiers, such as ISO_27001 or SOC2_TYPE_2 .
+	//
+	// DEPLOYED_ON_AWS The single value DEPLOYED_ON_AWS , for listings whose products
+	// are deployed on AWS infrastructure.
+	//
+	// FULFILLMENT_OPTION_TYPE Fulfillment option types, such as SAAS ,
+	// AMAZON_MACHINE_IMAGE , or CONTAINER .
+	//
+	// NUMBER_OF_PRODUCTS SINGLE_PRODUCT for single-product listings and MULTI_PRODUCT
+	// for multi-product solutions.
+	//
+	// PRICING_MODEL Pricing models, such as BYOL or USAGE .
+	//
+	// PRICING_UNIT Pricing units, such as USERS , HOSTS , or REQUESTS .
+	//
+	// PUBLISHER Publisher identifiers.
+	//
+	// SELLER_ENGAGEMENT SellerEngagementType values, such as BUY_NOW or
+	// REQUEST_FOR_DEMO .
+	//
+	// SPECIALIZATION Specialization identifiers.
+	//
+	// SPECIALIZATION_CATEGORY Specialization category identifiers.
+	//
+	// TRUST_CENTER The single value HAS_TRUST_CENTER , for listings that have a trust
+	// center.
 	FacetTypes []types.SearchFacetType
 
 	// Filters to apply before retrieving facets. A result must match every filter.

@@ -127,6 +127,16 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 		},
 		DeletionProtectionEnabled: ptr.Bool(true),
 		Endpoint:                  ptr.String("__Endpoint__"),
+		RecoveryDetails: &types.RecoveryDetails{
+			EarliestRecoverableTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			RecoveryPeriodInDays:    ptr.Int32(1),
+			RecoverableUntil:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Source: &types.ClusterSourceDetailsMemberPointInTime{
+			Value: types.PointInTimeSourceDetails{
+				SourceClusterArn: ptr.String("__SourceClusterArn__"),
+			},
+		},
 		MetricGroups: []types.MetricGroupResponse{
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
@@ -158,7 +168,16 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 				"__Member__",
 			},
 		},
-		Policy: ptr.String("__Policy__"),
+		Policy:               ptr.String("__Policy__"),
+		RecoveryPeriodInDays: ptr.Int32(1),
+		Source: &types.ClusterSourceMemberPointInTime{
+			Value: types.PointInTimeSource{
+				SourceClusterIdentifier: ptr.String("__SourceClusterIdentifier__"),
+				Target: &types.PointInTimeTargetMemberTimestamp{
+					Value: time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC),
+				},
+			},
+		},
 		MetricGroups: []types.MetricGroupRequest{
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
@@ -306,6 +325,7 @@ func TestCheckResponseSnapshot_GetCluster(t *testing.T) {
 		Status:                    types.ClusterStatus("CREATING"),
 		CreationTime:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		DeletionProtectionEnabled: ptr.Bool(true),
+		DeletionTime:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		MultiRegionProperties: &types.MultiRegionProperties{
 			WitnessRegion: ptr.String("__WitnessRegion__"),
 			Clusters: []string{
@@ -322,6 +342,20 @@ func TestCheckResponseSnapshot_GetCluster(t *testing.T) {
 			EncryptionStatus: types.EncryptionStatus("ENABLED"),
 		},
 		Endpoint: ptr.String("__Endpoint__"),
+		RecoveryDetails: &types.RecoveryDetails{
+			EarliestRecoverableTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			RecoveryPeriodInDays:    ptr.Int32(1),
+			RecoverableUntil:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Source: &types.ClusterSourceDetailsMemberPointInTime{
+			Value: types.PointInTimeSourceDetails{
+				SourceClusterArn: ptr.String("__SourceClusterArn__"),
+			},
+		},
+		CreationProgressPercent: ptr.Int32(1),
+		StatusReason: &types.ClusterStatusReason{
+			Error: types.ClusterStatusReasonCode("SOURCE_CMK_INACCESSIBLE"),
+		},
 		MetricGroups: []types.MetricGroupResponse{
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
@@ -340,7 +374,8 @@ func TestCheckResponseSnapshot_GetCluster(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.GetCluster(context.Background(), &GetClusterInput{
-		Identifier: ptr.String("__Identifier__"),
+		Identifier:     ptr.String("__Identifier__"),
+		IncludeDeleted: ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -464,8 +499,9 @@ func TestCheckResponseSnapshot_ListClusters(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListClusters(context.Background(), &ListClustersInput{
-		MaxResults: ptr.Int32(1),
-		NextToken:  ptr.String("__NextToken__"),
+		MaxResults:     ptr.Int32(1),
+		NextToken:      ptr.String("__NextToken__"),
+		IncludeDeleted: ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -644,6 +680,7 @@ func TestCheckResponseSnapshot_UpdateCluster(t *testing.T) {
 				"__Member__",
 			},
 		},
+		RecoveryPeriodInDays: ptr.Int32(1),
 		MetricGroups: []types.MetricGroupRequest{
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
@@ -687,7 +724,16 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 				"__Member__",
 			},
 		},
-		Policy: ptr.String("__Policy__"),
+		Policy:               ptr.String("__Policy__"),
+		RecoveryPeriodInDays: ptr.Int32(1),
+		Source: &types.ClusterSourceMemberPointInTime{
+			Value: types.PointInTimeSource{
+				SourceClusterIdentifier: ptr.String("__SourceClusterIdentifier__"),
+				Target: &types.PointInTimeTargetMemberTimestamp{
+					Value: time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC),
+				},
+			},
+		},
 		MetricGroups: []types.MetricGroupRequest{
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
@@ -738,7 +784,16 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 				"__Member__",
 			},
 		},
-		Policy: ptr.String("__Policy__"),
+		Policy:               ptr.String("__Policy__"),
+		RecoveryPeriodInDays: ptr.Int32(1),
+		Source: &types.ClusterSourceMemberPointInTime{
+			Value: types.PointInTimeSource{
+				SourceClusterIdentifier: ptr.String("__SourceClusterIdentifier__"),
+				Target: &types.PointInTimeTargetMemberTimestamp{
+					Value: time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC),
+				},
+			},
+		},
 		MetricGroups: []types.MetricGroupRequest{
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
@@ -788,7 +843,16 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 				"__Member__",
 			},
 		},
-		Policy: ptr.String("__Policy__"),
+		Policy:               ptr.String("__Policy__"),
+		RecoveryPeriodInDays: ptr.Int32(1),
+		Source: &types.ClusterSourceMemberPointInTime{
+			Value: types.PointInTimeSource{
+				SourceClusterIdentifier: ptr.String("__SourceClusterIdentifier__"),
+				Target: &types.PointInTimeTargetMemberTimestamp{
+					Value: time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC),
+				},
+			},
+		},
 		MetricGroups: []types.MetricGroupRequest{
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
@@ -825,20 +889,39 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateStream(context.Background(), &CreateStreamInput{
-		ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
-		TargetDefinition: &types.TargetDefinitionMemberKinesis{
-			Value: types.KinesisTargetDefinition{
-				StreamArn: ptr.String("__StreamArn__"),
-				RoleArn:   ptr.String("__RoleArn__"),
-			},
-		},
-		Ordering: types.StreamOrdering("UNORDERED"),
-		Format:   types.StreamFormat("JSON"),
+	_, opErr := svc.CreateCluster(context.Background(), &CreateClusterInput{
+		DeletionProtectionEnabled: ptr.Bool(true),
+		KmsEncryptionKey:          ptr.String("__KmsEncryptionKey__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		MultiRegionProperties: &types.MultiRegionProperties{
+			WitnessRegion: ptr.String("__WitnessRegion__"),
+			Clusters: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		Policy:               ptr.String("__Policy__"),
+		RecoveryPeriodInDays: ptr.Int32(1),
+		Source: &types.ClusterSourceMemberPointInTime{
+			Value: types.PointInTimeSource{
+				SourceClusterIdentifier: ptr.String("__SourceClusterIdentifier__"),
+				Target: &types.PointInTimeTargetMemberTimestamp{
+					Value: time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC),
+				},
+			},
+		},
+		MetricGroups: []types.MetricGroupRequest{
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+		},
+		BypassPolicyLockoutSafetyCheck: true,
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -882,7 +965,16 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 				"__Member__",
 			},
 		},
-		Policy: ptr.String("__Policy__"),
+		Policy:               ptr.String("__Policy__"),
+		RecoveryPeriodInDays: ptr.Int32(1),
+		Source: &types.ClusterSourceMemberPointInTime{
+			Value: types.PointInTimeSource{
+				SourceClusterIdentifier: ptr.String("__SourceClusterIdentifier__"),
+				Target: &types.PointInTimeTargetMemberTimestamp{
+					Value: time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC),
+				},
+			},
+		},
 		MetricGroups: []types.MetricGroupRequest{
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
@@ -934,7 +1026,16 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 				"__Member__",
 			},
 		},
-		Policy: ptr.String("__Policy__"),
+		Policy:               ptr.String("__Policy__"),
+		RecoveryPeriodInDays: ptr.Int32(1),
+		Source: &types.ClusterSourceMemberPointInTime{
+			Value: types.PointInTimeSource{
+				SourceClusterIdentifier: ptr.String("__SourceClusterIdentifier__"),
+				Target: &types.PointInTimeTargetMemberTimestamp{
+					Value: time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC),
+				},
+			},
+		},
 		MetricGroups: []types.MetricGroupRequest{
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
@@ -994,7 +1095,16 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 				"__Member__",
 			},
 		},
-		Policy: ptr.String("__Policy__"),
+		Policy:               ptr.String("__Policy__"),
+		RecoveryPeriodInDays: ptr.Int32(1),
+		Source: &types.ClusterSourceMemberPointInTime{
+			Value: types.PointInTimeSource{
+				SourceClusterIdentifier: ptr.String("__SourceClusterIdentifier__"),
+				Target: &types.PointInTimeTargetMemberTimestamp{
+					Value: time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC),
+				},
+			},
+		},
 		MetricGroups: []types.MetricGroupRequest{
 			{
 				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),

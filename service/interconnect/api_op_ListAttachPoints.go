@@ -11,8 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Lists all Attach Points the caller has access to that are valid for the
-// specified Environment.
+// Lists all AttachPoint options the caller has access to that are valid for the specified Environment.
 func (c *Client) ListAttachPoints(ctx context.Context, params *ListAttachPointsInput, optFns ...func(*Options)) (*ListAttachPointsOutput, error) {
 	if params == nil {
 		params = &ListAttachPointsInput{}

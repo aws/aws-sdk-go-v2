@@ -210,6 +210,26 @@ func (m *validateOpCancelDomainConfigChange) HandleInitialize(ctx context.Contex
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCancelIngestionJob struct {
+}
+
+func (*validateOpCancelIngestionJob) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCancelIngestionJob) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CancelIngestionJobInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCancelIngestionJobInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCancelServiceSoftwareUpdate struct {
 }
 
@@ -305,6 +325,46 @@ func (m *validateOpCreateIndex) HandleInitialize(ctx context.Context, in middlew
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateIndexInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateIngestionJob struct {
+}
+
+func (*validateOpCreateIngestionJob) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateIngestionJob) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateIngestionJobInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateIngestionJobInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateIngestionStream struct {
+}
+
+func (*validateOpCreateIngestionStream) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateIngestionStream) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateIngestionStreamInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateIngestionStreamInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -485,6 +545,26 @@ func (m *validateOpDeleteIndex) HandleInitialize(ctx context.Context, in middlew
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteIndexInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteIngestionStream struct {
+}
+
+func (*validateOpDeleteIngestionStream) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteIngestionStream) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteIngestionStreamInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteIngestionStreamInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1030,6 +1110,46 @@ func (m *validateOpGetIndex) HandleInitialize(ctx context.Context, in middleware
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetIngestionJob struct {
+}
+
+func (*validateOpGetIngestionJob) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetIngestionJob) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetIngestionJobInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetIngestionJobInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetIngestionStream struct {
+}
+
+func (*validateOpGetIngestionStream) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetIngestionStream) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetIngestionStreamInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetIngestionStreamInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetMigration struct {
 }
 
@@ -1205,6 +1325,46 @@ func (m *validateOpListDomainsForPackage) HandleInitialize(ctx context.Context, 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListDomainsForPackageInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListIngestionJobs struct {
+}
+
+func (*validateOpListIngestionJobs) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListIngestionJobs) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListIngestionJobsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListIngestionJobsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListIngestionStreams struct {
+}
+
+func (*validateOpListIngestionStreams) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListIngestionStreams) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListIngestionStreamsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListIngestionStreamsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1870,6 +2030,10 @@ func addOpCancelDomainConfigChangeValidationMiddleware(stack *middleware.Stack) 
 	return stack.Initialize.Add(&validateOpCancelDomainConfigChange{}, middleware.After)
 }
 
+func addOpCancelIngestionJobValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCancelIngestionJob{}, middleware.After)
+}
+
 func addOpCancelServiceSoftwareUpdateValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCancelServiceSoftwareUpdate{}, middleware.After)
 }
@@ -1888,6 +2052,14 @@ func addOpCreateDomainValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpCreateIndexValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateIndex{}, middleware.After)
+}
+
+func addOpCreateIngestionJobValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateIngestionJob{}, middleware.After)
+}
+
+func addOpCreateIngestionStreamValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateIngestionStream{}, middleware.After)
 }
 
 func addOpCreateOutboundConnectionValidationMiddleware(stack *middleware.Stack) error {
@@ -1924,6 +2096,10 @@ func addOpDeleteInboundConnectionValidationMiddleware(stack *middleware.Stack) e
 
 func addOpDeleteIndexValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteIndex{}, middleware.After)
+}
+
+func addOpDeleteIngestionStreamValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteIngestionStream{}, middleware.After)
 }
 
 func addOpDeleteOutboundConnectionValidationMiddleware(stack *middleware.Stack) error {
@@ -2034,6 +2210,14 @@ func addOpGetIndexValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetIndex{}, middleware.After)
 }
 
+func addOpGetIngestionJobValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetIngestionJob{}, middleware.After)
+}
+
+func addOpGetIngestionStreamValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetIngestionStream{}, middleware.After)
+}
+
 func addOpGetMigrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetMigration{}, middleware.After)
 }
@@ -2068,6 +2252,14 @@ func addOpListDomainMaintenancesValidationMiddleware(stack *middleware.Stack) er
 
 func addOpListDomainsForPackageValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListDomainsForPackage{}, middleware.After)
+}
+
+func addOpListIngestionJobsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListIngestionJobs{}, middleware.After)
+}
+
+func addOpListIngestionStreamsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListIngestionStreams{}, middleware.After)
 }
 
 func addOpListInsightsValidationMiddleware(stack *middleware.Stack) error {
@@ -2402,6 +2594,111 @@ func validateExportOptions(v *types.ExportOptions) error {
 	if v.Objects != nil {
 		if err := validateSavedObjectIdentifierList(v.Objects); err != nil {
 			invalidParams.AddNested("Objects", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIngestionJobS3Source(v *types.IngestionJobS3Source) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IngestionJobS3Source"}
+	if v.Bucket == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Bucket"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIngestionJobSource(v *types.IngestionJobSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IngestionJobSource"}
+	if v.S3 == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("S3"))
+	} else if v.S3 != nil {
+		if err := validateIngestionJobS3Source(v.S3); err != nil {
+			invalidParams.AddNested("S3", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIngestionStreamBucketConfig(v *types.IngestionStreamBucketConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IngestionStreamBucketConfig"}
+	if v.Bucket == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Bucket"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIngestionStreamBucketConfigs(v []types.IngestionStreamBucketConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IngestionStreamBucketConfigs"}
+	for i := range v {
+		if err := validateIngestionStreamBucketConfig(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIngestionStreamS3Source(v *types.IngestionStreamS3Source) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IngestionStreamS3Source"}
+	if v.SqsArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SqsArn"))
+	}
+	if v.Buckets != nil {
+		if err := validateIngestionStreamBucketConfigs(v.Buckets); err != nil {
+			invalidParams.AddNested("Buckets", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIngestionStreamSource(v *types.IngestionStreamSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IngestionStreamSource"}
+	if v.S3 == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("S3"))
+	} else if v.S3 != nil {
+		if err := validateIngestionStreamS3Source(v.S3); err != nil {
+			invalidParams.AddNested("S3", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -3039,6 +3336,24 @@ func validateOpCancelDomainConfigChangeInput(v *CancelDomainConfigChangeInput) e
 	}
 }
 
+func validateOpCancelIngestionJobInput(v *CancelIngestionJobInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CancelIngestionJobInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.IngestionJobId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IngestionJobId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCancelServiceSoftwareUpdateInput(v *CancelServiceSoftwareUpdateInput) error {
 	if v == nil {
 		return nil
@@ -3158,6 +3473,75 @@ func validateOpCreateIndexInput(v *CreateIndexInput) error {
 	}
 	if v.IndexSchema == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("IndexSchema"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateIngestionJobInput(v *CreateIngestionJobInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateIngestionJobInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.IngestionJobName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IngestionJobName"))
+	}
+	if v.IndexName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IndexName"))
+	}
+	if v.Source == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Source"))
+	} else if v.Source != nil {
+		if err := validateIngestionJobSource(v.Source); err != nil {
+			invalidParams.AddNested("Source", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.TagList != nil {
+		if err := validateTagList(v.TagList); err != nil {
+			invalidParams.AddNested("TagList", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateIngestionStreamInput(v *CreateIngestionStreamInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateIngestionStreamInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.IngestionStreamName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IngestionStreamName"))
+	}
+	if v.IndexName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IndexName"))
+	}
+	if v.Source == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Source"))
+	} else if v.Source != nil {
+		if err := validateIngestionStreamSource(v.Source); err != nil {
+			invalidParams.AddNested("Source", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.RoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if v.TagList != nil {
+		if err := validateTagList(v.TagList); err != nil {
+			invalidParams.AddNested("TagList", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3337,6 +3721,24 @@ func validateOpDeleteIndexInput(v *DeleteIndexInput) error {
 	}
 	if v.IndexName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("IndexName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteIngestionStreamInput(v *DeleteIngestionStreamInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteIngestionStreamInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.IngestionStreamId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IngestionStreamId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3793,6 +4195,42 @@ func validateOpGetIndexInput(v *GetIndexInput) error {
 	}
 }
 
+func validateOpGetIngestionJobInput(v *GetIngestionJobInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetIngestionJobInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.IngestionJobId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IngestionJobId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetIngestionStreamInput(v *GetIngestionStreamInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetIngestionStreamInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.IngestionStreamId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IngestionStreamId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetMigrationInput(v *GetMigrationInput) error {
 	if v == nil {
 		return nil
@@ -3930,6 +4368,36 @@ func validateOpListDomainsForPackageInput(v *ListDomainsForPackageInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListDomainsForPackageInput"}
 	if v.PackageID == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PackageID"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListIngestionJobsInput(v *ListIngestionJobsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListIngestionJobsInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListIngestionStreamsInput(v *ListIngestionStreamsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListIngestionStreamsInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

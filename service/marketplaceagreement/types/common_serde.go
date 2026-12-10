@@ -716,6 +716,16 @@ func serializeBuyerAgreementApprovalPlanLevels(s smithy.ShapeSerializer, schema 
 	s.CloseList()
 }
 
+func serializeBuyerAgreementApprovalPolicyRules(s smithy.ShapeSerializer, schema *smithy.Schema, v []BuyerAgreementApprovalPolicyRule) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeBuyerApproverOutcomes(s smithy.ShapeSerializer, schema *smithy.Schema, v []ApproverOutcome) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -834,6 +844,14 @@ func serializeItemizedChargeList(s smithy.ShapeSerializer, schema *smithy.Schema
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePaymentRequestApprovalStrategyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PaymentRequestApprovalStrategy) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
 }
@@ -1392,6 +1410,28 @@ func deserializeBuyerAgreementApprovalPlanLevels(d smithy.ShapeDeserializer, s *
 	})
 }
 
+func deserializeBuyerAgreementApprovalPolicyRules(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BuyerAgreementApprovalPolicyRule) error {
+	*v = make([]BuyerAgreementApprovalPolicyRule, 0)
+	var vv BuyerAgreementApprovalPolicyRule
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BuyerAgreementApprovalPolicyRule
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BuyerAgreementApprovalPolicyRule{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeBuyerApproverOutcomes(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ApproverOutcome) error {
 	*v = make([]ApproverOutcome, 0)
 	var vv ApproverOutcome
@@ -1670,6 +1710,27 @@ func deserializeItemizedChargeList(d smithy.ShapeDeserializer, s *smithy.Schema,
 		}
 
 		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePaymentRequestApprovalStrategyList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PaymentRequestApprovalStrategy) error {
+	*v = make([]PaymentRequestApprovalStrategy, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PaymentRequestApprovalStrategy
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, PaymentRequestApprovalStrategy(vv))
 		return nil
 	})
 }

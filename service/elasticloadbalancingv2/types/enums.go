@@ -416,6 +416,46 @@ func (ProtocolEnum) Values() []ProtocolEnum {
 	}
 }
 
+type QuicCidEncryptionSecretReasonEnum string
+
+// Enum values for QuicCidEncryptionSecretReasonEnum
+const (
+	QuicCidEncryptionSecretReasonEnumSecretAccessDenied QuicCidEncryptionSecretReasonEnum = "Secret.AccessDenied"
+	QuicCidEncryptionSecretReasonEnumSecretDeleted      QuicCidEncryptionSecretReasonEnum = "Secret.Deleted"
+)
+
+// Values returns all known values for QuicCidEncryptionSecretReasonEnum. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (QuicCidEncryptionSecretReasonEnum) Values() []QuicCidEncryptionSecretReasonEnum {
+	return []QuicCidEncryptionSecretReasonEnum{
+		"Secret.AccessDenied",
+		"Secret.Deleted",
+	}
+}
+
+type QuicCidEncryptionSecretStatusEnum string
+
+// Enum values for QuicCidEncryptionSecretStatusEnum
+const (
+	QuicCidEncryptionSecretStatusEnumActive   QuicCidEncryptionSecretStatusEnum = "active"
+	QuicCidEncryptionSecretStatusEnumImpaired QuicCidEncryptionSecretStatusEnum = "impaired"
+)
+
+// Values returns all known values for QuicCidEncryptionSecretStatusEnum. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (QuicCidEncryptionSecretStatusEnum) Values() []QuicCidEncryptionSecretStatusEnum {
+	return []QuicCidEncryptionSecretStatusEnum{
+		"active",
+		"impaired",
+	}
+}
+
 type RedirectActionStatusCodeEnum string
 
 // Enum values for RedirectActionStatusCodeEnum

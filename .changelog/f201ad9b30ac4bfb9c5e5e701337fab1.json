@@ -1,0 +1,8 @@
+{
+    "id": "f201ad9b-30ac-4bfb-9c5e-5e701337fab1",
+    "type": "feature",
+    "description": "Adding new reserved volume parameters",
+    "modules": [
+        "service/ec2"
+    ]
+}

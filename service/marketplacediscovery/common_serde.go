@@ -22,6 +22,12 @@ func serializeFulfillmentOption(s smithy.ShapeSerializer, schema *smithy.Schema,
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
+	case *types.FulfillmentOptionMemberAwsVpcSseConnectFulfillmentOption:
+		s.WriteUnion(schema, schemas.FulfillmentOption_awsVpcSseConnectFulfillmentOption)
+		s.WriteStruct(schemas.FulfillmentOption_awsVpcSseConnectFulfillmentOption)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *types.FulfillmentOptionMemberCloudFormationFulfillmentOption:
 		s.WriteUnion(schema, schemas.FulfillmentOption_cloudFormationFulfillmentOption)
 		s.WriteStruct(schemas.FulfillmentOption_cloudFormationFulfillmentOption)
@@ -34,6 +40,12 @@ func serializeFulfillmentOption(s smithy.ShapeSerializer, schema *smithy.Schema,
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
+	case *types.FulfillmentOptionMemberDataAsAServiceFulfillmentOption:
+		s.WriteUnion(schema, schemas.FulfillmentOption_dataAsAServiceFulfillmentOption)
+		s.WriteStruct(schemas.FulfillmentOption_dataAsAServiceFulfillmentOption)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *types.FulfillmentOptionMemberDataExchangeFulfillmentOption:
 		s.WriteUnion(schema, schemas.FulfillmentOption_dataExchangeFulfillmentOption)
 		s.WriteStruct(schemas.FulfillmentOption_dataExchangeFulfillmentOption)
@@ -43,6 +55,12 @@ func serializeFulfillmentOption(s smithy.ShapeSerializer, schema *smithy.Schema,
 	case *types.FulfillmentOptionMemberEc2ImageBuilderComponentFulfillmentOption:
 		s.WriteUnion(schema, schemas.FulfillmentOption_ec2ImageBuilderComponentFulfillmentOption)
 		s.WriteStruct(schemas.FulfillmentOption_ec2ImageBuilderComponentFulfillmentOption)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.FulfillmentOptionMemberEcrPublicFulfillmentOption:
+		s.WriteUnion(schema, schemas.FulfillmentOption_ecrPublicFulfillmentOption)
+		s.WriteStruct(schemas.FulfillmentOption_ecrPublicFulfillmentOption)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -61,6 +79,12 @@ func serializeFulfillmentOption(s smithy.ShapeSerializer, schema *smithy.Schema,
 	case *types.FulfillmentOptionMemberProfessionalServicesFulfillmentOption:
 		s.WriteUnion(schema, schemas.FulfillmentOption_professionalServicesFulfillmentOption)
 		s.WriteStruct(schemas.FulfillmentOption_professionalServicesFulfillmentOption)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.FulfillmentOptionMemberRtbModuleFulfillmentOption:
+		s.WriteUnion(schema, schemas.FulfillmentOption_rtbModuleFulfillmentOption)
+		s.WriteStruct(schemas.FulfillmentOption_rtbModuleFulfillmentOption)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -303,6 +327,10 @@ func deserializeFulfillmentOption(d smithy.ShapeDeserializer, s *smithy.Schema, 
 			vv := &types.FulfillmentOptionMemberApiFulfillmentOption{}
 			*v = vv
 			return vv.Deserialize(d)
+		case schemas.FulfillmentOption_awsVpcSseConnectFulfillmentOption:
+			vv := &types.FulfillmentOptionMemberAwsVpcSseConnectFulfillmentOption{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.FulfillmentOption_cloudFormationFulfillmentOption:
 			vv := &types.FulfillmentOptionMemberCloudFormationFulfillmentOption{}
 			*v = vv
@@ -311,12 +339,20 @@ func deserializeFulfillmentOption(d smithy.ShapeDeserializer, s *smithy.Schema, 
 			vv := &types.FulfillmentOptionMemberContainerFulfillmentOption{}
 			*v = vv
 			return vv.Deserialize(d)
+		case schemas.FulfillmentOption_dataAsAServiceFulfillmentOption:
+			vv := &types.FulfillmentOptionMemberDataAsAServiceFulfillmentOption{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.FulfillmentOption_dataExchangeFulfillmentOption:
 			vv := &types.FulfillmentOptionMemberDataExchangeFulfillmentOption{}
 			*v = vv
 			return vv.Deserialize(d)
 		case schemas.FulfillmentOption_ec2ImageBuilderComponentFulfillmentOption:
 			vv := &types.FulfillmentOptionMemberEc2ImageBuilderComponentFulfillmentOption{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.FulfillmentOption_ecrPublicFulfillmentOption:
+			vv := &types.FulfillmentOptionMemberEcrPublicFulfillmentOption{}
 			*v = vv
 			return vv.Deserialize(d)
 		case schemas.FulfillmentOption_eksAddOnFulfillmentOption:
@@ -329,6 +365,10 @@ func deserializeFulfillmentOption(d smithy.ShapeDeserializer, s *smithy.Schema, 
 			return vv.Deserialize(d)
 		case schemas.FulfillmentOption_professionalServicesFulfillmentOption:
 			vv := &types.FulfillmentOptionMemberProfessionalServicesFulfillmentOption{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.FulfillmentOption_rtbModuleFulfillmentOption:
+			vv := &types.FulfillmentOptionMemberRtbModuleFulfillmentOption{}
 			*v = vv
 			return vv.Deserialize(d)
 		case schemas.FulfillmentOption_saasFulfillmentOption:
@@ -990,6 +1030,16 @@ func serializeSearchFilterValueList(s smithy.ShapeSerializer, schema *smithy.Sch
 	s.CloseList()
 }
 
+func serializeSellerComplianceDocumentList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.SellerComplianceDocument) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeSellerEngagementList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.SellerEngagement) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1072,6 +1122,14 @@ func serializeUseCaseSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeVariablePaymentRequestApprovalStrategyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.VariablePaymentRequestApprovalStrategy) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
 }
@@ -2161,6 +2219,28 @@ func deserializeSearchFilterValueList(d smithy.ShapeDeserializer, s *smithy.Sche
 	})
 }
 
+func deserializeSellerComplianceDocumentList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.SellerComplianceDocument) error {
+	*v = make([]types.SellerComplianceDocument, 0)
+	var vv types.SellerComplianceDocument
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.SellerComplianceDocument
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.SellerComplianceDocument{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeSellerEngagementList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.SellerEngagement) error {
 	*v = make([]types.SellerEngagement, 0)
 	var vv types.SellerEngagement
@@ -2357,6 +2437,36 @@ func deserializeUseCaseSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema,
 	})
 }
 
+func deserializeVariablePaymentRequestApprovalStrategyList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.VariablePaymentRequestApprovalStrategy) error {
+	*v = make([]types.VariablePaymentRequestApprovalStrategy, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.VariablePaymentRequestApprovalStrategy
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.VariablePaymentRequestApprovalStrategy(vv))
+		return nil
+	})
+}
+
+func serializeSellerComplianceDocumentMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string][]types.SellerComplianceDocument) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		serializeSellerComplianceDocumentList(s, schema.MapValue(), vv)
+	}
+	s.CloseMap()
+}
+
 func serializeTypeToFacetMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string][]types.ListingFacet) {
 	s.WriteMap(schema)
 	for k, vv := range v {
@@ -2364,6 +2474,28 @@ func serializeTypeToFacetMap(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 		serializeListingFacetList(s, schema.MapValue(), vv)
 	}
 	s.CloseMap()
+}
+
+func deserializeSellerComplianceDocumentMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string][]types.SellerComplianceDocument) error {
+	*v = make(map[string][]types.SellerComplianceDocument)
+	var vv []types.SellerComplianceDocument
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero []types.SellerComplianceDocument
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = nil
+		if err := deserializeSellerComplianceDocumentList(d, s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
 }
 
 func deserializeTypeToFacetMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string][]types.ListingFacet) error {

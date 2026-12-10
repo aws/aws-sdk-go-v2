@@ -13,9 +13,13 @@ import (
 )
 
 // The UpdateCluster API allows you to modify both single-Region and multi-Region
-// cluster configurations. With the multiRegionProperties parameter, you can add or
-// modify witness Region support and manage peer relationships with clusters in
-// other Regions.
+// cluster configurations. With the multiRegionProperties parameter, you can set
+// the witness Region and peer clusters of a multi-Region cluster.
+//
+// UpdateCluster accepts multiRegionProperties when a multi-Region cluster is in
+// the PENDING_SETUP state. After peering completes, UpdateCluster rejects any
+// request that includes multiRegionProperties. To use a different witness Region
+// or peer clusters, create a new multi-Region cluster.
 //
 // Note that updating multi-Region clusters requires additional IAM permissions
 // beyond those needed for standard cluster updates, as detailed in the Permissions
@@ -24,6 +28,12 @@ import (
 // # Required permissions
 //
 // dsql:UpdateCluster Permission to update a DSQL cluster.
+//
+// Resources: arn:aws:dsql:region:account-id:cluster/cluster-id
+//
+// dsql:UpdateClusterRecoveryConfiguration With this permission, you can set the
+// cluster's recovery period. You need this permission when you specify
+// recoveryPeriodInDays .
 //
 // Resources: arn:aws:dsql:region:account-id:cluster/cluster-id
 //
@@ -123,6 +133,11 @@ type UpdateClusterInput struct {
 	// update operation.
 	MultiRegionProperties *types.MultiRegionProperties
 
+	// The number of days that you can recover the cluster to an earlier point in
+	// time. To opt the cluster out of point-in-time recovery, specify 0. If you omit
+	// this parameter, the recovery period doesn't change.
+	RecoveryPeriodInDays *int32
+
 	noSmithyDocumentSerde
 }
 
@@ -152,6 +167,9 @@ func (v *UpdateClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.UpdateClusterInput_multiRegionProperties)
 		v.MultiRegionProperties.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.RecoveryPeriodInDays != nil {
+		s.WriteInt32(schemas.UpdateClusterInput_recoveryPeriodInDays, *v.RecoveryPeriodInDays)
 	}
 }
 

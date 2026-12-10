@@ -519,6 +519,46 @@ func serializeInboundConnections(s smithy.ShapeSerializer, schema *smithy.Schema
 	s.CloseList()
 }
 
+func serializeIngestionIssues(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.IngestionIssue) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeIngestionJobSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.IngestionJobSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeIngestionStreamBucketConfigs(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.IngestionStreamBucketConfig) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeIngestionStreamSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.IngestionStreamSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeInsightFieldList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.InsightField) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1596,6 +1636,94 @@ func deserializeInboundConnections(d smithy.ShapeDeserializer, s *smithy.Schema,
 		}
 
 		vv = types.InboundConnection{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIngestionIssues(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.IngestionIssue) error {
+	*v = make([]types.IngestionIssue, 0)
+	var vv types.IngestionIssue
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.IngestionIssue
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.IngestionIssue{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIngestionJobSummaries(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.IngestionJobSummary) error {
+	*v = make([]types.IngestionJobSummary, 0)
+	var vv types.IngestionJobSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.IngestionJobSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.IngestionJobSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIngestionStreamBucketConfigs(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.IngestionStreamBucketConfig) error {
+	*v = make([]types.IngestionStreamBucketConfig, 0)
+	var vv types.IngestionStreamBucketConfig
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.IngestionStreamBucketConfig
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.IngestionStreamBucketConfig{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIngestionStreamSummaries(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.IngestionStreamSummary) error {
+	*v = make([]types.IngestionStreamSummary, 0)
+	var vv types.IngestionStreamSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.IngestionStreamSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.IngestionStreamSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

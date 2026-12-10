@@ -10,6 +10,8 @@ import (
 )
 
 // Add new tags to the specified resource.
+//
+// Currently this only supports Connection resources.
 func (c *Client) TagResource(ctx context.Context, params *TagResourceInput, optFns ...func(*Options)) (*TagResourceOutput, error) {
 	if params == nil {
 		params = &TagResourceInput{}
@@ -28,6 +30,8 @@ func (c *Client) TagResource(ctx context.Context, params *TagResourceInput, optF
 type TagResourceInput struct {
 
 	// The ARN of the resource that should receive the new tags.
+	//
+	// Currently this must be an ARN for a Connection resource.
 	//
 	// This member is required.
 	Arn *string

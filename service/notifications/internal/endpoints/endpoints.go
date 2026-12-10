@@ -303,6 +303,9 @@ func defaultPartitions() endpoints.Partitions {
 						Hostname: "notifications.sa-east-1.api.aws",
 					},
 					endpoints.EndpointKey{
+						Region: "sa-west-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
 						Region: "us-east-1",
 					}: endpoints.Endpoint{
 						Hostname: "notifications.us-east-1.api.aws",

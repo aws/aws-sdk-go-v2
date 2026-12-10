@@ -1,0 +1,8 @@
+{
+    "id": "26340a75-f969-4a0c-8672-ba73a03312e3",
+    "type": "feature",
+    "description": "Marks the AuthToken fields returned by GetSessionEndpoint and CreatePresignedNotebookUrl as sensitive, so SDKs and the AWS CLI no longer print the session token in logs or default output.",
+    "modules": [
+        "service/athena"
+    ]
+}

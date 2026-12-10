@@ -14,12 +14,12 @@ import (
 // Accepts a connection proposal which was generated at a supported partner's
 // portal.
 //
-// The proposal contains the Environment and bandwidth that were chosen on the
-// partner's portal and cannot be modified.
+// The proposal contains the Environment and bandwidth that were chosen on the partner's
+// portal and cannot be modified.
 //
-// Upon accepting the proposal a connection will be made between the AWS network
-// as accessed via the selected Attach Point and the network previously selected
-// network on the partner's portal.
+// Upon accepting the proposal a connection will be made between the Amazon Web
+// Services network as accessed via the selected AttachPointand the network previously
+// selected network on the partner's portal.
 func (c *Client) AcceptConnectionProposal(ctx context.Context, params *AcceptConnectionProposalInput, optFns ...func(*Options)) (*AcceptConnectionProposalOutput, error) {
 	if params == nil {
 		params = &AcceptConnectionProposalInput{}
@@ -45,7 +45,7 @@ type AcceptConnectionProposalInput struct {
 	// This member is required.
 	ActivationKey *string
 
-	// The Attach Point to which the connection should be associated.
+	// The AttachPoint to which the connection should be associated.
 	//
 	// This member is required.
 	AttachPoint types.AttachPoint

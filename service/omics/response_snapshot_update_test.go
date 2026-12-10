@@ -1884,8 +1884,9 @@ func TestUpdateResponseSnapshot_GetRun(t *testing.T) {
 		RetentionMode: types.RunRetentionMode("RETAIN"),
 		FailureReason: ptr.String("__FailureReason__"),
 		LogLocation: &types.RunLogLocation{
-			EngineLogStream: ptr.String("__EngineLogStream__"),
-			RunLogStream:    ptr.String("__RunLogStream__"),
+			EngineLogStream:   ptr.String("__EngineLogStream__"),
+			RunLogStream:      ptr.String("__RunLogStream__"),
+			ManifestLogStream: ptr.String("__ManifestLogStream__"),
 		},
 		Uuid:                ptr.String("__Uuid__"),
 		RunOutputUri:        ptr.String("__RunOutputUri__"),

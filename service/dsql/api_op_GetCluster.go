@@ -38,6 +38,12 @@ type GetClusterInput struct {
 	// This member is required.
 	Identifier *string
 
+	// Specifies whether to return a deleted cluster that you can still recover. If
+	// true , a deleted cluster is returned with the status DELETED until its recovery
+	// window closes. If you omit this parameter or specify false , a deleted cluster
+	// isn't found.
+	IncludeDeleted *bool
+
 	noSmithyDocumentSerde
 }
 
@@ -50,6 +56,9 @@ func (v *GetClusterInput) Serialize(s smithy.ShapeSerializer) {
 func (v *GetClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Identifier != nil {
 		s.WriteString(schemas.GetClusterInput_identifier, *v.Identifier)
+	}
+	if v.IncludeDeleted != nil {
+		s.WriteBool(schemas.GetClusterInput_includeDeleted, *v.IncludeDeleted)
 	}
 }
 
@@ -81,6 +90,14 @@ type GetClusterOutput struct {
 	// This member is required.
 	Status types.ClusterStatus
 
+	// The percentage of the cluster's data restored so far when you create the
+	// cluster from a source. Present only while a cluster that you create from a
+	// source is CREATING .
+	CreationProgressPercent *int32
+
+	// The time when you deleted the cluster. Present only when the status is DELETED .
+	DeletionTime *time.Time
+
 	// The current encryption configuration details for the cluster.
 	EncryptionDetails *types.EncryptionDetails
 
@@ -94,6 +111,17 @@ type GetClusterOutput struct {
 	// Returns the current multi-Region cluster configuration, including witness
 	// region and linked cluster information.
 	MultiRegionProperties *types.MultiRegionProperties
+
+	// The point-in-time recovery settings and recovery window of the cluster.
+	RecoveryDetails *types.RecoveryDetails
+
+	// The source cluster that you created the cluster from. Absent if you created an
+	// empty cluster.
+	Source types.ClusterSourceDetails
+
+	// The reason that the cluster is in its current status. Present only when the
+	// status is FAILED .
+	StatusReason *types.ClusterStatusReason
 
 	// Map of tags.
 	Tags map[string]string
@@ -114,11 +142,17 @@ func (v *GetClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.GetClusterOutput_arn, *v.Arn)
 	}
+	if v.CreationProgressPercent != nil {
+		s.WriteInt32(schemas.GetClusterOutput_creationProgressPercent, *v.CreationProgressPercent)
+	}
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.GetClusterOutput_creationTime, *v.CreationTime)
 	}
 	if v.DeletionProtectionEnabled != nil {
 		s.WriteBool(schemas.GetClusterOutput_deletionProtectionEnabled, *v.DeletionProtectionEnabled)
+	}
+	if v.DeletionTime != nil {
+		s.WriteTime(schemas.GetClusterOutput_deletionTime, *v.DeletionTime)
 	}
 	if v.EncryptionDetails != nil {
 		s.WriteStruct(schemas.GetClusterOutput_encryptionDetails)
@@ -139,8 +173,21 @@ func (v *GetClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.MultiRegionProperties.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.RecoveryDetails != nil {
+		s.WriteStruct(schemas.GetClusterOutput_recoveryDetails)
+		v.RecoveryDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Source != nil {
+		serializeClusterSourceDetails(s, schemas.GetClusterOutput_source, v.Source)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.GetClusterOutput_status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteStruct(schemas.GetClusterOutput_statusReason)
+		v.StatusReason.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.Tags != nil {
 		serializeTagMap(s, schemas.GetClusterOutput_tags, v.Tags)
@@ -152,12 +199,18 @@ func (v *GetClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetClusterOutput_arn:
 			v.Arn = new(string)
 			return d.ReadString(schemas.GetClusterOutput_arn, v.Arn)
+		case schemas.GetClusterOutput_creationProgressPercent:
+			v.CreationProgressPercent = new(int32)
+			return d.ReadInt32(schemas.GetClusterOutput_creationProgressPercent, v.CreationProgressPercent)
 		case schemas.GetClusterOutput_creationTime:
 			v.CreationTime = new(time.Time)
 			return d.ReadTime(schemas.GetClusterOutput_creationTime, v.CreationTime)
 		case schemas.GetClusterOutput_deletionProtectionEnabled:
 			v.DeletionProtectionEnabled = new(bool)
 			return d.ReadBool(schemas.GetClusterOutput_deletionProtectionEnabled, v.DeletionProtectionEnabled)
+		case schemas.GetClusterOutput_deletionTime:
+			v.DeletionTime = new(time.Time)
+			return d.ReadTime(schemas.GetClusterOutput_deletionTime, v.DeletionTime)
 		case schemas.GetClusterOutput_encryptionDetails:
 			v.EncryptionDetails = &types.EncryptionDetails{}
 			return v.EncryptionDetails.Deserialize(d)
@@ -172,6 +225,11 @@ func (v *GetClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetClusterOutput_multiRegionProperties:
 			v.MultiRegionProperties = &types.MultiRegionProperties{}
 			return v.MultiRegionProperties.Deserialize(d)
+		case schemas.GetClusterOutput_recoveryDetails:
+			v.RecoveryDetails = &types.RecoveryDetails{}
+			return v.RecoveryDetails.Deserialize(d)
+		case schemas.GetClusterOutput_source:
+			return deserializeClusterSourceDetails(d, schemas.GetClusterOutput_source, &v.Source)
 		case schemas.GetClusterOutput_status:
 			var ev string
 			if err := d.ReadString(schemas.GetClusterOutput_status, &ev); err != nil {
@@ -179,6 +237,9 @@ func (v *GetClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = types.ClusterStatus(ev)
 			return nil
+		case schemas.GetClusterOutput_statusReason:
+			v.StatusReason = &types.ClusterStatusReason{}
+			return v.StatusReason.Deserialize(d)
 		case schemas.GetClusterOutput_tags:
 			return deserializeTagMap(d, schemas.GetClusterOutput_tags, &v.Tags)
 		}

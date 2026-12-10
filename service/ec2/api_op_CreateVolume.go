@@ -234,6 +234,9 @@ type CreateVolumeInput struct {
 	// [Initialize Amazon EBS volumes]: https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html
 	VolumeInitializationRate *int32
 
+	// Reserved for future use.
+	VolumePlacement *types.VolumePlacement
+
 	// The volume type. This parameter can be one of the following values:
 	//
 	//   - General Purpose SSD: gp2 | gp3
@@ -324,6 +327,11 @@ func (v *CreateVolumeInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.VolumeInitializationRate != nil {
 		s.WriteInt32(schemas.CreateVolumeRequest_VolumeInitializationRate, *v.VolumeInitializationRate)
+	}
+	if v.VolumePlacement != nil {
+		s.WriteStruct(schemas.CreateVolumeRequest_VolumePlacement)
+		v.VolumePlacement.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.VolumeType != "" {
 		s.WriteString(schemas.CreateVolumeRequest_VolumeType, string(v.VolumeType))
@@ -433,6 +441,9 @@ type CreateVolumeOutput struct {
 	// volume initialization rate was specified, the value is null .
 	VolumeInitializationRate *int32
 
+	// Reserved for future use.
+	VolumePlacement *types.VolumePlacementResponse
+
 	// The volume type.
 	VolumeType types.VolumeType
 
@@ -525,6 +536,11 @@ func (v *CreateVolumeOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.VolumeInitializationRate != nil {
 		s.WriteInt32(schemas.Volume_VolumeInitializationRate, *v.VolumeInitializationRate)
 	}
+	if v.VolumePlacement != nil {
+		s.WriteStruct(schemas.Volume_VolumePlacement)
+		v.VolumePlacement.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.VolumeType != "" {
 		s.WriteString(schemas.Volume_VolumeType, string(v.VolumeType))
 	}
@@ -614,6 +630,9 @@ func (v *CreateVolumeOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Volume_VolumeInitializationRate:
 			v.VolumeInitializationRate = new(int32)
 			return d.ReadInt32(schemas.Volume_VolumeInitializationRate, v.VolumeInitializationRate)
+		case schemas.Volume_VolumePlacement:
+			v.VolumePlacement = &types.VolumePlacementResponse{}
+			return v.VolumePlacement.Deserialize(d)
 		case schemas.Volume_VolumeType:
 			var ev string
 			if err := d.ReadString(schemas.Volume_VolumeType, &ev); err != nil {

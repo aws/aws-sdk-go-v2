@@ -90,9 +90,8 @@ type ListFulfillmentOptionsOutput struct {
 	// list of language tags that specifies the preferred locale for response content.
 	// The field accepts a maximum of two language tags.
 	//
-	// The service resolves a locale string to the nearest supported locale. If no
-	// supported locale matches, the service applies the fallback behavior described in
-	// the following lists.
+	// The service resolves a locale string to the nearest supported locale. A locale
+	// string can contain the following tags:
 	//
 	//   - Preferred locale (first tag) – The locale you want the service to return
 	//   content in.

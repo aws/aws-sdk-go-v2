@@ -2416,6 +2416,83 @@ func (v *QueryStringKeyValuePair) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// Describes the QUIC connection ID encryption settings for a target group,
+// including the secret that holds the encryption keys and the status of that
+// secret.
+type QuicCidEncryption struct {
+
+	// The reason that the secret status is impaired . The possible values are:
+	//
+	//   - Secret.AccessDenied – Your keys are still readable and your connections are
+	//   unaffected, but the load balancer can't rotate the secret. Restore access to the
+	//   secret for Elastic Load Balancing.
+	//
+	//   - Secret.Deleted – The secret no longer exists, so your targets can't read
+	//   keys. If the secret is still in its recovery window, restore it and then set a
+	//   rotation schedule in Secrets Manager. Otherwise, create a new target group.
+	//
+	// After you correct the condition, the status stays impaired until the next
+	// rotation.
+	Reason QuicCidEncryptionSecretReasonEnum
+
+	// The Amazon Resource Name (ARN) of the secret that Elastic Load Balancing
+	// manages for you in Secrets Manager. Your targets read their encryption keys from
+	// this secret.
+	SecretArn *string
+
+	// The status of the secret. The possible values are:
+	//
+	//   - active – The secret is available for normal use and rotation.
+	//
+	//   - impaired – The load balancer can't rotate the secret. For the cause, see
+	//   Reason .
+	SecretStatus QuicCidEncryptionSecretStatusEnum
+
+	noSmithyDocumentSerde
+}
+
+func (v *QuicCidEncryption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuicCidEncryption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QuicCidEncryption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Reason != "" {
+		s.WriteString(schemas.QuicCidEncryption_Reason, string(v.Reason))
+	}
+	if v.SecretArn != nil {
+		s.WriteString(schemas.QuicCidEncryption_SecretArn, *v.SecretArn)
+	}
+	if v.SecretStatus != "" {
+		s.WriteString(schemas.QuicCidEncryption_SecretStatus, string(v.SecretStatus))
+	}
+}
+func (v *QuicCidEncryption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QuicCidEncryption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QuicCidEncryption_Reason:
+			var ev string
+			if err := d.ReadString(schemas.QuicCidEncryption_Reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = QuicCidEncryptionSecretReasonEnum(ev)
+			return nil
+		case schemas.QuicCidEncryption_SecretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.QuicCidEncryption_SecretArn, v.SecretArn)
+		case schemas.QuicCidEncryption_SecretStatus:
+			var ev string
+			if err := d.ReadString(schemas.QuicCidEncryption_SecretStatus, &ev); err != nil {
+				return err
+			}
+			v.SecretStatus = QuicCidEncryptionSecretStatusEnum(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Information about a redirect action.
 //
 // A URI consists of the following components:
@@ -3413,6 +3490,10 @@ type TargetGroup struct {
 	// , and HTTP2 .
 	ProtocolVersion *string
 
+	// The QUIC connection ID encryption settings for the target group. This appears
+	// only if QUIC connection ID encryption is enabled for the target group.
+	QuicCidEncryption *QuicCidEncryption
+
 	// The port on which the target control agent and application load balancer
 	// exchange management traffic for the target optimizer feature.
 	TargetControlPort *int32
@@ -3488,6 +3569,11 @@ func (v *TargetGroup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProtocolVersion != nil {
 		s.WriteString(schemas.TargetGroup_ProtocolVersion, *v.ProtocolVersion)
 	}
+	if v.QuicCidEncryption != nil {
+		s.WriteStruct(schemas.TargetGroup_QuicCidEncryption)
+		v.QuicCidEncryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.TargetControlPort != nil {
 		s.WriteInt32(schemas.TargetGroup_TargetControlPort, *v.TargetControlPort)
 	}
@@ -3560,6 +3646,9 @@ func (v *TargetGroup) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TargetGroup_ProtocolVersion:
 			v.ProtocolVersion = new(string)
 			return d.ReadString(schemas.TargetGroup_ProtocolVersion, v.ProtocolVersion)
+		case schemas.TargetGroup_QuicCidEncryption:
+			v.QuicCidEncryption = &QuicCidEncryption{}
+			return v.QuicCidEncryption.Deserialize(d)
 		case schemas.TargetGroup_TargetControlPort:
 			v.TargetControlPort = new(int32)
 			return d.ReadInt32(schemas.TargetGroup_TargetControlPort, v.TargetControlPort)

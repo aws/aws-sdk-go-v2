@@ -1,0 +1,5 @@
+PUT /v1/agreement-acceptances/__AcceptanceId__
+
+Content-Type: application/json
+
+{"acceptanceStatus":"ACCEPTED","acceptedAgreementVersion":"__AcceptedAgreementVersion__"}

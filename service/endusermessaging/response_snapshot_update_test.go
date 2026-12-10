@@ -141,6 +141,59 @@ func serdeRespXMLErrorEnvelope(body []byte, code string) []byte {
 	}
 	return []byte("<ErrorResponse><Error><Code>" + code + "</Code>" + inner + "</Error></ErrorResponse>")
 }
+func TestUpdateResponseSnapshot_CreateAgreementAcceptance(t *testing.T) {
+	want := &CreateAgreementAcceptanceOutput{
+		AgreementAcceptance: &types.AgreementAcceptance{
+			AcceptanceId:             ptr.String("__AcceptanceId__"),
+			AcceptanceArn:            ptr.String("__AcceptanceArn__"),
+			AccountId:                ptr.String("__AccountId__"),
+			HomeRegion:               ptr.String("__HomeRegion__"),
+			AcceptanceStatus:         types.AcceptanceStatus("ACCEPTED"),
+			AgreementName:            ptr.String("__AgreementName__"),
+			AcceptedAgreementVersion: ptr.String("__AcceptedAgreementVersion__"),
+			Agreement: &types.Agreement{
+				AgreementName:    ptr.String("__AgreementName__"),
+				AgreementVersion: ptr.String("__AgreementVersion__"),
+				AgreementUrl:     ptr.String("__AgreementUrl__"),
+				AgreementStatus:  types.AgreementStatus("ACTIVE"),
+				ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.EndUserMessaging)
+	opSchema := smithy.NewOperationSchema(schemas.CreateAgreementAcceptance, schemas.CreateAgreementAcceptanceOutput, schemas.CreateAgreementAcceptanceOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateAgreementAcceptance.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateBrandProfile(t *testing.T) {
 	want := &CreateBrandProfileOutput{
 		BrandProfileId:            ptr.String("__BrandProfileId__"),
@@ -332,6 +385,28 @@ func TestUpdateResponseSnapshot_CreateRegistrationsFromBrandProfile(t *testing.T
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteAgreementAcceptance(t *testing.T) {
+	want := &DeleteAgreementAcceptanceOutput{}
+	proto := restjson1.New(schemas.EndUserMessaging)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteAgreementAcceptance, schemas.DeleteAgreementAcceptanceOutput, schemas.DeleteAgreementAcceptanceOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteAgreementAcceptance.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteBrandProfile(t *testing.T) {
 	want := &DeleteBrandProfileOutput{
 		BrandProfileId:  ptr.String("__BrandProfileId__"),
@@ -400,6 +475,91 @@ func TestUpdateResponseSnapshot_DeleteNotifyCodeConfiguration(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteNotifyCodeConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetAgreement(t *testing.T) {
+	want := &GetAgreementOutput{
+		Agreement: &types.Agreement{
+			AgreementName:    ptr.String("__AgreementName__"),
+			AgreementVersion: ptr.String("__AgreementVersion__"),
+			AgreementUrl:     ptr.String("__AgreementUrl__"),
+			AgreementStatus:  types.AgreementStatus("ACTIVE"),
+			ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := restjson1.New(schemas.EndUserMessaging)
+	opSchema := smithy.NewOperationSchema(schemas.GetAgreement, schemas.GetAgreementOutput, schemas.GetAgreementOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetAgreement.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetAgreementAcceptance(t *testing.T) {
+	want := &GetAgreementAcceptanceOutput{
+		AgreementAcceptance: &types.AgreementAcceptance{
+			AcceptanceId:             ptr.String("__AcceptanceId__"),
+			AcceptanceArn:            ptr.String("__AcceptanceArn__"),
+			AccountId:                ptr.String("__AccountId__"),
+			HomeRegion:               ptr.String("__HomeRegion__"),
+			AcceptanceStatus:         types.AcceptanceStatus("ACCEPTED"),
+			AgreementName:            ptr.String("__AgreementName__"),
+			AcceptedAgreementVersion: ptr.String("__AcceptedAgreementVersion__"),
+			Agreement: &types.Agreement{
+				AgreementName:    ptr.String("__AgreementName__"),
+				AgreementVersion: ptr.String("__AgreementVersion__"),
+				AgreementUrl:     ptr.String("__AgreementUrl__"),
+				AgreementStatus:  types.AgreementStatus("ACTIVE"),
+				ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.EndUserMessaging)
+	opSchema := smithy.NewOperationSchema(schemas.GetAgreementAcceptance, schemas.GetAgreementAcceptanceOutput, schemas.GetAgreementAcceptanceOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetAgreementAcceptance.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -565,6 +725,136 @@ func TestUpdateResponseSnapshot_GetNotifyCodeConfiguration(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetNotifyCodeConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListAgreementAcceptances(t *testing.T) {
+	want := &ListAgreementAcceptancesOutput{
+		AgreementAcceptances: []types.AgreementAcceptance{
+			{
+				AcceptanceId:             ptr.String("__AcceptanceId__"),
+				AcceptanceArn:            ptr.String("__AcceptanceArn__"),
+				AccountId:                ptr.String("__AccountId__"),
+				HomeRegion:               ptr.String("__HomeRegion__"),
+				AcceptanceStatus:         types.AcceptanceStatus("ACCEPTED"),
+				AgreementName:            ptr.String("__AgreementName__"),
+				AcceptedAgreementVersion: ptr.String("__AcceptedAgreementVersion__"),
+				Agreement: &types.Agreement{
+					AgreementName:    ptr.String("__AgreementName__"),
+					AgreementVersion: ptr.String("__AgreementVersion__"),
+					AgreementUrl:     ptr.String("__AgreementUrl__"),
+					AgreementStatus:  types.AgreementStatus("ACTIVE"),
+					ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				AcceptanceId:             ptr.String("__AcceptanceId__"),
+				AcceptanceArn:            ptr.String("__AcceptanceArn__"),
+				AccountId:                ptr.String("__AccountId__"),
+				HomeRegion:               ptr.String("__HomeRegion__"),
+				AcceptanceStatus:         types.AcceptanceStatus("ACCEPTED"),
+				AgreementName:            ptr.String("__AgreementName__"),
+				AcceptedAgreementVersion: ptr.String("__AcceptedAgreementVersion__"),
+				Agreement: &types.Agreement{
+					AgreementName:    ptr.String("__AgreementName__"),
+					AgreementVersion: ptr.String("__AgreementVersion__"),
+					AgreementUrl:     ptr.String("__AgreementUrl__"),
+					AgreementStatus:  types.AgreementStatus("ACTIVE"),
+					ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.EndUserMessaging)
+	opSchema := smithy.NewOperationSchema(schemas.ListAgreementAcceptances, schemas.ListAgreementAcceptancesOutput, schemas.ListAgreementAcceptancesOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListAgreementAcceptances.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListAgreements(t *testing.T) {
+	want := &ListAgreementsOutput{
+		Agreements: []types.Agreement{
+			{
+				AgreementName:    ptr.String("__AgreementName__"),
+				AgreementVersion: ptr.String("__AgreementVersion__"),
+				AgreementUrl:     ptr.String("__AgreementUrl__"),
+				AgreementStatus:  types.AgreementStatus("ACTIVE"),
+				ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				AgreementName:    ptr.String("__AgreementName__"),
+				AgreementVersion: ptr.String("__AgreementVersion__"),
+				AgreementUrl:     ptr.String("__AgreementUrl__"),
+				AgreementStatus:  types.AgreementStatus("ACTIVE"),
+				ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.EndUserMessaging)
+	opSchema := smithy.NewOperationSchema(schemas.ListAgreements, schemas.ListAgreementsOutput, schemas.ListAgreementsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListAgreements.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -963,6 +1253,59 @@ func TestUpdateResponseSnapshot_UntagResource(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_UpdateAgreementAcceptance(t *testing.T) {
+	want := &UpdateAgreementAcceptanceOutput{
+		AgreementAcceptance: &types.AgreementAcceptance{
+			AcceptanceId:             ptr.String("__AcceptanceId__"),
+			AcceptanceArn:            ptr.String("__AcceptanceArn__"),
+			AccountId:                ptr.String("__AccountId__"),
+			HomeRegion:               ptr.String("__HomeRegion__"),
+			AcceptanceStatus:         types.AcceptanceStatus("ACCEPTED"),
+			AgreementName:            ptr.String("__AgreementName__"),
+			AcceptedAgreementVersion: ptr.String("__AcceptedAgreementVersion__"),
+			Agreement: &types.Agreement{
+				AgreementName:    ptr.String("__AgreementName__"),
+				AgreementVersion: ptr.String("__AgreementVersion__"),
+				AgreementUrl:     ptr.String("__AgreementUrl__"),
+				AgreementStatus:  types.AgreementStatus("ACTIVE"),
+				ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.EndUserMessaging)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateAgreementAcceptance, schemas.UpdateAgreementAcceptanceOutput, schemas.UpdateAgreementAcceptanceOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateAgreementAcceptance.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UpdateBrandProfile(t *testing.T) {
 	want := &UpdateBrandProfileOutput{
 		BrandProfileId:            ptr.String("__BrandProfileId__"),
@@ -1179,7 +1522,7 @@ func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.EndUserMessaging)
-	opSchema := smithy.NewOperationSchema(schemas.CreateBrandProfile, schemas.AccessDeniedException, schemas.AccessDeniedException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateAgreementAcceptance, schemas.AccessDeniedException, schemas.AccessDeniedException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1206,7 +1549,7 @@ func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
 		ResourceType: ptr.String("__ResourceType__"),
 	}
 	proto := restjson1.New(schemas.EndUserMessaging)
-	opSchema := smithy.NewOperationSchema(schemas.CreateBrandProfile, schemas.ConflictException, schemas.ConflictException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateAgreementAcceptance, schemas.ConflictException, schemas.ConflictException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1231,7 +1574,7 @@ func TestUpdateResponseSnapshot_Error_InternalServerException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.EndUserMessaging)
-	opSchema := smithy.NewOperationSchema(schemas.CreateBrandProfile, schemas.InternalServerException, schemas.InternalServerException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateAgreementAcceptance, schemas.InternalServerException, schemas.InternalServerException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1283,7 +1626,7 @@ func TestUpdateResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.EndUserMessaging)
-	opSchema := smithy.NewOperationSchema(schemas.CreateBrandProfile, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateAgreementAcceptance, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1308,7 +1651,7 @@ func TestUpdateResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.EndUserMessaging)
-	opSchema := smithy.NewOperationSchema(schemas.CreateBrandProfile, schemas.ThrottlingException, schemas.ThrottlingException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateAgreementAcceptance, schemas.ThrottlingException, schemas.ThrottlingException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1343,7 +1686,7 @@ func TestUpdateResponseSnapshot_Error_ValidationException(t *testing.T) {
 		},
 	}
 	proto := restjson1.New(schemas.EndUserMessaging)
-	opSchema := smithy.NewOperationSchema(schemas.CreateBrandProfile, schemas.ValidationException, schemas.ValidationException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateAgreementAcceptance, schemas.ValidationException, schemas.ValidationException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

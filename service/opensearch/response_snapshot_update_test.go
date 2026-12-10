@@ -503,6 +503,33 @@ func TestUpdateResponseSnapshot_CancelDomainConfigChange(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CancelIngestionJob(t *testing.T) {
+	want := &CancelIngestionJobOutput{
+		IngestionJobId:   ptr.String("__IngestionJobId__"),
+		DomainName:       ptr.String("__DomainName__"),
+		IngestionJobName: ptr.String("__IngestionJobName__"),
+		Status:           types.IngestionJobStatus("CREATING"),
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.CancelIngestionJob, schemas.CancelIngestionJobResponse, schemas.CancelIngestionJobResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CancelIngestionJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CancelServiceSoftwareUpdate(t *testing.T) {
 	want := &CancelServiceSoftwareUpdateOutput{
 		ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -958,6 +985,157 @@ func TestUpdateResponseSnapshot_CreateIndex(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CreateIndex.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateIngestionJob(t *testing.T) {
+	want := &CreateIngestionJobOutput{
+		IngestionJobDetail: &types.IngestionJobDetail{
+			IngestionJobId:   ptr.String("__IngestionJobId__"),
+			Arn:              ptr.String("__Arn__"),
+			DomainArn:        ptr.String("__DomainArn__"),
+			DomainName:       ptr.String("__DomainName__"),
+			IngestionJobName: ptr.String("__IngestionJobName__"),
+			IndexName:        ptr.String("__IndexName__"),
+			FailureIndexName: ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionJobSource{
+				S3: &types.IngestionJobS3Source{
+					Bucket:               ptr.String("__Bucket__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+					KeyPrefix:            ptr.String("__KeyPrefix__"),
+				},
+			},
+			Status:    types.IngestionJobStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateIngestionJob, schemas.CreateIngestionJobResponse, schemas.CreateIngestionJobResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateIngestionJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateIngestionStream(t *testing.T) {
+	want := &CreateIngestionStreamOutput{
+		IngestionStreamDetail: &types.IngestionStreamDetail{
+			IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+			Arn:                 ptr.String("__Arn__"),
+			DomainArn:           ptr.String("__DomainArn__"),
+			DomainName:          ptr.String("__DomainName__"),
+			IngestionStreamName: ptr.String("__IngestionStreamName__"),
+			IndexName:           ptr.String("__IndexName__"),
+			FailureIndexName:    ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionStreamSource{
+				S3: &types.IngestionStreamS3Source{
+					SqsArn: ptr.String("__SqsArn__"),
+					Buckets: []types.IngestionStreamBucketConfig{
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+					},
+				},
+			},
+			RoleArn:   ptr.String("__RoleArn__"),
+			Status:    types.IngestionStreamStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateIngestionStream, schemas.CreateIngestionStreamResponse, schemas.CreateIngestionStreamResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateIngestionStream.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1509,6 +1687,33 @@ func TestUpdateResponseSnapshot_DeleteIndex(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteIndex.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteIngestionStream(t *testing.T) {
+	want := &DeleteIngestionStreamOutput{
+		IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+		DomainName:          ptr.String("__DomainName__"),
+		IngestionStreamName: ptr.String("__IngestionStreamName__"),
+		Status:              types.IngestionStreamStatus("CREATING"),
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteIngestionStream, schemas.DeleteIngestionStreamResponse, schemas.DeleteIngestionStreamResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteIngestionStream.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4551,6 +4756,157 @@ func TestUpdateResponseSnapshot_GetIndex(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetIngestionJob(t *testing.T) {
+	want := &GetIngestionJobOutput{
+		IngestionJobDetail: &types.IngestionJobDetail{
+			IngestionJobId:   ptr.String("__IngestionJobId__"),
+			Arn:              ptr.String("__Arn__"),
+			DomainArn:        ptr.String("__DomainArn__"),
+			DomainName:       ptr.String("__DomainName__"),
+			IngestionJobName: ptr.String("__IngestionJobName__"),
+			IndexName:        ptr.String("__IndexName__"),
+			FailureIndexName: ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionJobSource{
+				S3: &types.IngestionJobS3Source{
+					Bucket:               ptr.String("__Bucket__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+					KeyPrefix:            ptr.String("__KeyPrefix__"),
+				},
+			},
+			Status:    types.IngestionJobStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.GetIngestionJob, schemas.GetIngestionJobResponse, schemas.GetIngestionJobResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetIngestionJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetIngestionStream(t *testing.T) {
+	want := &GetIngestionStreamOutput{
+		IngestionStreamDetail: &types.IngestionStreamDetail{
+			IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+			Arn:                 ptr.String("__Arn__"),
+			DomainArn:           ptr.String("__DomainArn__"),
+			DomainName:          ptr.String("__DomainName__"),
+			IngestionStreamName: ptr.String("__IngestionStreamName__"),
+			IndexName:           ptr.String("__IndexName__"),
+			FailureIndexName:    ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionStreamSource{
+				S3: &types.IngestionStreamS3Source{
+					SqsArn: ptr.String("__SqsArn__"),
+					Buckets: []types.IngestionStreamBucketConfig{
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+					},
+				},
+			},
+			RoleArn:   ptr.String("__RoleArn__"),
+			Status:    types.IngestionStreamStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.GetIngestionStream, schemas.GetIngestionStreamResponse, schemas.GetIngestionStreamResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetIngestionStream.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetMigration(t *testing.T) {
 	want := &GetMigrationOutput{
 		MigrationId:   ptr.String("__MigrationId__"),
@@ -5125,6 +5481,94 @@ func TestUpdateResponseSnapshot_ListDomainsForPackage(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListDomainsForPackage.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListIngestionJobs(t *testing.T) {
+	want := &ListIngestionJobsOutput{
+		IngestionJobSummaries: []types.IngestionJobSummary{
+			{
+				IngestionJobId:   ptr.String("__IngestionJobId__"),
+				Arn:              ptr.String("__Arn__"),
+				IngestionJobName: ptr.String("__IngestionJobName__"),
+				IndexName:        ptr.String("__IndexName__"),
+				Status:           types.IngestionJobStatus("CREATING"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				IngestionJobId:   ptr.String("__IngestionJobId__"),
+				Arn:              ptr.String("__Arn__"),
+				IngestionJobName: ptr.String("__IngestionJobName__"),
+				IndexName:        ptr.String("__IndexName__"),
+				Status:           types.IngestionJobStatus("CREATING"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.ListIngestionJobs, schemas.ListIngestionJobsResponse, schemas.ListIngestionJobsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListIngestionJobs.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListIngestionStreams(t *testing.T) {
+	want := &ListIngestionStreamsOutput{
+		IngestionStreamSummaries: []types.IngestionStreamSummary{
+			{
+				IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+				Arn:                 ptr.String("__Arn__"),
+				IngestionStreamName: ptr.String("__IngestionStreamName__"),
+				IndexName:           ptr.String("__IndexName__"),
+				Status:              types.IngestionStreamStatus("CREATING"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+				Arn:                 ptr.String("__Arn__"),
+				IngestionStreamName: ptr.String("__IngestionStreamName__"),
+				IndexName:           ptr.String("__IndexName__"),
+				Status:              types.IngestionStreamStatus("CREATING"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.AmazonOpenSearchService)
+	opSchema := smithy.NewOperationSchema(schemas.ListIngestionStreams, schemas.ListIngestionStreamsResponse, schemas.ListIngestionStreamsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListIngestionStreams.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7085,7 +7529,7 @@ func TestUpdateResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AmazonOpenSearchService)
-	opSchema := smithy.NewOperationSchema(schemas.RegisterCapability, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateIngestionJob, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -7139,7 +7583,7 @@ func TestUpdateResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AmazonOpenSearchService)
-	opSchema := smithy.NewOperationSchema(schemas.CreateIndex, schemas.ThrottlingException, schemas.ThrottlingException)
+	opSchema := smithy.NewOperationSchema(schemas.CancelIngestionJob, schemas.ThrottlingException, schemas.ThrottlingException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

@@ -7,6 +7,26 @@ import (
 	smithy "github.com/aws/smithy-go"
 )
 
+func serializeAgreementAcceptanceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AgreementAcceptance) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAgreementList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Agreement) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeBrandProfileAttributeInputList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.BrandProfileAttributeInput) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -43,6 +63,24 @@ func serializeBrandProfileInfoList(s smithy.ShapeSerializer, schema *smithy.Sche
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeFilterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Filter) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeFilterValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
 }
@@ -141,6 +179,50 @@ func serializeValidationExceptionFieldList(s smithy.ShapeSerializer, schema *smi
 	s.CloseList()
 }
 
+func deserializeAgreementAcceptanceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.AgreementAcceptance) error {
+	*v = make([]types.AgreementAcceptance, 0)
+	var vv types.AgreementAcceptance
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.AgreementAcceptance
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.AgreementAcceptance{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAgreementList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.Agreement) error {
+	*v = make([]types.Agreement, 0)
+	var vv types.Agreement
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Agreement
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.Agreement{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeBrandProfileAttributeInputList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.BrandProfileAttributeInput) error {
 	*v = make([]types.BrandProfileAttributeInput, 0)
 	var vv types.BrandProfileAttributeInput
@@ -221,6 +303,49 @@ func deserializeBrandProfileInfoList(d smithy.ShapeDeserializer, s *smithy.Schem
 
 		vv = types.BrandProfileInfo{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeFilterList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.Filter) error {
+	*v = make([]types.Filter, 0)
+	var vv types.Filter
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Filter
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.Filter{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeFilterValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 

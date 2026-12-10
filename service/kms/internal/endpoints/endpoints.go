@@ -676,6 +676,9 @@ func defaultPartitions() endpoints.Partitions {
 						Deprecated: aws.TrueTernary,
 					},
 					endpoints.EndpointKey{
+						Region: "sa-west-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
 						Region: "us-east-1",
 					}: endpoints.Endpoint{},
 					endpoints.EndpointKey{

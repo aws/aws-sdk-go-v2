@@ -71,6 +71,10 @@ type SendAgreementPaymentRequestInput struct {
 	// An optional detailed description of the payment request (1-2000 characters).
 	Description *string
 
+	// An optional description to include on the invoice generated for the payment
+	// request.
+	InvoiceDescription *string
+
 	noSmithyDocumentSerde
 }
 
@@ -92,6 +96,9 @@ func (v *SendAgreementPaymentRequestInput) SerializeMembers(s smithy.ShapeSerial
 	}
 	if v.Description != nil {
 		s.WriteString(schemas.SendAgreementPaymentRequestInput_description, *v.Description)
+	}
+	if v.InvoiceDescription != nil {
+		s.WriteString(schemas.SendAgreementPaymentRequestInput_invoiceDescription, *v.InvoiceDescription)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.SendAgreementPaymentRequestInput_name, *v.Name)
@@ -117,6 +124,9 @@ type SendAgreementPaymentRequestOutput struct {
 
 	// The detailed description of the payment request, if provided.
 	Description *string
+
+	// The description included on the invoice for the payment request.
+	InvoiceDescription *string
 
 	// The descriptive name of the payment request.
 	Name *string
@@ -156,6 +166,9 @@ func (v *SendAgreementPaymentRequestOutput) SerializeMembers(s smithy.ShapeSeria
 	if v.Description != nil {
 		s.WriteString(schemas.SendAgreementPaymentRequestOutput_description, *v.Description)
 	}
+	if v.InvoiceDescription != nil {
+		s.WriteString(schemas.SendAgreementPaymentRequestOutput_invoiceDescription, *v.InvoiceDescription)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.SendAgreementPaymentRequestOutput_name, *v.Name)
 	}
@@ -184,6 +197,9 @@ func (v *SendAgreementPaymentRequestOutput) Deserialize(d smithy.ShapeDeserializ
 		case schemas.SendAgreementPaymentRequestOutput_description:
 			v.Description = new(string)
 			return d.ReadString(schemas.SendAgreementPaymentRequestOutput_description, v.Description)
+		case schemas.SendAgreementPaymentRequestOutput_invoiceDescription:
+			v.InvoiceDescription = new(string)
+			return d.ReadString(schemas.SendAgreementPaymentRequestOutput_invoiceDescription, v.InvoiceDescription)
 		case schemas.SendAgreementPaymentRequestOutput_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.SendAgreementPaymentRequestOutput_name, v.Name)

@@ -2685,6 +2685,10 @@ type BuyerAgreementApprovalPlan struct {
 	// The name of the approval plan.
 	Name *string
 
+	// The approval policy that requires this approval plan, and the approval rules in
+	// it that matched the agreement request.
+	PolicySource *BuyerAgreementApprovalPolicySource
+
 	noSmithyDocumentSerde
 }
 
@@ -2704,6 +2708,11 @@ func (v *BuyerAgreementApprovalPlan) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.PlanReference != nil {
 		s.WriteString(schemas.BuyerAgreementApprovalPlan_planReference, *v.PlanReference)
 	}
+	if v.PolicySource != nil {
+		s.WriteStruct(schemas.BuyerAgreementApprovalPlan_policySource)
+		v.PolicySource.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *BuyerAgreementApprovalPlan) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BuyerAgreementApprovalPlan, func(s *smithy.Schema) error {
@@ -2716,6 +2725,9 @@ func (v *BuyerAgreementApprovalPlan) Deserialize(d smithy.ShapeDeserializer) err
 		case schemas.BuyerAgreementApprovalPlan_planReference:
 			v.PlanReference = new(string)
 			return d.ReadString(schemas.BuyerAgreementApprovalPlan_planReference, v.PlanReference)
+		case schemas.BuyerAgreementApprovalPlan_policySource:
+			v.PolicySource = &BuyerAgreementApprovalPolicySource{}
+			return v.PolicySource.Deserialize(d)
 		}
 		return nil
 	})
@@ -2847,6 +2859,96 @@ func (v *BuyerAgreementApprovalPlanLevel) Deserialize(d smithy.ShapeDeserializer
 		case schemas.BuyerAgreementApprovalPlanLevel_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.BuyerAgreementApprovalPlanLevel_name, v.Name)
+		}
+		return nil
+	})
+}
+
+// An approval rule in an approval policy.
+type BuyerAgreementApprovalPolicyRule struct {
+
+	// The name of the approval rule, as defined in the approval policy.
+	//
+	// This member is required.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BuyerAgreementApprovalPolicyRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BuyerAgreementApprovalPolicyRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BuyerAgreementApprovalPolicyRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.BuyerAgreementApprovalPolicyRule_name, *v.Name)
+	}
+}
+func (v *BuyerAgreementApprovalPolicyRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BuyerAgreementApprovalPolicyRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BuyerAgreementApprovalPolicyRule_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.BuyerAgreementApprovalPolicyRule_name, v.Name)
+		}
+		return nil
+	})
+}
+
+// The approval policy, and the approval rules in it that matched the agreement
+// request, that require an approval plan. One approval plan can come from several
+// matched rules. Rules that use the same approval chain share one approval plan.
+type BuyerAgreementApprovalPolicySource struct {
+
+	// The identifier of the approval policy, a ProcurementPolicy entity in the AWS
+	// Marketplace Catalog API.
+	//
+	// This member is required.
+	ApprovalPolicyId *string
+
+	// The approval rules in the approval policy that matched the agreement request
+	// and require this approval plan.
+	//
+	// This member is required.
+	MatchedRules []BuyerAgreementApprovalPolicyRule
+
+	// The revision of the approval policy that was evaluated for the agreement
+	// request.
+	ApprovalPolicyRevision *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *BuyerAgreementApprovalPolicySource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BuyerAgreementApprovalPolicySource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BuyerAgreementApprovalPolicySource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApprovalPolicyId != nil {
+		s.WriteString(schemas.BuyerAgreementApprovalPolicySource_approvalPolicyId, *v.ApprovalPolicyId)
+	}
+	if v.ApprovalPolicyRevision != nil {
+		s.WriteInt64(schemas.BuyerAgreementApprovalPolicySource_approvalPolicyRevision, *v.ApprovalPolicyRevision)
+	}
+	if v.MatchedRules != nil {
+		serializeBuyerAgreementApprovalPolicyRules(s, schemas.BuyerAgreementApprovalPolicySource_matchedRules, v.MatchedRules)
+	}
+}
+func (v *BuyerAgreementApprovalPolicySource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BuyerAgreementApprovalPolicySource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BuyerAgreementApprovalPolicySource_approvalPolicyId:
+			v.ApprovalPolicyId = new(string)
+			return d.ReadString(schemas.BuyerAgreementApprovalPolicySource_approvalPolicyId, v.ApprovalPolicyId)
+		case schemas.BuyerAgreementApprovalPolicySource_approvalPolicyRevision:
+			v.ApprovalPolicyRevision = new(int64)
+			return d.ReadInt64(schemas.BuyerAgreementApprovalPolicySource_approvalPolicyRevision, v.ApprovalPolicyRevision)
+		case schemas.BuyerAgreementApprovalPolicySource_matchedRules:
+			return deserializeBuyerAgreementApprovalPolicyRules(d, schemas.BuyerAgreementApprovalPolicySource_matchedRules, &v.MatchedRules)
 		}
 		return nil
 	})
@@ -4550,6 +4652,9 @@ type PaymentRequestSummary struct {
 	// The currency code for the charge amount.
 	CurrencyCode *string
 
+	// The unique identifier of the invoice generated for the payment request.
+	InvoiceId *string
+
 	// The descriptive name of the payment request.
 	Name *string
 
@@ -4588,6 +4693,9 @@ func (v *PaymentRequestSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CurrencyCode != nil {
 		s.WriteString(schemas.PaymentRequestSummary_currencyCode, *v.CurrencyCode)
 	}
+	if v.InvoiceId != nil {
+		s.WriteString(schemas.PaymentRequestSummary_invoiceId, *v.InvoiceId)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.PaymentRequestSummary_name, *v.Name)
 	}
@@ -4619,6 +4727,9 @@ func (v *PaymentRequestSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PaymentRequestSummary_currencyCode:
 			v.CurrencyCode = new(string)
 			return d.ReadString(schemas.PaymentRequestSummary_currencyCode, v.CurrencyCode)
+		case schemas.PaymentRequestSummary_invoiceId:
+			v.InvoiceId = new(string)
+			return d.ReadString(schemas.PaymentRequestSummary_invoiceId, v.InvoiceId)
 		case schemas.PaymentRequestSummary_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.PaymentRequestSummary_name, v.Name)
@@ -6252,6 +6363,11 @@ type VariablePaymentTerm struct {
 	// payment requests under this term.
 	MaxTotalChargeAmount *string
 
+	// The payment request approval strategies that the proposer allows acceptors to
+	// select when accepting the term. Supported values are AUTO_APPROVE_ON_EXPIRATION
+	// , WAIT_FOR_APPROVAL , and AUTO_APPROVE_ON_CREATION .
+	PaymentRequestApprovalStrategies []PaymentRequestApprovalStrategy
+
 	// Type of the term.
 	Type *string
 
@@ -6279,6 +6395,9 @@ func (v *VariablePaymentTerm) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MaxTotalChargeAmount != nil {
 		s.WriteString(schemas.VariablePaymentTerm_maxTotalChargeAmount, *v.MaxTotalChargeAmount)
 	}
+	if v.PaymentRequestApprovalStrategies != nil {
+		serializePaymentRequestApprovalStrategyList(s, schemas.VariablePaymentTerm_paymentRequestApprovalStrategies, v.PaymentRequestApprovalStrategies)
+	}
 	if v.Type != nil {
 		s.WriteString(schemas.VariablePaymentTerm_type, *v.Type)
 	}
@@ -6298,6 +6417,8 @@ func (v *VariablePaymentTerm) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.VariablePaymentTerm_maxTotalChargeAmount:
 			v.MaxTotalChargeAmount = new(string)
 			return d.ReadString(schemas.VariablePaymentTerm_maxTotalChargeAmount, v.MaxTotalChargeAmount)
+		case schemas.VariablePaymentTerm_paymentRequestApprovalStrategies:
+			return deserializePaymentRequestApprovalStrategyList(d, schemas.VariablePaymentTerm_paymentRequestApprovalStrategies, &v.PaymentRequestApprovalStrategies)
 		case schemas.VariablePaymentTerm_type:
 			v.Type = new(string)
 			return d.ReadString(schemas.VariablePaymentTerm_type, v.Type)

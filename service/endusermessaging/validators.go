@@ -10,6 +10,26 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpCreateAgreementAcceptance struct {
+}
+
+func (*validateOpCreateAgreementAcceptance) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateAgreementAcceptance) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateAgreementAcceptanceInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateAgreementAcceptanceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateBrandProfileAttributes struct {
 }
 
@@ -110,6 +130,26 @@ func (m *validateOpCreateRegistrationsFromBrandProfile) HandleInitialize(ctx con
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteAgreementAcceptance struct {
+}
+
+func (*validateOpDeleteAgreementAcceptance) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteAgreementAcceptance) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteAgreementAcceptanceInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteAgreementAcceptanceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteBrandProfileAttribute struct {
 }
 
@@ -165,6 +205,46 @@ func (m *validateOpDeleteNotifyCodeConfiguration) HandleInitialize(ctx context.C
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteNotifyCodeConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetAgreementAcceptance struct {
+}
+
+func (*validateOpGetAgreementAcceptance) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetAgreementAcceptance) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetAgreementAcceptanceInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetAgreementAcceptanceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetAgreement struct {
+}
+
+func (*validateOpGetAgreement) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetAgreement) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetAgreementInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetAgreementInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -245,6 +325,46 @@ func (m *validateOpGetNotifyCodeConfiguration) HandleInitialize(ctx context.Cont
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetNotifyCodeConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListAgreementAcceptances struct {
+}
+
+func (*validateOpListAgreementAcceptances) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListAgreementAcceptances) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListAgreementAcceptancesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListAgreementAcceptancesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListAgreements struct {
+}
+
+func (*validateOpListAgreements) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListAgreements) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListAgreementsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListAgreementsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -370,6 +490,26 @@ func (m *validateOpUntagResource) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateAgreementAcceptance struct {
+}
+
+func (*validateOpUpdateAgreementAcceptance) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateAgreementAcceptance) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateAgreementAcceptanceInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateAgreementAcceptanceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateBrandProfileAttribute struct {
 }
 
@@ -490,6 +630,10 @@ func (m *validateOpValidateNotifyCodeVerification) HandleInitialize(ctx context.
 	return next.HandleInitialize(ctx, in)
 }
 
+func addOpCreateAgreementAcceptanceValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateAgreementAcceptance{}, middleware.After)
+}
+
 func addOpCreateBrandProfileAttributesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateBrandProfileAttributes{}, middleware.After)
 }
@@ -510,6 +654,10 @@ func addOpCreateRegistrationsFromBrandProfileValidationMiddleware(stack *middlew
 	return stack.Initialize.Add(&validateOpCreateRegistrationsFromBrandProfile{}, middleware.After)
 }
 
+func addOpDeleteAgreementAcceptanceValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteAgreementAcceptance{}, middleware.After)
+}
+
 func addOpDeleteBrandProfileAttributeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteBrandProfileAttribute{}, middleware.After)
 }
@@ -520,6 +668,14 @@ func addOpDeleteBrandProfileValidationMiddleware(stack *middleware.Stack) error 
 
 func addOpDeleteNotifyCodeConfigurationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteNotifyCodeConfiguration{}, middleware.After)
+}
+
+func addOpGetAgreementAcceptanceValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetAgreementAcceptance{}, middleware.After)
+}
+
+func addOpGetAgreementValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetAgreement{}, middleware.After)
 }
 
 func addOpGetBrandProfileAttributeValidationMiddleware(stack *middleware.Stack) error {
@@ -536,6 +692,14 @@ func addOpGetJobValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpGetNotifyCodeConfigurationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetNotifyCodeConfiguration{}, middleware.After)
+}
+
+func addOpListAgreementAcceptancesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListAgreementAcceptances{}, middleware.After)
+}
+
+func addOpListAgreementsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListAgreements{}, middleware.After)
 }
 
 func addOpListBrandProfileAttributesValidationMiddleware(stack *middleware.Stack) error {
@@ -560,6 +724,10 @@ func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUntagResource{}, middleware.After)
+}
+
+func addOpUpdateAgreementAcceptanceValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateAgreementAcceptance{}, middleware.After)
 }
 
 func addOpUpdateBrandProfileAttributeValidationMiddleware(stack *middleware.Stack) error {
@@ -621,6 +789,41 @@ func validateBrandProfileAttributeInputList(v []types.BrandProfileAttributeInput
 	}
 }
 
+func validateFilter(v *types.Filter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Filter"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Values == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Values"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateFilterList(v []types.Filter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FilterList"}
+	for i := range v {
+		if err := validateFilter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateTag(v *types.Tag) error {
 	if v == nil {
 		return nil
@@ -647,6 +850,26 @@ func validateTagList(v []types.Tag) error {
 	for i := range v {
 		if err := validateTag(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateAgreementAcceptanceInput(v *CreateAgreementAcceptanceInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateAgreementAcceptanceInput"}
+	if v.AgreementName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgreementName"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -759,6 +982,21 @@ func validateOpCreateRegistrationsFromBrandProfileInput(v *CreateRegistrationsFr
 	}
 }
 
+func validateOpDeleteAgreementAcceptanceInput(v *DeleteAgreementAcceptanceInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteAgreementAcceptanceInput"}
+	if v.AcceptanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AcceptanceId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteBrandProfileAttributeInput(v *DeleteBrandProfileAttributeInput) error {
 	if v == nil {
 		return nil
@@ -799,6 +1037,36 @@ func validateOpDeleteNotifyCodeConfigurationInput(v *DeleteNotifyCodeConfigurati
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteNotifyCodeConfigurationInput"}
 	if v.NotifyCodeConfigurationId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("NotifyCodeConfigurationId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetAgreementAcceptanceInput(v *GetAgreementAcceptanceInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetAgreementAcceptanceInput"}
+	if v.AcceptanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AcceptanceId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetAgreementInput(v *GetAgreementInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetAgreementInput"}
+	if v.AgreementName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgreementName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -862,6 +1130,40 @@ func validateOpGetNotifyCodeConfigurationInput(v *GetNotifyCodeConfigurationInpu
 	invalidParams := smithy.InvalidParamsError{Context: "GetNotifyCodeConfigurationInput"}
 	if v.NotifyCodeConfigurationId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("NotifyCodeConfigurationId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListAgreementAcceptancesInput(v *ListAgreementAcceptancesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListAgreementAcceptancesInput"}
+	if v.Filters != nil {
+		if err := validateFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListAgreementsInput(v *ListAgreementsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListAgreementsInput"}
+	if v.Filters != nil {
+		if err := validateFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -968,6 +1270,21 @@ func validateOpUntagResourceInput(v *UntagResourceInput) error {
 	}
 	if v.TagKeys == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TagKeys"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateAgreementAcceptanceInput(v *UpdateAgreementAcceptanceInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateAgreementAcceptanceInput"}
+	if v.AcceptanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AcceptanceId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

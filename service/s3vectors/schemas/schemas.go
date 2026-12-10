@@ -49,6 +49,7 @@ var e9Wwg,
 	eEVxo,
 	ehCKr,
 	esOK0,
+	eFw6Y,
 	etToi,
 	eCZup,
 	eweCS,
@@ -56,6 +57,7 @@ var e9Wwg,
 	etVb1,
 	eNVxV,
 	e1w0F,
+	ekeUR,
 	euyVD,
 	e87vZ,
 	ejUbM,
@@ -105,12 +107,17 @@ var e9Wwg,
 	eNomO, emzWw,
 	ed6uH,
 	eAfH1,
+	eXSbx, e2FJs, eMebk, er92x,
+	eqN3b,
+	eJz2G,
 	eWvsj, eaj3v, eZ04B,
 	eHn2Y, ecP5O,
 	eTeeF, eLeZY,
 	eTL6s,
 	eUnv4, eFZ84,
 	eoXX2, eQXVR,
+	er9Xp, esriI, eqrOt,
+	es327, eRKRC,
 	e1jlZ, e60On, eaQSV, efDmb,
 	eR33x, ezo6N,
 	eEq4k, ejR6F, eOK6H, eXVlZ, em5r4,
@@ -129,6 +136,7 @@ var e9Wwg,
 	eB7IJ, euv5f,
 	eKRKN, eH8Qe, er0GT,
 	eH8rv,
+	eQUxo, eXL5N,
 	erwUg, erh2N, eiHDF, eJpZF,
 	eAciB, ePORW,
 	eARno, ep9OA,
@@ -140,6 +148,7 @@ var e9Wwg,
 	ein10, efRly,
 	e3Ds6, e3FBe, e7Orq, edBlZ, eLIkY, eWdXy,
 	e2aU7,
+	ek3Xe, esBbR,
 	eEUme,
 	ev8o1,
 	e0vNn, eYxlC, efoie, eWK2D,
@@ -161,6 +170,8 @@ var e9Wwg,
 	eYtJ5, e4rQX, e9wMm, e6n6l,
 	elxxt, eG4Ls,
 	evXnI, epFIc, eDaot,
+	e847T, eQENh, eEqqR,
+	eD3nL, eCq8n,
 	eqQgN, eoSaz,
 	el1ae, eeSaU, eFQte,
 	eSWMX, eAp7I,
@@ -176,6 +187,8 @@ var e9Wwg,
 	eil4s, eQ3H1, e35oK,
 	eGEeI, eFubj, e2lvU, ehyVo,
 	ejdxx,
+	eC4pg, eXMkc, eOxaI, e7Guj,
+	emWXG,
 	eFHVE, egGPT, evFLv, e0EUE,
 	ek537,
 	ewp63, eXr6S, ePLwV, ejQGD, e8oTj,
@@ -199,6 +212,7 @@ var ijv5J = n("DeleteVectorBucketPolicy")
 var iEVxo = n("DeleteVectors")
 var ihCKr = n("GetIndex")
 var isOK0 = n("GetVectorBucket")
+var iFw6Y = n("GetVectorBucketLogging")
 var itToi = n("GetVectorBucketPolicy")
 var iCZup = n("GetVectors")
 var iweCS = n("ListIndexes")
@@ -206,6 +220,7 @@ var iM9Sf = n("ListTagsForResource")
 var itVb1 = n("ListVectorBuckets")
 var iNVxV = n("ListVectors")
 var i1w0F = n("PutVectorBucketDefaultIndexMode")
+var ikeUR = n("PutVectorBucketLogging")
 var iuyVD = n("PutVectorBucketPolicy")
 var i87vZ = n("PutVectors")
 var ijUbM = n("QueryVectors")
@@ -255,12 +270,17 @@ var iwjht = n("ListVectorsNextToken")
 var iNomO = n("ListVectorsOutputList")
 var id6uH = n("ListVectorsSegmentCount")
 var iAfH1 = n("ListVectorsSegmentIndex")
+var iXSbx = n("LoggingEnabled")
+var iqN3b = n("LoggingTargetBucket")
+var iJz2G = n("LoggingTargetPrefix")
 var iWvsj = n("MetadataConfiguration")
 var iHn2Y = n("MetadataConfigurationAdd")
 var iTeeF = n("MetadataConfigurationDelete")
 var iTL6s = n("MetadataKey")
 var iUnv4 = n("NonFilterableMetadataKeys")
 var ioXX2 = n("NotFoundException")
+var ir9Xp = n("PartitionDateSource")
+var is327 = n("PartitionedPrefix")
 var i1jlZ = n("PutInputVector")
 var iR33x = n("PutVectorsInputList")
 var iEq4k = n("QueryOutputVector")
@@ -279,6 +299,7 @@ var inU9A = n("TagKey")
 var iB7IJ = n("TagKeyList")
 var iKRKN = n("TagsMap")
 var iH8rv = n("TagValue")
+var iQUxo = n("TargetObjectKeyFormat")
 var irwUg = n("TextSearchConfiguration")
 var iAciB = n("TextSearchConfigurationKey")
 var iARno = n("TextSearchConfigurationKeys")
@@ -290,6 +311,7 @@ var iaupK = n("ValidationExceptionField")
 var iin10 = n("ValidationExceptionFieldList")
 var i3Ds6 = n("VectorBucket")
 var i2aU7 = n("VectorBucketArn")
+var ik3Xe = n("VectorBucketLoggingStatus")
 var iEUme = n("VectorBucketName")
 var iv8o1 = n("VectorBucketPolicy")
 var i0vNn = n("VectorBucketSummary")
@@ -311,6 +333,8 @@ var iZCCY = n("DeleteVectorsOutput")
 var iYtJ5 = n("GetIndexInput")
 var ilxxt = n("GetIndexOutput")
 var ivXnI = n("GetVectorBucketInput")
+var i847T = n("GetVectorBucketLoggingInput")
+var iD3nL = n("GetVectorBucketLoggingOutput")
 var iqQgN = n("GetVectorBucketOutput")
 var il1ae = n("GetVectorBucketPolicyInput")
 var iSWMX = n("GetVectorBucketPolicyOutput")
@@ -326,6 +350,8 @@ var iV7YM = n("ListVectorsInput")
 var iil4s = n("ListVectorsOutput")
 var iGEeI = n("PutVectorBucketDefaultIndexModeInput")
 var ijdxx = n("PutVectorBucketDefaultIndexModeOutput")
+var iC4pg = n("PutVectorBucketLoggingInput")
+var imWXG = n("PutVectorBucketLoggingOutput")
 var iFHVE = n("PutVectorBucketPolicyInput")
 var ik537 = n("PutVectorBucketPolicyOutput")
 var iwp63 = n("PutVectorsInput")
@@ -372,61 +398,67 @@ var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method:
 	URI:  "/GetVectorBucket",
 	Code: 200}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetVectorBucketPolicy",
+	URI:  "/GetVectorBucketLogging",
 	Code: 200}}, DirectMask: 0x2}
 var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetVectors",
+	URI:  "/GetVectorBucketPolicy",
 	Code: 200}}, DirectMask: 0x2}
 var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetVectors",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/ListIndexes",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListVectorBuckets",
 	Code: 200}}, DirectMask: 0x2}
 var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListVectors",
+	URI:  "/ListVectorBuckets",
 	Code: 200}}, DirectMask: 0x2}
 var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/PutVectorBucketDefaultIndexMode",
+	URI:  "/ListVectors",
 	Code: 200}}, DirectMask: 0x2}
 var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/PutVectorBucketPolicy",
+	URI:  "/PutVectorBucketDefaultIndexMode",
 	Code: 200}}, DirectMask: 0x2}
 var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/PutVectors",
+	URI:  "/PutVectorBucketLogging",
 	Code: 200}}, DirectMask: 0x2}
 var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/QueryVectors",
+	URI:  "/PutVectorBucketPolicy",
 	Code: 200}}, DirectMask: 0x2}
 var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
+	URI:  "/PutVectors",
 	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/QueryVectors",
 	Code: 200}}, DirectMask: 0x2}
 var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateIndexMode",
 	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/UpdateMetadataConfiguration",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t34 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
 var mrhKV = l(&seVOu)
 var m4xc0 = l(&szWXn, &sFcxQ)
@@ -454,11 +486,14 @@ var meaux = l(&sXtnG)
 var m58eQ = l(&sFfwP, &sf1vF, &skZE9)
 var mRuJN = l(&sM1cL)
 var mNomO = l(&smzWw)
+var mXSbx = l(&s2FJs, &sMebk, &sr92x)
 var mWvsj = l(&saj3v, &sZ04B)
 var mHn2Y = l(&scP5O)
 var mTeeF = l(&sLeZY)
 var mUnv4 = l(&sFZ84)
 var moXX2 = l(&sQXVR)
+var mr9Xp = l(&ssriI, &sqrOt)
+var ms327 = l(&sRKRC)
 var m1jlZ = l(&s60On, &saQSV, &sfDmb)
 var mR33x = l(&szo6N)
 var mEq4k = l(&sjR6F, &sOK6H, &sXVlZ, &sm5r4)
@@ -472,6 +507,7 @@ var mywKk = l(&slNco)
 var mikMW = l(&s2J3z, &s7AkO)
 var mB7IJ = l(&suv5f)
 var mKRKN = l(&sH8Qe, &sr0GT)
+var mQUxo = l(&sXL5N)
 var mrwUg = l(&srh2N, &siHDF, &sJpZF)
 var mAciB = l(&sPORW)
 var mARno = l(&sp9OA)
@@ -481,6 +517,7 @@ var mOfYK = l(&sCVAt, &sgzqr)
 var maupK = l(&sOi8Z, &sfV2R)
 var min10 = l(&sfRly)
 var m3Ds6 = l(&s3FBe, &s7Orq, &sdBlZ, &sLIkY, &sWdXy)
+var mk3Xe = l(&ssBbR)
 var m0vNn = l(&sYxlC, &sfoie, &sWK2D)
 var mmFa6 = l(&sx50w)
 var mxnpM = lh(&hxnpM, &sZboj, &sE7Tr, &sYgVE, &sW1Tb, &sfYJS, &sp0oR, &sMsDv, &sxkpy, &srgfc)
@@ -494,6 +531,8 @@ var mAVjn = l(&slNlJ, &sNmSq, &s6MM9, &sUwGm)
 var mYtJ5 = l(&s4rQX, &s9wMm, &s6n6l)
 var mlxxt = l(&sG4Ls)
 var mvXnI = l(&spFIc, &sDaot)
+var m847T = l(&sQENh, &sEqqR)
+var mD3nL = l(&sCq8n)
 var mqQgN = l(&soSaz)
 var ml1ae = l(&seSaU, &sFQte)
 var mSWMX = l(&sAp7I)
@@ -508,6 +547,7 @@ var myl39 = l(&sc1I5, &sjCt7)
 var mV7YM = lh(&hV7YM, &soJ5R, &sC40u, &sE4I8, &sqYPZ, &sr8uJ, &skdh9, &sOmLj, &sHww4, &sp32n)
 var mil4s = l(&sQ3H1, &s35oK)
 var mGEeI = l(&sFubj, &s2lvU, &shyVo)
+var mC4pg = l(&sXMkc, &sOxaI, &s7Guj)
 var mFHVE = l(&sgGPT, &svFLv, &s0EUE)
 var mwp63 = l(&sXr6S, &sPLwV, &sjQGD, &s8oTj)
 var mLIc9 = lh(&hLIc9, &s1dNB, &syuIw, &sIZ8R, &sEhon, &sR3P0, &s5MUf, &s57sC, &sukqG, &sOI6Y, &svmIs, &sJMYl, &saxN4)
@@ -547,22 +587,24 @@ var sjv5J = s(&ijv5J, nil, &t5, kO, &ejv5J)
 var sEVxo = s(&iEVxo, nil, &t6, kO, &eEVxo)
 var shCKr = s(&ihCKr, nil, &t7, kO, &ehCKr)
 var ssOK0 = s(&isOK0, nil, &t8, kO, &esOK0)
-var stToi = s(&itToi, nil, &t9, kO, &etToi)
-var sCZup = s(&iCZup, nil, &t10, kO, &eCZup)
-var sweCS = s(&iweCS, nil, &t11, kO, &eweCS)
-var sM9Sf = s(&iM9Sf, nil, &t12, kO, &eM9Sf)
-var stVb1 = s(&itVb1, nil, &t13, kO, &etVb1)
-var sNVxV = s(&iNVxV, nil, &t14, kO, &eNVxV)
-var s1w0F = s(&i1w0F, nil, &t15, kO, &e1w0F)
-var suyVD = s(&iuyVD, nil, &t16, kO, &euyVD)
-var s87vZ = s(&i87vZ, nil, &t17, kO, &e87vZ)
-var sjUbM = s(&ijUbM, nil, &t18, kO, &ejUbM)
-var sTF9d = s(&iTF9d, nil, &t19, kO, &eTF9d)
-var sdZFM = s(&idZFM, nil, &t20, kO, &edZFM)
-var scCmL = s(&icCmL, nil, &t21, kO, &ecCmL)
-var sAWEI = s(&iAWEI, nil, &t22, kO, &eAWEI)
+var sFw6Y = s(&iFw6Y, nil, &t9, kO, &eFw6Y)
+var stToi = s(&itToi, nil, &t10, kO, &etToi)
+var sCZup = s(&iCZup, nil, &t11, kO, &eCZup)
+var sweCS = s(&iweCS, nil, &t12, kO, &eweCS)
+var sM9Sf = s(&iM9Sf, nil, &t13, kO, &eM9Sf)
+var stVb1 = s(&itVb1, nil, &t14, kO, &etVb1)
+var sNVxV = s(&iNVxV, nil, &t15, kO, &eNVxV)
+var s1w0F = s(&i1w0F, nil, &t16, kO, &e1w0F)
+var skeUR = s(&ikeUR, nil, &t17, kO, &ekeUR)
+var suyVD = s(&iuyVD, nil, &t18, kO, &euyVD)
+var s87vZ = s(&i87vZ, nil, &t19, kO, &e87vZ)
+var sjUbM = s(&ijUbM, nil, &t20, kO, &ejUbM)
+var sTF9d = s(&iTF9d, nil, &t21, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t22, kO, &edZFM)
+var scCmL = s(&icCmL, nil, &t23, kO, &ecCmL)
+var sAWEI = s(&iAWEI, nil, &t24, kO, &eAWEI)
 var sKTnr = s(&iKTnr, nil, nil, kV, &eKTnr)
-var srhKV = s(&irhKV, &mrhKV, &t23, kT, &erhKV)
+var srhKV = s(&irhKV, &mrhKV, &t25, kT, &erhKV)
 var seVOu = f("message", &i9iqi, nil, nil, ks, &eeVOu)
 var s4xc0 = s(&i4xc0, &m4xc0, nil, ke, &e4xc0)
 var szWXn = f("ACTIVE", &pUnit, nil, nil, kT, &ezWXn)
@@ -572,7 +614,7 @@ var sEAFg = f("metadataKey", &iTL6s, nil, nil, ks, &eEAFg)
 var sGezK = f("score", &pFloat, nil, nil, kf, &eGezK)
 var s4qT6 = s(&i4qT6, &m4qT6, nil, kL, &e4qT6)
 var sN121 = f("member", &iPPGJ, &mPPGJ, nil, kT, &eN121)
-var srXRE = s(&irXRE, &mrXRE, &t24, kT, &erXRE)
+var srXRE = s(&irXRE, &mrXRE, &t26, kT, &erXRE)
 var sXdI4 = f("message", &i9iqi, nil, nil, ks, &eXdI4)
 var sreV2 = s(&ireV2, &mreV2, nil, ke, &ereV2)
 var sXtMq = f("FLOAT32", &pUnit, nil, nil, kT, &eXtMq)
@@ -617,16 +659,16 @@ var sCEpB = f("vectorBucketName", &iEUme, nil, nil, ks, &eCEpB)
 var s7RBx = f("indexName", &iv9iN, nil, nil, ks, &e7RBx)
 var sZsK9 = f("indexArn", &ieP8v, nil, nil, ks, &eZsK9)
 var sMJkX = f("creationTime", &pTimestamp, nil, nil, kt, &eMJkX)
-var sw1MU = s(&iw1MU, &mw1MU, &t25, kT, &ew1MU)
+var sw1MU = s(&iw1MU, &mw1MU, &t27, kT, &ew1MU)
 var sFXmQ = f("message", &i9iqi, nil, nil, ks, &eFXmQ)
-var sqKnQ = s(&iqKnQ, &mqKnQ, &t26, kT, &eqKnQ)
+var sqKnQ = s(&iqKnQ, &mqKnQ, &t28, kT, &eqKnQ)
 var sElH7 = f("message", &i9iqi, nil, nil, ks, &eElH7)
-var sObQ7 = s(&iObQ7, &mObQ7, &t26, kT, &eObQ7)
+var sObQ7 = s(&iObQ7, &mObQ7, &t28, kT, &eObQ7)
 var s1BxE = f("message", &i9iqi, nil, nil, ks, &e1BxE)
-var sJJBL = s(&iJJBL, &mJJBL, &t26, kT, &eJJBL)
+var sJJBL = s(&iJJBL, &mJJBL, &t28, kT, &eJJBL)
 var sKTQb = f("message", &i9iqi, nil, nil, ks, &eKTQb)
 var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
-var shWxv = s(&ihWxv, &mhWxv, &t26, kT, &ehWxv)
+var shWxv = s(&ihWxv, &mhWxv, &t28, kT, &ehWxv)
 var scK5B = f("message", &i9iqi, nil, nil, ks, &ecK5B)
 var sKspc = s(&iKspc, &mKspc, nil, ke, &eKspc)
 var sFegL = f("EN", &pUnit, nil, nil, kT, &eFegL)
@@ -659,6 +701,12 @@ var sNomO = s(&iNomO, &mNomO, nil, kL, &eNomO)
 var smzWw = f("member", &i58eQ, &m58eQ, nil, kT, &emzWw)
 var sd6uH = s(&id6uH, nil, nil, ki, &ed6uH)
 var sAfH1 = s(&iAfH1, nil, nil, ki, &eAfH1)
+var sXSbx = s(&iXSbx, &mXSbx, nil, kT, &eXSbx)
+var s2FJs = f("targetBucket", &iqN3b, nil, nil, ks, &e2FJs)
+var sMebk = f("targetPrefix", &iJz2G, nil, nil, ks, &eMebk)
+var sr92x = f("targetObjectKeyFormat", &iQUxo, &mQUxo, nil, kT, &er92x)
+var sqN3b = s(&iqN3b, nil, nil, ks, &eqN3b)
+var sJz2G = s(&iJz2G, nil, nil, ks, &eJz2G)
 var sWvsj = s(&iWvsj, &mWvsj, nil, kT, &eWvsj)
 var saj3v = f("nonFilterableMetadataKeys", &iUnv4, &mUnv4, nil, kL, &eaj3v)
 var sZ04B = f("textSearchConfigurations", &ib2kH, &mb2kH, nil, kL, &eZ04B)
@@ -669,8 +717,13 @@ var sLeZY = f("textSearchConfigurations", &iARno, &mARno, nil, kL, &eLeZY)
 var sTL6s = s(&iTL6s, nil, nil, ks, &eTL6s)
 var sUnv4 = s(&iUnv4, &mUnv4, nil, kL, &eUnv4)
 var sFZ84 = f("member", &iTL6s, nil, nil, ks, &eFZ84)
-var soXX2 = s(&ioXX2, &moXX2, &t27, kT, &eoXX2)
+var soXX2 = s(&ioXX2, &moXX2, &t29, kT, &eoXX2)
 var sQXVR = f("message", &i9iqi, nil, nil, ks, &eQXVR)
+var sr9Xp = s(&ir9Xp, &mr9Xp, nil, ke, &er9Xp)
+var ssriI = f("EVENT_TIME", &pUnit, nil, nil, kT, &esriI)
+var sqrOt = f("DELIVERY_TIME", &pUnit, nil, nil, kT, &eqrOt)
+var ss327 = s(&is327, &ms327, nil, kT, &es327)
+var sRKRC = f("partitionDateSource", &ir9Xp, &mr9Xp, nil, ke, &eRKRC)
 var s1jlZ = s(&i1jlZ, &m1jlZ, nil, kT, &e1jlZ)
 var s60On = f("key", &iR475, nil, nil, ks, &e60On)
 var saQSV = f("data", &imFa6, &mmFa6, nil, kU, &eaQSV)
@@ -686,21 +739,21 @@ var sVHDo = s(&iVHDo, &mVHDo, nil, kT, &eVHDo)
 var sqwkx = f("fused", &pFloat, nil, nil, kf, &eqwkx)
 var sIj5q = f("bm25Scores", &i4qT6, &m4qT6, nil, kL, &eIj5q)
 var sGzCl = f("vectorDistance", &pFloat, nil, nil, kf, &eGzCl)
-var snOgv = s(&inOgv, &mnOgv, &t28, kT, &enOgv)
+var snOgv = s(&inOgv, &mnOgv, &t30, kT, &enOgv)
 var srYhB = f("text", &iOdZp, nil, nil, ks, &erYhB)
 var slz7u = f("metadataKey", &iTL6s, nil, nil, ks, &elz7u)
 var sJaDF = s(&iJaDF, &mJaDF, nil, kL, &eJaDF)
-var sC6KW = f("member", &inOgv, &mnOgv, &t29, kT, &eC6KW)
+var sC6KW = f("member", &inOgv, &mnOgv, &t31, kT, &eC6KW)
 var sOdZp = s(&iOdZp, nil, nil, ks, &eOdZp)
 var shVjy = s(&ihVjy, nil, nil, ks, &ehVjy)
 var sctug = s(&ictug, &mctug, nil, kL, &ectug)
 var s3Hhg = f("member", &iEq4k, &mEq4k, nil, kT, &e3Hhg)
-var sZ02Y = s(&iZ02Y, &mZ02Y, &t30, kT, &eZ02Y)
+var sZ02Y = s(&iZ02Y, &mZ02Y, &t32, kT, &eZ02Y)
 var sJs8n = f("message", &i9iqi, nil, nil, ks, &eJs8n)
 var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
-var s0a0b = s(&i0a0b, &m0a0b, &t31, kT, &e0a0b)
+var s0a0b = s(&i0a0b, &m0a0b, &t33, kT, &e0a0b)
 var sqpX5 = f("message", &i9iqi, nil, nil, ks, &eqpX5)
-var sywKk = s(&iywKk, &mywKk, &t32, kT, &eywKk)
+var sywKk = s(&iywKk, &mywKk, &t34, kT, &eywKk)
 var slNco = f("message", &i9iqi, nil, nil, ks, &elNco)
 var sikMW = s(&iikMW, &mikMW, nil, ke, &eikMW)
 var s2J3z = f("AES256", &pUnit, nil, nil, kT, &e2J3z)
@@ -712,6 +765,8 @@ var sKRKN = s(&iKRKN, &mKRKN, nil, kM, &eKRKN)
 var sH8Qe = f("key", &inU9A, nil, nil, ks, &eH8Qe)
 var sr0GT = f("value", &iH8rv, nil, nil, ks, &er0GT)
 var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sQUxo = s(&iQUxo, &mQUxo, nil, kT, &eQUxo)
+var sXL5N = f("partitionedPrefix", &is327, &ms327, nil, kT, &eXL5N)
 var srwUg = s(&irwUg, &mrwUg, nil, kT, &erwUg)
 var srh2N = f("metadataKey", &iTL6s, nil, nil, ks, &erh2N)
 var siHDF = f("language", &iKspc, &mKspc, nil, ke, &eiHDF)
@@ -722,10 +777,10 @@ var sARno = s(&iARno, &mARno, nil, kL, &eARno)
 var sp9OA = f("member", &iAciB, &mAciB, nil, kT, &ep9OA)
 var sb2kH = s(&ib2kH, &mb2kH, nil, kL, &eb2kH)
 var shWvx = f("member", &irwUg, &mrwUg, nil, kT, &ehWvx)
-var srBxz = s(&irBxz, &mrBxz, &t33, kT, &erBxz)
+var srBxz = s(&irBxz, &mrBxz, &t35, kT, &erBxz)
 var sYs1K = f("message", &i9iqi, nil, nil, ks, &eYs1K)
 var ss5Sz = s(&is5Sz, nil, nil, ki, &es5Sz)
-var sOfYK = s(&iOfYK, &mOfYK, &t34, kT, &eOfYK)
+var sOfYK = s(&iOfYK, &mOfYK, &t36, kT, &eOfYK)
 var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
 var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
 var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
@@ -740,6 +795,8 @@ var sdBlZ = f("creationTime", &pTimestamp, nil, nil, kt, &edBlZ)
 var sLIkY = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eLIkY)
 var sWdXy = f("defaultIndexMode", &iDS5x, &mDS5x, nil, ke, &eWdXy)
 var s2aU7 = s(&i2aU7, nil, nil, ks, &e2aU7)
+var sk3Xe = s(&ik3Xe, &mk3Xe, nil, kT, &ek3Xe)
+var ssBbR = f("loggingEnabled", &iXSbx, &mXSbx, nil, kT, &esBbR)
 var sEUme = s(&iEUme, nil, nil, ks, &eEUme)
 var sv8o1 = s(&iv8o1, nil, nil, ks, &ev8o1)
 var s0vNn = s(&i0vNn, &m0vNn, nil, kT, &e0vNn)
@@ -796,6 +853,11 @@ var sG4Ls = f("index", &iftNR, &mftNR, nil, kT, &eG4Ls)
 var svXnI = s(&ivXnI, &mvXnI, nil, kT, &evXnI)
 var spFIc = f("vectorBucketName", &iEUme, nil, nil, ks, &epFIc)
 var sDaot = f("vectorBucketArn", &i2aU7, nil, nil, ks, &eDaot)
+var s847T = s(&i847T, &m847T, nil, kT, &e847T)
+var sQENh = f("vectorBucketName", &iEUme, nil, nil, ks, &eQENh)
+var sEqqR = f("vectorBucketArn", &i2aU7, nil, nil, ks, &eEqqR)
+var sD3nL = s(&iD3nL, &mD3nL, nil, kT, &eD3nL)
+var sCq8n = f("vectorBucketLoggingStatus", &ik3Xe, &mk3Xe, nil, kT, &eCq8n)
 var sqQgN = s(&iqQgN, &mqQgN, nil, kT, &eqQgN)
 var soSaz = f("vectorBucket", &i3Ds6, &m3Ds6, nil, kT, &eoSaz)
 var sl1ae = s(&il1ae, &ml1ae, nil, kT, &el1ae)
@@ -822,7 +884,7 @@ var skxNj = s(&ikxNj, &mkxNj, nil, kT, &ekxNj)
 var sDkNC = f("nextToken", &i4xUs, nil, nil, ks, &eDkNC)
 var spSVf = f("indexes", &ieaux, &meaux, nil, kL, &epSVf)
 var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
-var sbcjk = f("resourceArn", &iOvvl, nil, &t35, ks, &ebcjk)
+var sbcjk = f("resourceArn", &iOvvl, nil, &t37, ks, &ebcjk)
 var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
 var s1hHY = f("tags", &iKRKN, &mKRKN, nil, kM, &e1hHY)
 var silcz = s(&iilcz, &milcz, nil, kT, &eilcz)
@@ -850,6 +912,11 @@ var sFubj = f("vectorBucketName", &iEUme, nil, nil, ks, &eFubj)
 var s2lvU = f("vectorBucketArn", &i2aU7, nil, nil, ks, &e2lvU)
 var shyVo = f("defaultIndexMode", &iDS5x, &mDS5x, nil, ke, &ehyVo)
 var sjdxx = s(&ijdxx, nil, nil, kT, &ejdxx)
+var sC4pg = s(&iC4pg, &mC4pg, nil, kT, &eC4pg)
+var sXMkc = f("vectorBucketName", &iEUme, nil, nil, ks, &eXMkc)
+var sOxaI = f("vectorBucketArn", &i2aU7, nil, nil, ks, &eOxaI)
+var s7Guj = f("vectorBucketLoggingStatus", &ik3Xe, &mk3Xe, nil, kT, &e7Guj)
+var smWXG = s(&imWXG, nil, nil, kT, &emWXG)
 var sFHVE = s(&iFHVE, &mFHVE, nil, kT, &eFHVE)
 var sgGPT = f("vectorBucketName", &iEUme, nil, nil, ks, &egGPT)
 var svFLv = f("vectorBucketArn", &i2aU7, nil, nil, ks, &evFLv)
@@ -879,12 +946,12 @@ var sYOsE = f("vectors", &ictug, &mctug, nil, kL, &eYOsE)
 var sXib0 = f("distanceMetric", &iBZZp, &mBZZp, nil, ke, &eXib0)
 var seOAi = f("nextToken", &ihVjy, nil, nil, ks, &eeOAi)
 var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
-var ssAPj = f("resourceArn", &iOvvl, nil, &t35, ks, &esAPj)
+var ssAPj = f("resourceArn", &iOvvl, nil, &t37, ks, &esAPj)
 var sYvO8 = f("tags", &iKRKN, &mKRKN, nil, kM, &eYvO8)
 var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
 var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
-var sra5Z = f("resourceArn", &iOvvl, nil, &t35, ks, &era5Z)
-var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t36, kL, &etH3x)
+var sra5Z = f("resourceArn", &iOvvl, nil, &t37, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t38, kL, &etH3x)
 var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
 var siD9q = s(&iiD9q, &miD9q, nil, kT, &eiD9q)
 var s3guD = f("vectorBucketName", &iEUme, nil, nil, ks, &e3guD)
@@ -917,6 +984,8 @@ var GetIndex = &shCKr
 
 var GetVectorBucket = &ssOK0
 
+var GetVectorBucketLogging = &sFw6Y
+
 var GetVectorBucketPolicy = &stToi
 
 var GetVectors = &sCZup
@@ -930,6 +999,8 @@ var ListVectorBuckets = &stVb1
 var ListVectors = &sNVxV
 
 var PutVectorBucketDefaultIndexMode = &s1w0F
+
+var PutVectorBucketLogging = &skeUR
 
 var PutVectorBucketPolicy = &suyVD
 
@@ -1085,6 +1156,15 @@ var _ListVectorsSegmentCount = &sd6uH
 
 var _ListVectorsSegmentIndex = &sAfH1
 
+var LoggingEnabled = &sXSbx
+var LoggingEnabled_targetBucket = &s2FJs
+var LoggingEnabled_targetPrefix = &sMebk
+var LoggingEnabled_targetObjectKeyFormat = &sr92x
+
+var _LoggingTargetBucket = &sqN3b
+
+var _LoggingTargetPrefix = &sJz2G
+
 var MetadataConfiguration = &sWvsj
 var MetadataConfiguration_nonFilterableMetadataKeys = &saj3v
 var MetadataConfiguration_textSearchConfigurations = &sZ04B
@@ -1102,6 +1182,13 @@ var _NonFilterableMetadataKeys_member = &sFZ84
 
 var NotFoundException = &soXX2
 var NotFoundException_message = &sQXVR
+
+var PartitionDateSource = &sr9Xp
+var PartitionDateSource_EVENT_TIME = &ssriI
+var PartitionDateSource_DELIVERY_TIME = &sqrOt
+
+var PartitionedPrefix = &ss327
+var PartitionedPrefix_partitionDateSource = &sRKRC
 
 var PutInputVector = &s1jlZ
 var PutInputVector_key = &s60On
@@ -1162,6 +1249,9 @@ var _TagsMap_value = &sr0GT
 
 var _TagValue = &sH8rv
 
+var TargetObjectKeyFormat = &sQUxo
+var TargetObjectKeyFormat_partitionedPrefix = &sXL5N
+
 var TextSearchConfiguration = &srwUg
 var TextSearchConfiguration_metadataKey = &srh2N
 var TextSearchConfiguration_language = &siHDF
@@ -1200,6 +1290,9 @@ var VectorBucket_encryptionConfiguration = &sLIkY
 var VectorBucket_defaultIndexMode = &sWdXy
 
 var _VectorBucketArn = &s2aU7
+
+var VectorBucketLoggingStatus = &sk3Xe
+var VectorBucketLoggingStatus_loggingEnabled = &ssBbR
 
 var _VectorBucketName = &sEUme
 
@@ -1278,6 +1371,13 @@ var GetVectorBucketInput = &svXnI
 var GetVectorBucketInput_vectorBucketName = &spFIc
 var GetVectorBucketInput_vectorBucketArn = &sDaot
 
+var GetVectorBucketLoggingInput = &s847T
+var GetVectorBucketLoggingInput_vectorBucketName = &sQENh
+var GetVectorBucketLoggingInput_vectorBucketArn = &sEqqR
+
+var GetVectorBucketLoggingOutput = &sD3nL
+var GetVectorBucketLoggingOutput_vectorBucketLoggingStatus = &sCq8n
+
 var GetVectorBucketOutput = &sqQgN
 var GetVectorBucketOutput_vectorBucket = &soSaz
 
@@ -1346,6 +1446,13 @@ var PutVectorBucketDefaultIndexModeInput_vectorBucketArn = &s2lvU
 var PutVectorBucketDefaultIndexModeInput_defaultIndexMode = &shyVo
 
 var PutVectorBucketDefaultIndexModeOutput = &sjdxx
+
+var PutVectorBucketLoggingInput = &sC4pg
+var PutVectorBucketLoggingInput_vectorBucketName = &sXMkc
+var PutVectorBucketLoggingInput_vectorBucketArn = &sOxaI
+var PutVectorBucketLoggingInput_vectorBucketLoggingStatus = &s7Guj
+
+var PutVectorBucketLoggingOutput = &smWXG
 
 var PutVectorBucketPolicyInput = &sFHVE
 var PutVectorBucketPolicyInput_vectorBucketName = &sgGPT

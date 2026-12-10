@@ -45,6 +45,23 @@ import (
 //
 //   - Each peer cluster: exact ARN of each specified peer cluster
 //
+// dsql:UpdateClusterRecoveryConfiguration With this permission, you can set the
+// cluster's recovery period. You need this permission in the following cases:
+//
+//   - You create an empty cluster and specify recoveryPeriodInDays .
+//
+//   - You create a cluster from a source and the new cluster's recovery period
+//     isn't 0 (the default). The new cluster's recovery period is the value that you
+//     specify. If you don't specify recoveryPeriodInDays , the new cluster copies
+//     the source cluster's recovery period.
+//
+// Resources: arn:aws:dsql:region:account-id:cluster/*
+//
+// dsql:CreateClusterFromSource With this permission, you can create a cluster
+// from a source cluster's data. You need this permission when you specify source .
+//
+// Resources: exact ARN of the source cluster
+//
 // dsql:PutWitnessRegion When specifying multiRegionProperties.witnessRegion ,
 // permission to set a witness Region. This permission is checked both in the
 // cluster Region and in the witness Region.
@@ -97,8 +114,8 @@ type CreateClusterInput struct {
 	KmsEncryptionKey *string
 
 	// The metric groups to enable for advanced monitoring on the cluster. Advanced
-	// monitoring collects detailed, query-level database metrics to help you analyze
-	// and resolve performance issues. If you omit this parameter, no metric groups are
+	// monitoring collects detailed database metrics and logs to help you analyze and
+	// resolve performance issues. If you omit this parameter, no metric groups are
 	// enabled.
 	MetricGroups []types.MetricGroupRequest
 
@@ -109,6 +126,28 @@ type CreateClusterInput struct {
 	// An optional resource-based policy document in JSON format that defines access
 	// permissions for the cluster.
 	Policy *string
+
+	// The number of days that you can recover the cluster to an earlier point in
+	// time. To opt the cluster out of point-in-time recovery, specify 0.
+	//
+	// If you don't specify recoveryPeriodInDays and you create a new cluster, it
+	// defaults to 0. If you create a cluster from a source and don't specify it, the
+	// new cluster copies the source cluster's recovery period.
+	RecoveryPeriodInDays *int32
+
+	// The data to create the cluster from. To create a cluster from a source
+	// cluster's data at a point in time, specify pointInTime . If you omit this
+	// parameter, the cluster is created empty.
+	//
+	// Creating a cluster from a source doesn't change the source cluster. The new
+	// cluster is CREATING until its data is restored. While it is, GetCluster returns
+	// its progress in creationProgressPercent .
+	//
+	// To create a multi-Region cluster from a multi-Region source, call CreateCluster
+	// in each Region with that Region's source cluster and the same point in time,
+	// then peer the new clusters. If the Regions don't agree on the source, the
+	// clusters fail when they peer, and GetCluster returns the reason in statusReason .
+	Source types.ClusterSource
 
 	// A map of key and value pairs to use to tag your cluster.
 	Tags map[string]string
@@ -146,6 +185,12 @@ func (v *CreateClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Policy != nil {
 		s.WriteString(schemas.CreateClusterInput_policy, *v.Policy)
 	}
+	if v.RecoveryPeriodInDays != nil {
+		s.WriteInt32(schemas.CreateClusterInput_recoveryPeriodInDays, *v.RecoveryPeriodInDays)
+	}
+	if v.Source != nil {
+		serializeClusterSource(s, schemas.CreateClusterInput_source, v.Source)
+	}
 	if v.Tags != nil {
 		serializeTagMap(s, schemas.CreateClusterInput_tags, v.Tags)
 	}
@@ -159,7 +204,7 @@ type CreateClusterOutput struct {
 	// This member is required.
 	Arn *string
 
-	// The time of when created the cluster.
+	// The time when Aurora DSQL created the cluster.
 	//
 	// This member is required.
 	CreationTime *time.Time
@@ -193,6 +238,13 @@ type CreateClusterOutput struct {
 	// The multi-Region cluster configuration details that were set during cluster
 	// creation
 	MultiRegionProperties *types.MultiRegionProperties
+
+	// The point-in-time recovery settings of the created cluster.
+	RecoveryDetails *types.RecoveryDetails
+
+	// The source cluster that you created the cluster from. Absent if you created an
+	// empty cluster.
+	Source types.ClusterSourceDetails
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -235,6 +287,14 @@ func (v *CreateClusterOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.MultiRegionProperties.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.RecoveryDetails != nil {
+		s.WriteStruct(schemas.CreateClusterOutput_recoveryDetails)
+		v.RecoveryDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Source != nil {
+		serializeClusterSourceDetails(s, schemas.CreateClusterOutput_source, v.Source)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.CreateClusterOutput_status, string(v.Status))
 	}
@@ -265,6 +325,11 @@ func (v *CreateClusterOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CreateClusterOutput_multiRegionProperties:
 			v.MultiRegionProperties = &types.MultiRegionProperties{}
 			return v.MultiRegionProperties.Deserialize(d)
+		case schemas.CreateClusterOutput_recoveryDetails:
+			v.RecoveryDetails = &types.RecoveryDetails{}
+			return v.RecoveryDetails.Deserialize(d)
+		case schemas.CreateClusterOutput_source:
+			return deserializeClusterSourceDetails(d, schemas.CreateClusterOutput_source, &v.Source)
 		case schemas.CreateClusterOutput_status:
 			var ev string
 			if err := d.ReadString(schemas.CreateClusterOutput_status, &ev); err != nil {

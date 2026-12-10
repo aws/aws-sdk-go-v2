@@ -1,0 +1,7 @@
+POST /service/Interconnect/operation/StartPartnerAvailabilitySearch
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿gaddress¿maddressNumberq__AddressNumber__gcountryk__Country__hlocalityl__Locality__jpostalCoden__PostalCode__fregionj__Region__fstreetj__Street__ÿibandwidthm__Bandwidth__kclientTokeno__ClientToken__ÿ

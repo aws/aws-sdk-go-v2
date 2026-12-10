@@ -170,6 +170,18 @@ func TestCheckSnapshot_DeleteWhatsAppMessageTemplate(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteWhatsAppUsername(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWhatsAppUsername(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteWhatsAppUsername")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeprecateWhatsAppFlow(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeprecateWhatsAppFlow(context.Background(), nil, func(o *Options) {
@@ -362,6 +374,18 @@ func TestCheckSnapshot_ListWhatsAppTemplateLibrary(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListWhatsAppUsernameSuggestions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWhatsAppUsernameSuggestions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListWhatsAppUsernameSuggestions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PostWhatsAppMessageMedia(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PostWhatsAppMessageMedia(context.Background(), nil, func(o *Options) {
@@ -517,6 +541,18 @@ func TestCheckSnapshot_UpdateWhatsAppMessageTemplate(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestCheckSnapshot_UpdateWhatsAppUsername(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateWhatsAppUsername(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateWhatsAppUsername")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
 func TestUpdateSnapshot_AssociateWhatsAppBusinessAccount(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssociateWhatsAppBusinessAccount(context.Background(), nil, func(o *Options) {
@@ -618,6 +654,18 @@ func TestUpdateSnapshot_DeleteWhatsAppMessageTemplate(t *testing.T) {
 	_, err := svc.DeleteWhatsAppMessageTemplate(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteWhatsAppMessageTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteWhatsAppUsername(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWhatsAppUsername(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteWhatsAppUsername")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -817,6 +865,18 @@ func TestUpdateSnapshot_ListWhatsAppTemplateLibrary(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListWhatsAppUsernameSuggestions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWhatsAppUsernameSuggestions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListWhatsAppUsernameSuggestions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PostWhatsAppMessageMedia(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PostWhatsAppMessageMedia(context.Background(), nil, func(o *Options) {
@@ -966,6 +1026,18 @@ func TestUpdateSnapshot_UpdateWhatsAppMessageTemplate(t *testing.T) {
 	_, err := svc.UpdateWhatsAppMessageTemplate(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateWhatsAppMessageTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateWhatsAppUsername(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateWhatsAppUsername(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateWhatsAppUsername")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

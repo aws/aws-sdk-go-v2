@@ -278,6 +278,11 @@ var eMMuV,
 	eksbA, e6dHn,
 	eXvfv, eJtWZ, eQ0j3,
 	eOn4k, e4a12,
+	eejIu, eUfaj, emA1M, ef2CT,
+	e2fqc,
+	eazap,
+	ewTOW, eX67t, ehpcy,
+	eWFko, e9jYM, eqNHd,
 	eO9SL,
 	e3Jag, egjip, e72k3, eZurU, ekbX0, eHmRy, eo4NR,
 	eI4hO,
@@ -351,7 +356,7 @@ var eMMuV,
 	eBdur,
 	e65c8, eYJVB, e7jFc, ez6PI, e4kWr,
 	eDGHE, eUXlp,
-	eYcvb, eLibw, etEkJ, eryPL, e7YMK, eVUM1, eLDwI, eOt6A, eB3zw, e2wHk, eRt5Z, enmVL, eP1mp, eKKz2, eTwJw, eoK9t, eXACf, e68j0, ebNUU, e6iqg,
+	eYcvb, eLibw, etEkJ, eryPL, e7YMK, eVUM1, eLDwI, eOt6A, eB3zw, e2wHk, eRt5Z, enmVL, eP1mp, eKKz2, eTwJw, eoK9t, eXACf, e68j0, ebNUU, e6iqg, eBEqO,
 	eTVQR,
 	e5aNP, ef79C,
 	ef05s, eMYJ7,
@@ -426,7 +431,7 @@ var eMMuV,
 	eJQIH, emxun,
 	eAHoD, enMY1, efyyg, eri01, eHzrL, efTTa, eBLxA,
 	ep7ZC, eMgr0,
-	eSHoX, ejEXq, eg7Rk, eUBmm, eskvp, e46dg, eW29p, eGmYC, ejQwu, ewnqW, ewem5, eQgfU, e9Oj7, eBOQx, eaGSz, eRrUm, eoCUT, ePMlg, eCdw1,
+	eSHoX, ejEXq, eg7Rk, eUBmm, eskvp, e46dg, eW29p, eGmYC, ejQwu, ewnqW, ewem5, eQgfU, e9Oj7, eBOQx, eaGSz, eRrUm, eoCUT, ePMlg, eCdw1, epbLz,
 	eBtBI, evceO,
 	epgIw, e2v2c, evl9r, etYv0, ebRrT, eHeA0,
 	eXAJj, emzBe,
@@ -755,6 +760,11 @@ var i2aVu = n("ProtocolVersion")
 var iksbA = n("QueryStringConditionConfig")
 var iXvfv = n("QueryStringKeyValuePair")
 var iOn4k = n("QueryStringKeyValuePairList")
+var iejIu = n("QuicCidEncryption")
+var i2fqc = n("QuicCidEncryptionEnabled")
+var iazap = n("QuicCidEncryptionSecretArn")
+var iwTOW = n("QuicCidEncryptionSecretReasonEnum")
+var iWFko = n("QuicCidEncryptionSecretStatusEnum")
 var iO9SL = n("QuicServerId")
 var i3Jag = n("RedirectActionConfig")
 var iI4hO = n("RedirectActionHost")
@@ -1214,6 +1224,9 @@ var ms6RO = lh(&hs6RO, &sldKW, &spfFZ, &szB3I, &s2C2D, &siDMO, &sX4sL, &s4JOt, &
 var mksbA = l(&s6dHn)
 var mXvfv = l(&sJtWZ, &sQ0j3)
 var mOn4k = l(&s4a12)
+var mejIu = l(&sUfaj, &smA1M, &sf2CT)
+var mwTOW = l(&sX67t, &shpcy)
+var mWFko = l(&s9jYM, &sqNHd)
 var m3Jag = l(&sgjip, &s72k3, &sZurU, &skbX0, &sHmRy, &so4NR)
 var mkjnI = l(&s36xc, &snIRY)
 var mb3ew = l(&sHxwz)
@@ -1261,7 +1274,7 @@ var mOWjH = l(&sJvJI, &sUZlb, &sBGUu, &sXswz)
 var mDUhh = l(&s3xiM, &si9Ug, &sfaAK, &shshr)
 var m65c8 = l(&sYJVB, &s7jFc, &sz6PI, &s4kWr)
 var mDGHE = l(&sUXlp)
-var mYcvb = lh(&hYcvb, &sLibw, &stEkJ, &sryPL, &s7YMK, &sVUM1, &sLDwI, &sOt6A, &sB3zw, &s2wHk, &sRt5Z, &snmVL, &sP1mp, &sKKz2, &sTwJw, &soK9t, &sXACf, &s68j0, &sbNUU, &s6iqg)
+var mYcvb = lh(&hYcvb, &sLibw, &stEkJ, &sryPL, &s7YMK, &sVUM1, &sLDwI, &sOt6A, &sB3zw, &s2wHk, &sRt5Z, &snmVL, &sP1mp, &sKKz2, &sTwJw, &soK9t, &sXACf, &s68j0, &sbNUU, &s6iqg, &sBEqO)
 var m5aNP = l(&sf79C)
 var mf05s = l(&sMYJ7)
 var mFWZU = l(&snWDr, &sQJtI)
@@ -1321,7 +1334,7 @@ var mjuym = lh(&hjuym, &sNPi4, &szEWC, &s2j6Q, &sgwKy, &s0vKV, &szuVj, &sf8qp, &
 var mJQIH = l(&smxun)
 var mAHoD = l(&snMY1, &sfyyg, &sri01, &sHzrL, &sfTTa, &sBLxA)
 var mp7ZC = l(&sMgr0)
-var mSHoX = lh(&hSHoX, &sjEXq, &sg7Rk, &sUBmm, &sskvp, &s46dg, &sW29p, &sGmYC, &sjQwu, &swnqW, &swem5, &sQgfU, &s9Oj7, &sBOQx, &saGSz, &sRrUm, &soCUT, &sPMlg, &sCdw1)
+var mSHoX = lh(&hSHoX, &sjEXq, &sg7Rk, &sUBmm, &sskvp, &s46dg, &sW29p, &sGmYC, &sjQwu, &swnqW, &swem5, &sQgfU, &s9Oj7, &sBOQx, &saGSz, &sRrUm, &soCUT, &sPMlg, &sCdw1, &spbLz)
 var mBtBI = l(&svceO)
 var mpgIw = l(&s2v2c, &svl9r, &stYv0, &sbRrT, &sHeA0)
 var mXAJj = l(&smzBe)
@@ -1427,7 +1440,7 @@ var hVWnV = smithy.MemberHash{Seed: 1, Slots: []uint16{
 }}
 var hYcvb = smithy.MemberHash{Seed: 21, Slots: []uint16{
 	0, 7, 2, 0, 0, 12, 16, 15, 10, 0, 0, 3, 8, 9, 0, 0, 0, 0, 11, 13, 0, 14, 18, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 4, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 4, 19, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0,
 	0, 1, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0,
 }}
 var hSEHB = smithy.MemberHash{Seed: 19, Slots: []uint16{
@@ -1445,7 +1458,7 @@ var hjuym = smithy.MemberHash{Seed: 4, Slots: []uint16{
 var hSHoX = smithy.MemberHash{Seed: 21, Slots: []uint16{
 	0, 7, 0, 0, 0, 13, 15, 0, 11, 0, 0, 2, 8, 10, 0, 0, 0, 0, 12, 9, 0, 14, 17, 0,
 	0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 6, 4, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	16, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0,
+	16, 0, 3, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0,
 }}
 var hDca6 = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 6, 0, 0, 0, 3, 10, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 9, 7, 0, 4, 0,
@@ -1927,6 +1940,18 @@ var sJtWZ = f("Key", &iDQwa, nil, nil, ks, &eJtWZ)
 var sQ0j3 = f("Value", &iDQwa, nil, nil, ks, &eQ0j3)
 var sOn4k = s(&iOn4k, &mOn4k, nil, kL, &eOn4k)
 var s4a12 = f("member", &iXvfv, &mXvfv, nil, kT, &e4a12)
+var sejIu = s(&iejIu, &mejIu, nil, kT, &eejIu)
+var sUfaj = f("SecretArn", &iazap, nil, nil, ks, &eUfaj)
+var smA1M = f("SecretStatus", &iWFko, &mWFko, nil, ke, &emA1M)
+var sf2CT = f("Reason", &iwTOW, &mwTOW, nil, ke, &ef2CT)
+var s2fqc = s(&i2fqc, nil, nil, kz, &e2fqc)
+var sazap = s(&iazap, nil, nil, ks, &eazap)
+var swTOW = s(&iwTOW, &mwTOW, nil, ke, &ewTOW)
+var sX67t = f("SECRET_ACCESS_DENIED", &pUnit, nil, nil, kT, &eX67t)
+var shpcy = f("SECRET_DELETED", &pUnit, nil, nil, kT, &ehpcy)
+var sWFko = s(&iWFko, &mWFko, nil, ke, &eWFko)
+var s9jYM = f("ACTIVE", &pUnit, nil, nil, kT, &e9jYM)
+var sqNHd = f("IMPAIRED", &pUnit, nil, nil, kT, &eqNHd)
 var sO9SL = s(&iO9SL, nil, nil, ks, &eO9SL)
 var s3Jag = s(&i3Jag, &m3Jag, nil, kT, &e3Jag)
 var sgjip = f("Protocol", &iSmQK, nil, nil, ks, &egjip)
@@ -2113,6 +2138,7 @@ var sXACf = f("TargetType", &iTR8E, &mTR8E, nil, ke, &eXACf)
 var s68j0 = f("ProtocolVersion", &i2aVu, nil, nil, ks, &e68j0)
 var sbNUU = f("IpAddressType", &idx2Y, &mdx2Y, nil, ke, &ebNUU)
 var s6iqg = f("TargetControlPort", &iBdur, nil, nil, ki, &e6iqg)
+var sBEqO = f("QuicCidEncryption", &iejIu, &mejIu, nil, kT, &eBEqO)
 var sTVQR = s(&iTVQR, nil, nil, ks, &eTVQR)
 var s5aNP = s(&i5aNP, &m5aNP, nil, kL, &e5aNP)
 var sf79C = f("member", &iTVQR, nil, nil, ks, &ef79C)
@@ -2333,6 +2359,7 @@ var sRrUm = f("TargetType", &iTR8E, &mTR8E, nil, ke, &eRrUm)
 var soCUT = f("Tags", &ivT8A, &mvT8A, nil, kL, &eoCUT)
 var sPMlg = f("IpAddressType", &idx2Y, &mdx2Y, nil, ke, &ePMlg)
 var sCdw1 = f("TargetControlPort", &iBdur, nil, nil, ki, &eCdw1)
+var spbLz = f("QuicCidEncryptionEnabled", &i2fqc, nil, nil, kz, &epbLz)
 var sBtBI = s(&iBtBI, &mBtBI, nil, kT, &eBtBI)
 var svceO = f("TargetGroups", &ikNcM, &mkNcM, nil, kL, &evceO)
 var spgIw = s(&ipgIw, &mpgIw, nil, kT, &epgIw)
@@ -3310,6 +3337,23 @@ var QueryStringKeyValuePair_Value = &sQ0j3
 var _QueryStringKeyValuePairList = &sOn4k
 var _QueryStringKeyValuePairList_member = &s4a12
 
+var QuicCidEncryption = &sejIu
+var QuicCidEncryption_SecretArn = &sUfaj
+var QuicCidEncryption_SecretStatus = &smA1M
+var QuicCidEncryption_Reason = &sf2CT
+
+var _QuicCidEncryptionEnabled = &s2fqc
+
+var _QuicCidEncryptionSecretArn = &sazap
+
+var QuicCidEncryptionSecretReasonEnum = &swTOW
+var QuicCidEncryptionSecretReasonEnum_SECRET_ACCESS_DENIED = &sX67t
+var QuicCidEncryptionSecretReasonEnum_SECRET_DELETED = &shpcy
+
+var QuicCidEncryptionSecretStatusEnum = &sWFko
+var QuicCidEncryptionSecretStatusEnum_ACTIVE = &s9jYM
+var QuicCidEncryptionSecretStatusEnum_IMPAIRED = &sqNHd
+
 var _QuicServerId = &sO9SL
 
 var RedirectActionConfig = &s3Jag
@@ -3569,6 +3613,7 @@ var TargetGroup_TargetType = &sXACf
 var TargetGroup_ProtocolVersion = &s68j0
 var TargetGroup_IpAddressType = &sbNUU
 var TargetGroup_TargetControlPort = &s6iqg
+var TargetGroup_QuicCidEncryption = &sBEqO
 
 var _TargetGroupArn = &sTVQR
 
@@ -3864,6 +3909,7 @@ var CreateTargetGroupInput_TargetType = &sRrUm
 var CreateTargetGroupInput_Tags = &soCUT
 var CreateTargetGroupInput_IpAddressType = &sPMlg
 var CreateTargetGroupInput_TargetControlPort = &sCdw1
+var CreateTargetGroupInput_QuicCidEncryptionEnabled = &spbLz
 
 var CreateTargetGroupOutput = &sBtBI
 var CreateTargetGroupOutput_TargetGroups = &svceO

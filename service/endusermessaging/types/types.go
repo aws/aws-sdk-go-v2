@@ -9,6 +9,249 @@ import (
 	"time"
 )
 
+// Describes an agreement, such as the terms for a feature.
+type Agreement struct {
+
+	// The name of the agreement.
+	//
+	// This member is required.
+	AgreementName *string
+
+	// The status of the agreement: ACTIVE, INACTIVE, or ARCHIVED.
+	//
+	// This member is required.
+	AgreementStatus AgreementStatus
+
+	// The version of the agreement.
+	//
+	// This member is required.
+	AgreementVersion *string
+
+	// A presigned URL for the agreement document. The URL expires after 1 hour. The
+	// response includes it only when you request the document, for example with
+	// GetAgreement.
+	AgreementUrl *string
+
+	// The date and time that the agreement was archived.
+	ArchivedAt *time.Time
+
+	// The date and time that the agreement takes effect.
+	EffectiveAt *time.Time
+
+	// The date and time that the agreement expires.
+	ExpiresAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *Agreement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Agreement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Agreement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgreementName != nil {
+		s.WriteString(schemas.Agreement_agreementName, *v.AgreementName)
+	}
+	if v.AgreementStatus != "" {
+		s.WriteString(schemas.Agreement_agreementStatus, string(v.AgreementStatus))
+	}
+	if v.AgreementUrl != nil {
+		s.WriteString(schemas.Agreement_agreementUrl, *v.AgreementUrl)
+	}
+	if v.AgreementVersion != nil {
+		s.WriteString(schemas.Agreement_agreementVersion, *v.AgreementVersion)
+	}
+	if v.ArchivedAt != nil {
+		s.WriteTime(schemas.Agreement_archivedAt, *v.ArchivedAt)
+	}
+	if v.EffectiveAt != nil {
+		s.WriteTime(schemas.Agreement_effectiveAt, *v.EffectiveAt)
+	}
+	if v.ExpiresAt != nil {
+		s.WriteTime(schemas.Agreement_expiresAt, *v.ExpiresAt)
+	}
+}
+func (v *Agreement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Agreement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Agreement_agreementName:
+			v.AgreementName = new(string)
+			return d.ReadString(schemas.Agreement_agreementName, v.AgreementName)
+		case schemas.Agreement_agreementStatus:
+			var ev string
+			if err := d.ReadString(schemas.Agreement_agreementStatus, &ev); err != nil {
+				return err
+			}
+			v.AgreementStatus = AgreementStatus(ev)
+			return nil
+		case schemas.Agreement_agreementUrl:
+			v.AgreementUrl = new(string)
+			return d.ReadString(schemas.Agreement_agreementUrl, v.AgreementUrl)
+		case schemas.Agreement_agreementVersion:
+			v.AgreementVersion = new(string)
+			return d.ReadString(schemas.Agreement_agreementVersion, v.AgreementVersion)
+		case schemas.Agreement_archivedAt:
+			v.ArchivedAt = new(time.Time)
+			return d.ReadTime(schemas.Agreement_archivedAt, v.ArchivedAt)
+		case schemas.Agreement_effectiveAt:
+			v.EffectiveAt = new(time.Time)
+			return d.ReadTime(schemas.Agreement_effectiveAt, v.EffectiveAt)
+		case schemas.Agreement_expiresAt:
+			v.ExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.Agreement_expiresAt, v.ExpiresAt)
+		}
+		return nil
+	})
+}
+
+// Describes an agreement that your account accepted, and the version that you
+// accepted.
+type AgreementAcceptance struct {
+
+	// The Amazon Resource Name (ARN) of the agreement acceptance.
+	//
+	// This member is required.
+	AcceptanceArn *string
+
+	// The unique identifier of the agreement acceptance.
+	//
+	// This member is required.
+	AcceptanceId *string
+
+	// The status of the agreement acceptance: ACCEPTED, WITHDRAWN, or REVOKED. Only
+	// AWS sets the REVOKED status.
+	//
+	// This member is required.
+	AcceptanceStatus AcceptanceStatus
+
+	// The version of the agreement that was accepted.
+	//
+	// This member is required.
+	AcceptedAgreementVersion *string
+
+	// The ID of the AWS account that accepted the agreement.
+	//
+	// This member is required.
+	AccountId *string
+
+	// The name of the agreement that was accepted.
+	//
+	// This member is required.
+	AgreementName *string
+
+	// The date and time that the agreement acceptance was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The agreement that was accepted. The response includes it only when you request
+	// it.
+	Agreement *Agreement
+
+	// The AWS Region where you created the agreement acceptance. Call
+	// GetAgreementAcceptance, UpdateAgreementAcceptance, and DeleteAgreementAcceptance
+	// for it in this Region.
+	HomeRegion *string
+
+	// An array of key and value pair tags that you associate with the agreement
+	// acceptance.
+	Tags []Tag
+
+	// The date and time that the agreement acceptance was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgreementAcceptance) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgreementAcceptance)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgreementAcceptance) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptanceArn != nil {
+		s.WriteString(schemas.AgreementAcceptance_acceptanceArn, *v.AcceptanceArn)
+	}
+	if v.AcceptanceId != nil {
+		s.WriteString(schemas.AgreementAcceptance_acceptanceId, *v.AcceptanceId)
+	}
+	if v.AcceptanceStatus != "" {
+		s.WriteString(schemas.AgreementAcceptance_acceptanceStatus, string(v.AcceptanceStatus))
+	}
+	if v.AcceptedAgreementVersion != nil {
+		s.WriteString(schemas.AgreementAcceptance_acceptedAgreementVersion, *v.AcceptedAgreementVersion)
+	}
+	if v.AccountId != nil {
+		s.WriteString(schemas.AgreementAcceptance_accountId, *v.AccountId)
+	}
+	if v.Agreement != nil {
+		s.WriteStruct(schemas.AgreementAcceptance_agreement)
+		v.Agreement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AgreementName != nil {
+		s.WriteString(schemas.AgreementAcceptance_agreementName, *v.AgreementName)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AgreementAcceptance_createdAt, *v.CreatedAt)
+	}
+	if v.HomeRegion != nil {
+		s.WriteString(schemas.AgreementAcceptance_homeRegion, *v.HomeRegion)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.AgreementAcceptance_tags, v.Tags)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.AgreementAcceptance_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *AgreementAcceptance) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgreementAcceptance, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgreementAcceptance_acceptanceArn:
+			v.AcceptanceArn = new(string)
+			return d.ReadString(schemas.AgreementAcceptance_acceptanceArn, v.AcceptanceArn)
+		case schemas.AgreementAcceptance_acceptanceId:
+			v.AcceptanceId = new(string)
+			return d.ReadString(schemas.AgreementAcceptance_acceptanceId, v.AcceptanceId)
+		case schemas.AgreementAcceptance_acceptanceStatus:
+			var ev string
+			if err := d.ReadString(schemas.AgreementAcceptance_acceptanceStatus, &ev); err != nil {
+				return err
+			}
+			v.AcceptanceStatus = AcceptanceStatus(ev)
+			return nil
+		case schemas.AgreementAcceptance_acceptedAgreementVersion:
+			v.AcceptedAgreementVersion = new(string)
+			return d.ReadString(schemas.AgreementAcceptance_acceptedAgreementVersion, v.AcceptedAgreementVersion)
+		case schemas.AgreementAcceptance_accountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.AgreementAcceptance_accountId, v.AccountId)
+		case schemas.AgreementAcceptance_agreement:
+			v.Agreement = &Agreement{}
+			return v.Agreement.Deserialize(d)
+		case schemas.AgreementAcceptance_agreementName:
+			v.AgreementName = new(string)
+			return d.ReadString(schemas.AgreementAcceptance_agreementName, v.AgreementName)
+		case schemas.AgreementAcceptance_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgreementAcceptance_createdAt, v.CreatedAt)
+		case schemas.AgreementAcceptance_homeRegion:
+			v.HomeRegion = new(string)
+			return d.ReadString(schemas.AgreementAcceptance_homeRegion, v.HomeRegion)
+		case schemas.AgreementAcceptance_tags:
+			return deserializeTagList(d, schemas.AgreementAcceptance_tags, &v.Tags)
+		case schemas.AgreementAcceptance_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.AgreementAcceptance_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Specifies an attribute to create for a brand profile.
 type BrandProfileAttributeInput struct {
 
@@ -493,6 +736,50 @@ func (v *CodeConfigurationParameters) Deserialize(d smithy.ShapeDeserializer) er
 		case schemas.CodeConfigurationParameters_validityPeriodMinutes:
 			v.ValidityPeriodMinutes = new(int32)
 			return d.ReadInt32(schemas.CodeConfigurationParameters_validityPeriodMinutes, v.ValidityPeriodMinutes)
+		}
+		return nil
+	})
+}
+
+// A filter to apply to a list operation.
+type Filter struct {
+
+	// The name of the filter. Each list operation documents the names that it
+	// supports.
+	//
+	// This member is required.
+	Name *string
+
+	// The values to filter on.
+	//
+	// This member is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Filter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Filter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Filter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.Filter_name, *v.Name)
+	}
+	if v.Values != nil {
+		serializeFilterValueList(s, schemas.Filter_values, v.Values)
+	}
+}
+func (v *Filter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Filter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Filter_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Filter_name, v.Name)
+		case schemas.Filter_values:
+			return deserializeFilterValueList(d, schemas.Filter_values, &v.Values)
 		}
 		return nil
 	})
@@ -1374,7 +1661,8 @@ func (v *UpdateWhatsAppParameters) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
-// Describes one specific validation failure for an input member.
+// Describes a field in the request that failed to satisfy the modeled constraints
+// of the service.
 type ValidationExceptionField struct {
 
 	// A detailed description of the validation failure.

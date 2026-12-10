@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"IngestionJobDetail":{"ActiveAlerts":[{"Code":"SOURCE_ACCESS_DENIED","Message":"__Message__"},{"Code":"SOURCE_ACCESS_DENIED","Message":"__Message__"}],"Arn":"__Arn__","CreatedAt":946684800,"DomainArn":"__DomainArn__","DomainName":"__DomainName__","FailureIndexName":"__FailureIndexName__","FailureReasons":[{"Code":"SOURCE_ACCESS_DENIED","Message":"__Message__"},{"Code":"SOURCE_ACCESS_DENIED","Message":"__Message__"}],"IndexName":"__IndexName__","IngestionJobId":"__IngestionJobId__","IngestionJobName":"__IngestionJobName__","Source":{"S3":{"Bucket":"__Bucket__","BucketOwnerAccountId":"__BucketOwnerAccountId__","KeyPrefix":"__KeyPrefix__"}},"State":"STARTING","Statistics":{"S3":{"ObjectsDiscovered":1,"ObjectsFailed":1,"ObjectsIngested":1}},"Status":"CREATING","UpdatedAt":946684800}}

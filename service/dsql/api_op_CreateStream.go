@@ -12,8 +12,9 @@ import (
 	"time"
 )
 
-// Creates a new change data capture (CDC) stream for a cluster. The stream
-// captures database changes and delivers them to the specified target destination.
+// Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The
+// stream captures database changes and delivers them to the specified target
+// destination.
 //
 // # Required permissions
 //
@@ -22,7 +23,7 @@ import (
 // Resources: arn:aws:dsql:region:account-id:cluster/cluster-id
 //
 // iam:PassRole Permission to pass the IAM role specified in the target definition
-// to the service.
+// to the Aurora DSQL service.
 //
 // Resources: ARN of the IAM role specified in targetDefinition.kinesis.roleArn
 //
@@ -125,7 +126,7 @@ type CreateStreamOutput struct {
 	// This member is required.
 	ClusterIdentifier *string
 
-	// The time when created the stream.
+	// The time when Aurora DSQL created the stream.
 	//
 	// This member is required.
 	CreationTime *time.Time

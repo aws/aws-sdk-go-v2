@@ -4670,11 +4670,19 @@ func (v *RunListItem) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The URI for the run log.
+// The log stream Amazon Resource Names (ARNs) for the run.
 type RunLogLocation struct {
 
 	// The log stream ARN for the engine log.
 	EngineLogStream *string
+
+	// The log stream ARN for the run manifest. This value is usually available within
+	// seconds after GetRun returns COMPLETED , FAILED , or CANCELLED , and almost
+	// always within 2 minutes. If you need the value, call GetRun again with backoff
+	// and a time limit, such as 5 minutes. A run might end without a value, for
+	// example, when its log level is OFF . Runs that ended before this field was
+	// available have no value.
+	ManifestLogStream *string
 
 	// The log stream ARN for the run log.
 	RunLogStream *string
@@ -4692,6 +4700,9 @@ func (v *RunLogLocation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EngineLogStream != nil {
 		s.WriteString(schemas.RunLogLocation_engineLogStream, *v.EngineLogStream)
 	}
+	if v.ManifestLogStream != nil {
+		s.WriteString(schemas.RunLogLocation_manifestLogStream, *v.ManifestLogStream)
+	}
 	if v.RunLogStream != nil {
 		s.WriteString(schemas.RunLogLocation_runLogStream, *v.RunLogStream)
 	}
@@ -4702,6 +4713,9 @@ func (v *RunLogLocation) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.RunLogLocation_engineLogStream:
 			v.EngineLogStream = new(string)
 			return d.ReadString(schemas.RunLogLocation_engineLogStream, v.EngineLogStream)
+		case schemas.RunLogLocation_manifestLogStream:
+			v.ManifestLogStream = new(string)
+			return d.ReadString(schemas.RunLogLocation_manifestLogStream, v.ManifestLogStream)
 		case schemas.RunLogLocation_runLogStream:
 			v.RunLogStream = new(string)
 			return d.ReadString(schemas.RunLogLocation_runLogStream, v.RunLogStream)

@@ -374,6 +374,40 @@ func TestCheckResponseSnapshot_GetVectorBucket(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetVectorBucketLogging(t *testing.T) {
+	want := &GetVectorBucketLoggingOutput{
+		VectorBucketLoggingStatus: &types.VectorBucketLoggingStatus{
+			LoggingEnabled: &types.LoggingEnabled{
+				TargetBucket: ptr.String("__TargetBucket__"),
+				TargetPrefix: ptr.String("__TargetPrefix__"),
+				TargetObjectKeyFormat: &types.TargetObjectKeyFormat{
+					PartitionedPrefix: &types.PartitionedPrefix{
+						PartitionDateSource: types.PartitionDateSource("EventTime"),
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetVectorBucketLogging.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetVectorBucketLogging(context.Background(), &GetVectorBucketLoggingInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		VectorBucketArn:  ptr.String("__VectorBucketArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetVectorBucketLogging.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetVectorBucketPolicy(t *testing.T) {
 	want := &GetVectorBucketPolicyOutput{
 		Policy: ptr.String("__Policy__"),
@@ -626,6 +660,39 @@ func TestCheckResponseSnapshot_PutVectorBucketDefaultIndexMode(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "PutVectorBucketDefaultIndexMode.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutVectorBucketLogging(t *testing.T) {
+	want := &PutVectorBucketLoggingOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PutVectorBucketLogging.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutVectorBucketLogging(context.Background(), &PutVectorBucketLoggingInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		VectorBucketArn:  ptr.String("__VectorBucketArn__"),
+		VectorBucketLoggingStatus: &types.VectorBucketLoggingStatus{
+			LoggingEnabled: &types.LoggingEnabled{
+				TargetBucket: ptr.String("__TargetBucket__"),
+				TargetPrefix: ptr.String("__TargetPrefix__"),
+				TargetObjectKeyFormat: &types.TargetObjectKeyFormat{
+					PartitionedPrefix: &types.PartitionedPrefix{
+						PartitionDateSource: types.PartitionDateSource("EventTime"),
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutVectorBucketLogging.response", err)
 	}
 }
 

@@ -24,6 +24,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 )
 
 func serdeRespCreatePath(path string) (*os.File, error) {
@@ -397,6 +398,103 @@ func TestUpdateResponseSnapshot_GetEnvironment(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetPartnerAvailabilitySearch(t *testing.T) {
+	want := &GetPartnerAvailabilitySearchOutput{
+		Metadata: &types.PartnerAvailabilitySearchMetadata{
+			Id:        ptr.String("__Id__"),
+			Status:    types.SearchStatus("PENDING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Address: &types.Address{
+				Street:        ptr.String("__Street__"),
+				AddressNumber: ptr.String("__AddressNumber__"),
+				Locality:      ptr.String("__Locality__"),
+				Region:        ptr.String("__Region__"),
+				PostalCode:    ptr.String("__PostalCode__"),
+				Country:       ptr.String("__Country__"),
+			},
+		},
+		Results: []types.PartnerAvailabilitySearchResult{
+			{
+				PartnerId:   ptr.String("__PartnerId__"),
+				PartnerName: ptr.String("__PartnerName__"),
+				CanonicalAddress: &types.Address{
+					Street:        ptr.String("__Street__"),
+					AddressNumber: ptr.String("__AddressNumber__"),
+					Locality:      ptr.String("__Locality__"),
+					Region:        ptr.String("__Region__"),
+					PostalCode:    ptr.String("__PostalCode__"),
+					Country:       ptr.String("__Country__"),
+				},
+				AvailableBandwidths: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Status: ptr.String("__Status__"),
+				EstimatedInstallationTime: &types.EstimatedInstallationTime{
+					Min:  ptr.Int32(1),
+					Max:  ptr.Int32(1),
+					Unit: types.EstimatedInstallationTimeUnit("CALENDAR_DAYS"),
+				},
+				PortTypes: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Sla:                ptr.Float64(1.0),
+				PartnerPortal:      ptr.String("__PartnerPortal__"),
+				MoreInformationUri: ptr.String("__MoreInformationUri__"),
+			},
+			{
+				PartnerId:   ptr.String("__PartnerId__"),
+				PartnerName: ptr.String("__PartnerName__"),
+				CanonicalAddress: &types.Address{
+					Street:        ptr.String("__Street__"),
+					AddressNumber: ptr.String("__AddressNumber__"),
+					Locality:      ptr.String("__Locality__"),
+					Region:        ptr.String("__Region__"),
+					PostalCode:    ptr.String("__PostalCode__"),
+					Country:       ptr.String("__Country__"),
+				},
+				AvailableBandwidths: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Status: ptr.String("__Status__"),
+				EstimatedInstallationTime: &types.EstimatedInstallationTime{
+					Min:  ptr.Int32(1),
+					Max:  ptr.Int32(1),
+					Unit: types.EstimatedInstallationTimeUnit("CALENDAR_DAYS"),
+				},
+				PortTypes: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Sla:                ptr.Float64(1.0),
+				PartnerPortal:      ptr.String("__PartnerPortal__"),
+				MoreInformationUri: ptr.String("__MoreInformationUri__"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.Interconnect)
+	opSchema := smithy.NewOperationSchema(schemas.GetPartnerAvailabilitySearch, schemas.GetPartnerAvailabilitySearchResponse, schemas.GetPartnerAvailabilitySearchResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetPartnerAvailabilitySearch.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListAttachPoints(t *testing.T) {
 	want := &ListAttachPointsOutput{
 		AttachPoints: []types.AttachPointDescriptor{
@@ -563,6 +661,44 @@ func TestUpdateResponseSnapshot_ListEnvironments(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListPartnerAvailabilitySearches(t *testing.T) {
+	want := &ListPartnerAvailabilitySearchesOutput{
+		Items: []types.PartnerAvailabilitySearchSummary{
+			{
+				Id:        ptr.String("__Id__"),
+				Status:    types.SearchStatus("PENDING"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Id:        ptr.String("__Id__"),
+				Status:    types.SearchStatus("PENDING"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.Interconnect)
+	opSchema := smithy.NewOperationSchema(schemas.ListPartnerAvailabilitySearches, schemas.ListPartnerAvailabilitySearchesResponse, schemas.ListPartnerAvailabilitySearchesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPartnerAvailabilitySearches.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListTagsForResource(t *testing.T) {
 	want := &ListTagsForResourceOutput{
 		Tags: map[string]string{
@@ -585,6 +721,38 @@ func TestUpdateResponseSnapshot_ListTagsForResource(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListTagsForResource.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StartPartnerAvailabilitySearch(t *testing.T) {
+	want := &StartPartnerAvailabilitySearchOutput{
+		Id: ptr.String("__Id__"),
+		CanonicalAddress: &types.Address{
+			Street:        ptr.String("__Street__"),
+			AddressNumber: ptr.String("__AddressNumber__"),
+			Locality:      ptr.String("__Locality__"),
+			Region:        ptr.String("__Region__"),
+			PostalCode:    ptr.String("__PostalCode__"),
+			Country:       ptr.String("__Country__"),
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.Interconnect)
+	opSchema := smithy.NewOperationSchema(schemas.StartPartnerAvailabilitySearch, schemas.StartPartnerAvailabilitySearchResponse, schemas.StartPartnerAvailabilitySearchResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StartPartnerAvailabilitySearch.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -700,6 +868,31 @@ func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	}
 	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("AccessDeniedException.error", 403, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.Interconnect)
+	opSchema := smithy.NewOperationSchema(schemas.AcceptConnectionProposal, schemas.ConflictException, schemas.ConflictException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ConflictException.error", 409, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

@@ -1666,6 +1666,11 @@ func TestUpdateResponseSnapshot_CreateTargetGroup(t *testing.T) {
 				ProtocolVersion:   ptr.String("__ProtocolVersion__"),
 				IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
 				TargetControlPort: ptr.Int32(1),
+				QuicCidEncryption: &types.QuicCidEncryption{
+					SecretArn:    ptr.String("__SecretArn__"),
+					SecretStatus: types.QuicCidEncryptionSecretStatusEnum("active"),
+					Reason:       types.QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied"),
+				},
 			},
 			{
 				TargetGroupArn:             ptr.String("__TargetGroupArn__"),
@@ -1693,6 +1698,11 @@ func TestUpdateResponseSnapshot_CreateTargetGroup(t *testing.T) {
 				ProtocolVersion:   ptr.String("__ProtocolVersion__"),
 				IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
 				TargetControlPort: ptr.Int32(1),
+				QuicCidEncryption: &types.QuicCidEncryption{
+					SecretArn:    ptr.String("__SecretArn__"),
+					SecretStatus: types.QuicCidEncryptionSecretStatusEnum("active"),
+					Reason:       types.QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied"),
+				},
 			},
 		},
 	}
@@ -3672,6 +3682,11 @@ func TestUpdateResponseSnapshot_DescribeTargetGroups(t *testing.T) {
 				ProtocolVersion:   ptr.String("__ProtocolVersion__"),
 				IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
 				TargetControlPort: ptr.Int32(1),
+				QuicCidEncryption: &types.QuicCidEncryption{
+					SecretArn:    ptr.String("__SecretArn__"),
+					SecretStatus: types.QuicCidEncryptionSecretStatusEnum("active"),
+					Reason:       types.QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied"),
+				},
 			},
 			{
 				TargetGroupArn:             ptr.String("__TargetGroupArn__"),
@@ -3699,6 +3714,11 @@ func TestUpdateResponseSnapshot_DescribeTargetGroups(t *testing.T) {
 				ProtocolVersion:   ptr.String("__ProtocolVersion__"),
 				IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
 				TargetControlPort: ptr.Int32(1),
+				QuicCidEncryption: &types.QuicCidEncryption{
+					SecretArn:    ptr.String("__SecretArn__"),
+					SecretStatus: types.QuicCidEncryptionSecretStatusEnum("active"),
+					Reason:       types.QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied"),
+				},
 			},
 		},
 		NextMarker: ptr.String("__NextMarker__"),
@@ -5365,6 +5385,11 @@ func TestUpdateResponseSnapshot_ModifyTargetGroup(t *testing.T) {
 				ProtocolVersion:   ptr.String("__ProtocolVersion__"),
 				IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
 				TargetControlPort: ptr.Int32(1),
+				QuicCidEncryption: &types.QuicCidEncryption{
+					SecretArn:    ptr.String("__SecretArn__"),
+					SecretStatus: types.QuicCidEncryptionSecretStatusEnum("active"),
+					Reason:       types.QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied"),
+				},
 			},
 			{
 				TargetGroupArn:             ptr.String("__TargetGroupArn__"),
@@ -5392,6 +5417,11 @@ func TestUpdateResponseSnapshot_ModifyTargetGroup(t *testing.T) {
 				ProtocolVersion:   ptr.String("__ProtocolVersion__"),
 				IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
 				TargetControlPort: ptr.Int32(1),
+				QuicCidEncryption: &types.QuicCidEncryption{
+					SecretArn:    ptr.String("__SecretArn__"),
+					SecretStatus: types.QuicCidEncryptionSecretStatusEnum("active"),
+					Reason:       types.QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied"),
+				},
 			},
 		},
 	}

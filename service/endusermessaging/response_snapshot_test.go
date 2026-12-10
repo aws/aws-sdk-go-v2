@@ -107,6 +107,68 @@ func serdeRespClient(status int, header http.Header, body []byte) *Client {
 		},
 	})
 }
+func TestCheckResponseSnapshot_CreateAgreementAcceptance(t *testing.T) {
+	want := &CreateAgreementAcceptanceOutput{
+		AgreementAcceptance: &types.AgreementAcceptance{
+			AcceptanceId:             ptr.String("__AcceptanceId__"),
+			AcceptanceArn:            ptr.String("__AcceptanceArn__"),
+			AccountId:                ptr.String("__AccountId__"),
+			HomeRegion:               ptr.String("__HomeRegion__"),
+			AcceptanceStatus:         types.AcceptanceStatus("ACCEPTED"),
+			AgreementName:            ptr.String("__AgreementName__"),
+			AcceptedAgreementVersion: ptr.String("__AcceptedAgreementVersion__"),
+			Agreement: &types.Agreement{
+				AgreementName:    ptr.String("__AgreementName__"),
+				AgreementVersion: ptr.String("__AgreementVersion__"),
+				AgreementUrl:     ptr.String("__AgreementUrl__"),
+				AgreementStatus:  types.AgreementStatus("ACTIVE"),
+				ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateAgreementAcceptance.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateAgreementAcceptance(context.Background(), &CreateAgreementAcceptanceInput{
+		AgreementName: ptr.String("__AgreementName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateAgreementAcceptance.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateBrandProfile(t *testing.T) {
 	want := &CreateBrandProfileOutput{
 		BrandProfileId:            ptr.String("__BrandProfileId__"),
@@ -383,6 +445,27 @@ func TestCheckResponseSnapshot_CreateRegistrationsFromBrandProfile(t *testing.T)
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteAgreementAcceptance(t *testing.T) {
+	want := &DeleteAgreementAcceptanceOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteAgreementAcceptance.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteAgreementAcceptance(context.Background(), &DeleteAgreementAcceptanceInput{
+		AcceptanceId: ptr.String("__AcceptanceId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteAgreementAcceptance.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteBrandProfile(t *testing.T) {
 	want := &DeleteBrandProfileOutput{
 		BrandProfileId:  ptr.String("__BrandProfileId__"),
@@ -450,6 +533,91 @@ func TestCheckResponseSnapshot_DeleteNotifyCodeConfiguration(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteNotifyCodeConfiguration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetAgreement(t *testing.T) {
+	want := &GetAgreementOutput{
+		Agreement: &types.Agreement{
+			AgreementName:    ptr.String("__AgreementName__"),
+			AgreementVersion: ptr.String("__AgreementVersion__"),
+			AgreementUrl:     ptr.String("__AgreementUrl__"),
+			AgreementStatus:  types.AgreementStatus("ACTIVE"),
+			ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetAgreement.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetAgreement(context.Background(), &GetAgreementInput{
+		AgreementName:    ptr.String("__AgreementName__"),
+		AgreementVersion: ptr.String("__AgreementVersion__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetAgreement.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetAgreementAcceptance(t *testing.T) {
+	want := &GetAgreementAcceptanceOutput{
+		AgreementAcceptance: &types.AgreementAcceptance{
+			AcceptanceId:             ptr.String("__AcceptanceId__"),
+			AcceptanceArn:            ptr.String("__AcceptanceArn__"),
+			AccountId:                ptr.String("__AccountId__"),
+			HomeRegion:               ptr.String("__HomeRegion__"),
+			AcceptanceStatus:         types.AcceptanceStatus("ACCEPTED"),
+			AgreementName:            ptr.String("__AgreementName__"),
+			AcceptedAgreementVersion: ptr.String("__AcceptedAgreementVersion__"),
+			Agreement: &types.Agreement{
+				AgreementName:    ptr.String("__AgreementName__"),
+				AgreementVersion: ptr.String("__AgreementVersion__"),
+				AgreementUrl:     ptr.String("__AgreementUrl__"),
+				AgreementStatus:  types.AgreementStatus("ACTIVE"),
+				ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetAgreementAcceptance.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetAgreementAcceptance(context.Background(), &GetAgreementAcceptanceInput{
+		AcceptanceId:     ptr.String("__AcceptanceId__"),
+		IncludeAgreement: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetAgreementAcceptance.response", err)
 	}
 }
 
@@ -612,6 +780,168 @@ func TestCheckResponseSnapshot_GetNotifyCodeConfiguration(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetNotifyCodeConfiguration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListAgreementAcceptances(t *testing.T) {
+	want := &ListAgreementAcceptancesOutput{
+		AgreementAcceptances: []types.AgreementAcceptance{
+			{
+				AcceptanceId:             ptr.String("__AcceptanceId__"),
+				AcceptanceArn:            ptr.String("__AcceptanceArn__"),
+				AccountId:                ptr.String("__AccountId__"),
+				HomeRegion:               ptr.String("__HomeRegion__"),
+				AcceptanceStatus:         types.AcceptanceStatus("ACCEPTED"),
+				AgreementName:            ptr.String("__AgreementName__"),
+				AcceptedAgreementVersion: ptr.String("__AcceptedAgreementVersion__"),
+				Agreement: &types.Agreement{
+					AgreementName:    ptr.String("__AgreementName__"),
+					AgreementVersion: ptr.String("__AgreementVersion__"),
+					AgreementUrl:     ptr.String("__AgreementUrl__"),
+					AgreementStatus:  types.AgreementStatus("ACTIVE"),
+					ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				AcceptanceId:             ptr.String("__AcceptanceId__"),
+				AcceptanceArn:            ptr.String("__AcceptanceArn__"),
+				AccountId:                ptr.String("__AccountId__"),
+				HomeRegion:               ptr.String("__HomeRegion__"),
+				AcceptanceStatus:         types.AcceptanceStatus("ACCEPTED"),
+				AgreementName:            ptr.String("__AgreementName__"),
+				AcceptedAgreementVersion: ptr.String("__AcceptedAgreementVersion__"),
+				Agreement: &types.Agreement{
+					AgreementName:    ptr.String("__AgreementName__"),
+					AgreementVersion: ptr.String("__AgreementVersion__"),
+					AgreementUrl:     ptr.String("__AgreementUrl__"),
+					AgreementStatus:  types.AgreementStatus("ACTIVE"),
+					ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListAgreementAcceptances.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListAgreementAcceptances(context.Background(), &ListAgreementAcceptancesInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListAgreementAcceptances.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListAgreements(t *testing.T) {
+	want := &ListAgreementsOutput{
+		Agreements: []types.Agreement{
+			{
+				AgreementName:    ptr.String("__AgreementName__"),
+				AgreementVersion: ptr.String("__AgreementVersion__"),
+				AgreementUrl:     ptr.String("__AgreementUrl__"),
+				AgreementStatus:  types.AgreementStatus("ACTIVE"),
+				ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				AgreementName:    ptr.String("__AgreementName__"),
+				AgreementVersion: ptr.String("__AgreementVersion__"),
+				AgreementUrl:     ptr.String("__AgreementUrl__"),
+				AgreementStatus:  types.AgreementStatus("ACTIVE"),
+				ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListAgreements.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListAgreements(context.Background(), &ListAgreementsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListAgreements.response", err)
 	}
 }
 
@@ -1060,6 +1390,60 @@ func TestCheckResponseSnapshot_UntagResource(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateAgreementAcceptance(t *testing.T) {
+	want := &UpdateAgreementAcceptanceOutput{
+		AgreementAcceptance: &types.AgreementAcceptance{
+			AcceptanceId:             ptr.String("__AcceptanceId__"),
+			AcceptanceArn:            ptr.String("__AcceptanceArn__"),
+			AccountId:                ptr.String("__AccountId__"),
+			HomeRegion:               ptr.String("__HomeRegion__"),
+			AcceptanceStatus:         types.AcceptanceStatus("ACCEPTED"),
+			AgreementName:            ptr.String("__AgreementName__"),
+			AcceptedAgreementVersion: ptr.String("__AcceptedAgreementVersion__"),
+			Agreement: &types.Agreement{
+				AgreementName:    ptr.String("__AgreementName__"),
+				AgreementVersion: ptr.String("__AgreementVersion__"),
+				AgreementUrl:     ptr.String("__AgreementUrl__"),
+				AgreementStatus:  types.AgreementStatus("ACTIVE"),
+				ArchivedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EffectiveAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateAgreementAcceptance.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateAgreementAcceptance(context.Background(), &UpdateAgreementAcceptanceInput{
+		AcceptanceId:             ptr.String("__AcceptanceId__"),
+		AcceptanceStatus:         types.AcceptanceStatus("ACCEPTED"),
+		AcceptedAgreementVersion: ptr.String("__AcceptedAgreementVersion__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateAgreementAcceptance.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateBrandProfile(t *testing.T) {
 	want := &UpdateBrandProfileOutput{
 		BrandProfileId:            ptr.String("__BrandProfileId__"),
@@ -1327,10 +1711,8 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateBrandProfile(context.Background(), &CreateBrandProfileInput{
-		BrandProfileName:          ptr.String("__BrandProfileName__"),
-		ClientToken:               ptr.String("__ClientToken__"),
-		DeletionProtectionEnabled: ptr.Bool(true),
+	_, opErr := svc.CreateAgreementAcceptance(context.Background(), &CreateAgreementAcceptanceInput{
+		AgreementName: ptr.String("__AgreementName__"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -1368,10 +1750,8 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateBrandProfile(context.Background(), &CreateBrandProfileInput{
-		BrandProfileName:          ptr.String("__BrandProfileName__"),
-		ClientToken:               ptr.String("__ClientToken__"),
-		DeletionProtectionEnabled: ptr.Bool(true),
+	_, opErr := svc.CreateAgreementAcceptance(context.Background(), &CreateAgreementAcceptanceInput{
+		AgreementName: ptr.String("__AgreementName__"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -1407,10 +1787,8 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateBrandProfile(context.Background(), &CreateBrandProfileInput{
-		BrandProfileName:          ptr.String("__BrandProfileName__"),
-		ClientToken:               ptr.String("__ClientToken__"),
-		DeletionProtectionEnabled: ptr.Bool(true),
+	_, opErr := svc.CreateAgreementAcceptance(context.Background(), &CreateAgreementAcceptanceInput{
+		AgreementName: ptr.String("__AgreementName__"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -1494,10 +1872,8 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateBrandProfile(context.Background(), &CreateBrandProfileInput{
-		BrandProfileName:          ptr.String("__BrandProfileName__"),
-		ClientToken:               ptr.String("__ClientToken__"),
-		DeletionProtectionEnabled: ptr.Bool(true),
+	_, opErr := svc.CreateAgreementAcceptance(context.Background(), &CreateAgreementAcceptanceInput{
+		AgreementName: ptr.String("__AgreementName__"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -1533,10 +1909,8 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateBrandProfile(context.Background(), &CreateBrandProfileInput{
-		BrandProfileName:          ptr.String("__BrandProfileName__"),
-		ClientToken:               ptr.String("__ClientToken__"),
-		DeletionProtectionEnabled: ptr.Bool(true),
+	_, opErr := svc.CreateAgreementAcceptance(context.Background(), &CreateAgreementAcceptanceInput{
+		AgreementName: ptr.String("__AgreementName__"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -1582,10 +1956,8 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateBrandProfile(context.Background(), &CreateBrandProfileInput{
-		BrandProfileName:          ptr.String("__BrandProfileName__"),
-		ClientToken:               ptr.String("__ClientToken__"),
-		DeletionProtectionEnabled: ptr.Bool(true),
+	_, opErr := svc.CreateAgreementAcceptance(context.Background(), &CreateAgreementAcceptanceInput{
+		AgreementName: ptr.String("__AgreementName__"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),

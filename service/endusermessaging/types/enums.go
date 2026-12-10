@@ -2,6 +2,48 @@
 
 package types
 
+type AcceptanceStatus string
+
+// Enum values for AcceptanceStatus
+const (
+	AcceptanceStatusAccepted  AcceptanceStatus = "ACCEPTED"
+	AcceptanceStatusWithdrawn AcceptanceStatus = "WITHDRAWN"
+	AcceptanceStatusRevoked   AcceptanceStatus = "REVOKED"
+)
+
+// Values returns all known values for AcceptanceStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcceptanceStatus) Values() []AcceptanceStatus {
+	return []AcceptanceStatus{
+		"ACCEPTED",
+		"WITHDRAWN",
+		"REVOKED",
+	}
+}
+
+type AgreementStatus string
+
+// Enum values for AgreementStatus
+const (
+	AgreementStatusActive   AgreementStatus = "ACTIVE"
+	AgreementStatusInactive AgreementStatus = "INACTIVE"
+	AgreementStatusArchived AgreementStatus = "ARCHIVED"
+)
+
+// Values returns all known values for AgreementStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgreementStatus) Values() []AgreementStatus {
+	return []AgreementStatus{
+		"ACTIVE",
+		"INACTIVE",
+		"ARCHIVED",
+	}
+}
+
 type BrandProfileAttributeType string
 
 // Enum values for BrandProfileAttributeType
@@ -27,11 +69,11 @@ type CodeType string
 
 // Enum values for CodeType
 const (
-	// Digits 0–9.
+	// Digits 0 to 9.
 	CodeTypeNumeric CodeType = "NUMERIC"
-	// Letters A–Z (uppercase).
+	// Uppercase letters A to Z.
 	CodeTypeAlpha CodeType = "ALPHA"
-	// Letters A–Z and digits 0–9.
+	// Uppercase letters A to Z and digits 0 to 9.
 	CodeTypeAlphanumeric CodeType = "ALPHANUMERIC"
 )
 
@@ -91,11 +133,11 @@ type NotifyChannel string
 
 // Enum values for NotifyChannel
 const (
-	// SMS / text message.
+	// Delivers the code in an SMS text message.
 	NotifyChannelText NotifyChannel = "TEXT"
-	// Voice call.
+	// Delivers the code in a voice call.
 	NotifyChannelVoice NotifyChannel = "VOICE"
-	// WhatsApp authentication template.
+	// Delivers the code in a WhatsApp message that uses an authentication template.
 	NotifyChannelWhatsapp NotifyChannel = "WHATSAPP"
 )
 
@@ -115,9 +157,10 @@ type OnAttributeConflict string
 
 // Enum values for OnAttributeConflict
 const (
-	// New registration value replaces the existing attribute value (default).
+	// Replaces the existing attribute value with the registration value. This is the
+	// default.
 	OnAttributeConflictReplace OnAttributeConflict = "REPLACE"
-	// Existing attribute value is kept; the registration value is ignored.
+	// Keeps the existing attribute value and ignores the registration value.
 	OnAttributeConflictPreserve OnAttributeConflict = "PRESERVE"
 )
 
@@ -161,10 +204,11 @@ type VerificationStatus string
 
 // Enum values for VerificationStatus
 const (
-	// The submitted code matches an active verification within its validity window.
+	// The submitted code matches an active verification within its validity period.
 	VerificationStatusValid VerificationStatus = "VALID"
-	// The submitted code does not match, has expired, or has exceeded its attempt
-	// limit.
+	// The submitted code doesn't match, has expired, or has used all of its allowed
+	// attempts. If the code expired or has no attempts left, request a new
+	// verification code.
 	VerificationStatusInvalid VerificationStatus = "INVALID"
 )
 

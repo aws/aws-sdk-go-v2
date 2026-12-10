@@ -527,6 +527,7 @@ type PaymentRequestApprovalStrategy string
 const (
 	PaymentRequestApprovalStrategyAutoApproveOnExpiration PaymentRequestApprovalStrategy = "AUTO_APPROVE_ON_EXPIRATION"
 	PaymentRequestApprovalStrategyWaitForApproval         PaymentRequestApprovalStrategy = "WAIT_FOR_APPROVAL"
+	PaymentRequestApprovalStrategyAutoApproveOnCreation   PaymentRequestApprovalStrategy = "AUTO_APPROVE_ON_CREATION"
 )
 
 // Values returns all known values for PaymentRequestApprovalStrategy. Note that
@@ -538,6 +539,7 @@ func (PaymentRequestApprovalStrategy) Values() []PaymentRequestApprovalStrategy 
 	return []PaymentRequestApprovalStrategy{
 		"AUTO_APPROVE_ON_EXPIRATION",
 		"WAIT_FOR_APPROVAL",
+		"AUTO_APPROVE_ON_CREATION",
 	}
 }
 

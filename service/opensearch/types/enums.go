@@ -770,6 +770,135 @@ func (IndexStatus) Values() []IndexStatus {
 	}
 }
 
+type IngestionInitialScan string
+
+// Enum values for IngestionInitialScan
+const (
+	IngestionInitialScanEnabled  IngestionInitialScan = "ENABLED"
+	IngestionInitialScanDisabled IngestionInitialScan = "DISABLED"
+)
+
+// Values returns all known values for IngestionInitialScan. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IngestionInitialScan) Values() []IngestionInitialScan {
+	return []IngestionInitialScan{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type IngestionIssueCode string
+
+// Enum values for IngestionIssueCode
+const (
+	IngestionIssueCodeSourceAccessDenied          IngestionIssueCode = "SOURCE_ACCESS_DENIED"
+	IngestionIssueCodeSourceResourceNotFound      IngestionIssueCode = "SOURCE_RESOURCE_NOT_FOUND"
+	IngestionIssueCodeDestinationAccessDenied     IngestionIssueCode = "DESTINATION_ACCESS_DENIED"
+	IngestionIssueCodeDestinationResourceNotFound IngestionIssueCode = "DESTINATION_RESOURCE_NOT_FOUND"
+	IngestionIssueCodeInternalServerError         IngestionIssueCode = "INTERNAL_SERVER_ERROR"
+)
+
+// Values returns all known values for IngestionIssueCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IngestionIssueCode) Values() []IngestionIssueCode {
+	return []IngestionIssueCode{
+		"SOURCE_ACCESS_DENIED",
+		"SOURCE_RESOURCE_NOT_FOUND",
+		"DESTINATION_ACCESS_DENIED",
+		"DESTINATION_RESOURCE_NOT_FOUND",
+		"INTERNAL_SERVER_ERROR",
+	}
+}
+
+type IngestionJobStatus string
+
+// Enum values for IngestionJobStatus
+const (
+	IngestionJobStatusCreating     IngestionJobStatus = "CREATING"
+	IngestionJobStatusActive       IngestionJobStatus = "ACTIVE"
+	IngestionJobStatusCompleted    IngestionJobStatus = "COMPLETED"
+	IngestionJobStatusCancelling   IngestionJobStatus = "CANCELLING"
+	IngestionJobStatusCancelled    IngestionJobStatus = "CANCELLED"
+	IngestionJobStatusFailed       IngestionJobStatus = "FAILED"
+	IngestionJobStatusCreateFailed IngestionJobStatus = "CREATE_FAILED"
+	IngestionJobStatusCancelFailed IngestionJobStatus = "CANCEL_FAILED"
+)
+
+// Values returns all known values for IngestionJobStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IngestionJobStatus) Values() []IngestionJobStatus {
+	return []IngestionJobStatus{
+		"CREATING",
+		"ACTIVE",
+		"COMPLETED",
+		"CANCELLING",
+		"CANCELLED",
+		"FAILED",
+		"CREATE_FAILED",
+		"CANCEL_FAILED",
+	}
+}
+
+type IngestionState string
+
+// Enum values for IngestionState
+const (
+	IngestionStateStarting            IngestionState = "STARTING"
+	IngestionStateScanning            IngestionState = "SCANNING"
+	IngestionStateIngestionInProgress IngestionState = "INGESTION_IN_PROGRESS"
+	IngestionStateIngestionComplete   IngestionState = "INGESTION_COMPLETE"
+	IngestionStateStopped             IngestionState = "STOPPED"
+	IngestionStateFailed              IngestionState = "FAILED"
+)
+
+// Values returns all known values for IngestionState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IngestionState) Values() []IngestionState {
+	return []IngestionState{
+		"STARTING",
+		"SCANNING",
+		"INGESTION_IN_PROGRESS",
+		"INGESTION_COMPLETE",
+		"STOPPED",
+		"FAILED",
+	}
+}
+
+type IngestionStreamStatus string
+
+// Enum values for IngestionStreamStatus
+const (
+	IngestionStreamStatusCreating     IngestionStreamStatus = "CREATING"
+	IngestionStreamStatusActive       IngestionStreamStatus = "ACTIVE"
+	IngestionStreamStatusDeleting     IngestionStreamStatus = "DELETING"
+	IngestionStreamStatusDeleted      IngestionStreamStatus = "DELETED"
+	IngestionStreamStatusCreateFailed IngestionStreamStatus = "CREATE_FAILED"
+	IngestionStreamStatusDeleteFailed IngestionStreamStatus = "DELETE_FAILED"
+)
+
+// Values returns all known values for IngestionStreamStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IngestionStreamStatus) Values() []IngestionStreamStatus {
+	return []IngestionStreamStatus{
+		"CREATING",
+		"ACTIVE",
+		"DELETING",
+		"DELETED",
+		"CREATE_FAILED",
+		"DELETE_FAILED",
+	}
+}
+
 type InitiatedBy string
 
 // Enum values for InitiatedBy

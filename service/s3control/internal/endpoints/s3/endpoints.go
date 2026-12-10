@@ -531,6 +531,9 @@ func defaultPartitions() endpoints.Partitions {
 						SignatureVersions: []string{"s3", "s3v4"},
 					},
 					endpoints.EndpointKey{
+						Region: "sa-west-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
 						Region: "us-east-1",
 					}: endpoints.Endpoint{
 						Hostname:          "s3.us-east-1.amazonaws.com",

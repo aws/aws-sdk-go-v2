@@ -133,7 +133,7 @@ var eYCJg,
 	eWFT5, eMLRO, eubsI, eO3HT, ep3dy, eM05P, eElv3,
 	exps1, eQctb,
 	eZz1g, elMe7, eUeWR, eJIgV, eApg9,
-	ebkZW, eo9Ec, eM60M, eT8uo, erZjd, e2ELM, eEoTG,
+	ebkZW, eo9Ec, eM60M, eT8uo, erZjd, e2ELM, eEoTG, eF5rh,
 	eagaL, eQ58U, eoi6K, eh79y, eyhBN, e2Z4g, e8YGG,
 	e0a0b, eCqnO, eqrVz, eMaID, eXda2, ee66I,
 	eHML3, e04o0, eblnu, eoo7B, eEam3, eEeHP, e8RAw, e4hBA, eqGy8, egkHD, enOO2,
@@ -155,7 +155,7 @@ var eYCJg,
 	es7QN, eVt3M, eAoso, e9yz4, e4gbm, eLFdS, eRazp, e3VZJ, ecJXm, eZ5WQ,
 	eOkKV, emGb8, eh3rv, esNRa,
 	eOfYK, ed9Ix, eD5fK,
-	eKUWJ, eY0BF, e19v3, ek2rt, efHf4, eIPT3, e8CzJ, escIy, eSppT, eaUct,
+	eKUWJ, eY0BF, ek2rt, e19v3, efHf4, eIPT3, e8CzJ, escIy, eSppT, eaUct,
 	et0nq, eo7VN, epYtT,
 	eCM9k, exfVb, etWKL, eXeQZ, eHYNY, ezWuM,
 	ewIyp, eKOAq, elDmJ,
@@ -508,7 +508,7 @@ var mUtfC = l(&sLJFp)
 var mWFT5 = l(&sMLRO, &subsI, &sO3HT, &sp3dy, &sM05P, &sElv3)
 var mxps1 = l(&sQctb)
 var mZz1g = l(&slMe7, &sUeWR, &sJIgV, &sApg9)
-var mbkZW = l(&so9Ec, &sM60M, &sT8uo, &srZjd, &s2ELM, &sEoTG)
+var mbkZW = l(&so9Ec, &sM60M, &sT8uo, &srZjd, &s2ELM, &sEoTG, &sF5rh)
 var magaL = l(&sQ58U, &soi6K, &sh79y, &syhBN, &s2Z4g, &s8YGG)
 var m0a0b = l(&sCqnO, &sqrVz, &sMaID, &sXda2, &se66I)
 var mHML3 = lh(&hHML3, &s04o0, &sblnu, &soo7B, &sEam3, &sEeHP, &s8RAw, &s4hBA, &sqGy8, &sgkHD, &snOO2)
@@ -528,7 +528,7 @@ var mmfcU = lh(&hmfcU, &sFekK, &s35mB, &sljdV, &sqFvZ, &s645k, &s26SY, &s35yu, &
 var ms7QN = lh(&hs7QN, &sVt3M, &sAoso, &s9yz4, &s4gbm, &sLFdS, &sRazp, &s3VZJ, &scJXm, &sZ5WQ)
 var mOkKV = l(&smGb8, &sh3rv, &ssNRa)
 var mOfYK = l(&sd9Ix, &sD5fK)
-var mKUWJ = lh(&hKUWJ, &sY0BF, &s19v3, &sk2rt, &sfHf4, &sIPT3, &s8CzJ, &sscIy, &sSppT, &saUct)
+var mKUWJ = lh(&hKUWJ, &sY0BF, &sk2rt, &s19v3, &sfHf4, &sIPT3, &s8CzJ, &sscIy, &sSppT, &saUct)
 var mt0nq = l(&so7VN, &spYtT)
 var mCM9k = l(&sxfVb, &stWKL, &sXeQZ, &sHYNY, &szWuM)
 var mwIyp = l(&sKOAq, &slDmJ)
@@ -626,8 +626,8 @@ var hs7QN = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	0, 0, 0, 0, 5, 9, 0, 0,
 }}
 var hKUWJ = smithy.MemberHash{Seed: 22, Slots: []uint16{
-	0, 0, 8, 9, 4, 0, 0, 0, 0, 7, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 6,
-	0, 0, 0, 0, 3, 5, 0, 0,
+	0, 0, 8, 9, 4, 0, 0, 0, 0, 7, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6,
+	0, 0, 0, 0, 2, 5, 0, 0,
 }}
 
 var sYCJg = s(&iYCJg, nil, &t1, kO, &eYCJg)
@@ -990,6 +990,7 @@ var sT8uo = f("DIRECTORY_RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &eT8uo)
 var srZjd = f("SPN_EXISTS_ON_DIFFERENT_AD_OBJECT", &pUnit, nil, nil, kT, &erZjd)
 var s2ELM = f("SPN_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e2ELM)
 var sEoTG = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &eEoTG)
+var sF5rh = f("DIRECTORY_NOT_ACTIVE", &pUnit, nil, nil, kT, &eF5rh)
 var sagaL = s(&iagaL, &magaL, nil, kT, &eagaL)
 var sQ58U = f("DirectoryRegistrationArn", &idahg, nil, nil, ks, &eQ58U)
 var soi6K = f("ConnectorArn", &ivTWl, nil, nil, ks, &eoi6K)
@@ -1117,8 +1118,8 @@ var sd9Ix = f("Message", &pString, nil, nil, ks, &ed9Ix)
 var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
 var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
 var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
-var s19v3 = f("INVALID_CA_SUBJECT", &pUnit, nil, nil, kT, &e19v3)
 var sk2rt = f("INVALID_PERMISSION", &pUnit, nil, nil, kT, &ek2rt)
+var s19v3 = f("INVALID_CA_SUBJECT", &pUnit, nil, nil, kT, &e19v3)
 var sfHf4 = f("INVALID_STATE", &pUnit, nil, nil, kT, &efHf4)
 var sIPT3 = f("MISMATCHED_CONNECTOR", &pUnit, nil, nil, kT, &eIPT3)
 var s8CzJ = f("MISMATCHED_VPC", &pUnit, nil, nil, kT, &e8CzJ)
@@ -1709,6 +1710,7 @@ var ServicePrincipalNameStatusReason_DIRECTORY_RESOURCE_NOT_FOUND = &sT8uo
 var ServicePrincipalNameStatusReason_SPN_EXISTS_ON_DIFFERENT_AD_OBJECT = &srZjd
 var ServicePrincipalNameStatusReason_SPN_LIMIT_EXCEEDED = &s2ELM
 var ServicePrincipalNameStatusReason_INTERNAL_FAILURE = &sEoTG
+var ServicePrincipalNameStatusReason_DIRECTORY_NOT_ACTIVE = &sF5rh
 
 var ServicePrincipalNameSummary = &sagaL
 var ServicePrincipalNameSummary_DirectoryRegistrationArn = &sQ58U
@@ -1858,8 +1860,8 @@ var ValidationException_Reason = &sD5fK
 
 var ValidationExceptionReason = &sKUWJ
 var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
-var ValidationExceptionReason_INVALID_CA_SUBJECT = &s19v3
 var ValidationExceptionReason_INVALID_PERMISSION = &sk2rt
+var ValidationExceptionReason_INVALID_CA_SUBJECT = &s19v3
 var ValidationExceptionReason_INVALID_STATE = &sfHf4
 var ValidationExceptionReason_MISMATCHED_CONNECTOR = &sIPT3
 var ValidationExceptionReason_MISMATCHED_VPC = &s8CzJ

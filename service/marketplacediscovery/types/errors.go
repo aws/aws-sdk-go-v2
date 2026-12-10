@@ -8,8 +8,10 @@ import (
 	smithy "github.com/aws/smithy-go"
 )
 
-// You don't have sufficient access to perform this action. Verify that you have
-// the required permissions.
+// You don't have sufficient access to perform this operation. For the permissions
+// that each operation requires, see [Access control for the AWS Marketplace Discovery API]in the AWS Marketplace Developer Guide.
+//
+// [Access control for the AWS Marketplace Discovery API]: https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html
 type AccessDeniedException struct {
 	Message *string
 

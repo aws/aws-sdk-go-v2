@@ -366,6 +366,40 @@ func TestUpdateResponseSnapshot_GetVectorBucket(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetVectorBucketLogging(t *testing.T) {
+	want := &GetVectorBucketLoggingOutput{
+		VectorBucketLoggingStatus: &types.VectorBucketLoggingStatus{
+			LoggingEnabled: &types.LoggingEnabled{
+				TargetBucket: ptr.String("__TargetBucket__"),
+				TargetPrefix: ptr.String("__TargetPrefix__"),
+				TargetObjectKeyFormat: &types.TargetObjectKeyFormat{
+					PartitionedPrefix: &types.PartitionedPrefix{
+						PartitionDateSource: types.PartitionDateSource("EventTime"),
+					},
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.S3Vectors)
+	opSchema := smithy.NewOperationSchema(schemas.GetVectorBucketLogging, schemas.GetVectorBucketLoggingOutput, schemas.GetVectorBucketLoggingOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetVectorBucketLogging.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetVectorBucketPolicy(t *testing.T) {
 	want := &GetVectorBucketPolicyOutput{
 		Policy: ptr.String("__Policy__"),
@@ -599,6 +633,28 @@ func TestUpdateResponseSnapshot_PutVectorBucketDefaultIndexMode(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("PutVectorBucketDefaultIndexMode.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_PutVectorBucketLogging(t *testing.T) {
+	want := &PutVectorBucketLoggingOutput{}
+	proto := restjson1.New(schemas.S3Vectors)
+	opSchema := smithy.NewOperationSchema(schemas.PutVectorBucketLogging, schemas.PutVectorBucketLoggingOutput, schemas.PutVectorBucketLoggingOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutVectorBucketLogging.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

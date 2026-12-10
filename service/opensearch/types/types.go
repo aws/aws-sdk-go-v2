@@ -6215,6 +6215,951 @@ func (v *InboundConnectionStatus) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// An issue that affects an ingestion job or ingestion stream. An issue is either
+// a reason that the ingestion reached a terminal failure state or an active alert
+// about an operational problem.
+type IngestionIssue struct {
+
+	// The code that identifies the issue.
+	Code IngestionIssueCode
+
+	// A description of the issue.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IngestionIssue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestionIssue)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngestionIssue) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.IngestionIssue_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.IngestionIssue_Message, *v.Message)
+	}
+}
+func (v *IngestionIssue) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngestionIssue, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngestionIssue_Code:
+			var ev string
+			if err := d.ReadString(schemas.IngestionIssue_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = IngestionIssueCode(ev)
+			return nil
+		case schemas.IngestionIssue_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.IngestionIssue_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Details about an ingestion job.
+type IngestionJobDetail struct {
+
+	// Active alerts about operational issues that currently affect the ingestion job.
+	// Alerts are cleared when the issue is resolved.
+	ActiveAlerts []IngestionIssue
+
+	// The Amazon Resource Name (ARN) of the ingestion job.
+	Arn *string
+
+	// The date and time when the ingestion job was created.
+	CreatedAt *time.Time
+
+	// The Amazon Resource Name (ARN) of the domain that the ingestion job belongs to.
+	DomainArn *string
+
+	// The name of the domain that the ingestion job belongs to.
+	DomainName *string
+
+	// The name of the index where documents that fail to be ingested are recorded.
+	FailureIndexName *string
+
+	// The reasons that the ingestion job reached a terminal failure state, if
+	// applicable.
+	FailureReasons []IngestionIssue
+
+	// The name of the index that documents are ingested into.
+	IndexName *string
+
+	// The unique identifier of the ingestion job.
+	IngestionJobId *string
+
+	// The name of the ingestion job.
+	IngestionJobName *string
+
+	// The Amazon S3 source that the ingestion job ingests data from.
+	Source *IngestionJobSource
+
+	// The current processing state of the ingestion job can be one of the following
+	// values:
+	//
+	//   - STARTING - The ingestion job is preparing to process the source.
+	//
+	//   - SCANNING - The ingestion job is listing objects in the Amazon S3 source.
+	//
+	//   - INGESTION_IN_PROGRESS - The ingestion job is indexing documents.
+	//
+	//   - INGESTION_COMPLETE - The ingestion job finished indexing all discovered
+	//   objects.
+	//
+	//   - STOPPED - Processing stopped, for example because the job was cancelled.
+	//
+	//   - FAILED - Processing stopped because of an error.
+	State IngestionState
+
+	// Processing statistics for the ingestion job, such as the number of Amazon S3
+	// objects discovered, ingested, and failed.
+	Statistics *IngestionStatistics
+
+	// The current lifecycle status of the ingestion job can be one of the following
+	// values:
+	//
+	//   - CREATING - The ingestion job is being created.
+	//
+	//   - ACTIVE - The ingestion job is running.
+	//
+	//   - COMPLETED - The ingestion job finished processing the source.
+	//
+	//   - CANCELLING - The ingestion job is being cancelled.
+	//
+	//   - CANCELLED - The ingestion job was cancelled.
+	//
+	//   - FAILED - The ingestion job stopped because of an error. For details, see
+	//   FailureReasons .
+	//
+	//   - CREATE_FAILED - The ingestion job could not be created.
+	//
+	//   - CANCEL_FAILED - The ingestion job could not be cancelled.
+	Status IngestionJobStatus
+
+	// The date and time when the ingestion job was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *IngestionJobDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestionJobDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngestionJobDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActiveAlerts != nil {
+		serializeIngestionIssues(s, schemas.IngestionJobDetail_ActiveAlerts, v.ActiveAlerts)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.IngestionJobDetail_Arn, *v.Arn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.IngestionJobDetail_CreatedAt, *v.CreatedAt)
+	}
+	if v.DomainArn != nil {
+		s.WriteString(schemas.IngestionJobDetail_DomainArn, *v.DomainArn)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.IngestionJobDetail_DomainName, *v.DomainName)
+	}
+	if v.FailureIndexName != nil {
+		s.WriteString(schemas.IngestionJobDetail_FailureIndexName, *v.FailureIndexName)
+	}
+	if v.FailureReasons != nil {
+		serializeIngestionIssues(s, schemas.IngestionJobDetail_FailureReasons, v.FailureReasons)
+	}
+	if v.IndexName != nil {
+		s.WriteString(schemas.IngestionJobDetail_IndexName, *v.IndexName)
+	}
+	if v.IngestionJobId != nil {
+		s.WriteString(schemas.IngestionJobDetail_IngestionJobId, *v.IngestionJobId)
+	}
+	if v.IngestionJobName != nil {
+		s.WriteString(schemas.IngestionJobDetail_IngestionJobName, *v.IngestionJobName)
+	}
+	if v.Source != nil {
+		s.WriteStruct(schemas.IngestionJobDetail_Source)
+		v.Source.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.State != "" {
+		s.WriteString(schemas.IngestionJobDetail_State, string(v.State))
+	}
+	if v.Statistics != nil {
+		s.WriteStruct(schemas.IngestionJobDetail_Statistics)
+		v.Statistics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.IngestionJobDetail_Status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.IngestionJobDetail_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *IngestionJobDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngestionJobDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngestionJobDetail_ActiveAlerts:
+			return deserializeIngestionIssues(d, schemas.IngestionJobDetail_ActiveAlerts, &v.ActiveAlerts)
+		case schemas.IngestionJobDetail_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.IngestionJobDetail_Arn, v.Arn)
+		case schemas.IngestionJobDetail_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.IngestionJobDetail_CreatedAt, v.CreatedAt)
+		case schemas.IngestionJobDetail_DomainArn:
+			v.DomainArn = new(string)
+			return d.ReadString(schemas.IngestionJobDetail_DomainArn, v.DomainArn)
+		case schemas.IngestionJobDetail_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.IngestionJobDetail_DomainName, v.DomainName)
+		case schemas.IngestionJobDetail_FailureIndexName:
+			v.FailureIndexName = new(string)
+			return d.ReadString(schemas.IngestionJobDetail_FailureIndexName, v.FailureIndexName)
+		case schemas.IngestionJobDetail_FailureReasons:
+			return deserializeIngestionIssues(d, schemas.IngestionJobDetail_FailureReasons, &v.FailureReasons)
+		case schemas.IngestionJobDetail_IndexName:
+			v.IndexName = new(string)
+			return d.ReadString(schemas.IngestionJobDetail_IndexName, v.IndexName)
+		case schemas.IngestionJobDetail_IngestionJobId:
+			v.IngestionJobId = new(string)
+			return d.ReadString(schemas.IngestionJobDetail_IngestionJobId, v.IngestionJobId)
+		case schemas.IngestionJobDetail_IngestionJobName:
+			v.IngestionJobName = new(string)
+			return d.ReadString(schemas.IngestionJobDetail_IngestionJobName, v.IngestionJobName)
+		case schemas.IngestionJobDetail_Source:
+			v.Source = &IngestionJobSource{}
+			return v.Source.Deserialize(d)
+		case schemas.IngestionJobDetail_State:
+			var ev string
+			if err := d.ReadString(schemas.IngestionJobDetail_State, &ev); err != nil {
+				return err
+			}
+			v.State = IngestionState(ev)
+			return nil
+		case schemas.IngestionJobDetail_Statistics:
+			v.Statistics = &IngestionStatistics{}
+			return v.Statistics.Deserialize(d)
+		case schemas.IngestionJobDetail_Status:
+			var ev string
+			if err := d.ReadString(schemas.IngestionJobDetail_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = IngestionJobStatus(ev)
+			return nil
+		case schemas.IngestionJobDetail_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.IngestionJobDetail_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// The Amazon S3 source configuration for an ingestion job.
+type IngestionJobS3Source struct {
+
+	// The name or Amazon Resource Name (ARN) of the Amazon S3 bucket to ingest data
+	// from.
+	//
+	// This member is required.
+	Bucket *string
+
+	// The Amazon Web Services account ID that owns the Amazon S3 bucket.
+	BucketOwnerAccountId *string
+
+	// A key prefix that limits ingestion to objects in the Amazon S3 bucket whose
+	// keys begin with the prefix.
+	KeyPrefix *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IngestionJobS3Source) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestionJobS3Source)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngestionJobS3Source) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bucket != nil {
+		s.WriteString(schemas.IngestionJobS3Source_Bucket, *v.Bucket)
+	}
+	if v.BucketOwnerAccountId != nil {
+		s.WriteString(schemas.IngestionJobS3Source_BucketOwnerAccountId, *v.BucketOwnerAccountId)
+	}
+	if v.KeyPrefix != nil {
+		s.WriteString(schemas.IngestionJobS3Source_KeyPrefix, *v.KeyPrefix)
+	}
+}
+func (v *IngestionJobS3Source) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngestionJobS3Source, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngestionJobS3Source_Bucket:
+			v.Bucket = new(string)
+			return d.ReadString(schemas.IngestionJobS3Source_Bucket, v.Bucket)
+		case schemas.IngestionJobS3Source_BucketOwnerAccountId:
+			v.BucketOwnerAccountId = new(string)
+			return d.ReadString(schemas.IngestionJobS3Source_BucketOwnerAccountId, v.BucketOwnerAccountId)
+		case schemas.IngestionJobS3Source_KeyPrefix:
+			v.KeyPrefix = new(string)
+			return d.ReadString(schemas.IngestionJobS3Source_KeyPrefix, v.KeyPrefix)
+		}
+		return nil
+	})
+}
+
+// The source that an ingestion job ingests data from.
+type IngestionJobSource struct {
+
+	// The Amazon S3 source configuration for the ingestion job.
+	//
+	// This member is required.
+	S3 *IngestionJobS3Source
+
+	noSmithyDocumentSerde
+}
+
+func (v *IngestionJobSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestionJobSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngestionJobSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3 != nil {
+		s.WriteStruct(schemas.IngestionJobSource_S3)
+		v.S3.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *IngestionJobSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngestionJobSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngestionJobSource_S3:
+			v.S3 = &IngestionJobS3Source{}
+			return v.S3.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Summary information about an ingestion job.
+type IngestionJobSummary struct {
+
+	// The Amazon Resource Name (ARN) of the ingestion job.
+	Arn *string
+
+	// The date and time when the ingestion job was created.
+	CreatedAt *time.Time
+
+	// The name of the index that documents are ingested into.
+	IndexName *string
+
+	// The unique identifier of the ingestion job.
+	IngestionJobId *string
+
+	// The name of the ingestion job.
+	IngestionJobName *string
+
+	// The current lifecycle status of the ingestion job.
+	Status IngestionJobStatus
+
+	// The date and time when the ingestion job was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *IngestionJobSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestionJobSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngestionJobSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.IngestionJobSummary_Arn, *v.Arn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.IngestionJobSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.IndexName != nil {
+		s.WriteString(schemas.IngestionJobSummary_IndexName, *v.IndexName)
+	}
+	if v.IngestionJobId != nil {
+		s.WriteString(schemas.IngestionJobSummary_IngestionJobId, *v.IngestionJobId)
+	}
+	if v.IngestionJobName != nil {
+		s.WriteString(schemas.IngestionJobSummary_IngestionJobName, *v.IngestionJobName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.IngestionJobSummary_Status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.IngestionJobSummary_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *IngestionJobSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngestionJobSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngestionJobSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.IngestionJobSummary_Arn, v.Arn)
+		case schemas.IngestionJobSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.IngestionJobSummary_CreatedAt, v.CreatedAt)
+		case schemas.IngestionJobSummary_IndexName:
+			v.IndexName = new(string)
+			return d.ReadString(schemas.IngestionJobSummary_IndexName, v.IndexName)
+		case schemas.IngestionJobSummary_IngestionJobId:
+			v.IngestionJobId = new(string)
+			return d.ReadString(schemas.IngestionJobSummary_IngestionJobId, v.IngestionJobId)
+		case schemas.IngestionJobSummary_IngestionJobName:
+			v.IngestionJobName = new(string)
+			return d.ReadString(schemas.IngestionJobSummary_IngestionJobName, v.IngestionJobName)
+		case schemas.IngestionJobSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.IngestionJobSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = IngestionJobStatus(ev)
+			return nil
+		case schemas.IngestionJobSummary_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.IngestionJobSummary_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Processing statistics for the Amazon S3 objects in an ingestion source.
+type IngestionS3Statistics struct {
+
+	// The number of Amazon S3 objects discovered for ingestion.
+	ObjectsDiscovered *int64
+
+	// The number of Amazon S3 objects that failed to be ingested.
+	ObjectsFailed *int64
+
+	// The number of Amazon S3 objects successfully ingested.
+	ObjectsIngested *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *IngestionS3Statistics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestionS3Statistics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngestionS3Statistics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ObjectsDiscovered != nil {
+		s.WriteInt64(schemas.IngestionS3Statistics_ObjectsDiscovered, *v.ObjectsDiscovered)
+	}
+	if v.ObjectsFailed != nil {
+		s.WriteInt64(schemas.IngestionS3Statistics_ObjectsFailed, *v.ObjectsFailed)
+	}
+	if v.ObjectsIngested != nil {
+		s.WriteInt64(schemas.IngestionS3Statistics_ObjectsIngested, *v.ObjectsIngested)
+	}
+}
+func (v *IngestionS3Statistics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngestionS3Statistics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngestionS3Statistics_ObjectsDiscovered:
+			v.ObjectsDiscovered = new(int64)
+			return d.ReadInt64(schemas.IngestionS3Statistics_ObjectsDiscovered, v.ObjectsDiscovered)
+		case schemas.IngestionS3Statistics_ObjectsFailed:
+			v.ObjectsFailed = new(int64)
+			return d.ReadInt64(schemas.IngestionS3Statistics_ObjectsFailed, v.ObjectsFailed)
+		case schemas.IngestionS3Statistics_ObjectsIngested:
+			v.ObjectsIngested = new(int64)
+			return d.ReadInt64(schemas.IngestionS3Statistics_ObjectsIngested, v.ObjectsIngested)
+		}
+		return nil
+	})
+}
+
+// Processing statistics for an ingestion job or ingestion stream.
+type IngestionStatistics struct {
+
+	// Processing statistics for the Amazon S3 source.
+	S3 *IngestionS3Statistics
+
+	noSmithyDocumentSerde
+}
+
+func (v *IngestionStatistics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestionStatistics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngestionStatistics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3 != nil {
+		s.WriteStruct(schemas.IngestionStatistics_S3)
+		v.S3.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *IngestionStatistics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngestionStatistics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngestionStatistics_S3:
+			v.S3 = &IngestionS3Statistics{}
+			return v.S3.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The configuration for an Amazon S3 bucket that an ingestion stream ingests data
+// from.
+type IngestionStreamBucketConfig struct {
+
+	// The name or Amazon Resource Name (ARN) of the Amazon S3 bucket to ingest data
+	// from.
+	//
+	// This member is required.
+	Bucket *string
+
+	// The Amazon Web Services account ID that owns the Amazon S3 bucket. If omitted,
+	// the bucket is assumed to be owned by the same account as the one in SqsArn . For
+	// cross-account buckets, you must set this value to the account ID of the bucket
+	// owner.
+	BucketOwnerAccountId *string
+
+	// Specifies whether to perform a one-time scan of the objects that already exist
+	// in the bucket before the stream begins processing Amazon S3 event notifications.
+	// If DISABLED , only new objects are ingested.
+	InitialScan IngestionInitialScan
+
+	noSmithyDocumentSerde
+}
+
+func (v *IngestionStreamBucketConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestionStreamBucketConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngestionStreamBucketConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bucket != nil {
+		s.WriteString(schemas.IngestionStreamBucketConfig_Bucket, *v.Bucket)
+	}
+	if v.BucketOwnerAccountId != nil {
+		s.WriteString(schemas.IngestionStreamBucketConfig_BucketOwnerAccountId, *v.BucketOwnerAccountId)
+	}
+	if v.InitialScan != "" {
+		s.WriteString(schemas.IngestionStreamBucketConfig_InitialScan, string(v.InitialScan))
+	}
+}
+func (v *IngestionStreamBucketConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngestionStreamBucketConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngestionStreamBucketConfig_Bucket:
+			v.Bucket = new(string)
+			return d.ReadString(schemas.IngestionStreamBucketConfig_Bucket, v.Bucket)
+		case schemas.IngestionStreamBucketConfig_BucketOwnerAccountId:
+			v.BucketOwnerAccountId = new(string)
+			return d.ReadString(schemas.IngestionStreamBucketConfig_BucketOwnerAccountId, v.BucketOwnerAccountId)
+		case schemas.IngestionStreamBucketConfig_InitialScan:
+			var ev string
+			if err := d.ReadString(schemas.IngestionStreamBucketConfig_InitialScan, &ev); err != nil {
+				return err
+			}
+			v.InitialScan = IngestionInitialScan(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Details about an ingestion stream.
+type IngestionStreamDetail struct {
+
+	// Active alerts about operational issues that currently affect the ingestion
+	// stream. Alerts are cleared when the issue is resolved.
+	ActiveAlerts []IngestionIssue
+
+	// The Amazon Resource Name (ARN) of the ingestion stream.
+	Arn *string
+
+	// The date and time when the ingestion stream was created.
+	CreatedAt *time.Time
+
+	// The Amazon Resource Name (ARN) of the domain that the ingestion stream belongs
+	// to.
+	DomainArn *string
+
+	// The name of the domain that the ingestion stream belongs to.
+	DomainName *string
+
+	// The name of the index where documents that fail to be ingested are recorded.
+	FailureIndexName *string
+
+	// The reasons that the ingestion stream reached a terminal failure state, if
+	// applicable.
+	FailureReasons []IngestionIssue
+
+	// The name of the index that documents are ingested into.
+	IndexName *string
+
+	// The unique identifier of the ingestion stream.
+	IngestionStreamId *string
+
+	// The name of the ingestion stream.
+	IngestionStreamName *string
+
+	// The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes
+	// to read data from the source.
+	RoleArn *string
+
+	// The Amazon S3 source that the ingestion stream ingests data from.
+	Source *IngestionStreamSource
+
+	// The current processing state of the ingestion stream can be one of the
+	// following values:
+	//
+	//   - STARTING - The ingestion stream is preparing to process the source.
+	//
+	//   - SCANNING - The ingestion stream is scanning existing objects in a bucket
+	//   that has InitialScan enabled.
+	//
+	//   - INGESTION_IN_PROGRESS - The ingestion stream is indexing documents.
+	//
+	//   - INGESTION_COMPLETE - The ingestion stream finished indexing all objects
+	//   received so far.
+	//
+	//   - STOPPED - Processing stopped, for example because the stream was deleted.
+	//
+	//   - FAILED - Processing stopped because of an error.
+	State IngestionState
+
+	// Processing statistics for the ingestion stream, such as the number of Amazon S3
+	// objects discovered, ingested, and failed.
+	Statistics *IngestionStatistics
+
+	// The current lifecycle status of the ingestion stream can be one of the
+	// following values:
+	//
+	//   - CREATING - The ingestion stream is being created.
+	//
+	//   - ACTIVE - The ingestion stream is running.
+	//
+	//   - DELETING - The ingestion stream is being deleted.
+	//
+	//   - DELETED - The ingestion stream was deleted.
+	//
+	//   - CREATE_FAILED - The ingestion stream could not be created.
+	//
+	//   - DELETE_FAILED - The ingestion stream could not be deleted.
+	Status IngestionStreamStatus
+
+	// The date and time when the ingestion stream was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *IngestionStreamDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestionStreamDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngestionStreamDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActiveAlerts != nil {
+		serializeIngestionIssues(s, schemas.IngestionStreamDetail_ActiveAlerts, v.ActiveAlerts)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.IngestionStreamDetail_Arn, *v.Arn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.IngestionStreamDetail_CreatedAt, *v.CreatedAt)
+	}
+	if v.DomainArn != nil {
+		s.WriteString(schemas.IngestionStreamDetail_DomainArn, *v.DomainArn)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.IngestionStreamDetail_DomainName, *v.DomainName)
+	}
+	if v.FailureIndexName != nil {
+		s.WriteString(schemas.IngestionStreamDetail_FailureIndexName, *v.FailureIndexName)
+	}
+	if v.FailureReasons != nil {
+		serializeIngestionIssues(s, schemas.IngestionStreamDetail_FailureReasons, v.FailureReasons)
+	}
+	if v.IndexName != nil {
+		s.WriteString(schemas.IngestionStreamDetail_IndexName, *v.IndexName)
+	}
+	if v.IngestionStreamId != nil {
+		s.WriteString(schemas.IngestionStreamDetail_IngestionStreamId, *v.IngestionStreamId)
+	}
+	if v.IngestionStreamName != nil {
+		s.WriteString(schemas.IngestionStreamDetail_IngestionStreamName, *v.IngestionStreamName)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.IngestionStreamDetail_RoleArn, *v.RoleArn)
+	}
+	if v.Source != nil {
+		s.WriteStruct(schemas.IngestionStreamDetail_Source)
+		v.Source.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.State != "" {
+		s.WriteString(schemas.IngestionStreamDetail_State, string(v.State))
+	}
+	if v.Statistics != nil {
+		s.WriteStruct(schemas.IngestionStreamDetail_Statistics)
+		v.Statistics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.IngestionStreamDetail_Status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.IngestionStreamDetail_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *IngestionStreamDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngestionStreamDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngestionStreamDetail_ActiveAlerts:
+			return deserializeIngestionIssues(d, schemas.IngestionStreamDetail_ActiveAlerts, &v.ActiveAlerts)
+		case schemas.IngestionStreamDetail_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.IngestionStreamDetail_Arn, v.Arn)
+		case schemas.IngestionStreamDetail_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.IngestionStreamDetail_CreatedAt, v.CreatedAt)
+		case schemas.IngestionStreamDetail_DomainArn:
+			v.DomainArn = new(string)
+			return d.ReadString(schemas.IngestionStreamDetail_DomainArn, v.DomainArn)
+		case schemas.IngestionStreamDetail_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.IngestionStreamDetail_DomainName, v.DomainName)
+		case schemas.IngestionStreamDetail_FailureIndexName:
+			v.FailureIndexName = new(string)
+			return d.ReadString(schemas.IngestionStreamDetail_FailureIndexName, v.FailureIndexName)
+		case schemas.IngestionStreamDetail_FailureReasons:
+			return deserializeIngestionIssues(d, schemas.IngestionStreamDetail_FailureReasons, &v.FailureReasons)
+		case schemas.IngestionStreamDetail_IndexName:
+			v.IndexName = new(string)
+			return d.ReadString(schemas.IngestionStreamDetail_IndexName, v.IndexName)
+		case schemas.IngestionStreamDetail_IngestionStreamId:
+			v.IngestionStreamId = new(string)
+			return d.ReadString(schemas.IngestionStreamDetail_IngestionStreamId, v.IngestionStreamId)
+		case schemas.IngestionStreamDetail_IngestionStreamName:
+			v.IngestionStreamName = new(string)
+			return d.ReadString(schemas.IngestionStreamDetail_IngestionStreamName, v.IngestionStreamName)
+		case schemas.IngestionStreamDetail_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.IngestionStreamDetail_RoleArn, v.RoleArn)
+		case schemas.IngestionStreamDetail_Source:
+			v.Source = &IngestionStreamSource{}
+			return v.Source.Deserialize(d)
+		case schemas.IngestionStreamDetail_State:
+			var ev string
+			if err := d.ReadString(schemas.IngestionStreamDetail_State, &ev); err != nil {
+				return err
+			}
+			v.State = IngestionState(ev)
+			return nil
+		case schemas.IngestionStreamDetail_Statistics:
+			v.Statistics = &IngestionStatistics{}
+			return v.Statistics.Deserialize(d)
+		case schemas.IngestionStreamDetail_Status:
+			var ev string
+			if err := d.ReadString(schemas.IngestionStreamDetail_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = IngestionStreamStatus(ev)
+			return nil
+		case schemas.IngestionStreamDetail_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.IngestionStreamDetail_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// The Amazon S3 source configuration for an ingestion stream.
+type IngestionStreamS3Source struct {
+
+	// The Amazon Resource Name (ARN) of the Amazon SQS queue that receives Amazon S3
+	// event notifications for the source buckets.
+	//
+	// This member is required.
+	SqsArn *string
+
+	// The configuration for each Amazon S3 bucket that the ingestion stream ingests
+	// data from. You can specify up to 5 buckets.
+	Buckets []IngestionStreamBucketConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *IngestionStreamS3Source) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestionStreamS3Source)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngestionStreamS3Source) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Buckets != nil {
+		serializeIngestionStreamBucketConfigs(s, schemas.IngestionStreamS3Source_Buckets, v.Buckets)
+	}
+	if v.SqsArn != nil {
+		s.WriteString(schemas.IngestionStreamS3Source_SqsArn, *v.SqsArn)
+	}
+}
+func (v *IngestionStreamS3Source) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngestionStreamS3Source, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngestionStreamS3Source_Buckets:
+			return deserializeIngestionStreamBucketConfigs(d, schemas.IngestionStreamS3Source_Buckets, &v.Buckets)
+		case schemas.IngestionStreamS3Source_SqsArn:
+			v.SqsArn = new(string)
+			return d.ReadString(schemas.IngestionStreamS3Source_SqsArn, v.SqsArn)
+		}
+		return nil
+	})
+}
+
+// The source that an ingestion stream ingests data from.
+type IngestionStreamSource struct {
+
+	// The Amazon S3 source configuration for the ingestion stream.
+	//
+	// This member is required.
+	S3 *IngestionStreamS3Source
+
+	noSmithyDocumentSerde
+}
+
+func (v *IngestionStreamSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestionStreamSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngestionStreamSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3 != nil {
+		s.WriteStruct(schemas.IngestionStreamSource_S3)
+		v.S3.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *IngestionStreamSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngestionStreamSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngestionStreamSource_S3:
+			v.S3 = &IngestionStreamS3Source{}
+			return v.S3.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Summary information about an ingestion stream.
+type IngestionStreamSummary struct {
+
+	// The Amazon Resource Name (ARN) of the ingestion stream.
+	Arn *string
+
+	// The date and time when the ingestion stream was created.
+	CreatedAt *time.Time
+
+	// The name of the index that documents are ingested into.
+	IndexName *string
+
+	// The unique identifier of the ingestion stream.
+	IngestionStreamId *string
+
+	// The name of the ingestion stream.
+	IngestionStreamName *string
+
+	// The current lifecycle status of the ingestion stream.
+	Status IngestionStreamStatus
+
+	// The date and time when the ingestion stream was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *IngestionStreamSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IngestionStreamSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IngestionStreamSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.IngestionStreamSummary_Arn, *v.Arn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.IngestionStreamSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.IndexName != nil {
+		s.WriteString(schemas.IngestionStreamSummary_IndexName, *v.IndexName)
+	}
+	if v.IngestionStreamId != nil {
+		s.WriteString(schemas.IngestionStreamSummary_IngestionStreamId, *v.IngestionStreamId)
+	}
+	if v.IngestionStreamName != nil {
+		s.WriteString(schemas.IngestionStreamSummary_IngestionStreamName, *v.IngestionStreamName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.IngestionStreamSummary_Status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.IngestionStreamSummary_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *IngestionStreamSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IngestionStreamSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IngestionStreamSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.IngestionStreamSummary_Arn, v.Arn)
+		case schemas.IngestionStreamSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.IngestionStreamSummary_CreatedAt, v.CreatedAt)
+		case schemas.IngestionStreamSummary_IndexName:
+			v.IndexName = new(string)
+			return d.ReadString(schemas.IngestionStreamSummary_IndexName, v.IndexName)
+		case schemas.IngestionStreamSummary_IngestionStreamId:
+			v.IngestionStreamId = new(string)
+			return d.ReadString(schemas.IngestionStreamSummary_IngestionStreamId, v.IngestionStreamId)
+		case schemas.IngestionStreamSummary_IngestionStreamName:
+			v.IngestionStreamName = new(string)
+			return d.ReadString(schemas.IngestionStreamSummary_IngestionStreamName, v.IngestionStreamName)
+		case schemas.IngestionStreamSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.IngestionStreamSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = IngestionStreamStatus(ev)
+			return nil
+		case schemas.IngestionStreamSummary_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.IngestionStreamSummary_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Represents an insight returned by the ListInsights operation. An insight is a
 // notification about a domain event or recommendation that helps you optimize your
 // Amazon OpenSearch Service domain.

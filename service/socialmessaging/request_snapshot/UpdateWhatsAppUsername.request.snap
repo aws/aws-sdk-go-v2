@@ -1,0 +1,5 @@
+POST /v1/whatsapp/username
+
+Content-Type: application/json
+
+{"originationPhoneNumberId":"__OriginationPhoneNumberId__","transferAction":"__TransferAction__","username":"__Username__"}

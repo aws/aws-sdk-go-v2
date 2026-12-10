@@ -62,6 +62,18 @@ func testSnapshot(stack *middleware.Stack, operation string) error {
 	}
 	return snapshotOK{}
 }
+func TestCheckSnapshot_CreateAgreementAcceptance(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateAgreementAcceptance(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateAgreementAcceptance")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateBrandProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateBrandProfile(context.Background(), nil, func(o *Options) {
@@ -122,6 +134,18 @@ func TestCheckSnapshot_CreateRegistrationsFromBrandProfile(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteAgreementAcceptance(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAgreementAcceptance(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteAgreementAcceptance")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteBrandProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteBrandProfile(context.Background(), nil, func(o *Options) {
@@ -151,6 +175,30 @@ func TestCheckSnapshot_DeleteNotifyCodeConfiguration(t *testing.T) {
 	_, err := svc.DeleteNotifyCodeConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteNotifyCodeConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetAgreement(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAgreement(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetAgreement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetAgreementAcceptance(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAgreementAcceptance(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetAgreementAcceptance")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -199,6 +247,30 @@ func TestCheckSnapshot_GetNotifyCodeConfiguration(t *testing.T) {
 	_, err := svc.GetNotifyCodeConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetNotifyCodeConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListAgreementAcceptances(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgreementAcceptances(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAgreementAcceptances")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListAgreements(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgreements(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAgreements")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -314,6 +386,18 @@ func TestCheckSnapshot_UntagResource(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateAgreementAcceptance(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAgreementAcceptance(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateAgreementAcceptance")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateBrandProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateBrandProfile(context.Background(), nil, func(o *Options) {
@@ -385,6 +469,18 @@ func TestCheckSnapshot_ValidateNotifyCodeVerification(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateSnapshot_CreateAgreementAcceptance(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateAgreementAcceptance(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateAgreementAcceptance")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateBrandProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateBrandProfile(context.Background(), nil, func(o *Options) {
@@ -445,6 +541,18 @@ func TestUpdateSnapshot_CreateRegistrationsFromBrandProfile(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteAgreementAcceptance(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteAgreementAcceptance(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteAgreementAcceptance")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteBrandProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteBrandProfile(context.Background(), nil, func(o *Options) {
@@ -474,6 +582,30 @@ func TestUpdateSnapshot_DeleteNotifyCodeConfiguration(t *testing.T) {
 	_, err := svc.DeleteNotifyCodeConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteNotifyCodeConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetAgreement(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAgreement(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetAgreement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetAgreementAcceptance(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetAgreementAcceptance(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetAgreementAcceptance")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -522,6 +654,30 @@ func TestUpdateSnapshot_GetNotifyCodeConfiguration(t *testing.T) {
 	_, err := svc.GetNotifyCodeConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetNotifyCodeConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListAgreementAcceptances(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgreementAcceptances(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAgreementAcceptances")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListAgreements(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAgreements(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAgreements")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -630,6 +786,18 @@ func TestUpdateSnapshot_UntagResource(t *testing.T) {
 	_, err := svc.UntagResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UntagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateAgreementAcceptance(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateAgreementAcceptance(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateAgreementAcceptance")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

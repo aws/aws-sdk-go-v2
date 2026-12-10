@@ -1,0 +1,8 @@
+{
+    "id": "9ccd95e8-1c05-4d54-aae4-e6e532020e24",
+    "type": "feature",
+    "description": "Adds the StartPartnerAvailabilitySearch, GetPartnerAvailabilitySearch, and ListPartnerAvailabilitySearches APIs, which let you find Last Mile partners that offer connectivity at a given address.",
+    "modules": [
+        "service/interconnect"
+    ]
+}

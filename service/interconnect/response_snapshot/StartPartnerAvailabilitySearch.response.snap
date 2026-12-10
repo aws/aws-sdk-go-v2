@@ -1,0 +1,6 @@
+200
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿pcanonicalAddress¿maddressNumberq__AddressNumber__gcountryk__Country__hlocalityl__Locality__jpostalCoden__PostalCode__fregionj__Region__fstreetj__Street__ÿbidf__Id__ÿ

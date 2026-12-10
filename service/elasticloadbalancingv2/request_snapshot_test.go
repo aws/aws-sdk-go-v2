@@ -1044,8 +1044,9 @@ func TestCheckRequestSnapshot_CreateTargetGroup(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
-		TargetControlPort: ptr.Int32(1),
+		IpAddressType:            types.TargetGroupIpAddressTypeEnum("ipv4"),
+		TargetControlPort:        ptr.Int32(1),
+		QuicCidEncryptionEnabled: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3925,8 +3926,9 @@ func TestUpdateRequestSnapshot_CreateTargetGroup(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
-		TargetControlPort: ptr.Int32(1),
+		IpAddressType:            types.TargetGroupIpAddressTypeEnum("ipv4"),
+		TargetControlPort:        ptr.Int32(1),
+		QuicCidEncryptionEnabled: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""

@@ -1,0 +1,5 @@
+POST /PutVectorBucketLogging
+
+Content-Type: application/json
+
+{"vectorBucketArn":"__VectorBucketArn__","vectorBucketLoggingStatus":{"loggingEnabled":{"targetBucket":"__TargetBucket__","targetObjectKeyFormat":{"partitionedPrefix":{"partitionDateSource":"EventTime"}},"targetPrefix":"__TargetPrefix__"}},"vectorBucketName":"__VectorBucketName__"}

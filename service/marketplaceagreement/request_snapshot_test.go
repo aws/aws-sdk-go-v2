@@ -1278,12 +1278,13 @@ func TestCheckRequestSnapshot_SendAgreementCancellationRequest(t *testing.T) {
 
 func TestCheckRequestSnapshot_SendAgreementPaymentRequest(t *testing.T) {
 	input := &SendAgreementPaymentRequestInput{
-		ClientToken:  ptr.String("__ClientToken__"),
-		AgreementId:  ptr.String("__AgreementId__"),
-		TermId:       ptr.String("__TermId__"),
-		Name:         ptr.String("__Name__"),
-		ChargeAmount: ptr.String("__ChargeAmount__"),
-		Description:  ptr.String("__Description__"),
+		ClientToken:        ptr.String("__ClientToken__"),
+		AgreementId:        ptr.String("__AgreementId__"),
+		TermId:             ptr.String("__TermId__"),
+		Name:               ptr.String("__Name__"),
+		ChargeAmount:       ptr.String("__ChargeAmount__"),
+		Description:        ptr.String("__Description__"),
+		InvoiceDescription: ptr.String("__InvoiceDescription__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2483,12 +2484,13 @@ func TestUpdateRequestSnapshot_SendAgreementCancellationRequest(t *testing.T) {
 
 func TestUpdateRequestSnapshot_SendAgreementPaymentRequest(t *testing.T) {
 	input := &SendAgreementPaymentRequestInput{
-		ClientToken:  ptr.String("__ClientToken__"),
-		AgreementId:  ptr.String("__AgreementId__"),
-		TermId:       ptr.String("__TermId__"),
-		Name:         ptr.String("__Name__"),
-		ChargeAmount: ptr.String("__ChargeAmount__"),
-		Description:  ptr.String("__Description__"),
+		ClientToken:        ptr.String("__ClientToken__"),
+		AgreementId:        ptr.String("__AgreementId__"),
+		TermId:             ptr.String("__TermId__"),
+		Name:               ptr.String("__Name__"),
+		ChargeAmount:       ptr.String("__ChargeAmount__"),
+		Description:        ptr.String("__Description__"),
+		InvoiceDescription: ptr.String("__InvoiceDescription__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""

@@ -15606,6 +15606,9 @@ type EbsBlockDevice struct {
 	// [CreateImage]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html
 	VolumeInitializationRate *int32
 
+	// Reserved for future use.
+	VolumePlacement *VolumePlacement
+
 	// The size of the volume, in GiBs. You must specify either a snapshot ID or a
 	// volume size. If you specify a snapshot, the default is the snapshot size. You
 	// can specify a volume size that is equal to or larger than the snapshot size.
@@ -15682,6 +15685,11 @@ func (v *EbsBlockDevice) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.VolumeInitializationRate != nil {
 		s.WriteInt32(schemas.EbsBlockDevice_VolumeInitializationRate, *v.VolumeInitializationRate)
 	}
+	if v.VolumePlacement != nil {
+		s.WriteStruct(schemas.EbsBlockDevice_VolumePlacement)
+		v.VolumePlacement.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.VolumeSize != nil {
 		s.WriteInt32(schemas.EbsBlockDevice_VolumeSize, *v.VolumeSize)
 	}
@@ -15728,6 +15736,9 @@ func (v *EbsBlockDevice) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.EbsBlockDevice_VolumeInitializationRate:
 			v.VolumeInitializationRate = new(int32)
 			return d.ReadInt32(schemas.EbsBlockDevice_VolumeInitializationRate, v.VolumeInitializationRate)
+		case schemas.EbsBlockDevice_VolumePlacement:
+			v.VolumePlacement = &VolumePlacement{}
+			return v.VolumePlacement.Deserialize(d)
 		case schemas.EbsBlockDevice_VolumeSize:
 			v.VolumeSize = new(int32)
 			return d.ReadInt32(schemas.EbsBlockDevice_VolumeSize, v.VolumeSize)
@@ -78790,6 +78801,9 @@ type Volume struct {
 	// volume initialization rate was specified, the value is null .
 	VolumeInitializationRate *int32
 
+	// Reserved for future use.
+	VolumePlacement *VolumePlacementResponse
+
 	// The volume type.
 	VolumeType VolumeType
 
@@ -78878,6 +78892,11 @@ func (v *Volume) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.VolumeInitializationRate != nil {
 		s.WriteInt32(schemas.Volume_VolumeInitializationRate, *v.VolumeInitializationRate)
+	}
+	if v.VolumePlacement != nil {
+		s.WriteStruct(schemas.Volume_VolumePlacement)
+		v.VolumePlacement.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.VolumeType != "" {
 		s.WriteString(schemas.Volume_VolumeType, string(v.VolumeType))
@@ -78968,6 +78987,9 @@ func (v *Volume) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Volume_VolumeInitializationRate:
 			v.VolumeInitializationRate = new(int32)
 			return d.ReadInt32(schemas.Volume_VolumeInitializationRate, v.VolumeInitializationRate)
+		case schemas.Volume_VolumePlacement:
+			v.VolumePlacement = &VolumePlacementResponse{}
+			return v.VolumePlacement.Deserialize(d)
 		case schemas.Volume_VolumeType:
 			var ev string
 			if err := d.ReadString(schemas.Volume_VolumeType, &ev); err != nil {
@@ -79501,6 +79523,86 @@ func (v *VolumeModification) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.VolumeModification_VolumeId:
 			v.VolumeId = new(string)
 			return d.ReadString(schemas.VolumeModification_VolumeId, v.VolumeId)
+		}
+		return nil
+	})
+}
+
+// Reserved for future use.
+type VolumePlacement struct {
+
+	// Reserved for future use.
+	GroupId *string
+
+	// Reserved for future use.
+	PartitionNumber *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *VolumePlacement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VolumePlacement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VolumePlacement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GroupId != nil {
+		s.WriteString(schemas.VolumePlacement_GroupId, *v.GroupId)
+	}
+	if v.PartitionNumber != nil {
+		s.WriteInt32(schemas.VolumePlacement_PartitionNumber, *v.PartitionNumber)
+	}
+}
+func (v *VolumePlacement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VolumePlacement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VolumePlacement_GroupId:
+			v.GroupId = new(string)
+			return d.ReadString(schemas.VolumePlacement_GroupId, v.GroupId)
+		case schemas.VolumePlacement_PartitionNumber:
+			v.PartitionNumber = new(int32)
+			return d.ReadInt32(schemas.VolumePlacement_PartitionNumber, v.PartitionNumber)
+		}
+		return nil
+	})
+}
+
+// Reserved for future use.
+type VolumePlacementResponse struct {
+
+	// Reserved for future use.
+	GroupId *string
+
+	// Reserved for future use.
+	PartitionNumber *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *VolumePlacementResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VolumePlacementResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VolumePlacementResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GroupId != nil {
+		s.WriteString(schemas.VolumePlacementResponse_GroupId, *v.GroupId)
+	}
+	if v.PartitionNumber != nil {
+		s.WriteInt32(schemas.VolumePlacementResponse_PartitionNumber, *v.PartitionNumber)
+	}
+}
+func (v *VolumePlacementResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VolumePlacementResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VolumePlacementResponse_GroupId:
+			v.GroupId = new(string)
+			return d.ReadString(schemas.VolumePlacementResponse_GroupId, v.GroupId)
+		case schemas.VolumePlacementResponse_PartitionNumber:
+			v.PartitionNumber = new(int32)
+			return d.ReadInt32(schemas.VolumePlacementResponse_PartitionNumber, v.PartitionNumber)
 		}
 		return nil
 	})

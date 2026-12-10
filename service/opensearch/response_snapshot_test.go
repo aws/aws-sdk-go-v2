@@ -554,6 +554,33 @@ func TestCheckResponseSnapshot_CancelDomainConfigChange(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CancelIngestionJob(t *testing.T) {
+	want := &CancelIngestionJobOutput{
+		IngestionJobId:   ptr.String("__IngestionJobId__"),
+		DomainName:       ptr.String("__DomainName__"),
+		IngestionJobName: ptr.String("__IngestionJobName__"),
+		Status:           types.IngestionJobStatus("CREATING"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CancelIngestionJob.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CancelIngestionJob(context.Background(), &CancelIngestionJobInput{
+		DomainName:     ptr.String("__DomainName__"),
+		IngestionJobId: ptr.String("__IngestionJobId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CancelIngestionJob.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CancelServiceSoftwareUpdate(t *testing.T) {
 	want := &CancelServiceSoftwareUpdateOutput{
 		ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -1262,6 +1289,206 @@ func TestCheckResponseSnapshot_CreateIndex(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateIngestionJob(t *testing.T) {
+	want := &CreateIngestionJobOutput{
+		IngestionJobDetail: &types.IngestionJobDetail{
+			IngestionJobId:   ptr.String("__IngestionJobId__"),
+			Arn:              ptr.String("__Arn__"),
+			DomainArn:        ptr.String("__DomainArn__"),
+			DomainName:       ptr.String("__DomainName__"),
+			IngestionJobName: ptr.String("__IngestionJobName__"),
+			IndexName:        ptr.String("__IndexName__"),
+			FailureIndexName: ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionJobSource{
+				S3: &types.IngestionJobS3Source{
+					Bucket:               ptr.String("__Bucket__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+					KeyPrefix:            ptr.String("__KeyPrefix__"),
+				},
+			},
+			Status:    types.IngestionJobStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateIngestionJob.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateIngestionJob(context.Background(), &CreateIngestionJobInput{
+		DomainName:       ptr.String("__DomainName__"),
+		IngestionJobName: ptr.String("__IngestionJobName__"),
+		IndexName:        ptr.String("__IndexName__"),
+		FailureIndexName: ptr.String("__FailureIndexName__"),
+		Source: &types.IngestionJobSource{
+			S3: &types.IngestionJobS3Source{
+				Bucket:               ptr.String("__Bucket__"),
+				BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				KeyPrefix:            ptr.String("__KeyPrefix__"),
+			},
+		},
+		TagList: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateIngestionJob.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateIngestionStream(t *testing.T) {
+	want := &CreateIngestionStreamOutput{
+		IngestionStreamDetail: &types.IngestionStreamDetail{
+			IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+			Arn:                 ptr.String("__Arn__"),
+			DomainArn:           ptr.String("__DomainArn__"),
+			DomainName:          ptr.String("__DomainName__"),
+			IngestionStreamName: ptr.String("__IngestionStreamName__"),
+			IndexName:           ptr.String("__IndexName__"),
+			FailureIndexName:    ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionStreamSource{
+				S3: &types.IngestionStreamS3Source{
+					SqsArn: ptr.String("__SqsArn__"),
+					Buckets: []types.IngestionStreamBucketConfig{
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+					},
+				},
+			},
+			RoleArn:   ptr.String("__RoleArn__"),
+			Status:    types.IngestionStreamStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateIngestionStream.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateIngestionStream(context.Background(), &CreateIngestionStreamInput{
+		DomainName:          ptr.String("__DomainName__"),
+		IngestionStreamName: ptr.String("__IngestionStreamName__"),
+		IndexName:           ptr.String("__IndexName__"),
+		FailureIndexName:    ptr.String("__FailureIndexName__"),
+		Source: &types.IngestionStreamSource{
+			S3: &types.IngestionStreamS3Source{
+				SqsArn: ptr.String("__SqsArn__"),
+				Buckets: []types.IngestionStreamBucketConfig{
+					{
+						Bucket:               ptr.String("__Bucket__"),
+						BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						InitialScan:          types.IngestionInitialScan("ENABLED"),
+					},
+					{
+						Bucket:               ptr.String("__Bucket__"),
+						BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						InitialScan:          types.IngestionInitialScan("ENABLED"),
+					},
+				},
+			},
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		TagList: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateIngestionStream.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateOutboundConnection(t *testing.T) {
 	want := &CreateOutboundConnectionOutput{
 		LocalDomainInfo: &types.DomainInformationContainer{
@@ -1856,6 +2083,33 @@ func TestCheckResponseSnapshot_DeleteIndex(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteIndex.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteIngestionStream(t *testing.T) {
+	want := &DeleteIngestionStreamOutput{
+		IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+		DomainName:          ptr.String("__DomainName__"),
+		IngestionStreamName: ptr.String("__IngestionStreamName__"),
+		Status:              types.IngestionStreamStatus("CREATING"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteIngestionStream.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteIngestionStream(context.Background(), &DeleteIngestionStreamInput{
+		DomainName:        ptr.String("__DomainName__"),
+		IngestionStreamId: ptr.String("__IngestionStreamId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteIngestionStream.response", err)
 	}
 }
 
@@ -4948,6 +5202,157 @@ func TestCheckResponseSnapshot_GetIndex(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetIngestionJob(t *testing.T) {
+	want := &GetIngestionJobOutput{
+		IngestionJobDetail: &types.IngestionJobDetail{
+			IngestionJobId:   ptr.String("__IngestionJobId__"),
+			Arn:              ptr.String("__Arn__"),
+			DomainArn:        ptr.String("__DomainArn__"),
+			DomainName:       ptr.String("__DomainName__"),
+			IngestionJobName: ptr.String("__IngestionJobName__"),
+			IndexName:        ptr.String("__IndexName__"),
+			FailureIndexName: ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionJobSource{
+				S3: &types.IngestionJobS3Source{
+					Bucket:               ptr.String("__Bucket__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+					KeyPrefix:            ptr.String("__KeyPrefix__"),
+				},
+			},
+			Status:    types.IngestionJobStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetIngestionJob.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetIngestionJob(context.Background(), &GetIngestionJobInput{
+		DomainName:     ptr.String("__DomainName__"),
+		IngestionJobId: ptr.String("__IngestionJobId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetIngestionJob.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetIngestionStream(t *testing.T) {
+	want := &GetIngestionStreamOutput{
+		IngestionStreamDetail: &types.IngestionStreamDetail{
+			IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+			Arn:                 ptr.String("__Arn__"),
+			DomainArn:           ptr.String("__DomainArn__"),
+			DomainName:          ptr.String("__DomainName__"),
+			IngestionStreamName: ptr.String("__IngestionStreamName__"),
+			IndexName:           ptr.String("__IndexName__"),
+			FailureIndexName:    ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionStreamSource{
+				S3: &types.IngestionStreamS3Source{
+					SqsArn: ptr.String("__SqsArn__"),
+					Buckets: []types.IngestionStreamBucketConfig{
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+					},
+				},
+			},
+			RoleArn:   ptr.String("__RoleArn__"),
+			Status:    types.IngestionStreamStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetIngestionStream.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetIngestionStream(context.Background(), &GetIngestionStreamInput{
+		DomainName:        ptr.String("__DomainName__"),
+		IngestionStreamId: ptr.String("__IngestionStreamId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetIngestionStream.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetMigration(t *testing.T) {
 	want := &GetMigrationOutput{
 		MigrationId:   ptr.String("__MigrationId__"),
@@ -5534,6 +5939,96 @@ func TestCheckResponseSnapshot_ListDomainsForPackage(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListDomainsForPackage.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListIngestionJobs(t *testing.T) {
+	want := &ListIngestionJobsOutput{
+		IngestionJobSummaries: []types.IngestionJobSummary{
+			{
+				IngestionJobId:   ptr.String("__IngestionJobId__"),
+				Arn:              ptr.String("__Arn__"),
+				IngestionJobName: ptr.String("__IngestionJobName__"),
+				IndexName:        ptr.String("__IndexName__"),
+				Status:           types.IngestionJobStatus("CREATING"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				IngestionJobId:   ptr.String("__IngestionJobId__"),
+				Arn:              ptr.String("__Arn__"),
+				IngestionJobName: ptr.String("__IngestionJobName__"),
+				IndexName:        ptr.String("__IndexName__"),
+				Status:           types.IngestionJobStatus("CREATING"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListIngestionJobs.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListIngestionJobs(context.Background(), &ListIngestionJobsInput{
+		DomainName: ptr.String("__DomainName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListIngestionJobs.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListIngestionStreams(t *testing.T) {
+	want := &ListIngestionStreamsOutput{
+		IngestionStreamSummaries: []types.IngestionStreamSummary{
+			{
+				IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+				Arn:                 ptr.String("__Arn__"),
+				IngestionStreamName: ptr.String("__IngestionStreamName__"),
+				IndexName:           ptr.String("__IndexName__"),
+				Status:              types.IngestionStreamStatus("CREATING"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+				Arn:                 ptr.String("__Arn__"),
+				IngestionStreamName: ptr.String("__IngestionStreamName__"),
+				IndexName:           ptr.String("__IndexName__"),
+				Status:              types.IngestionStreamStatus("CREATING"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListIngestionStreams.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListIngestionStreams(context.Background(), &ListIngestionStreamsInput{
+		DomainName: ptr.String("__DomainName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListIngestionStreams.response", err)
 	}
 }
 
@@ -8150,11 +8645,27 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.RegisterCapability(context.Background(), &RegisterCapabilityInput{
-		ApplicationId:  ptr.String("__ApplicationId__"),
-		CapabilityName: ptr.String("__CapabilityName__"),
-		CapabilityConfig: &types.CapabilityBaseRequestConfigMemberAiConfig{
-			Value: types.AIConfig{},
+	_, opErr := svc.CreateIngestionJob(context.Background(), &CreateIngestionJobInput{
+		DomainName:       ptr.String("__DomainName__"),
+		IngestionJobName: ptr.String("__IngestionJobName__"),
+		IndexName:        ptr.String("__IndexName__"),
+		FailureIndexName: ptr.String("__FailureIndexName__"),
+		Source: &types.IngestionJobSource{
+			S3: &types.IngestionJobS3Source{
+				Bucket:               ptr.String("__Bucket__"),
+				BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				KeyPrefix:            ptr.String("__KeyPrefix__"),
+			},
+		},
+		TagList: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
 		},
 	})
 	if opErr == nil {
@@ -8216,10 +8727,9 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateIndex(context.Background(), &CreateIndexInput{
-		DomainName:  ptr.String("__DomainName__"),
-		IndexName:   ptr.String("__IndexName__"),
-		IndexSchema: document.NewLazyDocument("__Document__"),
+	_, opErr := svc.CancelIngestionJob(context.Background(), &CancelIngestionJobInput{
+		DomainName:     ptr.String("__DomainName__"),
+		IngestionJobId: ptr.String("__IngestionJobId__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

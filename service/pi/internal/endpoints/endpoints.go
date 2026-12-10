@@ -581,6 +581,9 @@ func defaultPartitions() endpoints.Partitions {
 						Protocols: []string{"https"},
 					},
 					endpoints.EndpointKey{
+						Region: "sa-west-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
 						Region: "us-east-1",
 					}: endpoints.Endpoint{
 						Protocols: []string{"https"},

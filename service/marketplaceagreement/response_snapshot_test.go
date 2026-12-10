@@ -1039,17 +1039,19 @@ func TestCheckResponseSnapshot_GetAgreementEntitlements(t *testing.T) {
 
 func TestCheckResponseSnapshot_GetAgreementPaymentRequest(t *testing.T) {
 	want := &GetAgreementPaymentRequestOutput{
-		PaymentRequestId: ptr.String("__PaymentRequestId__"),
-		AgreementId:      ptr.String("__AgreementId__"),
-		Status:           types.PaymentRequestStatus("VALIDATING"),
-		StatusMessage:    ptr.String("__StatusMessage__"),
-		Name:             ptr.String("__Name__"),
-		Description:      ptr.String("__Description__"),
-		ChargeId:         ptr.String("__ChargeId__"),
-		ChargeAmount:     ptr.String("__ChargeAmount__"),
-		CurrencyCode:     ptr.String("__CurrencyCode__"),
-		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		PaymentRequestId:   ptr.String("__PaymentRequestId__"),
+		AgreementId:        ptr.String("__AgreementId__"),
+		Status:             types.PaymentRequestStatus("VALIDATING"),
+		StatusMessage:      ptr.String("__StatusMessage__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		InvoiceDescription: ptr.String("__InvoiceDescription__"),
+		ChargeId:           ptr.String("__ChargeId__"),
+		ChargeAmount:       ptr.String("__ChargeAmount__"),
+		CurrencyCode:       ptr.String("__CurrencyCode__"),
+		InvoiceId:          ptr.String("__InvoiceId__"),
+		CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetAgreementPaymentRequest.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1300,6 +1302,18 @@ func TestCheckResponseSnapshot_GetAgreementRequestApprovalPlans(t *testing.T) {
 							},
 						},
 					},
+					PolicySource: &types.BuyerAgreementApprovalPolicySource{
+						ApprovalPolicyId:       ptr.String("__ApprovalPolicyId__"),
+						ApprovalPolicyRevision: ptr.Int64(1),
+						MatchedRules: []types.BuyerAgreementApprovalPolicyRule{
+							{
+								Name: ptr.String("__Name__"),
+							},
+							{
+								Name: ptr.String("__Name__"),
+							},
+						},
+					},
 				},
 			},
 			&types.AgreementApprovalPlanMemberBuyerAgreementApprovalPlan{
@@ -1391,6 +1405,18 @@ func TestCheckResponseSnapshot_GetAgreementRequestApprovalPlans(t *testing.T) {
 										},
 									},
 								},
+							},
+						},
+					},
+					PolicySource: &types.BuyerAgreementApprovalPolicySource{
+						ApprovalPolicyId:       ptr.String("__ApprovalPolicyId__"),
+						ApprovalPolicyRevision: ptr.Int64(1),
+						MatchedRules: []types.BuyerAgreementApprovalPolicyRule{
+							{
+								Name: ptr.String("__Name__"),
+							},
+							{
+								Name: ptr.String("__Name__"),
 							},
 						},
 					},
@@ -1821,6 +1847,7 @@ func TestCheckResponseSnapshot_ListAgreementPaymentRequests(t *testing.T) {
 				ChargeId:         ptr.String("__ChargeId__"),
 				ChargeAmount:     ptr.String("__ChargeAmount__"),
 				CurrencyCode:     ptr.String("__CurrencyCode__"),
+				InvoiceId:        ptr.String("__InvoiceId__"),
 				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
@@ -1832,6 +1859,7 @@ func TestCheckResponseSnapshot_ListAgreementPaymentRequests(t *testing.T) {
 				ChargeId:         ptr.String("__ChargeId__"),
 				ChargeAmount:     ptr.String("__ChargeAmount__"),
 				CurrencyCode:     ptr.String("__CurrencyCode__"),
+				InvoiceId:        ptr.String("__InvoiceId__"),
 				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
@@ -2249,14 +2277,15 @@ func TestCheckResponseSnapshot_SendAgreementCancellationRequest(t *testing.T) {
 
 func TestCheckResponseSnapshot_SendAgreementPaymentRequest(t *testing.T) {
 	want := &SendAgreementPaymentRequestOutput{
-		PaymentRequestId: ptr.String("__PaymentRequestId__"),
-		AgreementId:      ptr.String("__AgreementId__"),
-		Status:           types.PaymentRequestStatus("VALIDATING"),
-		Name:             ptr.String("__Name__"),
-		Description:      ptr.String("__Description__"),
-		ChargeAmount:     ptr.String("__ChargeAmount__"),
-		CurrencyCode:     ptr.String("__CurrencyCode__"),
-		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		PaymentRequestId:   ptr.String("__PaymentRequestId__"),
+		AgreementId:        ptr.String("__AgreementId__"),
+		Status:             types.PaymentRequestStatus("VALIDATING"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		InvoiceDescription: ptr.String("__InvoiceDescription__"),
+		ChargeAmount:       ptr.String("__ChargeAmount__"),
+		CurrencyCode:       ptr.String("__CurrencyCode__"),
+		CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	status, header, body, err := serdeRespReadSnapshot("SendAgreementPaymentRequest.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -2267,12 +2296,13 @@ func TestCheckResponseSnapshot_SendAgreementPaymentRequest(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.SendAgreementPaymentRequest(context.Background(), &SendAgreementPaymentRequestInput{
-		ClientToken:  ptr.String("__ClientToken__"),
-		AgreementId:  ptr.String("__AgreementId__"),
-		TermId:       ptr.String("__TermId__"),
-		Name:         ptr.String("__Name__"),
-		ChargeAmount: ptr.String("__ChargeAmount__"),
-		Description:  ptr.String("__Description__"),
+		ClientToken:        ptr.String("__ClientToken__"),
+		AgreementId:        ptr.String("__AgreementId__"),
+		TermId:             ptr.String("__TermId__"),
+		Name:               ptr.String("__Name__"),
+		ChargeAmount:       ptr.String("__ChargeAmount__"),
+		Description:        ptr.String("__Description__"),
+		InvoiceDescription: ptr.String("__InvoiceDescription__"),
 	})
 	if err != nil {
 		t.Fatal(err)

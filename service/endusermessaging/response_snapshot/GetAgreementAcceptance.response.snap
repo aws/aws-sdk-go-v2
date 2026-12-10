@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"agreementAcceptance":{"acceptanceArn":"__AcceptanceArn__","acceptanceId":"__AcceptanceId__","acceptanceStatus":"ACCEPTED","acceptedAgreementVersion":"__AcceptedAgreementVersion__","accountId":"__AccountId__","agreement":{"agreementName":"__AgreementName__","agreementStatus":"ACTIVE","agreementUrl":"__AgreementUrl__","agreementVersion":"__AgreementVersion__","archivedAt":946684800,"effectiveAt":946684800,"expiresAt":946684800},"agreementName":"__AgreementName__","createdAt":946684800,"homeRegion":"__HomeRegion__","tags":[{"key":"__Key__","value":"__Value__"},{"key":"__Key__","value":"__Value__"}],"updatedAt":946684800}}

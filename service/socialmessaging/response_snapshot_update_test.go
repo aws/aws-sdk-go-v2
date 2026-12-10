@@ -159,6 +159,8 @@ func TestUpdateResponseSnapshot_AssociateWhatsAppBusinessAccount(t *testing.T) {
 							DisplayPhoneNumber:     ptr.String("__DisplayPhoneNumber__"),
 							QualityRating:          ptr.String("__QualityRating__"),
 							DataLocalizationRegion: ptr.String("__DataLocalizationRegion__"),
+							Username:               ptr.String("__Username__"),
+							UsernameStatus:         ptr.String("__UsernameStatus__"),
 						},
 						{
 							Arn:                    ptr.String("__Arn__"),
@@ -169,6 +171,8 @@ func TestUpdateResponseSnapshot_AssociateWhatsAppBusinessAccount(t *testing.T) {
 							DisplayPhoneNumber:     ptr.String("__DisplayPhoneNumber__"),
 							QualityRating:          ptr.String("__QualityRating__"),
 							DataLocalizationRegion: ptr.String("__DataLocalizationRegion__"),
+							Username:               ptr.String("__Username__"),
+							UsernameStatus:         ptr.String("__UsernameStatus__"),
 						},
 					},
 					WabaId: ptr.String("__WabaId__"),
@@ -394,6 +398,28 @@ func TestUpdateResponseSnapshot_DeleteWhatsAppMessageTemplate(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteWhatsAppUsername(t *testing.T) {
+	want := &DeleteWhatsAppUsernameOutput{}
+	proto := restjson1.New(schemas.SocialMessaging)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteWhatsAppUsername, schemas.DeleteWhatsAppUsernameOutput, schemas.DeleteWhatsAppUsernameOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteWhatsAppUsername.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeprecateWhatsAppFlow(t *testing.T) {
 	want := &DeprecateWhatsAppFlowOutput{}
 	proto := restjson1.New(schemas.SocialMessaging)
@@ -516,6 +542,8 @@ func TestUpdateResponseSnapshot_GetLinkedWhatsAppBusinessAccountPhoneNumber(t *t
 			DisplayPhoneNumber:     ptr.String("__DisplayPhoneNumber__"),
 			QualityRating:          ptr.String("__QualityRating__"),
 			DataLocalizationRegion: ptr.String("__DataLocalizationRegion__"),
+			Username:               ptr.String("__Username__"),
+			UsernameStatus:         ptr.String("__UsernameStatus__"),
 		},
 		LinkedWhatsAppBusinessAccountId: ptr.String("__LinkedWhatsAppBusinessAccountId__"),
 		CallSettings: &types.WhatsAppCallSettings{
@@ -1199,6 +1227,33 @@ func TestUpdateResponseSnapshot_ListWhatsAppTemplateLibrary(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListWhatsAppUsernameSuggestions(t *testing.T) {
+	want := &ListWhatsAppUsernameSuggestionsOutput{
+		MetaUsernameSuggestions: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	proto := restjson1.New(schemas.SocialMessaging)
+	opSchema := smithy.NewOperationSchema(schemas.ListWhatsAppUsernameSuggestions, schemas.ListWhatsAppUsernameSuggestionsOutput, schemas.ListWhatsAppUsernameSuggestionsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListWhatsAppUsernameSuggestions.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_PostWhatsAppMessageMedia(t *testing.T) {
 	want := &PostWhatsAppMessageMediaOutput{
 		MediaId: ptr.String("__MediaId__"),
@@ -1500,6 +1555,30 @@ func TestUpdateResponseSnapshot_UpdateWhatsAppMessageTemplate(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateWhatsAppMessageTemplate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateWhatsAppUsername(t *testing.T) {
+	want := &UpdateWhatsAppUsernameOutput{
+		Status: ptr.String("__Status__"),
+	}
+	proto := restjson1.New(schemas.SocialMessaging)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateWhatsAppUsername, schemas.UpdateWhatsAppUsernameOutput, schemas.UpdateWhatsAppUsernameOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateWhatsAppUsername.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

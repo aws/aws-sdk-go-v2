@@ -8,6 +8,43 @@ import (
 	smithy "github.com/aws/smithy-go"
 )
 
+func serializeClusterSource(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ClusterSource) {
+	switch vv := v.(type) {
+	case *types.ClusterSourceMemberPointInTime:
+		s.WriteUnion(schema, schemas.ClusterSource_pointInTime)
+		s.WriteStruct(schemas.ClusterSource_pointInTime)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializeClusterSourceDetails(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ClusterSourceDetails) {
+	switch vv := v.(type) {
+	case *types.ClusterSourceDetailsMemberPointInTime:
+		s.WriteUnion(schema, schemas.ClusterSourceDetails_pointInTime)
+		s.WriteStruct(schemas.ClusterSourceDetails_pointInTime)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializePointInTimeTarget(s smithy.ShapeSerializer, schema *smithy.Schema, v types.PointInTimeTarget) {
+	switch vv := v.(type) {
+	case *types.PointInTimeTargetMemberTimespec:
+		s.WriteUnion(schema, schemas.PointInTimeTarget_timespec)
+		s.WriteStruct(schemas.PointInTimeTarget_timespec)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.PointInTimeTargetMemberTimestamp:
+		s.WriteUnion(schema, schemas.PointInTimeTarget_timestamp)
+		s.WriteTime(schemas.PointInTimeTarget_timestamp, vv.Value)
+		s.CloseUnion()
+	}
+}
+
 func serializeTargetDefinition(s smithy.ShapeSerializer, schema *smithy.Schema, v types.TargetDefinition) {
 	switch vv := v.(type) {
 	case *types.TargetDefinitionMemberKinesis:
@@ -17,6 +54,46 @@ func serializeTargetDefinition(s smithy.ShapeSerializer, schema *smithy.Schema, 
 		s.CloseStruct()
 		s.CloseUnion()
 	}
+}
+
+func deserializeClusterSource(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.ClusterSource) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.ClusterSource_pointInTime:
+			vv := &types.ClusterSourceMemberPointInTime{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeClusterSourceDetails(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.ClusterSourceDetails) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.ClusterSourceDetails_pointInTime:
+			vv := &types.ClusterSourceDetailsMemberPointInTime{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializePointInTimeTarget(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.PointInTimeTarget) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.PointInTimeTarget_timespec:
+			vv := &types.PointInTimeTargetMemberTimespec{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PointInTimeTarget_timestamp:
+			vv := &types.PointInTimeTargetMemberTimestamp{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 func deserializeTargetDefinition(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.TargetDefinition) error {

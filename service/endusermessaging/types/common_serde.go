@@ -6,6 +6,26 @@ import (
 	smithy "github.com/aws/smithy-go"
 )
 
+func serializeAgreementAcceptanceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementAcceptance) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAgreementList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Agreement) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeBrandProfileAttributeInputList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BrandProfileAttributeInput) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -42,6 +62,24 @@ func serializeBrandProfileInfoList(s smithy.ShapeSerializer, schema *smithy.Sche
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeFilterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Filter) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeFilterValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
 }
@@ -140,6 +178,50 @@ func serializeValidationExceptionFieldList(s smithy.ShapeSerializer, schema *smi
 	s.CloseList()
 }
 
+func deserializeAgreementAcceptanceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AgreementAcceptance) error {
+	*v = make([]AgreementAcceptance, 0)
+	var vv AgreementAcceptance
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AgreementAcceptance
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AgreementAcceptance{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAgreementList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Agreement) error {
+	*v = make([]Agreement, 0)
+	var vv Agreement
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Agreement
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = Agreement{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeBrandProfileAttributeInputList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BrandProfileAttributeInput) error {
 	*v = make([]BrandProfileAttributeInput, 0)
 	var vv BrandProfileAttributeInput
@@ -220,6 +302,49 @@ func deserializeBrandProfileInfoList(d smithy.ShapeDeserializer, s *smithy.Schem
 
 		vv = BrandProfileInfo{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeFilterList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Filter) error {
+	*v = make([]Filter, 0)
+	var vv Filter
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Filter
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = Filter{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeFilterValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 

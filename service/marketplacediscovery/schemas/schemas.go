@@ -64,6 +64,7 @@ var em5al,
 	eJsp6, e9q0m, eYIvW, e8F5P, e9E61, egG4s,
 	ee7kH, ecocK, ebpR9, e2ZA6,
 	e1ai2, egjJe,
+	eyGgn, e8rgf, eENEr, e2EZI, en5eS, esZbF,
 	ePkEv, exG1f,
 	eFXf9,
 	e4xbN, e9ohi, e7MEK,
@@ -85,9 +86,11 @@ var em5al,
 	eyJB1, eHeoh, enmlu, eC4aE, eXhhx, egUpL, eXrnX, eJp1Y, ewEdx, eFJFL,
 	eoSyD, egmog, eJwm1,
 	eKV8Y, evd6u,
+	eMJqC,
 	equlV,
 	ecmNT, ev1Du, egqHx, eEgKq, eEpOI,
 	eDswg, eS5DX,
+	eWBQd, e6zdh, eU5CB, emYme, e3CPq, etArj,
 	e0sCe, eJJaR, eBXgA, esQoe, eAMur,
 	e8caQ, eYj7d, e0Hbx, eODgH,
 	euYKB, e6DU8, ecuAZ, e4RVP,
@@ -96,6 +99,7 @@ var em5al,
 	eJVeb, e6RWA, eii95, e83ns,
 	eWrvw, e2gfn,
 	ehzBv, elFVB, eosDY, ea1mT, eOBpZ, ecLq8, eP79I, ebjXh, ehIH9, ewSOh,
+	ezgzK, e2lL7, eVVWu, ecjOg, egJ4T, eAobb,
 	eFvwp, em3HE, elm2X, ePnJl, eVGIH, eZooJ, e7SH2, e9bhm, eEmOe, ee5K2,
 	e4akG, eqoD7, eUhxl,
 	e6p86, eNNYT,
@@ -105,11 +109,11 @@ var em5al,
 	e6TJD, emJsx,
 	egUYQ, ehcV7, eKnw7, eK93G, eeYiD, eQhMs, eJaeQ,
 	efSg6, eWuzZ, eYxWM, eyTnJ, eLxt6,
-	encvw, es5dv, edbmp, eQriq, evV7h, emzyO, e3k7s, eo1lu, e3hFL, eFUzU, eMYg1, e7tIr, e0tKO,
+	encvw, es5dv, edbmp, eQriq, evV7h, emzyO, e3k7s, eo1lu, e3hFL, eFUzU, eMYg1, e7tIr, e0tKO, ebLma, eCcfc, e3qft, era52,
 	eJRBZ, eukiS,
 	epXzI, enKwh, eOOhu,
 	eOZCI, eV3bD,
-	el1su, efIzT, edOts, e2yt1, ehcVy, elUr8, eoy8c, ex3Z1, eKu5l, ecNmu, eP6cF, eTX6l, ekdom,
+	el1su, efIzT, edOts, e2yt1, ehcVy, elUr8, eoy8c, ex3Z1, eKu5l, ecNmu, eP6cF, eTX6l, ekdom, eB977, eNqWo, eMIbG, eu7ot,
 	eI9LJ, ebefz, e2B4h, eiLAf, etPCc, eckm1, eoCTO,
 	e2xwE, eZVLw,
 	eWJQZ, edjUz, eZCTH, eJVb1, e8kOM, e4NO7, eSmas, eD8wb, eDyRN, ePYk6,
@@ -178,7 +182,7 @@ var em5al,
 	e6qWa, eHeBc,
 	edBZj, elmZQ, elvpt,
 	ezjHw, eAoOv,
-	enZ5K, eO9Wf, e7Xac, eupzj, ecZGm,
+	enZ5K, eO9Wf, e7Xac, eupzj, ecZGm, esJhF,
 	eDI18, epwyo, e3cMD,
 	eVs6d, epY8Z,
 	eMlU7, eAAVl, eY48P, efi7Y, ehT06, evZOq,
@@ -203,6 +207,7 @@ var em5al,
 	emEWu, eUE6A, eGQHu, eQbQU, eVS6o, etfTK,
 	eT7xQ, eImx2,
 	e3hJ4, ev5qd,
+	eN1FG, eQvJJ, eFhXL, ec88M, ergUg, earq8,
 	e3l6t, eNAyH, ed1Dj, efIwu, eJ3Ua, ePwT1,
 	e2bFr, ewqD0,
 	eKkrV, eWaWp,
@@ -227,6 +232,10 @@ var em5al,
 	eOEfH,
 	epdmy, eB5cT, eK92r,
 	eGiGl, eeGec,
+	ep8AB, eEKPF, e7l9m, ewwp3, eLNho,
+	eX06t, eSu7t,
+	eqtF4, e4cQS, e7Q6a,
+	eIFwi, eQa8u, eU9oQ, eJKUs,
 	eyd0U, eOtIO, edenE, e5fDF,
 	eNeV4, ej5W5,
 	e3me5, ezYUF,
@@ -276,11 +285,13 @@ var em5al,
 	eOfYK, eCVAt, epjkU,
 	eKUWJ, eAUby, eF38U, e48SI,
 	eVozv, e4qMF, e75WM, e3LyW, eGvDD, edBVQ,
-	eNRDV, e5nO3, eEExC, exq1t, eOMud,
+	eXaGb, e5mAw, eIPXp, e6ahM,
+	eV5qd, eJ5Qc,
+	eNRDV, e5nO3, eEExC, exq1t, eOMud, eQGrS,
 	eFbc8, eZ74n, eTI3l,
 	ef6Su, evv69, eJp2l, epdPY, e9hFJ, exeC5, eqJ45, epwHX, encNW, eor2m, ev9eN, etALV, eHMaQ, ejS86, eFGiv, e1i8G, eQVE3, eQ6NJ, eqIRf, ecQaV, eSew2, eJR0R, enG80,
 	e6k6j, e78sp, ef4IL,
-	eJkM9, ep9RG, ebemv, eU6gp, eU4WP, eojuX, eO5FA, eWnBF, evTaT, e7BIV, eWT4T, ezbPb, e0z5N,
+	eJkM9, ep9RG, ebemv, eU6gp, eU4WP, eojuX, eO5FA, eWnBF, evTaT, e7BIV, eWT4T, eOWyY, ezbPb, e0z5N, eOfdM,
 	eMS17, eqsfC, eMgEU,
 	et2ab, eFW0J, en6l3, eEzXJ, eLbeR, enFVu, eqC1c, eSr0G, e4Exw, eyURq, epLJu,
 	eCsht, eaPqo, eZ90p, e0Kpa, eoMKS,
@@ -323,6 +334,7 @@ var i41Rq = n("AmazonMachineImageSecurityGroupList")
 var iJsp6 = n("ApiFulfillmentOption")
 var ie7kH = n("AwsSupportedService")
 var i1ai2 = n("AwsSupportedServiceList")
+var iyGgn = n("AwsVpcSseConnectFulfillmentOption")
 var iPkEv = n("BillingPeriodType")
 var iFXf9 = n("BoundedString")
 var i4xbN = n("ByolPricingTerm")
@@ -344,9 +356,11 @@ var ievUt = n("Constraints")
 var iyJB1 = n("ContainerFulfillmentOption")
 var ioSyD = n("ContainerOperatingSystem")
 var iKV8Y = n("ContainerOperatingSystemList")
+var iMJqC = n("CountryCode")
 var iqulV = n("CurrencyCode")
 var icmNT = n("DataArtifact")
 var iDswg = n("DataArtifactList")
+var iWBQd = n("DataAsAServiceFulfillmentOption")
 var i0sCe = n("DataExchangeFulfillmentOption")
 var i8caQ = n("DeployedOnAwsStatus")
 var iuYKB = n("DimensionLabel")
@@ -355,6 +369,7 @@ var i6a9T = n("DimensionLabelType")
 var iJVeb = n("DocumentItem")
 var iWrvw = n("DocumentList")
 var ihzBv = n("Ec2ImageBuilderComponentFulfillmentOption")
+var izgzK = n("EcrPublicFulfillmentOption")
 var iFvwp = n("EksAddOnFulfillmentOption")
 var i4akG = n("EksAddOnOperatingSystem")
 var i6p86 = n("EksAddOnOperatingSystemList")
@@ -462,6 +477,7 @@ var iA0hI = n("ReviewSourceId")
 var imEWu = n("ReviewSourceSummary")
 var iT7xQ = n("ReviewSourceSummaryList")
 var i3hJ4 = n("ReviewSummary")
+var iN1FG = n("RtbModuleFulfillmentOption")
 var i3l6t = n("SaasCloudFormationDeploymentTemplate")
 var i2bFr = n("SaasDeploymentTemplate")
 var iKkrV = n("SaasDeploymentTemplateList")
@@ -486,6 +502,10 @@ var i3m1v = n("SearchListingsSortOrder")
 var iOEfH = n("SearchText")
 var ipdmy = n("Selector")
 var iGiGl = n("SelectorType")
+var ip8AB = n("SellerComplianceDocument")
+var iX06t = n("SellerComplianceDocumentList")
+var iqtF4 = n("SellerComplianceDocumentMap")
+var iIFwi = n("SellerComplianceDocumentType")
 var iyd0U = n("SellerEngagement")
 var iNeV4 = n("SellerEngagementContentType")
 var i3me5 = n("SellerEngagementList")
@@ -535,6 +555,8 @@ var iXlbx = n("UseCaseSummaryList")
 var iOfYK = n("ValidationException")
 var iKUWJ = n("ValidationExceptionReason")
 var iVozv = n("ValidityTerm")
+var iXaGb = n("VariablePaymentRequestApprovalStrategy")
+var iV5qd = n("VariablePaymentRequestApprovalStrategyList")
 var iNRDV = n("VariablePaymentTerm")
 var iFbc8 = n("GetListingInput")
 var if6Su = n("GetListingOutput")
@@ -610,6 +632,7 @@ var m41Rq = l(&sblhe)
 var mJsp6 = l(&s9q0m, &sYIvW, &s8F5P, &s9E61, &sgG4s)
 var me7kH = l(&scocK, &sbpR9, &s2ZA6)
 var m1ai2 = l(&sgjJe)
+var myGgn = l(&s8rgf, &sENEr, &s2EZI, &sn5eS, &ssZbF)
 var mPkEv = l(&sxG1f)
 var m4xbN = l(&s9ohi, &s7MEK)
 var mWc3Y = l(&sZgeh)
@@ -630,6 +653,7 @@ var moSyD = l(&sgmog, &sJwm1)
 var mKV8Y = l(&svd6u)
 var mcmNT = l(&sv1Du, &sgqHx, &sEgKq, &sEpOI)
 var mDswg = l(&sS5DX)
+var mWBQd = l(&s6zdh, &sU5CB, &smYme, &s3CPq, &stArj)
 var m0sCe = l(&sJJaR, &sBXgA, &ssQoe, &sAMur)
 var m8caQ = l(&sYj7d, &s0Hbx, &sODgH)
 var muYKB = l(&s6DU8, &scuAZ, &s4RVP)
@@ -638,6 +662,7 @@ var m6a9T = l(&shodt, &sFSru)
 var mJVeb = l(&s6RWA, &sii95, &s83ns)
 var mWrvw = l(&s2gfn)
 var mhzBv = lh(&hhzBv, &slFVB, &sosDY, &sa1mT, &sOBpZ, &scLq8, &sP79I, &sbjXh, &shIH9, &swSOh)
+var mzgzK = l(&s2lL7, &sVVWu, &scjOg, &sgJ4T, &sAobb)
 var mFvwp = lh(&hFvwp, &sm3HE, &slm2X, &sPnJl, &sVGIH, &sZooJ, &s7SH2, &s9bhm, &sEmOe, &se5K2)
 var m4akG = l(&sqoD7, &sUhxl)
 var m6p86 = l(&sNNYT)
@@ -646,11 +671,11 @@ var m8SNy = l(&s7emI)
 var m6TJD = l(&smJsx)
 var mgUYQ = l(&shcV7, &sKnw7, &sK93G, &seYiD, &sQhMs, &sJaeQ)
 var mfSg6 = l(&sWuzZ, &sYxWM, &syTnJ, &sLxt6)
-var mncvw = lh(&hncvw, &ss5dv, &sdbmp, &sQriq, &svV7h, &smzyO, &s3k7s, &so1lu, &s3hFL, &sFUzU, &sMYg1, &s7tIr, &s0tKO)
+var mncvw = lh(&hncvw, &ss5dv, &sdbmp, &sQriq, &svV7h, &smzyO, &s3k7s, &so1lu, &s3hFL, &sFUzU, &sMYg1, &s7tIr, &s0tKO, &sbLma, &sCcfc, &s3qft, &sra52)
 var mJRBZ = l(&sukiS)
 var mpXzI = l(&snKwh, &sOOhu)
 var mOZCI = l(&sV3bD)
-var ml1su = lh(&hl1su, &sfIzT, &sdOts, &s2yt1, &shcVy, &slUr8, &soy8c, &sx3Z1, &sKu5l, &scNmu, &sP6cF, &sTX6l, &skdom)
+var ml1su = lh(&hl1su, &sfIzT, &sdOts, &s2yt1, &shcVy, &slUr8, &soy8c, &sx3Z1, &sKu5l, &scNmu, &sP6cF, &sTX6l, &skdom, &sB977, &sNqWo, &sMIbG, &su7ot)
 var mI9LJ = l(&sbefz, &s2B4h, &siLAf, &stPCc, &sckm1, &soCTO)
 var m2xwE = l(&sZVLw)
 var mWJQZ = lh(&hWJQZ, &sdjUz, &sZCTH, &sJVb1, &s8kOM, &s4NO7, &sSmas, &sD8wb, &sDyRN, &sPYk6)
@@ -709,7 +734,7 @@ var m51cx = l(&sezvh, &sYwbh, &sHP95)
 var m6qWa = l(&sHeBc)
 var mdBZj = l(&slmZQ, &slvpt)
 var mzjHw = l(&sAoOv)
-var mnZ5K = l(&sO9Wf, &s7Xac, &supzj, &scZGm)
+var mnZ5K = l(&sO9Wf, &s7Xac, &supzj, &scZGm, &ssJhF)
 var mDI18 = l(&spwyo, &s3cMD)
 var mVs6d = l(&spY8Z)
 var mMlU7 = l(&sAAVl, &sY48P, &sfi7Y, &shT06, &svZOq)
@@ -733,6 +758,7 @@ var mA0hI = l(&sYRVa, &sHs6E, &snGQl)
 var mmEWu = l(&sUE6A, &sGQHu, &sQbQU, &sVS6o, &stfTK)
 var mT7xQ = l(&sImx2)
 var m3hJ4 = l(&sv5qd)
+var mN1FG = l(&sQvJJ, &sFhXL, &sc88M, &srgUg, &sarq8)
 var m3l6t = l(&sNAyH, &sd1Dj, &sfIwu, &sJ3Ua, &sPwT1)
 var m2bFr = l(&swqD0)
 var mKkrV = l(&sWaWp)
@@ -755,6 +781,10 @@ var mjCkr = l(&s9YHX, &sKGlm)
 var m3m1v = l(&svCzt, &sMoql)
 var mpdmy = l(&sB5cT, &sK92r)
 var mGiGl = l(&seGec)
+var mp8AB = l(&sEKPF, &s7l9m, &swwp3, &sLNho)
+var mX06t = l(&sSu7t)
+var mqtF4 = l(&s4cQS, &s7Q6a)
+var mIFwi = l(&sQa8u, &sU9oQ, &sJKUs)
 var myd0U = l(&sOtIO, &sdenE, &s5fDF)
 var mNeV4 = l(&sj5W5)
 var m3me5 = l(&szYUF)
@@ -800,11 +830,13 @@ var mXlbx = l(&syZx3)
 var mOfYK = l(&sCVAt, &spjkU)
 var mKUWJ = l(&sAUby, &sF38U, &s48SI)
 var mVozv = l(&s4qMF, &s75WM, &s3LyW, &sGvDD, &sdBVQ)
-var mNRDV = l(&s5nO3, &sEExC, &sxq1t, &sOMud)
+var mXaGb = l(&s5mAw, &sIPXp, &s6ahM)
+var mV5qd = l(&sJ5Qc)
+var mNRDV = l(&s5nO3, &sEExC, &sxq1t, &sOMud, &sQGrS)
 var mFbc8 = l(&sZ74n, &sTI3l)
 var mf6Su = lh(&hf6Su, &svv69, &sJp2l, &spdPY, &s9hFJ, &sxeC5, &sqJ45, &spwHX, &sncNW, &sor2m, &sv9eN, &stALV, &sHMaQ, &sjS86, &sFGiv, &s1i8G, &sQVE3, &sQ6NJ, &sqIRf, &scQaV, &sSew2, &sJR0R, &snG80)
 var m6k6j = l(&s78sp, &sf4IL)
-var mJkM9 = lh(&hJkM9, &sp9RG, &sbemv, &sU6gp, &sU4WP, &sojuX, &sO5FA, &sWnBF, &svTaT, &s7BIV, &sWT4T, &szbPb, &s0z5N)
+var mJkM9 = lh(&hJkM9, &sp9RG, &sbemv, &sU6gp, &sU4WP, &sojuX, &sO5FA, &sWnBF, &svTaT, &s7BIV, &sWT4T, &sOWyY, &szbPb, &s0z5N, &sOfdM)
 var mMS17 = l(&sqsfC, &sMgEU)
 var mt2ab = lh(&ht2ab, &sFW0J, &sn6l3, &sEzXJ, &sLbeR, &snFVu, &sqC1c, &sSr0G, &s4Exw, &syURq, &spLJu)
 var mCsht = l(&saPqo, &sZ90p, &s0Kpa, &soMKS)
@@ -846,13 +878,13 @@ var hFvwp = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 4, 0, 0, 6, 0, 0, 0, 7, 1, 0, 2, 8, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0,
 	0, 0, 0, 3, 9, 0, 0, 0,
 }}
-var hncvw = smithy.MemberHash{Seed: 1, Slots: []uint16{
-	0, 0, 9, 0, 0, 0, 3, 11, 5, 2, 0, 6, 0, 0, 1, 0, 0, 10, 0, 0, 0, 0, 0, 0,
-	12, 7, 0, 4, 0, 0, 8, 0,
+var hncvw = smithy.MemberHash{Seed: 51, Slots: []uint16{
+	0, 0, 9, 2, 0, 4, 0, 0, 6, 0, 5, 0, 0, 7, 0, 0, 0, 0, 10, 0, 8, 0, 11, 0,
+	15, 14, 0, 16, 3, 13, 1, 12,
 }}
-var hl1su = smithy.MemberHash{Seed: 6, Slots: []uint16{
-	0, 0, 7, 0, 0, 0, 0, 1, 0, 5, 0, 12, 0, 9, 6, 0, 0, 2, 0, 0, 4, 3, 0, 11,
-	0, 8, 10, 0, 0, 0, 0, 0,
+var hl1su = smithy.MemberHash{Seed: 64, Slots: []uint16{
+	0, 0, 11, 0, 0, 16, 14, 15, 6, 2, 7, 0, 5, 0, 0, 0, 0, 4, 0, 1, 8, 0, 10, 9,
+	0, 0, 3, 0, 0, 13, 0, 12,
 }}
 var hWJQZ = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 4, 0, 0, 6, 0, 0, 0, 7, 1, 0, 2, 9, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0,
@@ -896,9 +928,9 @@ var hf6Su = smithy.MemberHash{Seed: 19, Slots: []uint16{
 	0, 0, 0, 0, 19, 7, 10, 0, 0, 12, 20, 5, 0, 0, 0, 0, 15, 0, 0, 1, 0, 0, 0, 17,
 	0, 21, 0, 3, 0, 0, 0, 0, 8, 4, 0, 0, 2, 0, 0, 0,
 }}
-var hJkM9 = smithy.MemberHash{Seed: 5, Slots: []uint16{
-	8, 0, 0, 0, 0, 0, 9, 12, 0, 0, 0, 4, 11, 0, 0, 1, 0, 0, 0, 0, 0, 0, 2, 3,
-	0, 0, 0, 0, 6, 7, 10, 5,
+var hJkM9 = smithy.MemberHash{Seed: 28, Slots: []uint16{
+	14, 8, 12, 0, 0, 6, 0, 0, 0, 0, 13, 0, 0, 0, 9, 0, 11, 2, 0, 0, 0, 3, 10, 0,
+	7, 4, 1, 0, 0, 0, 5, 0,
 }}
 var ht2ab = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 10, 0, 0, 0, 7, 1, 0, 6, 5, 0, 0, 0,
@@ -975,6 +1007,12 @@ var sbpR9 = f("displayName", &pString, nil, nil, ks, &ebpR9)
 var s2ZA6 = f("description", &pString, nil, nil, ks, &e2ZA6)
 var s1ai2 = s(&i1ai2, &m1ai2, nil, kL, &e1ai2)
 var sgjJe = f("member", &ie7kH, &me7kH, nil, kT, &egjJe)
+var syGgn = s(&iyGgn, &myGgn, nil, kT, &eyGgn)
+var s8rgf = f("fulfillmentOptionId", &pString, nil, nil, ks, &e8rgf)
+var sENEr = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &eENEr)
+var s2EZI = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &e2EZI)
+var sn5eS = f("usageInstructions", &pString, nil, nil, ks, &en5eS)
+var ssZbF = f("fulfillmentUrl", &pString, nil, nil, ks, &esZbF)
 var sPkEv = s(&iPkEv, &mPkEv, nil, ke, &ePkEv)
 var sxG1f = f("MONTHLY", &pUnit, nil, nil, kT, &exG1f)
 var sFXf9 = s(&iFXf9, nil, nil, ks, &eFXf9)
@@ -1053,6 +1091,7 @@ var sgmog = f("operatingSystemFamilyName", &pString, nil, nil, ks, &egmog)
 var sJwm1 = f("operatingSystemName", &pString, nil, nil, ks, &eJwm1)
 var sKV8Y = s(&iKV8Y, &mKV8Y, nil, kL, &eKV8Y)
 var svd6u = f("member", &ioSyD, &moSyD, nil, kT, &evd6u)
+var sMJqC = s(&iMJqC, nil, nil, ks, &eMJqC)
 var squlV = s(&iqulV, nil, nil, ks, &equlV)
 var scmNT = s(&icmNT, &mcmNT, nil, kT, &ecmNT)
 var sv1Du = f("description", &pString, nil, nil, ks, &ev1Du)
@@ -1061,6 +1100,12 @@ var sEgKq = f("resourceType", &pString, nil, nil, ks, &eEgKq)
 var sEpOI = f("dataClassification", &pString, nil, nil, ks, &eEpOI)
 var sDswg = s(&iDswg, &mDswg, nil, kL, &eDswg)
 var sS5DX = f("member", &icmNT, &mcmNT, nil, kT, &eS5DX)
+var sWBQd = s(&iWBQd, &mWBQd, nil, kT, &eWBQd)
+var s6zdh = f("fulfillmentOptionId", &pString, nil, nil, ks, &e6zdh)
+var sU5CB = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &eU5CB)
+var smYme = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &emYme)
+var s3CPq = f("usageInstructions", &pString, nil, nil, ks, &e3CPq)
+var stArj = f("fulfillmentUrl", &pString, nil, nil, ks, &etArj)
 var s0sCe = s(&i0sCe, &m0sCe, nil, kT, &e0sCe)
 var sJJaR = f("fulfillmentOptionId", &pString, nil, nil, ks, &eJJaR)
 var sBXgA = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &eBXgA)
@@ -1095,6 +1140,12 @@ var sP79I = f("operatingSystems", &iKV8Y, &mKV8Y, nil, kL, &eP79I)
 var sbjXh = f("awsSupportedServices", &i1ai2, &m1ai2, nil, kL, &ebjXh)
 var shIH9 = f("releaseNotes", &pString, nil, nil, ks, &ehIH9)
 var swSOh = f("usageInstructions", &pString, nil, nil, ks, &ewSOh)
+var szgzK = s(&izgzK, &mzgzK, nil, kT, &ezgzK)
+var s2lL7 = f("fulfillmentOptionId", &pString, nil, nil, ks, &e2lL7)
+var sVVWu = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &eVVWu)
+var scjOg = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &ecjOg)
+var sgJ4T = f("usageInstructions", &pString, nil, nil, ks, &egJ4T)
+var sAobb = f("fulfillmentUrl", &pString, nil, nil, ks, &eAobb)
 var sFvwp = s(&iFvwp, &mFvwp, nil, kT, &eFvwp)
 var sm3HE = f("fulfillmentOptionId", &pString, nil, nil, ks, &em3HE)
 var slm2X = f("fulfillmentOptionName", &pString, nil, nil, ks, &elm2X)
@@ -1143,6 +1194,10 @@ var sFUzU = f("professionalServicesFulfillmentOption", &i7d4N, &m7d4N, nil, kT, 
 var sMYg1 = f("saasFulfillmentOption", &iT6t9, &mT6t9, nil, kT, &eMYg1)
 var s7tIr = f("sageMakerAlgorithmFulfillmentOption", &i9jR0, &m9jR0, nil, kT, &e7tIr)
 var s0tKO = f("sageMakerModelFulfillmentOption", &iM8nx, &mM8nx, nil, kT, &e0tKO)
+var sbLma = f("rtbModuleFulfillmentOption", &iN1FG, &mN1FG, nil, kT, &ebLma)
+var sCcfc = f("ecrPublicFulfillmentOption", &izgzK, &mzgzK, nil, kT, &eCcfc)
+var s3qft = f("dataAsAServiceFulfillmentOption", &iWBQd, &mWBQd, nil, kT, &e3qft)
+var sra52 = f("awsVpcSseConnectFulfillmentOption", &iyGgn, &myGgn, nil, kT, &era52)
 var sJRBZ = s(&iJRBZ, &mJRBZ, nil, kL, &eJRBZ)
 var sukiS = f("member", &incvw, &mncvw, nil, kU, &eukiS)
 var spXzI = s(&ipXzI, &mpXzI, nil, kT, &epXzI)
@@ -1163,6 +1218,10 @@ var scNmu = f("PROFESSIONAL_SERVICES", &pUnit, nil, nil, kT, &ecNmu)
 var sP6cF = f("SAAS", &pUnit, nil, nil, kT, &eP6cF)
 var sTX6l = f("SAGEMAKER_ALGORITHM", &pUnit, nil, nil, kT, &eTX6l)
 var skdom = f("SAGEMAKER_MODEL", &pUnit, nil, nil, kT, &ekdom)
+var sB977 = f("RTB_MODULE", &pUnit, nil, nil, kT, &eB977)
+var sNqWo = f("ECR_PUBLIC", &pUnit, nil, nil, kT, &eNqWo)
+var sMIbG = f("DATA_AS_A_SERVICE", &pUnit, nil, nil, kT, &eMIbG)
+var su7ot = f("AWS_VPC_SSE_CONNECT", &pUnit, nil, nil, kT, &eu7ot)
 var sI9LJ = s(&iI9LJ, &mI9LJ, nil, kT, &eI9LJ)
 var sbefz = f("dimensionKey", &iFXf9, nil, nil, ks, &ebefz)
 var s2B4h = f("displayName", &iFXf9, nil, nil, ks, &e2B4h)
@@ -1406,6 +1465,7 @@ var sO9Wf = f("PRIVATE_PRICING", &pUnit, nil, nil, kT, &eO9Wf)
 var s7Xac = f("FUTURE_DATED", &pUnit, nil, nil, kT, &e7Xac)
 var supzj = f("REPLACEMENT_OFFER", &pUnit, nil, nil, kT, &eupzj)
 var scZGm = f("AUTO_RENEW", &pUnit, nil, nil, kT, &ecZGm)
+var ssJhF = f("AMENDMENT", &pUnit, nil, nil, kT, &esJhF)
 var sDI18 = s(&iDI18, &mDI18, nil, kT, &eDI18)
 var spwyo = f("filterType", &iMlU7, &mMlU7, nil, ke, &epwyo)
 var s3cMD = f("filterValues", &imzSI, &mmzSI, nil, kL, &e3cMD)
@@ -1499,6 +1559,12 @@ var sT7xQ = s(&iT7xQ, &mT7xQ, nil, kL, &eT7xQ)
 var sImx2 = f("member", &imEWu, &mmEWu, nil, kT, &eImx2)
 var s3hJ4 = s(&i3hJ4, &m3hJ4, nil, kT, &e3hJ4)
 var sv5qd = f("reviewSourceSummaries", &iT7xQ, &mT7xQ, nil, kL, &ev5qd)
+var sN1FG = s(&iN1FG, &mN1FG, nil, kT, &eN1FG)
+var sQvJJ = f("fulfillmentOptionId", &pString, nil, nil, ks, &eQvJJ)
+var sFhXL = f("fulfillmentOptionType", &il1su, &ml1su, nil, ke, &eFhXL)
+var sc88M = f("fulfillmentOptionDisplayName", &pString, nil, nil, ks, &ec88M)
+var srgUg = f("usageInstructions", &pString, nil, nil, ks, &ergUg)
+var sarq8 = f("fulfillmentUrl", &pString, nil, nil, ks, &earq8)
 var s3l6t = s(&i3l6t, &m3l6t, nil, kT, &e3l6t)
 var sNAyH = f("templateName", &pString, nil, nil, ks, &eNAyH)
 var sd1Dj = f("description", &pString, nil, nil, ks, &ed1Dj)
@@ -1606,6 +1672,20 @@ var sB5cT = f("type", &iGiGl, &mGiGl, nil, ke, &eB5cT)
 var sK92r = f("value", &iFXf9, nil, nil, ks, &eK92r)
 var sGiGl = s(&iGiGl, &mGiGl, nil, ke, &eGiGl)
 var seGec = f("DURATION", &pUnit, nil, nil, kT, &eeGec)
+var sp8AB = s(&ip8AB, &mp8AB, nil, kT, &ep8AB)
+var sEKPF = f("contentType", &iphCR, &mphCR, nil, ke, &eEKPF)
+var s7l9m = f("value", &pString, nil, nil, ks, &e7l9m)
+var swwp3 = f("displayName", &pString, nil, nil, ks, &ewwp3)
+var sLNho = f("documentType", &iIFwi, &mIFwi, nil, ke, &eLNho)
+var sX06t = s(&iX06t, &mX06t, nil, kL, &eX06t)
+var sSu7t = f("member", &ip8AB, &mp8AB, nil, kT, &eSu7t)
+var sqtF4 = s(&iqtF4, &mqtF4, nil, kM, &eqtF4)
+var s4cQS = f("key", &iMJqC, nil, nil, ks, &e4cQS)
+var s7Q6a = f("value", &iX06t, &mX06t, nil, kL, &e7Q6a)
+var sIFwi = s(&iIFwi, &mIFwi, nil, ke, &eIFwi)
+var sQa8u = f("IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION", &pUnit, nil, nil, kT, &eQa8u)
+var sU9oQ = f("IN_TAX_RESIDENCY_CERTIFICATE", &pUnit, nil, nil, kT, &eU9oQ)
+var sJKUs = f("IN_FORM_41", &pUnit, nil, nil, kT, &eJKUs)
 var syd0U = s(&iyd0U, &myd0U, nil, kT, &eyd0U)
 var sOtIO = f("engagementType", &ij7xu, &mj7xu, nil, ke, &eOtIO)
 var sdenE = f("contentType", &iNeV4, &mNeV4, nil, ke, &edenE)
@@ -1773,11 +1853,18 @@ var s75WM = f("type", &iw9hC, &mw9hC, nil, ke, &e75WM)
 var s3LyW = f("agreementDuration", &iFXf9, nil, nil, ks, &e3LyW)
 var sGvDD = f("agreementEndDate", &pTimestamp, nil, nil, kt, &eGvDD)
 var sdBVQ = f("agreementStartDate", &pTimestamp, nil, nil, kt, &edBVQ)
+var sXaGb = s(&iXaGb, &mXaGb, nil, ke, &eXaGb)
+var s5mAw = f("AUTO_APPROVE_ON_CREATION", &pUnit, nil, nil, kT, &e5mAw)
+var sIPXp = f("AUTO_APPROVE_ON_EXPIRATION", &pUnit, nil, nil, kT, &eIPXp)
+var s6ahM = f("WAIT_FOR_APPROVAL", &pUnit, nil, nil, kT, &e6ahM)
+var sV5qd = s(&iV5qd, &mV5qd, nil, kL, &eV5qd)
+var sJ5Qc = f("member", &iXaGb, &mXaGb, nil, ke, &eJ5Qc)
 var sNRDV = s(&iNRDV, &mNRDV, nil, kT, &eNRDV)
 var s5nO3 = f("id", &ivKub, nil, nil, ks, &e5nO3)
 var sEExC = f("type", &iw9hC, &mw9hC, nil, ke, &eEExC)
 var sxq1t = f("currencyCode", &iqulV, nil, nil, ks, &exq1t)
 var sOMud = f("maxTotalChargeAmount", &iFXf9, nil, nil, ks, &eOMud)
+var sQGrS = f("paymentRequestApprovalStrategies", &iV5qd, &mV5qd, nil, kL, &eQGrS)
 var sFbc8 = s(&iFbc8, &mFbc8, nil, kT, &eFbc8)
 var sZ74n = f("locale", &iBcH3, nil, nil, ks, &eZ74n)
 var sTI3l = f("listingId", &iKnS1, nil, nil, ks, &eTI3l)
@@ -1818,8 +1905,10 @@ var sWnBF = f("sellerOfRecord", &i0GH2, &m0GH2, nil, kT, &eWnBF)
 var svTaT = f("associatedEntities", &iOgw1, &mOgw1, nil, kL, &evTaT)
 var s7BIV = f("agreementProposalId", &iSOHn, nil, nil, ks, &e7BIV)
 var sWT4T = f("replacementAgreementId", &iSOHn, nil, nil, ks, &eWT4T)
+var sOWyY = f("amendmentAgreementId", &iSOHn, nil, nil, ks, &eOWyY)
 var szbPb = f("pricingModel", &iyAUn, &myAUn, nil, kT, &ezbPb)
 var s0z5N = f("badges", &izjHw, &mzjHw, nil, kL, &e0z5N)
+var sOfdM = f("sellerComplianceDocuments", &iqtF4, &mqtF4, nil, kM, &eOfdM)
 var sMS17 = s(&iMS17, &mMS17, nil, kT, &eMS17)
 var sqsfC = f("locale", &iBcH3, nil, nil, ks, &eqsfC)
 var sMgEU = f("offerSetId", &iGts6, nil, nil, ks, &eMgEU)
@@ -2004,6 +2093,13 @@ var AwsSupportedService_description = &s2ZA6
 var _AwsSupportedServiceList = &s1ai2
 var _AwsSupportedServiceList_member = &sgjJe
 
+var AwsVpcSseConnectFulfillmentOption = &syGgn
+var AwsVpcSseConnectFulfillmentOption_fulfillmentOptionId = &s8rgf
+var AwsVpcSseConnectFulfillmentOption_fulfillmentOptionType = &sENEr
+var AwsVpcSseConnectFulfillmentOption_fulfillmentOptionDisplayName = &s2EZI
+var AwsVpcSseConnectFulfillmentOption_usageInstructions = &sn5eS
+var AwsVpcSseConnectFulfillmentOption_fulfillmentUrl = &ssZbF
+
 var BillingPeriodType = &sPkEv
 var BillingPeriodType_MONTHLY = &sxG1f
 
@@ -2103,6 +2199,8 @@ var ContainerOperatingSystem_operatingSystemName = &sJwm1
 var _ContainerOperatingSystemList = &sKV8Y
 var _ContainerOperatingSystemList_member = &svd6u
 
+var _CountryCode = &sMJqC
+
 var _CurrencyCode = &squlV
 
 var DataArtifact = &scmNT
@@ -2113,6 +2211,13 @@ var DataArtifact_dataClassification = &sEpOI
 
 var _DataArtifactList = &sDswg
 var _DataArtifactList_member = &sS5DX
+
+var DataAsAServiceFulfillmentOption = &sWBQd
+var DataAsAServiceFulfillmentOption_fulfillmentOptionId = &s6zdh
+var DataAsAServiceFulfillmentOption_fulfillmentOptionType = &sU5CB
+var DataAsAServiceFulfillmentOption_fulfillmentOptionDisplayName = &smYme
+var DataAsAServiceFulfillmentOption_usageInstructions = &s3CPq
+var DataAsAServiceFulfillmentOption_fulfillmentUrl = &stArj
 
 var DataExchangeFulfillmentOption = &s0sCe
 var DataExchangeFulfillmentOption_fulfillmentOptionId = &sJJaR
@@ -2155,6 +2260,13 @@ var Ec2ImageBuilderComponentFulfillmentOption_operatingSystems = &sP79I
 var Ec2ImageBuilderComponentFulfillmentOption_awsSupportedServices = &sbjXh
 var Ec2ImageBuilderComponentFulfillmentOption_releaseNotes = &shIH9
 var Ec2ImageBuilderComponentFulfillmentOption_usageInstructions = &swSOh
+
+var EcrPublicFulfillmentOption = &szgzK
+var EcrPublicFulfillmentOption_fulfillmentOptionId = &s2lL7
+var EcrPublicFulfillmentOption_fulfillmentOptionType = &sVVWu
+var EcrPublicFulfillmentOption_fulfillmentOptionDisplayName = &scjOg
+var EcrPublicFulfillmentOption_usageInstructions = &sgJ4T
+var EcrPublicFulfillmentOption_fulfillmentUrl = &sAobb
 
 var EksAddOnFulfillmentOption = &sFvwp
 var EksAddOnFulfillmentOption_fulfillmentOptionId = &sm3HE
@@ -2213,6 +2325,10 @@ var FulfillmentOption_professionalServicesFulfillmentOption = &sFUzU
 var FulfillmentOption_saasFulfillmentOption = &sMYg1
 var FulfillmentOption_sageMakerAlgorithmFulfillmentOption = &s7tIr
 var FulfillmentOption_sageMakerModelFulfillmentOption = &s0tKO
+var FulfillmentOption_rtbModuleFulfillmentOption = &sbLma
+var FulfillmentOption_ecrPublicFulfillmentOption = &sCcfc
+var FulfillmentOption_dataAsAServiceFulfillmentOption = &s3qft
+var FulfillmentOption_awsVpcSseConnectFulfillmentOption = &sra52
 
 var _FulfillmentOptionsList = &sJRBZ
 var _FulfillmentOptionsList_member = &sukiS
@@ -2237,6 +2353,10 @@ var FulfillmentOptionType_PROFESSIONAL_SERVICES = &scNmu
 var FulfillmentOptionType_SAAS = &sP6cF
 var FulfillmentOptionType_SAGEMAKER_ALGORITHM = &sTX6l
 var FulfillmentOptionType_SAGEMAKER_MODEL = &skdom
+var FulfillmentOptionType_RTB_MODULE = &sB977
+var FulfillmentOptionType_ECR_PUBLIC = &sNqWo
+var FulfillmentOptionType_DATA_AS_A_SERVICE = &sMIbG
+var FulfillmentOptionType_AWS_VPC_SSE_CONNECT = &su7ot
 
 var GrantItem = &sI9LJ
 var GrantItem_dimensionKey = &sbefz
@@ -2549,6 +2669,7 @@ var PurchaseOptionBadgeType_PRIVATE_PRICING = &sO9Wf
 var PurchaseOptionBadgeType_FUTURE_DATED = &s7Xac
 var PurchaseOptionBadgeType_REPLACEMENT_OFFER = &supzj
 var PurchaseOptionBadgeType_AUTO_RENEW = &scZGm
+var PurchaseOptionBadgeType_AMENDMENT = &ssJhF
 
 var PurchaseOptionFilter = &sDI18
 var PurchaseOptionFilter_filterType = &spwyo
@@ -2666,6 +2787,13 @@ var _ReviewSourceSummaryList_member = &sImx2
 
 var ReviewSummary = &s3hJ4
 var ReviewSummary_reviewSourceSummaries = &sv5qd
+
+var RtbModuleFulfillmentOption = &sN1FG
+var RtbModuleFulfillmentOption_fulfillmentOptionId = &sQvJJ
+var RtbModuleFulfillmentOption_fulfillmentOptionType = &sFhXL
+var RtbModuleFulfillmentOption_fulfillmentOptionDisplayName = &sc88M
+var RtbModuleFulfillmentOption_usageInstructions = &srgUg
+var RtbModuleFulfillmentOption_fulfillmentUrl = &sarq8
 
 var SaasCloudFormationDeploymentTemplate = &s3l6t
 var SaasCloudFormationDeploymentTemplate_templateName = &sNAyH
@@ -2797,6 +2925,24 @@ var Selector_value = &sK92r
 
 var SelectorType = &sGiGl
 var SelectorType_DURATION = &seGec
+
+var SellerComplianceDocument = &sp8AB
+var SellerComplianceDocument_contentType = &sEKPF
+var SellerComplianceDocument_value = &s7l9m
+var SellerComplianceDocument_displayName = &swwp3
+var SellerComplianceDocument_documentType = &sLNho
+
+var _SellerComplianceDocumentList = &sX06t
+var _SellerComplianceDocumentList_member = &sSu7t
+
+var _SellerComplianceDocumentMap = &sqtF4
+var _SellerComplianceDocumentMap_key = &s4cQS
+var _SellerComplianceDocumentMap_value = &s7Q6a
+
+var SellerComplianceDocumentType = &sIFwi
+var SellerComplianceDocumentType_IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION = &sQa8u
+var SellerComplianceDocumentType_IN_TAX_RESIDENCY_CERTIFICATE = &sU9oQ
+var SellerComplianceDocumentType_IN_FORM_41 = &sJKUs
 
 var SellerEngagement = &syd0U
 var SellerEngagement_engagementType = &sOtIO
@@ -3014,11 +3160,20 @@ var ValidityTerm_agreementDuration = &s3LyW
 var ValidityTerm_agreementEndDate = &sGvDD
 var ValidityTerm_agreementStartDate = &sdBVQ
 
+var VariablePaymentRequestApprovalStrategy = &sXaGb
+var VariablePaymentRequestApprovalStrategy_AUTO_APPROVE_ON_CREATION = &s5mAw
+var VariablePaymentRequestApprovalStrategy_AUTO_APPROVE_ON_EXPIRATION = &sIPXp
+var VariablePaymentRequestApprovalStrategy_WAIT_FOR_APPROVAL = &s6ahM
+
+var _VariablePaymentRequestApprovalStrategyList = &sV5qd
+var _VariablePaymentRequestApprovalStrategyList_member = &sJ5Qc
+
 var VariablePaymentTerm = &sNRDV
 var VariablePaymentTerm_id = &s5nO3
 var VariablePaymentTerm_type = &sEExC
 var VariablePaymentTerm_currencyCode = &sxq1t
 var VariablePaymentTerm_maxTotalChargeAmount = &sOMud
+var VariablePaymentTerm_paymentRequestApprovalStrategies = &sQGrS
 
 var GetListingInput = &sFbc8
 var GetListingInput_locale = &sZ74n
@@ -3063,8 +3218,10 @@ var GetOfferOutput_sellerOfRecord = &sWnBF
 var GetOfferOutput_associatedEntities = &svTaT
 var GetOfferOutput_agreementProposalId = &s7BIV
 var GetOfferOutput_replacementAgreementId = &sWT4T
+var GetOfferOutput_amendmentAgreementId = &sOWyY
 var GetOfferOutput_pricingModel = &szbPb
 var GetOfferOutput_badges = &s0z5N
+var GetOfferOutput_sellerComplianceDocuments = &sOfdM
 
 var GetOfferSetInput = &sMS17
 var GetOfferSetInput_locale = &sqsfC

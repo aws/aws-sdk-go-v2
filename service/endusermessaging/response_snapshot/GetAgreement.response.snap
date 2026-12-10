@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"agreement":{"agreementName":"__AgreementName__","agreementStatus":"ACTIVE","agreementUrl":"__AgreementUrl__","agreementVersion":"__AgreementVersion__","archivedAt":946684800,"effectiveAt":946684800,"expiresAt":946684800}}

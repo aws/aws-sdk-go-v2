@@ -1,0 +1,8 @@
+{
+    "id": "f34a244b-3b1c-40ac-ab0a-7e2ca7179ead",
+    "type": "feature",
+    "description": "GetOffer API now returns seller compliance documents by country, GetOfferTerms API adds payment request approval strategies to variable payment terms, and ListFulfillmentOptions API adds RTB Fabric Module, ECR Public, Data as a Service, and VPC SSE Connect fulfillment options.",
+    "modules": [
+        "service/marketplacediscovery"
+    ]
+}

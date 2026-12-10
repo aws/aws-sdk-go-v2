@@ -526,6 +526,83 @@ func (v *AwsSupportedService) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Describes an AWS VPC SSE Connect fulfillment option.
+type AwsVpcSseConnectFulfillmentOption struct {
+
+	// A human-readable name for the fulfillment option type.
+	//
+	// This member is required.
+	FulfillmentOptionDisplayName *string
+
+	// The unique identifier of the fulfillment option.
+	//
+	// This member is required.
+	FulfillmentOptionId *string
+
+	// The category of the fulfillment option.
+	//
+	// This member is required.
+	FulfillmentOptionType FulfillmentOptionType
+
+	// The URL where you complete fulfillment of the product after you subscribe.
+	FulfillmentUrl *string
+
+	// Instructions on how to access and use this fulfillment option.
+	UsageInstructions *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AwsVpcSseConnectFulfillmentOption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AwsVpcSseConnectFulfillmentOption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AwsVpcSseConnectFulfillmentOption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FulfillmentOptionDisplayName != nil {
+		s.WriteString(schemas.AwsVpcSseConnectFulfillmentOption_fulfillmentOptionDisplayName, *v.FulfillmentOptionDisplayName)
+	}
+	if v.FulfillmentOptionId != nil {
+		s.WriteString(schemas.AwsVpcSseConnectFulfillmentOption_fulfillmentOptionId, *v.FulfillmentOptionId)
+	}
+	if v.FulfillmentOptionType != "" {
+		s.WriteString(schemas.AwsVpcSseConnectFulfillmentOption_fulfillmentOptionType, string(v.FulfillmentOptionType))
+	}
+	if v.FulfillmentUrl != nil {
+		s.WriteString(schemas.AwsVpcSseConnectFulfillmentOption_fulfillmentUrl, *v.FulfillmentUrl)
+	}
+	if v.UsageInstructions != nil {
+		s.WriteString(schemas.AwsVpcSseConnectFulfillmentOption_usageInstructions, *v.UsageInstructions)
+	}
+}
+func (v *AwsVpcSseConnectFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AwsVpcSseConnectFulfillmentOption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AwsVpcSseConnectFulfillmentOption_fulfillmentOptionDisplayName:
+			v.FulfillmentOptionDisplayName = new(string)
+			return d.ReadString(schemas.AwsVpcSseConnectFulfillmentOption_fulfillmentOptionDisplayName, v.FulfillmentOptionDisplayName)
+		case schemas.AwsVpcSseConnectFulfillmentOption_fulfillmentOptionId:
+			v.FulfillmentOptionId = new(string)
+			return d.ReadString(schemas.AwsVpcSseConnectFulfillmentOption_fulfillmentOptionId, v.FulfillmentOptionId)
+		case schemas.AwsVpcSseConnectFulfillmentOption_fulfillmentOptionType:
+			var ev string
+			if err := d.ReadString(schemas.AwsVpcSseConnectFulfillmentOption_fulfillmentOptionType, &ev); err != nil {
+				return err
+			}
+			v.FulfillmentOptionType = FulfillmentOptionType(ev)
+			return nil
+		case schemas.AwsVpcSseConnectFulfillmentOption_fulfillmentUrl:
+			v.FulfillmentUrl = new(string)
+			return d.ReadString(schemas.AwsVpcSseConnectFulfillmentOption_fulfillmentUrl, v.FulfillmentUrl)
+		case schemas.AwsVpcSseConnectFulfillmentOption_usageInstructions:
+			v.UsageInstructions = new(string)
+			return d.ReadString(schemas.AwsVpcSseConnectFulfillmentOption_usageInstructions, v.UsageInstructions)
+		}
+		return nil
+	})
+}
+
 // Describes a Bring Your Own License (BYOL) pricing term. With this term, you use
 // your existing license for the product.
 type ByolPricingTerm struct {
@@ -1391,6 +1468,84 @@ func (v *DataArtifact) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Describes a Data as a Service fulfillment option, where the seller delivers
+// data to you as a service.
+type DataAsAServiceFulfillmentOption struct {
+
+	// A human-readable name for the fulfillment option type.
+	//
+	// This member is required.
+	FulfillmentOptionDisplayName *string
+
+	// The unique identifier of the fulfillment option.
+	//
+	// This member is required.
+	FulfillmentOptionId *string
+
+	// The category of the fulfillment option.
+	//
+	// This member is required.
+	FulfillmentOptionType FulfillmentOptionType
+
+	// The URL where you complete fulfillment of the product after you subscribe.
+	FulfillmentUrl *string
+
+	// Instructions on how to access and use this fulfillment option.
+	UsageInstructions *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DataAsAServiceFulfillmentOption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataAsAServiceFulfillmentOption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataAsAServiceFulfillmentOption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FulfillmentOptionDisplayName != nil {
+		s.WriteString(schemas.DataAsAServiceFulfillmentOption_fulfillmentOptionDisplayName, *v.FulfillmentOptionDisplayName)
+	}
+	if v.FulfillmentOptionId != nil {
+		s.WriteString(schemas.DataAsAServiceFulfillmentOption_fulfillmentOptionId, *v.FulfillmentOptionId)
+	}
+	if v.FulfillmentOptionType != "" {
+		s.WriteString(schemas.DataAsAServiceFulfillmentOption_fulfillmentOptionType, string(v.FulfillmentOptionType))
+	}
+	if v.FulfillmentUrl != nil {
+		s.WriteString(schemas.DataAsAServiceFulfillmentOption_fulfillmentUrl, *v.FulfillmentUrl)
+	}
+	if v.UsageInstructions != nil {
+		s.WriteString(schemas.DataAsAServiceFulfillmentOption_usageInstructions, *v.UsageInstructions)
+	}
+}
+func (v *DataAsAServiceFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataAsAServiceFulfillmentOption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataAsAServiceFulfillmentOption_fulfillmentOptionDisplayName:
+			v.FulfillmentOptionDisplayName = new(string)
+			return d.ReadString(schemas.DataAsAServiceFulfillmentOption_fulfillmentOptionDisplayName, v.FulfillmentOptionDisplayName)
+		case schemas.DataAsAServiceFulfillmentOption_fulfillmentOptionId:
+			v.FulfillmentOptionId = new(string)
+			return d.ReadString(schemas.DataAsAServiceFulfillmentOption_fulfillmentOptionId, v.FulfillmentOptionId)
+		case schemas.DataAsAServiceFulfillmentOption_fulfillmentOptionType:
+			var ev string
+			if err := d.ReadString(schemas.DataAsAServiceFulfillmentOption_fulfillmentOptionType, &ev); err != nil {
+				return err
+			}
+			v.FulfillmentOptionType = FulfillmentOptionType(ev)
+			return nil
+		case schemas.DataAsAServiceFulfillmentOption_fulfillmentUrl:
+			v.FulfillmentUrl = new(string)
+			return d.ReadString(schemas.DataAsAServiceFulfillmentOption_fulfillmentUrl, v.FulfillmentUrl)
+		case schemas.DataAsAServiceFulfillmentOption_usageInstructions:
+			v.UsageInstructions = new(string)
+			return d.ReadString(schemas.DataAsAServiceFulfillmentOption_usageInstructions, v.UsageInstructions)
+		}
+		return nil
+	})
+}
+
 // Describes an AWS Data Exchange fulfillment option for data set delivery.
 type DataExchangeFulfillmentOption struct {
 
@@ -1688,6 +1843,84 @@ func (v *Ec2ImageBuilderComponentFulfillmentOption) Deserialize(d smithy.ShapeDe
 		case schemas.Ec2ImageBuilderComponentFulfillmentOption_usageInstructions:
 			v.UsageInstructions = new(string)
 			return d.ReadString(schemas.Ec2ImageBuilderComponentFulfillmentOption_usageInstructions, v.UsageInstructions)
+		}
+		return nil
+	})
+}
+
+// Describes an Amazon Elastic Container Registry (Amazon ECR) Public fulfillment
+// option, where you pull the seller's container images from Amazon ECR Public.
+type EcrPublicFulfillmentOption struct {
+
+	// A human-readable name for the fulfillment option type.
+	//
+	// This member is required.
+	FulfillmentOptionDisplayName *string
+
+	// The unique identifier of the fulfillment option.
+	//
+	// This member is required.
+	FulfillmentOptionId *string
+
+	// The category of the fulfillment option.
+	//
+	// This member is required.
+	FulfillmentOptionType FulfillmentOptionType
+
+	// The URL where you complete fulfillment of the product after you subscribe.
+	FulfillmentUrl *string
+
+	// Instructions on how to access and use this fulfillment option.
+	UsageInstructions *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EcrPublicFulfillmentOption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EcrPublicFulfillmentOption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EcrPublicFulfillmentOption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FulfillmentOptionDisplayName != nil {
+		s.WriteString(schemas.EcrPublicFulfillmentOption_fulfillmentOptionDisplayName, *v.FulfillmentOptionDisplayName)
+	}
+	if v.FulfillmentOptionId != nil {
+		s.WriteString(schemas.EcrPublicFulfillmentOption_fulfillmentOptionId, *v.FulfillmentOptionId)
+	}
+	if v.FulfillmentOptionType != "" {
+		s.WriteString(schemas.EcrPublicFulfillmentOption_fulfillmentOptionType, string(v.FulfillmentOptionType))
+	}
+	if v.FulfillmentUrl != nil {
+		s.WriteString(schemas.EcrPublicFulfillmentOption_fulfillmentUrl, *v.FulfillmentUrl)
+	}
+	if v.UsageInstructions != nil {
+		s.WriteString(schemas.EcrPublicFulfillmentOption_usageInstructions, *v.UsageInstructions)
+	}
+}
+func (v *EcrPublicFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EcrPublicFulfillmentOption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EcrPublicFulfillmentOption_fulfillmentOptionDisplayName:
+			v.FulfillmentOptionDisplayName = new(string)
+			return d.ReadString(schemas.EcrPublicFulfillmentOption_fulfillmentOptionDisplayName, v.FulfillmentOptionDisplayName)
+		case schemas.EcrPublicFulfillmentOption_fulfillmentOptionId:
+			v.FulfillmentOptionId = new(string)
+			return d.ReadString(schemas.EcrPublicFulfillmentOption_fulfillmentOptionId, v.FulfillmentOptionId)
+		case schemas.EcrPublicFulfillmentOption_fulfillmentOptionType:
+			var ev string
+			if err := d.ReadString(schemas.EcrPublicFulfillmentOption_fulfillmentOptionType, &ev); err != nil {
+				return err
+			}
+			v.FulfillmentOptionType = FulfillmentOptionType(ev)
+			return nil
+		case schemas.EcrPublicFulfillmentOption_fulfillmentUrl:
+			v.FulfillmentUrl = new(string)
+			return d.ReadString(schemas.EcrPublicFulfillmentOption_fulfillmentUrl, v.FulfillmentUrl)
+		case schemas.EcrPublicFulfillmentOption_usageInstructions:
+			v.UsageInstructions = new(string)
+			return d.ReadString(schemas.EcrPublicFulfillmentOption_usageInstructions, v.UsageInstructions)
 		}
 		return nil
 	})
@@ -2094,13 +2327,17 @@ func (v *FreeTrialPricingTerm) Deserialize(d smithy.ShapeDeserializer) error {
 //
 //	FulfillmentOptionMemberAmazonMachineImageFulfillmentOption
 //	FulfillmentOptionMemberApiFulfillmentOption
+//	FulfillmentOptionMemberAwsVpcSseConnectFulfillmentOption
 //	FulfillmentOptionMemberCloudFormationFulfillmentOption
 //	FulfillmentOptionMemberContainerFulfillmentOption
+//	FulfillmentOptionMemberDataAsAServiceFulfillmentOption
 //	FulfillmentOptionMemberDataExchangeFulfillmentOption
 //	FulfillmentOptionMemberEc2ImageBuilderComponentFulfillmentOption
+//	FulfillmentOptionMemberEcrPublicFulfillmentOption
 //	FulfillmentOptionMemberEksAddOnFulfillmentOption
 //	FulfillmentOptionMemberHelmFulfillmentOption
 //	FulfillmentOptionMemberProfessionalServicesFulfillmentOption
+//	FulfillmentOptionMemberRtbModuleFulfillmentOption
 //	FulfillmentOptionMemberSaasFulfillmentOption
 //	FulfillmentOptionMemberSageMakerAlgorithmFulfillmentOption
 //	FulfillmentOptionMemberSageMakerModelFulfillmentOption
@@ -2143,6 +2380,23 @@ func (v *FulfillmentOptionMemberApiFulfillmentOption) Deserialize(d smithy.Shape
 	return v.Value.Deserialize(d)
 }
 
+// An AWS VPC SSE Connect fulfillment option.
+type FulfillmentOptionMemberAwsVpcSseConnectFulfillmentOption struct {
+	Value AwsVpcSseConnectFulfillmentOption
+
+	noSmithyDocumentSerde
+}
+
+func (*FulfillmentOptionMemberAwsVpcSseConnectFulfillmentOption) isFulfillmentOption() {}
+func (v *FulfillmentOptionMemberAwsVpcSseConnectFulfillmentOption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FulfillmentOption_awsVpcSseConnectFulfillmentOption)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FulfillmentOptionMemberAwsVpcSseConnectFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // An AWS CloudFormation template fulfillment option for infrastructure deployment.
 type FulfillmentOptionMemberCloudFormationFulfillmentOption struct {
 	Value CloudFormationFulfillmentOption
@@ -2174,6 +2428,24 @@ func (v *FulfillmentOptionMemberContainerFulfillmentOption) Serialize(s smithy.S
 	s.CloseStruct()
 }
 func (v *FulfillmentOptionMemberContainerFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A Data as a Service fulfillment option for data that the seller delivers to you
+// as a service.
+type FulfillmentOptionMemberDataAsAServiceFulfillmentOption struct {
+	Value DataAsAServiceFulfillmentOption
+
+	noSmithyDocumentSerde
+}
+
+func (*FulfillmentOptionMemberDataAsAServiceFulfillmentOption) isFulfillmentOption() {}
+func (v *FulfillmentOptionMemberDataAsAServiceFulfillmentOption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FulfillmentOption_dataAsAServiceFulfillmentOption)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FulfillmentOptionMemberDataAsAServiceFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -2209,6 +2481,24 @@ func (v *FulfillmentOptionMemberEc2ImageBuilderComponentFulfillmentOption) Seria
 	s.CloseStruct()
 }
 func (v *FulfillmentOptionMemberEc2ImageBuilderComponentFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// An Amazon ECR Public fulfillment option for container images that you pull from
+// Amazon ECR Public.
+type FulfillmentOptionMemberEcrPublicFulfillmentOption struct {
+	Value EcrPublicFulfillmentOption
+
+	noSmithyDocumentSerde
+}
+
+func (*FulfillmentOptionMemberEcrPublicFulfillmentOption) isFulfillmentOption() {}
+func (v *FulfillmentOptionMemberEcrPublicFulfillmentOption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FulfillmentOption_ecrPublicFulfillmentOption)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FulfillmentOptionMemberEcrPublicFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -2260,6 +2550,24 @@ func (v *FulfillmentOptionMemberProfessionalServicesFulfillmentOption) Serialize
 	s.CloseStruct()
 }
 func (v *FulfillmentOptionMemberProfessionalServicesFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// An AWS RTB Fabric Module fulfillment option for a module that you attach to
+// your AWS RTB Fabric links.
+type FulfillmentOptionMemberRtbModuleFulfillmentOption struct {
+	Value RtbModuleFulfillmentOption
+
+	noSmithyDocumentSerde
+}
+
+func (*FulfillmentOptionMemberRtbModuleFulfillmentOption) isFulfillmentOption() {}
+func (v *FulfillmentOptionMemberRtbModuleFulfillmentOption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FulfillmentOption_rtbModuleFulfillmentOption)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FulfillmentOptionMemberRtbModuleFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -5275,6 +5583,84 @@ func (v *ReviewSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Describes an AWS RTB Fabric Module fulfillment option, where you attach the
+// seller's module to your AWS RTB Fabric links.
+type RtbModuleFulfillmentOption struct {
+
+	// A human-readable name for the fulfillment option type.
+	//
+	// This member is required.
+	FulfillmentOptionDisplayName *string
+
+	// The unique identifier of the fulfillment option.
+	//
+	// This member is required.
+	FulfillmentOptionId *string
+
+	// The category of the fulfillment option.
+	//
+	// This member is required.
+	FulfillmentOptionType FulfillmentOptionType
+
+	// The URL where you complete fulfillment of the product after you subscribe.
+	FulfillmentUrl *string
+
+	// Instructions on how to access and use this fulfillment option.
+	UsageInstructions *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RtbModuleFulfillmentOption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RtbModuleFulfillmentOption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RtbModuleFulfillmentOption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FulfillmentOptionDisplayName != nil {
+		s.WriteString(schemas.RtbModuleFulfillmentOption_fulfillmentOptionDisplayName, *v.FulfillmentOptionDisplayName)
+	}
+	if v.FulfillmentOptionId != nil {
+		s.WriteString(schemas.RtbModuleFulfillmentOption_fulfillmentOptionId, *v.FulfillmentOptionId)
+	}
+	if v.FulfillmentOptionType != "" {
+		s.WriteString(schemas.RtbModuleFulfillmentOption_fulfillmentOptionType, string(v.FulfillmentOptionType))
+	}
+	if v.FulfillmentUrl != nil {
+		s.WriteString(schemas.RtbModuleFulfillmentOption_fulfillmentUrl, *v.FulfillmentUrl)
+	}
+	if v.UsageInstructions != nil {
+		s.WriteString(schemas.RtbModuleFulfillmentOption_usageInstructions, *v.UsageInstructions)
+	}
+}
+func (v *RtbModuleFulfillmentOption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RtbModuleFulfillmentOption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RtbModuleFulfillmentOption_fulfillmentOptionDisplayName:
+			v.FulfillmentOptionDisplayName = new(string)
+			return d.ReadString(schemas.RtbModuleFulfillmentOption_fulfillmentOptionDisplayName, v.FulfillmentOptionDisplayName)
+		case schemas.RtbModuleFulfillmentOption_fulfillmentOptionId:
+			v.FulfillmentOptionId = new(string)
+			return d.ReadString(schemas.RtbModuleFulfillmentOption_fulfillmentOptionId, v.FulfillmentOptionId)
+		case schemas.RtbModuleFulfillmentOption_fulfillmentOptionType:
+			var ev string
+			if err := d.ReadString(schemas.RtbModuleFulfillmentOption_fulfillmentOptionType, &ev); err != nil {
+				return err
+			}
+			v.FulfillmentOptionType = FulfillmentOptionType(ev)
+			return nil
+		case schemas.RtbModuleFulfillmentOption_fulfillmentUrl:
+			v.FulfillmentUrl = new(string)
+			return d.ReadString(schemas.RtbModuleFulfillmentOption_fulfillmentUrl, v.FulfillmentUrl)
+		case schemas.RtbModuleFulfillmentOption_usageInstructions:
+			v.UsageInstructions = new(string)
+			return d.ReadString(schemas.RtbModuleFulfillmentOption_usageInstructions, v.UsageInstructions)
+		}
+		return nil
+	})
+}
+
 // Contains a single AWS CloudFormation deployment template for a Software as a
 // Service (SaaS) product.
 type SaasCloudFormationDeploymentTemplate struct {
@@ -5876,8 +6262,9 @@ type SearchFilter struct {
 	FilterType SearchFilterType
 
 	// The values to filter by. Term filters accept multiple values, and a result
-	// matches if it has any of them. Range filters accept a single value. The
-	// supported values for each filterType are as follows:
+	// matches if it has any of them. Range filters accept a single value. For filter
+	// types that have a facet type of the same name, use SearchFacets to retrieve the
+	// available values. The supported values for each filterType are as follows:
 	//
 	// CATEGORY One or more category identifiers. Matches listings in those categories.
 	//
@@ -5924,9 +6311,6 @@ type SearchFilter struct {
 	//
 	// TRUST_CENTER The single value HAS_TRUST_CENTER . Matches listings that have a
 	// trust center.
-	//
-	// Use SearchFacets to retrieve the values available for CATEGORY , PUBLISHER ,
-	// CERTIFICATES , SPECIALIZATION , and SPECIALIZATION_CATEGORY .
 	//
 	// This member is required.
 	FilterValues []string
@@ -6009,6 +6393,78 @@ func (v *Selector) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Selector_value:
 			v.Value = new(string)
 			return d.ReadString(schemas.Selector_value, v.Value)
+		}
+		return nil
+	})
+}
+
+// A tax or regulatory compliance document that the seller provides.
+type SellerComplianceDocument struct {
+
+	// The format of the document value.
+	//
+	// This member is required.
+	ContentType ResourceContentType
+
+	// The type of compliance document.
+	//
+	// This member is required.
+	DocumentType SellerComplianceDocumentType
+
+	// The document value.
+	//
+	// This member is required.
+	Value *string
+
+	// The document name.
+	DisplayName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SellerComplianceDocument) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SellerComplianceDocument)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SellerComplianceDocument) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentType != "" {
+		s.WriteString(schemas.SellerComplianceDocument_contentType, string(v.ContentType))
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.SellerComplianceDocument_displayName, *v.DisplayName)
+	}
+	if v.DocumentType != "" {
+		s.WriteString(schemas.SellerComplianceDocument_documentType, string(v.DocumentType))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.SellerComplianceDocument_value, *v.Value)
+	}
+}
+func (v *SellerComplianceDocument) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SellerComplianceDocument, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SellerComplianceDocument_contentType:
+			var ev string
+			if err := d.ReadString(schemas.SellerComplianceDocument_contentType, &ev); err != nil {
+				return err
+			}
+			v.ContentType = ResourceContentType(ev)
+			return nil
+		case schemas.SellerComplianceDocument_displayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.SellerComplianceDocument_displayName, v.DisplayName)
+		case schemas.SellerComplianceDocument_documentType:
+			var ev string
+			if err := d.ReadString(schemas.SellerComplianceDocument_documentType, &ev); err != nil {
+				return err
+			}
+			v.DocumentType = SellerComplianceDocumentType(ev)
+			return nil
+		case schemas.SellerComplianceDocument_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.SellerComplianceDocument_value, v.Value)
 		}
 		return nil
 	})
@@ -7387,6 +7843,12 @@ type VariablePaymentTerm struct {
 	// This member is required.
 	MaxTotalChargeAmount *string
 
+	// The payment request approval strategies that you can choose from when you
+	// accept the term. See VariablePaymentRequestApprovalStrategy for the values.
+	//
+	// This member is required.
+	PaymentRequestApprovalStrategies []VariablePaymentRequestApprovalStrategy
+
 	// The category of the term.
 	//
 	// This member is required.
@@ -7411,6 +7873,9 @@ func (v *VariablePaymentTerm) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MaxTotalChargeAmount != nil {
 		s.WriteString(schemas.VariablePaymentTerm_maxTotalChargeAmount, *v.MaxTotalChargeAmount)
 	}
+	if v.PaymentRequestApprovalStrategies != nil {
+		serializeVariablePaymentRequestApprovalStrategyList(s, schemas.VariablePaymentTerm_paymentRequestApprovalStrategies, v.PaymentRequestApprovalStrategies)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.VariablePaymentTerm_type, string(v.Type))
 	}
@@ -7427,6 +7892,8 @@ func (v *VariablePaymentTerm) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.VariablePaymentTerm_maxTotalChargeAmount:
 			v.MaxTotalChargeAmount = new(string)
 			return d.ReadString(schemas.VariablePaymentTerm_maxTotalChargeAmount, v.MaxTotalChargeAmount)
+		case schemas.VariablePaymentTerm_paymentRequestApprovalStrategies:
+			return deserializeVariablePaymentRequestApprovalStrategyList(d, schemas.VariablePaymentTerm_paymentRequestApprovalStrategies, &v.PaymentRequestApprovalStrategies)
 		case schemas.VariablePaymentTerm_type:
 			var ev string
 			if err := d.ReadString(schemas.VariablePaymentTerm_type, &ev); err != nil {

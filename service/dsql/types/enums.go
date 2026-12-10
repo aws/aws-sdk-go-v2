@@ -37,6 +37,57 @@ func (ClusterStatus) Values() []ClusterStatus {
 	}
 }
 
+type ClusterStatusReasonCode string
+
+// Enum values for ClusterStatusReasonCode
+const (
+	// Aurora DSQL can't access the AWS KMS key that encrypts the source cluster.
+	ClusterStatusReasonCodeSourceCmkInaccessible ClusterStatusReasonCode = "SOURCE_CMK_INACCESSIBLE"
+	// Aurora DSQL can't access the AWS KMS key that you specified for the new cluster.
+	ClusterStatusReasonCodeClusterCmkInaccessible ClusterStatusReasonCode = "CLUSTER_CMK_INACCESSIBLE"
+	// In a multi-Region cluster, Aurora DSQL can't access the AWS KMS key that
+	// encrypts a peer cluster's source cluster.
+	ClusterStatusReasonCodeRemoteClusterSourceCmkInaccessible ClusterStatusReasonCode = "REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE"
+	// In a multi-Region cluster, Aurora DSQL can't access the AWS KMS key that
+	// encrypts a peer cluster.
+	ClusterStatusReasonCodeRemoteClusterCmkInaccessible ClusterStatusReasonCode = "REMOTE_CLUSTER_CMK_INACCESSIBLE"
+	// The point in time is outside the source cluster's recovery window.
+	ClusterStatusReasonCodeSourceTimeOutOfRange ClusterStatusReasonCode = "SOURCE_TIME_OUT_OF_RANGE"
+	// In a multi-Region cluster, the point in time is outside the recovery window of
+	// a peer cluster's source cluster.
+	ClusterStatusReasonCodeRemoteClusterSourceTimeOutOfRange ClusterStatusReasonCode = "REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE"
+	// In a multi-Region cluster, the peer clusters were created from source clusters
+	// that aren't peers of each other.
+	ClusterStatusReasonCodeRemoteSourceClusterIdMismatch ClusterStatusReasonCode = "REMOTE_SOURCE_CLUSTER_ID_MISMATCH"
+	// In a multi-Region cluster, the peer clusters were created from different points
+	// in time.
+	ClusterStatusReasonCodeRemoteSourceTimeMismatch ClusterStatusReasonCode = "REMOTE_SOURCE_TIME_MISMATCH"
+	// In a multi-Region cluster, some peer clusters were created from a source and
+	// others weren't.
+	ClusterStatusReasonCodeRemoteSourcePresenceMismatch ClusterStatusReasonCode = "REMOTE_SOURCE_PRESENCE_MISMATCH"
+	// An internal error occurred.
+	ClusterStatusReasonCodeInternalError ClusterStatusReasonCode = "INTERNAL_ERROR"
+)
+
+// Values returns all known values for ClusterStatusReasonCode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClusterStatusReasonCode) Values() []ClusterStatusReasonCode {
+	return []ClusterStatusReasonCode{
+		"SOURCE_CMK_INACCESSIBLE",
+		"CLUSTER_CMK_INACCESSIBLE",
+		"REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE",
+		"REMOTE_CLUSTER_CMK_INACCESSIBLE",
+		"SOURCE_TIME_OUT_OF_RANGE",
+		"REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE",
+		"REMOTE_SOURCE_CLUSTER_ID_MISMATCH",
+		"REMOTE_SOURCE_TIME_MISMATCH",
+		"REMOTE_SOURCE_PRESENCE_MISMATCH",
+		"INTERNAL_ERROR",
+	}
+}
+
 type EncryptionStatus string
 
 // Enum values for EncryptionStatus

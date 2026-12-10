@@ -11,8 +11,10 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Lists all of the environments that can produce connections that will land in
-// the called AWS region.
+// Provides the list of all Environment objects known to the service.
+//
+// When creating a Connection, the selected Environment is used to determine the partner and location
+// the resulting connectivity provides access to.
 func (c *Client) ListEnvironments(ctx context.Context, params *ListEnvironmentsInput, optFns ...func(*Options)) (*ListEnvironmentsOutput, error) {
 	if params == nil {
 		params = &ListEnvironmentsInput{}

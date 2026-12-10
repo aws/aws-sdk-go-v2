@@ -71,6 +71,28 @@ func (EnvironmentState) Values() []EnvironmentState {
 	}
 }
 
+type EstimatedInstallationTimeUnit string
+
+// Enum values for EstimatedInstallationTimeUnit
+const (
+	EstimatedInstallationTimeUnitCalendarDays EstimatedInstallationTimeUnit = "CALENDAR_DAYS"
+	EstimatedInstallationTimeUnitBusinessDays EstimatedInstallationTimeUnit = "BUSINESS_DAYS"
+	EstimatedInstallationTimeUnitWeeks        EstimatedInstallationTimeUnit = "WEEKS"
+)
+
+// Values returns all known values for EstimatedInstallationTimeUnit. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EstimatedInstallationTimeUnit) Values() []EstimatedInstallationTimeUnit {
+	return []EstimatedInstallationTimeUnit{
+		"CALENDAR_DAYS",
+		"BUSINESS_DAYS",
+		"WEEKS",
+	}
+}
+
 type RemoteAccountIdentifierType string
 
 // Enum values for RemoteAccountIdentifierType
@@ -87,5 +109,28 @@ func (RemoteAccountIdentifierType) Values() []RemoteAccountIdentifierType {
 	return []RemoteAccountIdentifierType{
 		"account",
 		"email",
+	}
+}
+
+type SearchStatus string
+
+// Enum values for SearchStatus
+const (
+	SearchStatusPending  SearchStatus = "PENDING"
+	SearchStatusPartial  SearchStatus = "PARTIAL"
+	SearchStatusComplete SearchStatus = "COMPLETE"
+	SearchStatusFailed   SearchStatus = "FAILED"
+)
+
+// Values returns all known values for SearchStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SearchStatus) Values() []SearchStatus {
+	return []SearchStatus{
+		"PENDING",
+		"PARTIAL",
+		"COMPLETE",
+		"FAILED",
 	}
 }

@@ -190,6 +190,26 @@ func (m *validateOpDeleteWhatsAppMessageTemplate) HandleInitialize(ctx context.C
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteWhatsAppUsername struct {
+}
+
+func (*validateOpDeleteWhatsAppUsername) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteWhatsAppUsername) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteWhatsAppUsernameInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteWhatsAppUsernameInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeprecateWhatsAppFlow struct {
 }
 
@@ -490,6 +510,26 @@ func (m *validateOpListWhatsAppTemplateLibrary) HandleInitialize(ctx context.Con
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListWhatsAppUsernameSuggestions struct {
+}
+
+func (*validateOpListWhatsAppUsernameSuggestions) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListWhatsAppUsernameSuggestions) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListWhatsAppUsernameSuggestionsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListWhatsAppUsernameSuggestionsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPostWhatsAppMessageMedia struct {
 }
 
@@ -750,6 +790,26 @@ func (m *validateOpUpdateWhatsAppMessageTemplate) HandleInitialize(ctx context.C
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateWhatsAppUsername struct {
+}
+
+func (*validateOpUpdateWhatsAppUsername) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateWhatsAppUsername) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateWhatsAppUsernameInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateWhatsAppUsernameInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 func addOpAssociateWhatsAppBusinessAccountValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssociateWhatsAppBusinessAccount{}, middleware.After)
 }
@@ -784,6 +844,10 @@ func addOpDeleteWhatsAppMessageMediaValidationMiddleware(stack *middleware.Stack
 
 func addOpDeleteWhatsAppMessageTemplateValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteWhatsAppMessageTemplate{}, middleware.After)
+}
+
+func addOpDeleteWhatsAppUsernameValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteWhatsAppUsername{}, middleware.After)
 }
 
 func addOpDeprecateWhatsAppFlowValidationMiddleware(stack *middleware.Stack) error {
@@ -846,6 +910,10 @@ func addOpListWhatsAppTemplateLibraryValidationMiddleware(stack *middleware.Stac
 	return stack.Initialize.Add(&validateOpListWhatsAppTemplateLibrary{}, middleware.After)
 }
 
+func addOpListWhatsAppUsernameSuggestionsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListWhatsAppUsernameSuggestions{}, middleware.After)
+}
+
 func addOpPostWhatsAppMessageMediaValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPostWhatsAppMessageMedia{}, middleware.After)
 }
@@ -896,6 +964,10 @@ func addOpUpdateWhatsAppFlowValidationMiddleware(stack *middleware.Stack) error 
 
 func addOpUpdateWhatsAppMessageTemplateValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateWhatsAppMessageTemplate{}, middleware.After)
+}
+
+func addOpUpdateWhatsAppUsernameValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateWhatsAppUsername{}, middleware.After)
 }
 
 func validateMetaLibraryTemplate(v *types.MetaLibraryTemplate) error {
@@ -1458,6 +1530,21 @@ func validateOpDeleteWhatsAppMessageTemplateInput(v *DeleteWhatsAppMessageTempla
 	}
 }
 
+func validateOpDeleteWhatsAppUsernameInput(v *DeleteWhatsAppUsernameInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteWhatsAppUsernameInput"}
+	if v.OriginationPhoneNumberId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OriginationPhoneNumberId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeprecateWhatsAppFlowInput(v *DeprecateWhatsAppFlowInput) error {
 	if v == nil {
 		return nil
@@ -1700,6 +1787,21 @@ func validateOpListWhatsAppTemplateLibraryInput(v *ListWhatsAppTemplateLibraryIn
 	invalidParams := smithy.InvalidParamsError{Context: "ListWhatsAppTemplateLibraryInput"}
 	if v.Id == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListWhatsAppUsernameSuggestionsInput(v *ListWhatsAppUsernameSuggestionsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListWhatsAppUsernameSuggestionsInput"}
+	if v.OriginationPhoneNumberId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OriginationPhoneNumberId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1959,6 +2061,24 @@ func validateOpUpdateWhatsAppMessageTemplateInput(v *UpdateWhatsAppMessageTempla
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateWhatsAppMessageTemplateInput"}
 	if v.Id == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateWhatsAppUsernameInput(v *UpdateWhatsAppUsernameInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateWhatsAppUsernameInput"}
+	if v.OriginationPhoneNumberId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OriginationPhoneNumberId"))
+	}
+	if v.Username == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Username"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

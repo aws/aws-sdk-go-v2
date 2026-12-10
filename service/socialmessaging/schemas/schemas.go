@@ -49,6 +49,7 @@ var ejuKl,
 	eWIOK,
 	ecbSa,
 	ehkNn,
+	eUisS,
 	euQaH,
 	eC7Fo,
 	eapLg,
@@ -65,6 +66,7 @@ var ejuKl,
 	eWOW7,
 	eHl7d,
 	eT6UH,
+	egeeU,
 	eEyA5,
 	eEZyz,
 	enHS6,
@@ -78,6 +80,7 @@ var ejuKl,
 	eKpVp,
 	eOFS1,
 	ec3dX,
+	eGZAy,
 	eciX1,
 	e1C0M, eulJs,
 	erhKV, eeVOu,
@@ -179,6 +182,11 @@ var ejuKl,
 	eI3Jo,
 	e5TYP,
 	etXWy, efnub, eHKen,
+	eEpzG,
+	e2G0p,
+	eF6bD, ezGYQ,
+	e81hV,
+	efLZH,
 	eEW8R,
 	eyU8S,
 	eKrWq,
@@ -231,7 +239,7 @@ var ejuKl,
 	e29e6,
 	e7mLG,
 	e4P8d,
-	eVswH, evTKN, enl8A, eKgV4, esgpm, euNxg, eesah, ewaei, edtRy,
+	eVswH, evTKN, enl8A, eKgV4, esgpm, euNxg, eesah, ewaei, edtRy, eP21h, ehFp2,
 	eLPbF, ejoEV,
 	egayJ,
 	eCGlz,
@@ -263,6 +271,8 @@ var ejuKl,
 	er66Y, eSIgW,
 	eNd2r, e1L5B, e0hrj, eVNSN, edpyj,
 	eSvn1,
+	ehFq6, eZF5Z,
+	e1xOu,
 	ek8hQ, epYvV, eie0P,
 	eVAsv,
 	eYZvV, eiUUE,
@@ -295,6 +305,8 @@ var ejuKl,
 	eYkrd, eJsh0, e7Q0b,
 	e1CXm, e3rlq, e0Rsp, etSjy, evmbg,
 	en3JI, eajtt, enbL3,
+	ehDKM, eNUjg,
+	efFuE, e3ldG,
 	ear4Y, edFBu, eH4FQ, eAE6G,
 	eodqF, ef3lO,
 	eSYt1, e2Lsn, ennmL,
@@ -320,7 +332,9 @@ var ejuKl,
 	etZfm, emnWa, e1euW, eAfa1, eUZT5, eoVeN, eWA4P,
 	eYlqP,
 	eFlBD, edNyl, eqzSW, eFnyv, eXwKZ, eld8g, ebQta, eTykf, eB6GA,
-	euqQO smithy.SchemaExtensions
+	euqQO,
+	eq02D, eg4S2, e2s67, e6ssH,
+	ea60a, erLgk smithy.SchemaExtensions
 
 var ijuKl = n("AssociateWhatsAppBusinessAccount")
 var igE4Q = n("CreateWhatsAppDataset")
@@ -331,6 +345,7 @@ var i9TSf = n("CreateWhatsAppMessageTemplateMedia")
 var iWIOK = n("DeleteWhatsAppFlow")
 var icbSa = n("DeleteWhatsAppMessageMedia")
 var ihkNn = n("DeleteWhatsAppMessageTemplate")
+var iUisS = n("DeleteWhatsAppUsername")
 var iuQaH = n("DeprecateWhatsAppFlow")
 var iC7Fo = n("DisassociateWhatsAppBusinessAccount")
 var iapLg = n("GetLinkedWhatsAppBusinessAccount")
@@ -347,6 +362,7 @@ var iDwMd = n("ListWhatsAppFlowAssets")
 var iWOW7 = n("ListWhatsAppFlows")
 var iHl7d = n("ListWhatsAppMessageTemplates")
 var iT6UH = n("ListWhatsAppTemplateLibrary")
+var igeeU = n("ListWhatsAppUsernameSuggestions")
 var iEyA5 = n("PostWhatsAppMessageMedia")
 var iEZyz = n("PublishWhatsAppFlow")
 var inHS6 = n("PutWhatsAppBusinessAccountEventDestinations")
@@ -360,6 +376,7 @@ var ipr7f = n("UpdateLinkedWhatsAppBusinessAccountPhoneNumber")
 var iKpVp = n("UpdateWhatsAppFlow")
 var iOFS1 = n("UpdateWhatsAppFlowAssets")
 var ic3dX = n("UpdateWhatsAppMessageTemplate")
+var iGZAy = n("UpdateWhatsAppUsername")
 var iciX1 = n("SocialMessaging")
 var i1C0M = n("AccessDeniedByMetaException")
 var irhKV = n("AccessDeniedException")
@@ -461,6 +478,11 @@ var i4kst = n("MetaTemplateUseCase")
 var iI3Jo = n("MetaText")
 var i5TYP = n("MetaUrl")
 var itXWy = n("MetaUrlWithSuffixExample")
+var iEpzG = n("MetaWhatsAppUsername")
+var i2G0p = n("MetaWhatsAppUsernameStatus")
+var iF6bD = n("MetaWhatsAppUsernameSuggestionList")
+var i81hV = n("MetaWhatsAppUsernameTransferAction")
+var ifLZH = n("MetaWhatsAppUsernameValue")
 var iEW8R = n("NextToken")
 var iyU8S = n("OtpType")
 var iKrWq = n("PhoneNumber")
@@ -545,6 +567,8 @@ var ic4th = n("DeleteWhatsAppMessageMediaInput")
 var ir66Y = n("DeleteWhatsAppMessageMediaOutput")
 var iNd2r = n("DeleteWhatsAppMessageTemplateInput")
 var iSvn1 = n("DeleteWhatsAppMessageTemplateOutput")
+var ihFq6 = n("DeleteWhatsAppUsernameInput")
+var i1xOu = n("DeleteWhatsAppUsernameOutput")
 var ik8hQ = n("DeprecateWhatsAppFlowInput")
 var iVAsv = n("DeprecateWhatsAppFlowOutput")
 var iYZvV = n("DisassociateWhatsAppBusinessAccountInput")
@@ -577,6 +601,8 @@ var ipcBq = n("ListWhatsAppMessageTemplatesInput")
 var iYkrd = n("ListWhatsAppMessageTemplatesOutput")
 var i1CXm = n("ListWhatsAppTemplateLibraryInput")
 var in3JI = n("ListWhatsAppTemplateLibraryOutput")
+var ihDKM = n("ListWhatsAppUsernameSuggestionsInput")
+var ifFuE = n("ListWhatsAppUsernameSuggestionsOutput")
 var iar4Y = n("PostWhatsAppMessageMediaInput")
 var iodqF = n("PostWhatsAppMessageMediaOutput")
 var iSYt1 = n("PublishWhatsAppFlowInput")
@@ -603,6 +629,8 @@ var itZfm = n("UpdateWhatsAppFlowInput")
 var iYlqP = n("UpdateWhatsAppFlowOutput")
 var iFlBD = n("UpdateWhatsAppMessageTemplateInput")
 var iuqQO = n("UpdateWhatsAppMessageTemplateOutput")
+var iq02D = n("UpdateWhatsAppUsernameInput")
+var ia60a = n("UpdateWhatsAppUsernameOutput")
 var pString = p("String")
 var pUnit = p("Unit")
 var pBoolean = p("Boolean")
@@ -637,114 +665,123 @@ var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method:
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/whatsapp/template",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v1/whatsapp/username",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/flow/deprecate",
 	Code: 200}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/v1/whatsapp/waba/disassociate",
 	Code: 200}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/whatsapp/waba/details",
 	Code: 200}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/whatsapp/waba/phone/details",
 	Code: 200}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/whatsapp/business-public-key",
 	Code: 200}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/call/permission/get",
 	Code: 200}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/whatsapp/flow",
 	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/whatsapp/flow/preview",
 	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/media/get",
 	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/template",
-	Code: 200}}, DirectMask: 0x2}
 var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/waba/list",
+	URI:  "/v1/whatsapp/template",
 	Code: 200}}, DirectMask: 0x2}
 var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/tags/list",
+	URI:  "/v1/whatsapp/waba/list",
 	Code: 200}}, DirectMask: 0x2}
 var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/flow/assets",
+	URI:  "/v1/tags/list",
 	Code: 200}}, DirectMask: 0x2}
 var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/whatsapp/flow/list",
+	URI:  "/v1/whatsapp/flow/assets",
 	Code: 200}}, DirectMask: 0x2}
 var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/whatsapp/flow/list",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/whatsapp/template/list",
 	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/template/library",
 	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/whatsapp/username/suggestions",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/media",
 	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/flow/publish",
 	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/v1/whatsapp/waba/eventdestinations",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/v1/whatsapp/business-public-key",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/call/event",
 	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/waba/dataset/events",
 	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/send",
 	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/tags/tag-resource",
 	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/tags/untag-resource",
 	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/v1/whatsapp/waba/phone",
 	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/flow/update",
 	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/flow/assets/update",
 	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/whatsapp/template",
 	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "id"}}, DirectMask: 0x10}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "flowId"}}, DirectMask: 0x10}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "mediaId"}}, DirectMask: 0x10}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "originationPhoneNumberId"}}, DirectMask: 0x10}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "metaTemplateId"}}, DirectMask: 0x10}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deleteAllTemplates"}}, DirectMask: 0x10}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "templateName"}}, DirectMask: 0x10}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "invalidate"}}, DirectMask: 0x10}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "templateLanguageCode"}}, DirectMask: 0x10}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/whatsapp/username",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "id"}}, DirectMask: 0x10}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "flowId"}}, DirectMask: 0x10}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "mediaId"}}, DirectMask: 0x10}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "originationPhoneNumberId"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "metaTemplateId"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deleteAllTemplates"}}, DirectMask: 0x10}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "templateName"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "invalidate"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "templateLanguageCode"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
 
 var m1C0M = l(&sulJs)
 var mrhKV = l(&seVOu)
@@ -783,6 +820,7 @@ var mp4Hd = lh(&hp4Hd, &sso2N, &sk572, &sRxY0, &sd6QY, &s3ZUz, &sKlTe, &szPk7, &
 var movvk = l(&sLjkq)
 var mQ7zm = l(&s2LZz)
 var mtXWy = l(&sfnub, &sHKen)
+var mF6bD = l(&szGYQ)
 var mbhVw = l(&sXXsT, &s6RAU)
 var mvunP = l(&szfzD)
 var mt9dF = l(&sAMLR, &spnkA)
@@ -812,7 +850,7 @@ var mKvvp = l(&sWIrT, &s6mJA, &sHlef, &sVxMj)
 var mSr8F = l(&sTcaf, &sCfGn, &sGBeF, &saYBn, &sHZox, &szrWM, &saBx6)
 var mEzXN = l(&s7WR5, &s4u74, &sKH40)
 var mEOL1 = l(&s0ohu)
-var mVswH = l(&svTKN, &snl8A, &sKgV4, &ssgpm, &suNxg, &sesah, &swaei, &sdtRy)
+var mVswH = lh(&hVswH, &svTKN, &snl8A, &sKgV4, &ssgpm, &suNxg, &sesah, &swaei, &sdtRy, &sP21h, &shFp2)
 var mLPbF = l(&sjoEV)
 var mXNzy = l(&sNfKM, &st0JD, &sPJV2, &sOQ1q, &spr7q, &sowAp, &s9E9p, &sxgXn)
 var mwRyI = l(&sb2QJ)
@@ -838,6 +876,7 @@ var mAQM9 = l(&scxiY, &sFW9W)
 var mc4th = l(&sluFW, &sIm8D)
 var mr66Y = l(&sSIgW)
 var mNd2r = l(&s1L5B, &s0hrj, &sVNSN, &sdpyj)
+var mhFq6 = l(&sZF5Z)
 var mk8hQ = l(&spYvV, &sie0P)
 var mYZvV = l(&siUUE)
 var mhSh4 = l(&suOnS)
@@ -868,6 +907,8 @@ var mpcBq = l(&seBks, &sbqt2, &stufQ)
 var mYkrd = l(&sJsh0, &s7Q0b)
 var m1CXm = l(&s3rlq, &s0Rsp, &stSjy, &svmbg)
 var mn3JI = l(&sajtt, &snbL3)
+var mhDKM = l(&sNUjg)
+var mfFuE = l(&s3ldG)
 var mar4Y = l(&sdFBu, &sH4FQ, &sAE6G)
 var modqF = l(&sf3lO)
 var mSYt1 = l(&s2Lsn, &snnmL)
@@ -889,6 +930,8 @@ var m4dWz = l(&sJBGD, &sqas3, &sWIBD)
 var mOV9W = l(&sOAto)
 var mtZfm = l(&smnWa, &s1euW, &sAfa1, &sUZT5, &soVeN, &sWA4P)
 var mFlBD = l(&sdNyl, &sqzSW, &sFnyv, &sXwKZ, &sld8g, &sbQta, &sTykf, &sB6GA)
+var mq02D = l(&sg4S2, &s2s67, &s6ssH)
+var ma60a = l(&srLgk)
 
 var hCwkF = smithy.MemberHash{Seed: 3, Slots: []uint16{
 	9, 1, 0, 0, 0, 0, 0, 10, 11, 5, 0, 0, 0, 0, 0, 8, 0, 0, 4, 6, 2, 7, 0, 0,
@@ -906,6 +949,10 @@ var hp4Hd = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 4, 2, 0, 8, 0, 0, 0, 0, 0, 0, 5, 3, 6, 1, 0, 0, 0, 0, 0, 0, 7, 0,
 	0, 0, 0, 10, 0, 0, 11, 9,
 }}
+var hVswH = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 5, 0, 0, 0, 0, 0, 0, 4, 10, 0, 3, 9,
+	0, 8, 0, 6, 0, 0, 0, 2,
+}}
 var hFzIS = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	8, 0, 5, 9, 0, 3, 11, 0, 0, 0, 0, 0, 1, 0, 0, 4, 7, 0, 6, 0, 0, 12, 0, 0,
 	0, 0, 0, 0, 0, 2, 0, 10,
@@ -920,54 +967,57 @@ var s9TSf = s(&i9TSf, nil, &t6, kO, &e9TSf)
 var sWIOK = s(&iWIOK, nil, &t7, kO, &eWIOK)
 var scbSa = s(&icbSa, nil, &t8, kO, &ecbSa)
 var shkNn = s(&ihkNn, nil, &t9, kO, &ehkNn)
-var suQaH = s(&iuQaH, nil, &t10, kO, &euQaH)
-var sC7Fo = s(&iC7Fo, nil, &t11, kO, &eC7Fo)
-var sapLg = s(&iapLg, nil, &t12, kO, &eapLg)
-var stWX4 = s(&itWX4, nil, &t13, kO, &etWX4)
-var sQnIl = s(&iQnIl, nil, &t14, kO, &eQnIl)
-var su97x = s(&iu97x, nil, &t15, kO, &eu97x)
-var s193U = s(&i193U, nil, &t16, kO, &e193U)
-var sAOQ2 = s(&iAOQ2, nil, &t17, kO, &eAOQ2)
-var sk36p = s(&ik36p, nil, &t18, kO, &ek36p)
-var s5vwn = s(&i5vwn, nil, &t19, kO, &e5vwn)
-var s3gdn = s(&i3gdn, nil, &t20, kO, &e3gdn)
-var sM9Sf = s(&iM9Sf, nil, &t21, kO, &eM9Sf)
-var sDwMd = s(&iDwMd, nil, &t22, kO, &eDwMd)
-var sWOW7 = s(&iWOW7, nil, &t23, kO, &eWOW7)
-var sHl7d = s(&iHl7d, nil, &t24, kO, &eHl7d)
-var sT6UH = s(&iT6UH, nil, &t25, kO, &eT6UH)
-var sEyA5 = s(&iEyA5, nil, &t26, kO, &eEyA5)
-var sEZyz = s(&iEZyz, nil, &t27, kO, &eEZyz)
-var snHS6 = s(&inHS6, nil, &t28, kO, &enHS6)
-var s2vJM = s(&i2vJM, nil, &t29, kO, &e2vJM)
-var sN3u0 = s(&iN3u0, nil, &t30, kO, &eN3u0)
-var sMaaE = s(&iMaaE, nil, &t31, kO, &eMaaE)
-var scuCq = s(&icuCq, nil, &t32, kO, &ecuCq)
-var sTF9d = s(&iTF9d, nil, &t33, kO, &eTF9d)
-var sdZFM = s(&idZFM, nil, &t34, kO, &edZFM)
-var spr7f = s(&ipr7f, nil, &t35, kO, &epr7f)
-var sKpVp = s(&iKpVp, nil, &t36, kO, &eKpVp)
-var sOFS1 = s(&iOFS1, nil, &t37, kO, &eOFS1)
-var sc3dX = s(&ic3dX, nil, &t38, kO, &ec3dX)
+var sUisS = s(&iUisS, nil, &t10, kO, &eUisS)
+var suQaH = s(&iuQaH, nil, &t11, kO, &euQaH)
+var sC7Fo = s(&iC7Fo, nil, &t12, kO, &eC7Fo)
+var sapLg = s(&iapLg, nil, &t13, kO, &eapLg)
+var stWX4 = s(&itWX4, nil, &t14, kO, &etWX4)
+var sQnIl = s(&iQnIl, nil, &t15, kO, &eQnIl)
+var su97x = s(&iu97x, nil, &t16, kO, &eu97x)
+var s193U = s(&i193U, nil, &t17, kO, &e193U)
+var sAOQ2 = s(&iAOQ2, nil, &t18, kO, &eAOQ2)
+var sk36p = s(&ik36p, nil, &t19, kO, &ek36p)
+var s5vwn = s(&i5vwn, nil, &t20, kO, &e5vwn)
+var s3gdn = s(&i3gdn, nil, &t21, kO, &e3gdn)
+var sM9Sf = s(&iM9Sf, nil, &t22, kO, &eM9Sf)
+var sDwMd = s(&iDwMd, nil, &t23, kO, &eDwMd)
+var sWOW7 = s(&iWOW7, nil, &t24, kO, &eWOW7)
+var sHl7d = s(&iHl7d, nil, &t25, kO, &eHl7d)
+var sT6UH = s(&iT6UH, nil, &t26, kO, &eT6UH)
+var sgeeU = s(&igeeU, nil, &t27, kO, &egeeU)
+var sEyA5 = s(&iEyA5, nil, &t28, kO, &eEyA5)
+var sEZyz = s(&iEZyz, nil, &t29, kO, &eEZyz)
+var snHS6 = s(&inHS6, nil, &t30, kO, &enHS6)
+var s2vJM = s(&i2vJM, nil, &t31, kO, &e2vJM)
+var sN3u0 = s(&iN3u0, nil, &t32, kO, &eN3u0)
+var sMaaE = s(&iMaaE, nil, &t33, kO, &eMaaE)
+var scuCq = s(&icuCq, nil, &t34, kO, &ecuCq)
+var sTF9d = s(&iTF9d, nil, &t35, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t36, kO, &edZFM)
+var spr7f = s(&ipr7f, nil, &t37, kO, &epr7f)
+var sKpVp = s(&iKpVp, nil, &t38, kO, &eKpVp)
+var sOFS1 = s(&iOFS1, nil, &t39, kO, &eOFS1)
+var sc3dX = s(&ic3dX, nil, &t40, kO, &ec3dX)
+var sGZAy = s(&iGZAy, nil, &t41, kO, &eGZAy)
 var sciX1 = s(&iciX1, nil, nil, kV, &eciX1)
-var s1C0M = s(&i1C0M, &m1C0M, &t39, kT, &e1C0M)
+var s1C0M = s(&i1C0M, &m1C0M, &t42, kT, &e1C0M)
 var sulJs = f("message", &iuPT3, nil, nil, ks, &eulJs)
-var srhKV = s(&irhKV, &mrhKV, &t39, kT, &erhKV)
+var srhKV = s(&irhKV, &mrhKV, &t42, kT, &erhKV)
 var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
 var sbHYi = s(&ibHYi, nil, nil, kz, &ebHYi)
 var shqml = s(&ihqml, nil, nil, kz, &ehqml)
 var sp3ox = s(&ip3ox, nil, nil, kz, &ep3ox)
 var svzry = s(&ivzry, nil, nil, kz, &evzry)
 var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
-var sgdZO = s(&igdZO, nil, &t40, ks, &egdZO)
+var sgdZO = s(&igdZO, nil, &t43, ks, &egdZO)
 var siYqf = s(&iiYqf, nil, nil, ks, &eiYqf)
 var sjEu3 = s(&ijEu3, nil, nil, ks, &ejEu3)
 var sUcST = s(&iUcST, nil, nil, ks, &eUcST)
 var sfk0T = s(&ifk0T, nil, nil, ki, &efk0T)
-var srXRE = s(&irXRE, &mrXRE, &t41, kT, &erXRE)
+var srXRE = s(&irXRE, &mrXRE, &t44, kT, &erXRE)
 var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
 var sYSpV = s(&iYSpV, nil, nil, kz, &eYSpV)
-var sM3K2 = s(&iM3K2, &mM3K2, &t42, kT, &eM3K2)
+var sM3K2 = s(&iM3K2, &mM3K2, &t45, kT, &eM3K2)
 var sm9zd = f("message", &iuPT3, nil, nil, ks, &em9zd)
 var sxZMX = s(&ixZMX, nil, nil, ks, &exZMX)
 var s70fx = s(&i70fx, nil, nil, kt, &e70fx)
@@ -980,9 +1030,9 @@ var s84Xt = s(&i84Xt, &m84Xt, nil, kM, &e84Xt)
 var szdw3 = f("key", &pString, nil, nil, ks, &ezdw3)
 var sDBKA = f("value", &pString, nil, nil, ks, &eDBKA)
 var sj4GD = s(&ij4GD, nil, nil, ks, &ej4GD)
-var syoPS = s(&iyoPS, &myoPS, &t43, kT, &eyoPS)
+var syoPS = s(&iyoPS, &myoPS, &t46, kT, &eyoPS)
 var sBxeM = f("message", &iuPT3, nil, nil, ks, &eBxeM)
-var sjq93 = s(&ijq93, &mjq93, &t44, kT, &ejq93)
+var sjq93 = s(&ijq93, &mjq93, &t47, kT, &ejq93)
 var sSDrr = f("message", &iuPT3, nil, nil, ks, &eSDrr)
 var siiD4 = s(&iiiD4, nil, nil, ks, &eiiD4)
 var s5sVj = s(&i5sVj, nil, nil, ks, &e5sVj)
@@ -1008,7 +1058,7 @@ var syWWj = f("url", &i5TYP, nil, nil, ks, &eyWWj)
 var sNqSl = f("otpType", &iyU8S, nil, nil, ks, &eNqSl)
 var sGas5 = f("zeroTapTermsAccepted", &itMuE, nil, nil, kz, &eGas5)
 var sTg6D = f("supportedApps", &iU74R, &mU74R, nil, kL, &eTg6D)
-var seC8n = s(&ieC8n, &meC8n, &t44, kT, &eeC8n)
+var seC8n = s(&ieC8n, &meC8n, &t47, kT, &eeC8n)
 var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
 var s6C6r = s(&i6C6r, &m6C6r, nil, kM, &e6C6r)
 var sfpjA = f("key", &i3LOc, nil, nil, ks, &efpjA)
@@ -1169,19 +1219,25 @@ var s5TYP = s(&i5TYP, nil, nil, ks, &e5TYP)
 var stXWy = s(&itXWy, &mtXWy, nil, kM, &etXWy)
 var sfnub = f("key", &pString, nil, nil, ks, &efnub)
 var sHKen = f("value", &pString, nil, nil, ks, &eHKen)
+var sEpzG = s(&iEpzG, nil, &t43, ks, &eEpzG)
+var s2G0p = s(&i2G0p, nil, nil, ks, &e2G0p)
+var sF6bD = s(&iF6bD, &mF6bD, nil, kL, &eF6bD)
+var szGYQ = f("member", &ifLZH, nil, nil, ks, &ezGYQ)
+var s81hV = s(&i81hV, nil, nil, ks, &e81hV)
+var sfLZH = s(&ifLZH, nil, nil, ks, &efLZH)
 var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
 var syU8S = s(&iyU8S, nil, nil, ks, &eyU8S)
 var sKrWq = s(&iKrWq, nil, nil, ks, &eKrWq)
 var sbhVw = s(&ibhVw, &mbhVw, nil, ke, &ebhVw)
 var sXXsT = f("COMPLETE", &pUnit, nil, nil, kT, &eXXsT)
 var s6RAU = f("INCOMPLETE", &pUnit, nil, nil, kT, &e6RAU)
-var svunP = s(&ivunP, &mvunP, &t45, kT, &evunP)
+var svunP = s(&ivunP, &mvunP, &t48, kT, &evunP)
 var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
 var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
-var st9dF = s(&it9dF, &mt9dF, &t40, kT, &et9dF)
+var st9dF = s(&it9dF, &mt9dF, &t43, kT, &et9dF)
 var sAMLR = f("bucketName", &pString, nil, nil, ks, &eAMLR)
 var spnkA = f("key", &pString, nil, nil, ks, &epnkA)
-var sn0Dk = s(&in0Dk, &mn0Dk, &t40, kT, &en0Dk)
+var sn0Dk = s(&in0Dk, &mn0Dk, &t43, kT, &en0Dk)
 var sVHeg = f("url", &pString, nil, nil, ks, &eVHeg)
 var sbox1 = f("headers", &i84Xt, &m84Xt, nil, kM, &ebox1)
 var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
@@ -1207,16 +1263,16 @@ var svRWg = f("templateSource", &iGAiK, nil, nil, ks, &evRWg)
 var suqSb = f("correctCategory", &i9S1b, nil, nil, ks, &euqSb)
 var sfOWT = s(&ifOWT, &mfOWT, nil, kL, &efOWT)
 var sdrgl = f("member", &i9t5S, &m9t5S, nil, kT, &edrgl)
-var s3e7q = s(&i3e7q, &m3e7q, &t46, kT, &e3e7q)
+var s3e7q = s(&i3e7q, &m3e7q, &t49, kT, &e3e7q)
 var sbm8A = f("message", &iuPT3, nil, nil, ks, &ebm8A)
-var swRkI = s(&iwRkI, nil, &t40, ks, &ewRkI)
+var swRkI = s(&iwRkI, nil, &t43, ks, &ewRkI)
 var s9OkL = s(&i9OkL, &m9OkL, nil, kL, &e9OkL)
 var sDtqy = f("member", &iweYh, nil, nil, ks, &eDtqy)
-var sOfYK = s(&iOfYK, &mOfYK, &t44, kT, &eOfYK)
+var sOfYK = s(&iOfYK, &mOfYK, &t47, kT, &eOfYK)
 var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
 var s9mGt = s(&i9mGt, &m9mGt, nil, kT, &e9mGt)
 var s9NNH = f("id", &i4P8d, nil, nil, ks, &e9NNH)
-var s7uwl = f("twoFactorPin", &iwRkI, nil, &t47, ks, &e7uwl)
+var s7uwl = f("twoFactorPin", &iwRkI, nil, &t50, ks, &e7uwl)
 var slt0W = f("dataLocalizationRegion", &i5sVj, nil, nil, ks, &elt0W)
 var ssJw4 = f("tags", &ivT8A, &mvT8A, nil, kL, &esJw4)
 var sxw1c = s(&ixw1c, &mxw1c, nil, kL, &exw1c)
@@ -1234,9 +1290,9 @@ var s3LOc = s(&i3LOc, nil, nil, ks, &e3LOc)
 var saErD = s(&iaErD, nil, nil, kt, &eaErD)
 var spFNR = s(&ipFNR, nil, nil, ks, &epFNR)
 var sEJg5 = s(&iEJg5, nil, nil, ks, &eEJg5)
-var s0ZPj = s(&i0ZPj, nil, &t40, ks, &e0ZPj)
+var s0ZPj = s(&i0ZPj, nil, &t43, ks, &e0ZPj)
 var swjEg = s(&iwjEg, nil, nil, ks, &ewjEg)
-var sdk3e = s(&idk3e, nil, &t40, kb, &edk3e)
+var sdk3e = s(&idk3e, nil, &t43, kb, &edk3e)
 var sOxHL = s(&iOxHL, &mOxHL, nil, kT, &eOxHL)
 var sAn8T = f("enabled", &pBoolean, nil, nil, kz, &eAn8T)
 var sKZAK = f("timezone", &ij4GD, nil, nil, ks, &eKZAK)
@@ -1266,7 +1322,7 @@ var sWIrT = f("callEnabled", &pBoolean, nil, nil, kz, &eWIrT)
 var s6mJA = f("callHours", &iOxHL, &mOxHL, nil, kT, &e6mJA)
 var sHlef = f("callIconVisibility", &irqeF, nil, nil, ks, &eHlef)
 var sVxMj = f("callbackPermissionStatus", &iwjEg, nil, nil, ks, &eVxMj)
-var sdKIY = s(&idKIY, nil, &t40, kb, &edKIY)
+var sdKIY = s(&idKIY, nil, &t43, kb, &edKIY)
 var s7sW3 = s(&i7sW3, nil, nil, ks, &e7sW3)
 var sMuUC = s(&iMuUC, nil, nil, ks, &eMuUC)
 var sSr8F = s(&iSr8F, &mSr8F, nil, ke, &eSr8F)
@@ -1277,7 +1333,7 @@ var saYBn = f("THURSDAY", &pUnit, nil, nil, kT, &eaYBn)
 var sHZox = f("FRIDAY", &pUnit, nil, nil, kT, &eHZox)
 var szrWM = f("SATURDAY", &pUnit, nil, nil, kT, &ezrWM)
 var saBx6 = f("SUNDAY", &pUnit, nil, nil, kT, &eaBx6)
-var sgCOm = s(&igCOm, nil, &t40, ks, &egCOm)
+var sgCOm = s(&igCOm, nil, &t43, ks, &egCOm)
 var sFREl = s(&iFREl, nil, nil, ks, &eFREl)
 var sEzXN = s(&iEzXN, &mEzXN, nil, kT, &eEzXN)
 var s7WR5 = f("date", &iMuUC, nil, nil, ks, &e7WR5)
@@ -1286,7 +1342,7 @@ var sKH40 = f("endTime", &iAp1W, &mAp1W, nil, kT, &eKH40)
 var sEOL1 = s(&iEOL1, &mEOL1, nil, kL, &eEOL1)
 var s0ohu = f("member", &iEzXN, &mEzXN, nil, kT, &e0ohu)
 var s29e6 = s(&i29e6, nil, nil, ks, &e29e6)
-var s7mLG = s(&i7mLG, nil, &t40, kb, &e7mLG)
+var s7mLG = s(&i7mLG, nil, &t43, kb, &e7mLG)
 var s4P8d = s(&i4P8d, nil, nil, ks, &e4P8d)
 var sVswH = s(&iVswH, &mVswH, nil, kT, &eVswH)
 var svTKN = f("arn", &iZKst, nil, nil, ks, &evTKN)
@@ -1297,6 +1353,8 @@ var suNxg = f("displayPhoneNumberName", &iCGlz, nil, nil, ks, &euNxg)
 var sesah = f("displayPhoneNumber", &iFREl, nil, nil, ks, &eesah)
 var swaei = f("qualityRating", &iTtRK, nil, nil, ks, &ewaei)
 var sdtRy = f("dataLocalizationRegion", &i5sVj, nil, nil, ks, &edtRy)
+var sP21h = f("username", &ifLZH, nil, nil, ks, &eP21h)
+var shFp2 = f("usernameStatus", &i2G0p, nil, nil, ks, &ehFp2)
 var sLPbF = s(&iLPbF, &mLPbF, nil, kL, &eLPbF)
 var sjoEV = f("member", &iVswH, &mVswH, nil, kT, &ejoEV)
 var sgayJ = s(&igayJ, nil, nil, ks, &egayJ)
@@ -1314,7 +1372,7 @@ var sxgXn = f("dataLocalizationRegion", &i5sVj, nil, nil, ks, &exgXn)
 var swRyI = s(&iwRyI, &mwRyI, nil, kL, &ewRyI)
 var sb2QJ = f("member", &iXNzy, &mXNzy, nil, kT, &eb2QJ)
 var sekP4 = s(&iekP4, &mekP4, nil, kT, &eekP4)
-var sfdre = f("associateInProgressToken", &igdZO, nil, &t47, ks, &efdre)
+var sfdre = f("associateInProgressToken", &igdZO, nil, &t50, ks, &efdre)
 var sYrFi = f("phoneNumbers", &ixw1c, &mxw1c, nil, kL, &eYrFi)
 var sNmHO = f("phoneNumberParent", &i52D1, nil, nil, ks, &eNmHO)
 var s03xU = f("waba", &iiX4G, &miX4G, nil, kT, &e03xU)
@@ -1322,7 +1380,7 @@ var sTxP6 = s(&iTxP6, &mTxP6, nil, kT, &eTxP6)
 var sK6N1 = f("accessToken", &pString, nil, nil, ks, &eK6N1)
 var sPifq = f("callbackUrl", &pString, nil, nil, ks, &ePifq)
 var sHuIA = s(&iHuIA, &mHuIA, nil, kT, &eHuIA)
-var swwTZ = f("associateInProgressToken", &igdZO, nil, &t47, ks, &ewwTZ)
+var swwTZ = f("associateInProgressToken", &igdZO, nil, &t50, ks, &ewwTZ)
 var syzYv = f("linkedAccountsWithIncompleteSetup", &i6C6r, &m6C6r, nil, kM, &eyzYv)
 var sAp1W = s(&iAp1W, &mAp1W, nil, kT, &eAp1W)
 var sSZAe = f("hours", &pInteger, nil, nil, ki, &eSZAe)
@@ -1368,7 +1426,7 @@ var sguxo = f("templateDefinition", &iUofP, nil, nil, kb, &eguxo)
 var sS7IX = f("id", &i52D1, nil, nil, ks, &eS7IX)
 var srQRA = s(&irQRA, &mrQRA, nil, kT, &erQRA)
 var sAIfC = f("id", &i52D1, nil, nil, ks, &eAIfC)
-var sX5W9 = f("sourceS3File", &it9dF, &mt9dF, &t47, kT, &eX5W9)
+var sX5W9 = f("sourceS3File", &it9dF, &mt9dF, &t50, kT, &eX5W9)
 var s0Sc0 = s(&i0Sc0, &m0Sc0, nil, kT, &e0Sc0)
 var sUobi = f("metaHeaderHandle", &pString, nil, nil, ks, &eUobi)
 var sI6cB = s(&iI6cB, &mI6cB, nil, kT, &eI6cB)
@@ -1376,52 +1434,55 @@ var s4dst = f("metaTemplateId", &iFtrJ, nil, nil, ks, &e4dst)
 var sCZ3o = f("templateStatus", &pString, nil, nil, ks, &eCZ3o)
 var sFH8L = f("category", &i9S1b, nil, nil, ks, &eFH8L)
 var sAQM9 = s(&iAQM9, &mAQM9, nil, kT, &eAQM9)
-var scxiY = f("id", &i52D1, nil, &t48, ks, &ecxiY)
-var sFW9W = f("flowId", &ioJx3, nil, &t49, ks, &eFW9W)
+var scxiY = f("id", &i52D1, nil, &t51, ks, &ecxiY)
+var sFW9W = f("flowId", &ioJx3, nil, &t52, ks, &eFW9W)
 var sqMKE = s(&iqMKE, nil, nil, kT, &eqMKE)
 var sc4th = s(&ic4th, &mc4th, nil, kT, &ec4th)
-var sluFW = f("mediaId", &i29e6, nil, &t50, ks, &eluFW)
-var sIm8D = f("originationPhoneNumberId", &igayJ, nil, &t51, ks, &eIm8D)
+var sluFW = f("mediaId", &i29e6, nil, &t53, ks, &eluFW)
+var sIm8D = f("originationPhoneNumberId", &igayJ, nil, &t54, ks, &eIm8D)
 var sr66Y = s(&ir66Y, &mr66Y, nil, kT, &er66Y)
 var sSIgW = f("success", &pBoolean, nil, nil, kz, &eSIgW)
 var sNd2r = s(&iNd2r, &mNd2r, nil, kT, &eNd2r)
-var s1L5B = f("metaTemplateId", &iFtrJ, nil, &t52, ks, &e1L5B)
-var s0hrj = f("deleteAllLanguages", &iYSpV, nil, &t53, kz, &e0hrj)
-var sVNSN = f("id", &i52D1, nil, &t48, ks, &eVNSN)
-var sdpyj = f("templateName", &iDuWI, nil, &t54, ks, &edpyj)
+var s1L5B = f("metaTemplateId", &iFtrJ, nil, &t55, ks, &e1L5B)
+var s0hrj = f("deleteAllLanguages", &iYSpV, nil, &t56, kz, &e0hrj)
+var sVNSN = f("id", &i52D1, nil, &t51, ks, &eVNSN)
+var sdpyj = f("templateName", &iDuWI, nil, &t57, ks, &edpyj)
 var sSvn1 = s(&iSvn1, nil, nil, kT, &eSvn1)
+var shFq6 = s(&ihFq6, &mhFq6, nil, kT, &ehFq6)
+var sZF5Z = f("originationPhoneNumberId", &igayJ, nil, &t54, ks, &eZF5Z)
+var s1xOu = s(&i1xOu, nil, nil, kT, &e1xOu)
 var sk8hQ = s(&ik8hQ, &mk8hQ, nil, kT, &ek8hQ)
 var spYvV = f("id", &i52D1, nil, nil, ks, &epYvV)
 var sie0P = f("flowId", &ioJx3, nil, nil, ks, &eie0P)
 var sVAsv = s(&iVAsv, nil, nil, kT, &eVAsv)
 var sYZvV = s(&iYZvV, &mYZvV, nil, kT, &eYZvV)
-var siUUE = f("id", &i52D1, nil, &t48, ks, &eiUUE)
+var siUUE = f("id", &i52D1, nil, &t51, ks, &eiUUE)
 var sSzNg = s(&iSzNg, nil, nil, kT, &eSzNg)
 var shSh4 = s(&ihSh4, &mhSh4, nil, kT, &ehSh4)
-var suOnS = f("id", &i52D1, nil, &t48, ks, &euOnS)
+var suOnS = f("id", &i52D1, nil, &t51, ks, &euOnS)
 var swRoB = s(&iwRoB, &mwRoB, nil, kT, &ewRoB)
 var slVEy = f("account", &iCwkF, &mCwkF, nil, kT, &elVEy)
 var sV3Zm = s(&iV3Zm, &mV3Zm, nil, kT, &eV3Zm)
-var suk0U = f("id", &igayJ, nil, &t48, ks, &euk0U)
+var suk0U = f("id", &igayJ, nil, &t51, ks, &euk0U)
 var sJ0gS = s(&iJ0gS, &mJ0gS, nil, kT, &eJ0gS)
 var sF3C0 = f("phoneNumber", &iVswH, &mVswH, nil, kT, &eF3C0)
 var scXtP = f("linkedWhatsAppBusinessAccountId", &i52D1, nil, nil, ks, &ecXtP)
 var shP2U = f("callSettings", &iKvvp, &mKvvp, nil, kT, &ehP2U)
 var s5L4m = s(&i5L4m, &m5L4m, nil, kT, &e5L4m)
-var sVNuP = f("originationPhoneNumberId", &igayJ, nil, &t51, ks, &eVNuP)
+var sVNuP = f("originationPhoneNumberId", &igayJ, nil, &t54, ks, &eVNuP)
 var sOuAC = s(&iOuAC, &mOuAC, nil, kT, &eOuAC)
 var sswww = f("businessPublicKey", &iiYqf, nil, nil, ks, &eswww)
 var sHYMF = f("businessPublicKeySignatureStatus", &ijEu3, nil, nil, ks, &eHYMF)
 var sg13e = s(&ig13e, &mg13e, nil, kT, &eg13e)
 var sH9fE = f("originationPhoneNumberId", &igayJ, nil, nil, ks, &eH9fE)
-var sPPBf = f("destinationPhoneNumber", &igCOm, nil, &t47, ks, &ePPBf)
-var s6s0C = f("endUserBsuid", &i0ZPj, nil, &t47, ks, &e6s0C)
+var sPPBf = f("destinationPhoneNumber", &igCOm, nil, &t50, ks, &ePPBf)
+var s6s0C = f("endUserBsuid", &i0ZPj, nil, &t50, ks, &e6s0C)
 var sZjNx = s(&iZjNx, &mZjNx, nil, kT, &eZjNx)
 var sCrhG = f("permission", &ip5nx, &mp5nx, nil, kT, &eCrhG)
 var svQvy = f("actions", &inhaS, &mnhaS, nil, kL, &evQvy)
 var s9iwC = s(&i9iwC, &m9iwC, nil, kT, &e9iwC)
-var sio9X = f("id", &i52D1, nil, &t48, ks, &eio9X)
-var sRTjg = f("flowId", &ioJx3, nil, &t49, ks, &eRTjg)
+var sio9X = f("id", &i52D1, nil, &t51, ks, &eio9X)
+var sRTjg = f("flowId", &ioJx3, nil, &t52, ks, &eRTjg)
 var sFzIS = s(&iFzIS, &mFzIS, nil, kT, &eFzIS)
 var s7uFz = f("flowId", &ioJx3, nil, nil, ks, &e7uFz)
 var sxWeJ = f("flowName", &iHQvB, nil, nil, ks, &exWeJ)
@@ -1436,9 +1497,9 @@ var s1tii = f("whatsAppBusinessAccount", &iLKI8, &mLKI8, nil, kT, &e1tii)
 var sSO7C = f("application", &ipFZJ, &mpFZJ, nil, kT, &eSO7C)
 var s7qvP = f("healthStatus", &ixTKV, &mxTKV, nil, kT, &e7qvP)
 var sGKjr = s(&iGKjr, &mGKjr, nil, kT, &eGKjr)
-var szb3Y = f("id", &i52D1, nil, &t48, ks, &ezb3Y)
-var sbJr7 = f("flowId", &ioJx3, nil, &t49, ks, &ebJr7)
-var sBXJ0 = f("invalidate", &pBoolean, nil, &t55, kz, &eBXJ0)
+var szb3Y = f("id", &i52D1, nil, &t51, ks, &ezb3Y)
+var sbJr7 = f("flowId", &ioJx3, nil, &t52, ks, &ebJr7)
+var sBXJ0 = f("invalidate", &pBoolean, nil, &t58, kz, &eBXJ0)
 var sjwF1 = s(&ijwF1, &mjwF1, nil, kT, &ejwF1)
 var sCIJW = f("flowId", &ioJx3, nil, nil, ks, &eCIJW)
 var s8tI5 = f("preview", &iAQ2p, &mAQ2p, nil, kT, &e8tI5)
@@ -1446,63 +1507,67 @@ var sPWak = s(&iPWak, &mPWak, nil, kT, &ePWak)
 var sH5tu = f("mediaId", &i29e6, nil, nil, ks, &eH5tu)
 var sKtvV = f("originationPhoneNumberId", &igayJ, nil, nil, ks, &eKtvV)
 var suDCa = f("metadataOnly", &pBoolean, nil, nil, kz, &euDCa)
-var s1YMA = f("destinationS3PresignedUrl", &in0Dk, &mn0Dk, &t47, kT, &e1YMA)
-var sBfpd = f("destinationS3File", &it9dF, &mt9dF, &t47, kT, &eBfpd)
+var s1YMA = f("destinationS3PresignedUrl", &in0Dk, &mn0Dk, &t50, kT, &e1YMA)
+var sBfpd = f("destinationS3File", &it9dF, &mt9dF, &t50, kT, &eBfpd)
 var s1Dnk = s(&i1Dnk, &m1Dnk, nil, kT, &e1Dnk)
 var s52Q9 = f("mimeType", &pString, nil, nil, ks, &e52Q9)
 var sRkbj = f("fileSize", &pLong, nil, nil, kl, &eRkbj)
 var s3S9O = s(&i3S9O, &m3S9O, nil, kT, &e3S9O)
-var sbx7i = f("metaTemplateId", &iFtrJ, nil, &t52, ks, &ebx7i)
-var sBKr2 = f("id", &i52D1, nil, &t48, ks, &eBKr2)
-var sH4c2 = f("templateName", &iDuWI, nil, &t54, ks, &eH4c2)
-var stz6Z = f("templateLanguageCode", &ip7qi, nil, &t56, ks, &etz6Z)
+var sbx7i = f("metaTemplateId", &iFtrJ, nil, &t55, ks, &ebx7i)
+var sBKr2 = f("id", &i52D1, nil, &t51, ks, &eBKr2)
+var sH4c2 = f("templateName", &iDuWI, nil, &t57, ks, &eH4c2)
+var stz6Z = f("templateLanguageCode", &ip7qi, nil, &t59, ks, &etz6Z)
 var s1mKv = s(&i1mKv, &m1mKv, nil, kT, &e1mKv)
 var sJR9n = f("template", &i8gWk, nil, nil, ks, &eJR9n)
 var saz9S = s(&iaz9S, &maz9S, nil, kT, &eaz9S)
-var szJOx = f("nextToken", &iEW8R, nil, &t57, ks, &ezJOx)
-var sOTjB = f("maxResults", &iXYwW, nil, &t58, ki, &eOTjB)
+var szJOx = f("nextToken", &iEW8R, nil, &t60, ks, &ezJOx)
+var sOTjB = f("maxResults", &iXYwW, nil, &t61, ki, &eOTjB)
 var sVFwF = s(&iVFwF, &mVFwF, nil, kT, &eVFwF)
 var sOBFD = f("linkedAccounts", &ihO43, &mhO43, nil, kL, &eOBFD)
 var sY3ZI = f("nextToken", &iEW8R, nil, nil, ks, &eY3ZI)
 var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
-var sbcjk = f("resourceArn", &ic9eP, nil, &t59, ks, &ebcjk)
+var sbcjk = f("resourceArn", &ic9eP, nil, &t62, ks, &ebcjk)
 var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
 var sDnCz = f("statusCode", &pInteger, nil, nil, ki, &eDnCz)
 var s1hHY = f("tags", &ivT8A, &mvT8A, nil, kL, &e1hHY)
 var sBOXF = s(&iBOXF, &mBOXF, nil, kT, &eBOXF)
-var sJ1Zd = f("id", &i52D1, nil, &t48, ks, &eJ1Zd)
-var slc48 = f("flowId", &ioJx3, nil, &t49, ks, &elc48)
-var scyNC = f("nextToken", &iEW8R, nil, &t57, ks, &ecyNC)
-var skq7c = f("maxResults", &iXYwW, nil, &t58, ki, &ekq7c)
+var sJ1Zd = f("id", &i52D1, nil, &t51, ks, &eJ1Zd)
+var slc48 = f("flowId", &ioJx3, nil, &t52, ks, &elc48)
+var scyNC = f("nextToken", &iEW8R, nil, &t60, ks, &ecyNC)
+var skq7c = f("maxResults", &iXYwW, nil, &t61, ki, &ekq7c)
 var sKgjn = s(&iKgjn, &mKgjn, nil, kT, &eKgjn)
 var sfYem = f("flowAssets", &igXt0, &mgXt0, nil, kL, &efYem)
 var s9b7B = f("nextToken", &iEW8R, nil, nil, ks, &e9b7B)
 var sS3Iz = s(&iS3Iz, &mS3Iz, nil, kT, &eS3Iz)
-var sp2Wu = f("id", &i52D1, nil, &t48, ks, &ep2Wu)
-var sYWhX = f("nextToken", &iEW8R, nil, &t57, ks, &eYWhX)
-var shxiq = f("maxResults", &iXYwW, nil, &t58, ki, &ehxiq)
+var sp2Wu = f("id", &i52D1, nil, &t51, ks, &ep2Wu)
+var sYWhX = f("nextToken", &iEW8R, nil, &t60, ks, &eYWhX)
+var shxiq = f("maxResults", &iXYwW, nil, &t61, ki, &ehxiq)
 var sbqne = s(&ibqne, &mbqne, nil, kT, &ebqne)
 var sp8J2 = f("flows", &ixTdh, &mxTdh, nil, kL, &ep8J2)
 var sNj7l = f("nextToken", &iEW8R, nil, nil, ks, &eNj7l)
 var spcBq = s(&ipcBq, &mpcBq, nil, kT, &epcBq)
-var seBks = f("id", &i52D1, nil, &t48, ks, &eeBks)
-var sbqt2 = f("nextToken", &iEW8R, nil, &t57, ks, &ebqt2)
-var stufQ = f("maxResults", &iXYwW, nil, &t58, ki, &etufQ)
+var seBks = f("id", &i52D1, nil, &t51, ks, &eeBks)
+var sbqt2 = f("nextToken", &iEW8R, nil, &t60, ks, &ebqt2)
+var stufQ = f("maxResults", &iXYwW, nil, &t61, ki, &etufQ)
 var sYkrd = s(&iYkrd, &mYkrd, nil, kT, &eYkrd)
 var sJsh0 = f("templates", &ifOWT, &mfOWT, nil, kL, &eJsh0)
 var s7Q0b = f("nextToken", &iEW8R, nil, nil, ks, &e7Q0b)
 var s1CXm = s(&i1CXm, &m1CXm, nil, kT, &e1CXm)
 var s3rlq = f("nextToken", &iEW8R, nil, nil, ks, &e3rlq)
 var s0Rsp = f("maxResults", &iXYwW, nil, nil, ki, &e0Rsp)
-var stSjy = f("id", &i52D1, nil, &t48, ks, &etSjy)
+var stSjy = f("id", &i52D1, nil, &t51, ks, &etSjy)
 var svmbg = f("filters", &ikJJW, &mkJJW, nil, kM, &evmbg)
 var sn3JI = s(&in3JI, &mn3JI, nil, kT, &en3JI)
 var sajtt = f("metaLibraryTemplates", &iovvk, &movvk, nil, kL, &eajtt)
 var snbL3 = f("nextToken", &iEW8R, nil, nil, ks, &enbL3)
+var shDKM = s(&ihDKM, &mhDKM, nil, kT, &ehDKM)
+var sNUjg = f("originationPhoneNumberId", &igayJ, nil, &t54, ks, &eNUjg)
+var sfFuE = s(&ifFuE, &mfFuE, nil, kT, &efFuE)
+var s3ldG = f("metaUsernameSuggestions", &iF6bD, &mF6bD, nil, kL, &e3ldG)
 var sar4Y = s(&iar4Y, &mar4Y, nil, kT, &ear4Y)
 var sdFBu = f("originationPhoneNumberId", &igayJ, nil, nil, ks, &edFBu)
-var sH4FQ = f("sourceS3PresignedUrl", &in0Dk, &mn0Dk, &t47, kT, &eH4FQ)
-var sAE6G = f("sourceS3File", &it9dF, &mt9dF, &t47, kT, &eAE6G)
+var sH4FQ = f("sourceS3PresignedUrl", &in0Dk, &mn0Dk, &t50, kT, &eH4FQ)
+var sAE6G = f("sourceS3File", &it9dF, &mt9dF, &t50, kT, &eAE6G)
 var sodqF = s(&iodqF, &modqF, nil, kT, &eodqF)
 var sf3lO = f("mediaId", &i29e6, nil, nil, ks, &ef3lO)
 var sSYt1 = s(&iSYt1, &mSYt1, nil, kT, &eSYt1)
@@ -1521,18 +1586,18 @@ var sEDFO = s(&iEDFO, nil, nil, kT, &eEDFO)
 var suvC0 = s(&iuvC0, &muvC0, nil, kT, &euvC0)
 var sQaXi = f("originationPhoneNumberId", &igayJ, nil, nil, ks, &eQaXi)
 var sPLoD = f("metaApiVersion", &pString, nil, nil, ks, &ePLoD)
-var sM30Y = f("callEvent", &idk3e, nil, &t47, kb, &eM30Y)
+var sM30Y = f("callEvent", &idk3e, nil, &t50, kb, &eM30Y)
 var snB2C = s(&inB2C, &mnB2C, nil, kT, &enB2C)
 var sW8hw = f("callId", &pString, nil, nil, ks, &eW8hw)
 var s54hu = s(&i54hu, &m54hu, nil, kT, &e54hu)
 var sPjzz = f("id", &i52D1, nil, nil, ks, &ePjzz)
 var spiJo = f("datasetId", &i7sW3, nil, nil, ks, &epiJo)
-var sRSii = f("eventData", &idKIY, nil, &t47, kb, &eRSii)
+var sRSii = f("eventData", &idKIY, nil, &t50, kb, &eRSii)
 var sAq8d = s(&iAq8d, &mAq8d, nil, kT, &eAq8d)
 var sB3wJ = f("requestId", &pString, nil, nil, ks, &eB3wJ)
 var stKiZ = s(&itKiZ, &mtKiZ, nil, kT, &etKiZ)
 var sLAHE = f("originationPhoneNumberId", &igayJ, nil, nil, ks, &eLAHE)
-var sPggK = f("message", &i7mLG, nil, &t47, kb, &ePggK)
+var sPggK = f("message", &i7mLG, nil, &t50, kb, &ePggK)
 var sioFU = f("metaApiVersion", &pString, nil, nil, ks, &eioFU)
 var skeTI = s(&ikeTI, &mkeTI, nil, kT, &ekeTI)
 var sa7bM = f("messageId", &pString, nil, nil, ks, &ea7bM)
@@ -1547,7 +1612,7 @@ var stH3x = f("tagKeys", &i8AwC, &m8AwC, nil, kL, &etH3x)
 var sXYR6 = s(&iXYR6, &mXYR6, nil, kT, &eXYR6)
 var sPQXQ = f("statusCode", &pInteger, nil, nil, ki, &ePQXQ)
 var sugME = s(&iugME, &mugME, nil, kT, &eugME)
-var sfp80 = f("id", &igayJ, nil, &t48, ks, &efp80)
+var sfp80 = f("id", &igayJ, nil, &t51, ks, &efp80)
 var s1sJd = f("callSettings", &iKvvp, &mKvvp, nil, kT, &e1sJd)
 var seaP8 = s(&ieaP8, &meaP8, nil, kT, &eeaP8)
 var selKC = f("phoneNumberId", &igayJ, nil, nil, ks, &eelKC)
@@ -1575,6 +1640,12 @@ var sbQta = f("templateCategory", &i9S1b, nil, nil, ks, &ebQta)
 var sTykf = f("templateComponents", &i76MX, nil, nil, kb, &eTykf)
 var sB6GA = f("ctaUrlLinkTrackingOptedOut", &iLdLG, nil, nil, kz, &eB6GA)
 var suqQO = s(&iuqQO, nil, nil, kT, &euqQO)
+var sq02D = s(&iq02D, &mq02D, nil, kT, &eq02D)
+var sg4S2 = f("originationPhoneNumberId", &igayJ, nil, nil, ks, &eg4S2)
+var s2s67 = f("username", &iEpzG, nil, &t50, ks, &e2s67)
+var s6ssH = f("transferAction", &i81hV, nil, nil, ks, &e6ssH)
+var sa60a = s(&ia60a, &ma60a, nil, kT, &ea60a)
+var srLgk = f("status", &i2G0p, nil, nil, ks, &erLgk)
 
 var AssociateWhatsAppBusinessAccount = &sjuKl
 
@@ -1593,6 +1664,8 @@ var DeleteWhatsAppFlow = &sWIOK
 var DeleteWhatsAppMessageMedia = &scbSa
 
 var DeleteWhatsAppMessageTemplate = &shkNn
+
+var DeleteWhatsAppUsername = &sUisS
 
 var DeprecateWhatsAppFlow = &suQaH
 
@@ -1626,6 +1699,8 @@ var ListWhatsAppMessageTemplates = &sHl7d
 
 var ListWhatsAppTemplateLibrary = &sT6UH
 
+var ListWhatsAppUsernameSuggestions = &sgeeU
+
 var PostWhatsAppMessageMedia = &sEyA5
 
 var PublishWhatsAppFlow = &sEZyz
@@ -1651,6 +1726,8 @@ var UpdateWhatsAppFlow = &sKpVp
 var UpdateWhatsAppFlowAssets = &sOFS1
 
 var UpdateWhatsAppMessageTemplate = &sc3dX
+
+var UpdateWhatsAppUsername = &sGZAy
 
 var _SocialMessaging = &sciX1
 
@@ -1973,6 +2050,17 @@ var _MetaUrlWithSuffixExample = &stXWy
 var _MetaUrlWithSuffixExample_key = &sfnub
 var _MetaUrlWithSuffixExample_value = &sHKen
 
+var _MetaWhatsAppUsername = &sEpzG
+
+var _MetaWhatsAppUsernameStatus = &s2G0p
+
+var _MetaWhatsAppUsernameSuggestionList = &sF6bD
+var _MetaWhatsAppUsernameSuggestionList_member = &szGYQ
+
+var _MetaWhatsAppUsernameTransferAction = &s81hV
+
+var _MetaWhatsAppUsernameValue = &sfLZH
+
 var _NextToken = &sEW8R
 
 var _OtpType = &syU8S
@@ -2153,6 +2241,8 @@ var WhatsAppPhoneNumberDetail_displayPhoneNumberName = &suNxg
 var WhatsAppPhoneNumberDetail_displayPhoneNumber = &sesah
 var WhatsAppPhoneNumberDetail_qualityRating = &swaei
 var WhatsAppPhoneNumberDetail_dataLocalizationRegion = &sdtRy
+var WhatsAppPhoneNumberDetail_username = &sP21h
+var WhatsAppPhoneNumberDetail_usernameStatus = &shFp2
 
 var _WhatsAppPhoneNumberDetailList = &sLPbF
 var _WhatsAppPhoneNumberDetailList_member = &sjoEV
@@ -2277,6 +2367,11 @@ var DeleteWhatsAppMessageTemplateInput_id = &sVNSN
 var DeleteWhatsAppMessageTemplateInput_templateName = &sdpyj
 
 var DeleteWhatsAppMessageTemplateOutput = &sSvn1
+
+var DeleteWhatsAppUsernameInput = &shFq6
+var DeleteWhatsAppUsernameInput_originationPhoneNumberId = &sZF5Z
+
+var DeleteWhatsAppUsernameOutput = &s1xOu
 
 var DeprecateWhatsAppFlowInput = &sk8hQ
 var DeprecateWhatsAppFlowInput_id = &spYvV
@@ -2419,6 +2514,12 @@ var ListWhatsAppTemplateLibraryOutput = &sn3JI
 var ListWhatsAppTemplateLibraryOutput_metaLibraryTemplates = &sajtt
 var ListWhatsAppTemplateLibraryOutput_nextToken = &snbL3
 
+var ListWhatsAppUsernameSuggestionsInput = &shDKM
+var ListWhatsAppUsernameSuggestionsInput_originationPhoneNumberId = &sNUjg
+
+var ListWhatsAppUsernameSuggestionsOutput = &sfFuE
+var ListWhatsAppUsernameSuggestionsOutput_metaUsernameSuggestions = &s3ldG
+
 var PostWhatsAppMessageMediaInput = &sar4Y
 var PostWhatsAppMessageMediaInput_originationPhoneNumberId = &sdFBu
 var PostWhatsAppMessageMediaInput_sourceS3PresignedUrl = &sH4FQ
@@ -2520,5 +2621,13 @@ var UpdateWhatsAppMessageTemplateInput_templateComponents = &sTykf
 var UpdateWhatsAppMessageTemplateInput_ctaUrlLinkTrackingOptedOut = &sB6GA
 
 var UpdateWhatsAppMessageTemplateOutput = &suqQO
+
+var UpdateWhatsAppUsernameInput = &sq02D
+var UpdateWhatsAppUsernameInput_originationPhoneNumberId = &sg4S2
+var UpdateWhatsAppUsernameInput_username = &s2s67
+var UpdateWhatsAppUsernameInput_transferAction = &s6ssH
+
+var UpdateWhatsAppUsernameOutput = &sa60a
+var UpdateWhatsAppUsernameOutput_status = &srLgk
 
 var SocialMessaging = &smithy.ServiceSchema{Schema: &sciX1, Version: "2024-01-01"}

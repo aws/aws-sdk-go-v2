@@ -134,6 +134,18 @@ func TestCheckSnapshot_GetEnvironment(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetPartnerAvailabilitySearch(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPartnerAvailabilitySearch(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetPartnerAvailabilitySearch")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListAttachPoints(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListAttachPoints(context.Background(), nil, func(o *Options) {
@@ -170,11 +182,35 @@ func TestCheckSnapshot_ListEnvironments(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListPartnerAvailabilitySearches(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPartnerAvailabilitySearches(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPartnerAvailabilitySearches")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListTagsForResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListTagsForResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StartPartnerAvailabilitySearch(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartPartnerAvailabilitySearch(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartPartnerAvailabilitySearch")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -289,6 +325,18 @@ func TestUpdateSnapshot_GetEnvironment(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetPartnerAvailabilitySearch(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPartnerAvailabilitySearch(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetPartnerAvailabilitySearch")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListAttachPoints(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListAttachPoints(context.Background(), nil, func(o *Options) {
@@ -325,11 +373,35 @@ func TestUpdateSnapshot_ListEnvironments(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListPartnerAvailabilitySearches(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPartnerAvailabilitySearches(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPartnerAvailabilitySearches")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListTagsForResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListTagsForResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StartPartnerAvailabilitySearch(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartPartnerAvailabilitySearch(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartPartnerAvailabilitySearch")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

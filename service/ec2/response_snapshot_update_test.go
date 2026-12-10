@@ -2880,8 +2880,12 @@ func TestUpdateResponseSnapshot_CopyVolumes(t *testing.T) {
 					HiddenByDefault: ptr.Bool(true),
 				},
 				VolumeInitializationRate: ptr.Int32(1),
-				VolumeArn:                ptr.String("__VolumeArn__"),
-				OwnerId:                  ptr.String("__OwnerId__"),
+				VolumePlacement: &types.VolumePlacementResponse{
+					GroupId:         ptr.String("__GroupId__"),
+					PartitionNumber: ptr.Int32(1),
+				},
+				VolumeArn: ptr.String("__VolumeArn__"),
+				OwnerId:   ptr.String("__OwnerId__"),
 				MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
 					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
 					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
@@ -2961,8 +2965,12 @@ func TestUpdateResponseSnapshot_CopyVolumes(t *testing.T) {
 					HiddenByDefault: ptr.Bool(true),
 				},
 				VolumeInitializationRate: ptr.Int32(1),
-				VolumeArn:                ptr.String("__VolumeArn__"),
-				OwnerId:                  ptr.String("__OwnerId__"),
+				VolumePlacement: &types.VolumePlacementResponse{
+					GroupId:         ptr.String("__GroupId__"),
+					PartitionNumber: ptr.Int32(1),
+				},
+				VolumeArn: ptr.String("__VolumeArn__"),
+				OwnerId:   ptr.String("__OwnerId__"),
 				MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
 					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
 					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
@@ -10900,8 +10908,12 @@ func TestUpdateResponseSnapshot_CreateVolume(t *testing.T) {
 			HiddenByDefault: ptr.Bool(true),
 		},
 		VolumeInitializationRate: ptr.Int32(1),
-		VolumeArn:                ptr.String("__VolumeArn__"),
-		OwnerId:                  ptr.String("__OwnerId__"),
+		VolumePlacement: &types.VolumePlacementResponse{
+			GroupId:         ptr.String("__GroupId__"),
+			PartitionNumber: ptr.Int32(1),
+		},
+		VolumeArn: ptr.String("__VolumeArn__"),
+		OwnerId:   ptr.String("__OwnerId__"),
 		MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
 			ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
 			StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
@@ -24399,6 +24411,10 @@ func TestUpdateResponseSnapshot_DescribeImageAttribute(t *testing.T) {
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -24432,6 +24448,10 @@ func TestUpdateResponseSnapshot_DescribeImageAttribute(t *testing.T) {
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 					EbsCardIndex:             ptr.Int32(1),
+					VolumePlacement: &types.VolumePlacement{
+						GroupId:         ptr.String("__GroupId__"),
+						PartitionNumber: ptr.Int32(1),
+					},
 				},
 				NoDevice:    ptr.String("__NoDevice__"),
 				DeviceName:  ptr.String("__DeviceName__"),
@@ -24727,6 +24747,10 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 							VolumeInitializationRate: ptr.Int32(1),
 							AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 							EbsCardIndex:             ptr.Int32(1),
+							VolumePlacement: &types.VolumePlacement{
+								GroupId:         ptr.String("__GroupId__"),
+								PartitionNumber: ptr.Int32(1),
+							},
 						},
 						NoDevice:    ptr.String("__NoDevice__"),
 						DeviceName:  ptr.String("__DeviceName__"),
@@ -24760,6 +24784,10 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 							VolumeInitializationRate: ptr.Int32(1),
 							AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 							EbsCardIndex:             ptr.Int32(1),
+							VolumePlacement: &types.VolumePlacement{
+								GroupId:         ptr.String("__GroupId__"),
+								PartitionNumber: ptr.Int32(1),
+							},
 						},
 						NoDevice:    ptr.String("__NoDevice__"),
 						DeviceName:  ptr.String("__DeviceName__"),
@@ -24906,6 +24934,10 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 							VolumeInitializationRate: ptr.Int32(1),
 							AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 							EbsCardIndex:             ptr.Int32(1),
+							VolumePlacement: &types.VolumePlacement{
+								GroupId:         ptr.String("__GroupId__"),
+								PartitionNumber: ptr.Int32(1),
+							},
 						},
 						NoDevice:    ptr.String("__NoDevice__"),
 						DeviceName:  ptr.String("__DeviceName__"),
@@ -24939,6 +24971,10 @@ func TestUpdateResponseSnapshot_DescribeImages(t *testing.T) {
 							VolumeInitializationRate: ptr.Int32(1),
 							AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 							EbsCardIndex:             ptr.Int32(1),
+							VolumePlacement: &types.VolumePlacement{
+								GroupId:         ptr.String("__GroupId__"),
+								PartitionNumber: ptr.Int32(1),
+							},
 						},
 						NoDevice:    ptr.String("__NoDevice__"),
 						DeviceName:  ptr.String("__DeviceName__"),
@@ -47232,6 +47268,10 @@ func TestUpdateResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -47265,6 +47305,10 @@ func TestUpdateResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -47594,6 +47638,10 @@ func TestUpdateResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -47627,6 +47675,10 @@ func TestUpdateResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -48469,6 +48521,10 @@ func TestUpdateResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -48502,6 +48558,10 @@ func TestUpdateResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -48831,6 +48891,10 @@ func TestUpdateResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -48864,6 +48928,10 @@ func TestUpdateResponseSnapshot_DescribeSpotFleetRequests(t *testing.T) {
 										VolumeInitializationRate: ptr.Int32(1),
 										AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 										EbsCardIndex:             ptr.Int32(1),
+										VolumePlacement: &types.VolumePlacement{
+											GroupId:         ptr.String("__GroupId__"),
+											PartitionNumber: ptr.Int32(1),
+										},
 									},
 									NoDevice:    ptr.String("__NoDevice__"),
 									DeviceName:  ptr.String("__DeviceName__"),
@@ -49726,6 +49794,10 @@ func TestUpdateResponseSnapshot_DescribeSpotInstanceRequests(t *testing.T) {
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -49759,6 +49831,10 @@ func TestUpdateResponseSnapshot_DescribeSpotInstanceRequests(t *testing.T) {
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -50009,6 +50085,10 @@ func TestUpdateResponseSnapshot_DescribeSpotInstanceRequests(t *testing.T) {
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -50042,6 +50122,10 @@ func TestUpdateResponseSnapshot_DescribeSpotInstanceRequests(t *testing.T) {
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -53893,8 +53977,12 @@ func TestUpdateResponseSnapshot_DescribeVolumes(t *testing.T) {
 					HiddenByDefault: ptr.Bool(true),
 				},
 				VolumeInitializationRate: ptr.Int32(1),
-				VolumeArn:                ptr.String("__VolumeArn__"),
-				OwnerId:                  ptr.String("__OwnerId__"),
+				VolumePlacement: &types.VolumePlacementResponse{
+					GroupId:         ptr.String("__GroupId__"),
+					PartitionNumber: ptr.Int32(1),
+				},
+				VolumeArn: ptr.String("__VolumeArn__"),
+				OwnerId:   ptr.String("__OwnerId__"),
 				MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
 					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
 					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
@@ -53974,8 +54062,12 @@ func TestUpdateResponseSnapshot_DescribeVolumes(t *testing.T) {
 					HiddenByDefault: ptr.Bool(true),
 				},
 				VolumeInitializationRate: ptr.Int32(1),
-				VolumeArn:                ptr.String("__VolumeArn__"),
-				OwnerId:                  ptr.String("__OwnerId__"),
+				VolumePlacement: &types.VolumePlacementResponse{
+					GroupId:         ptr.String("__GroupId__"),
+					PartitionNumber: ptr.Int32(1),
+				},
+				VolumeArn: ptr.String("__VolumeArn__"),
+				OwnerId:   ptr.String("__OwnerId__"),
 				MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
 					ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
 					StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
@@ -76623,6 +76715,10 @@ func TestUpdateResponseSnapshot_RequestSpotInstances(t *testing.T) {
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -76656,6 +76752,10 @@ func TestUpdateResponseSnapshot_RequestSpotInstances(t *testing.T) {
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -76906,6 +77006,10 @@ func TestUpdateResponseSnapshot_RequestSpotInstances(t *testing.T) {
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),
@@ -76939,6 +77043,10 @@ func TestUpdateResponseSnapshot_RequestSpotInstances(t *testing.T) {
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
 								EbsCardIndex:             ptr.Int32(1),
+								VolumePlacement: &types.VolumePlacement{
+									GroupId:         ptr.String("__GroupId__"),
+									PartitionNumber: ptr.Int32(1),
+								},
 							},
 							NoDevice:    ptr.String("__NoDevice__"),
 							DeviceName:  ptr.String("__DeviceName__"),

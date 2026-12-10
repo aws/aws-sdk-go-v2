@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"IngestionJobSummaries":[{"Arn":"__Arn__","CreatedAt":946684800,"IndexName":"__IndexName__","IngestionJobId":"__IngestionJobId__","IngestionJobName":"__IngestionJobName__","Status":"CREATING","UpdatedAt":946684800},{"Arn":"__Arn__","CreatedAt":946684800,"IndexName":"__IndexName__","IngestionJobId":"__IngestionJobId__","IngestionJobName":"__IngestionJobName__","Status":"CREATING","UpdatedAt":946684800}],"NextToken":"__NextToken__"}

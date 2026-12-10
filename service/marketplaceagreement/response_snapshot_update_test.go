@@ -981,17 +981,19 @@ func TestUpdateResponseSnapshot_GetAgreementEntitlements(t *testing.T) {
 
 func TestUpdateResponseSnapshot_GetAgreementPaymentRequest(t *testing.T) {
 	want := &GetAgreementPaymentRequestOutput{
-		PaymentRequestId: ptr.String("__PaymentRequestId__"),
-		AgreementId:      ptr.String("__AgreementId__"),
-		Status:           types.PaymentRequestStatus("VALIDATING"),
-		StatusMessage:    ptr.String("__StatusMessage__"),
-		Name:             ptr.String("__Name__"),
-		Description:      ptr.String("__Description__"),
-		ChargeId:         ptr.String("__ChargeId__"),
-		ChargeAmount:     ptr.String("__ChargeAmount__"),
-		CurrencyCode:     ptr.String("__CurrencyCode__"),
-		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		PaymentRequestId:   ptr.String("__PaymentRequestId__"),
+		AgreementId:        ptr.String("__AgreementId__"),
+		Status:             types.PaymentRequestStatus("VALIDATING"),
+		StatusMessage:      ptr.String("__StatusMessage__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		InvoiceDescription: ptr.String("__InvoiceDescription__"),
+		ChargeId:           ptr.String("__ChargeId__"),
+		ChargeAmount:       ptr.String("__ChargeAmount__"),
+		CurrencyCode:       ptr.String("__CurrencyCode__"),
+		InvoiceId:          ptr.String("__InvoiceId__"),
+		CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.GetAgreementPaymentRequest, schemas.GetAgreementPaymentRequestOutput, schemas.GetAgreementPaymentRequestOutput)
@@ -1243,6 +1245,18 @@ func TestUpdateResponseSnapshot_GetAgreementRequestApprovalPlans(t *testing.T) {
 							},
 						},
 					},
+					PolicySource: &types.BuyerAgreementApprovalPolicySource{
+						ApprovalPolicyId:       ptr.String("__ApprovalPolicyId__"),
+						ApprovalPolicyRevision: ptr.Int64(1),
+						MatchedRules: []types.BuyerAgreementApprovalPolicyRule{
+							{
+								Name: ptr.String("__Name__"),
+							},
+							{
+								Name: ptr.String("__Name__"),
+							},
+						},
+					},
 				},
 			},
 			&types.AgreementApprovalPlanMemberBuyerAgreementApprovalPlan{
@@ -1334,6 +1348,18 @@ func TestUpdateResponseSnapshot_GetAgreementRequestApprovalPlans(t *testing.T) {
 										},
 									},
 								},
+							},
+						},
+					},
+					PolicySource: &types.BuyerAgreementApprovalPolicySource{
+						ApprovalPolicyId:       ptr.String("__ApprovalPolicyId__"),
+						ApprovalPolicyRevision: ptr.Int64(1),
+						MatchedRules: []types.BuyerAgreementApprovalPolicyRule{
+							{
+								Name: ptr.String("__Name__"),
+							},
+							{
+								Name: ptr.String("__Name__"),
 							},
 						},
 					},
@@ -1738,6 +1764,7 @@ func TestUpdateResponseSnapshot_ListAgreementPaymentRequests(t *testing.T) {
 				ChargeId:         ptr.String("__ChargeId__"),
 				ChargeAmount:     ptr.String("__ChargeAmount__"),
 				CurrencyCode:     ptr.String("__CurrencyCode__"),
+				InvoiceId:        ptr.String("__InvoiceId__"),
 				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
@@ -1749,6 +1776,7 @@ func TestUpdateResponseSnapshot_ListAgreementPaymentRequests(t *testing.T) {
 				ChargeId:         ptr.String("__ChargeId__"),
 				ChargeAmount:     ptr.String("__ChargeAmount__"),
 				CurrencyCode:     ptr.String("__CurrencyCode__"),
+				InvoiceId:        ptr.String("__InvoiceId__"),
 				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
@@ -2124,14 +2152,15 @@ func TestUpdateResponseSnapshot_SendAgreementCancellationRequest(t *testing.T) {
 
 func TestUpdateResponseSnapshot_SendAgreementPaymentRequest(t *testing.T) {
 	want := &SendAgreementPaymentRequestOutput{
-		PaymentRequestId: ptr.String("__PaymentRequestId__"),
-		AgreementId:      ptr.String("__AgreementId__"),
-		Status:           types.PaymentRequestStatus("VALIDATING"),
-		Name:             ptr.String("__Name__"),
-		Description:      ptr.String("__Description__"),
-		ChargeAmount:     ptr.String("__ChargeAmount__"),
-		CurrencyCode:     ptr.String("__CurrencyCode__"),
-		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		PaymentRequestId:   ptr.String("__PaymentRequestId__"),
+		AgreementId:        ptr.String("__AgreementId__"),
+		Status:             types.PaymentRequestStatus("VALIDATING"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		InvoiceDescription: ptr.String("__InvoiceDescription__"),
+		ChargeAmount:       ptr.String("__ChargeAmount__"),
+		CurrencyCode:       ptr.String("__CurrencyCode__"),
+		CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.SendAgreementPaymentRequest, schemas.SendAgreementPaymentRequestOutput, schemas.SendAgreementPaymentRequestOutput)

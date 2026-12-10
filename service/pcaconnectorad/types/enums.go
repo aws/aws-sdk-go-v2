@@ -486,6 +486,7 @@ const (
 	ServicePrincipalNameStatusReasonSpnExistsOnDifferentAdObject ServicePrincipalNameStatusReason = "SPN_EXISTS_ON_DIFFERENT_AD_OBJECT"
 	ServicePrincipalNameStatusReasonSpnLimitExceeded             ServicePrincipalNameStatusReason = "SPN_LIMIT_EXCEEDED"
 	ServicePrincipalNameStatusReasonInternalFailure              ServicePrincipalNameStatusReason = "INTERNAL_FAILURE"
+	ServicePrincipalNameStatusReasonDirectoryNotActive           ServicePrincipalNameStatusReason = "DIRECTORY_NOT_ACTIVE"
 )
 
 // Values returns all known values for ServicePrincipalNameStatusReason. Note that
@@ -501,6 +502,7 @@ func (ServicePrincipalNameStatusReason) Values() []ServicePrincipalNameStatusRea
 		"SPN_EXISTS_ON_DIFFERENT_AD_OBJECT",
 		"SPN_LIMIT_EXCEEDED",
 		"INTERNAL_FAILURE",
+		"DIRECTORY_NOT_ACTIVE",
 	}
 }
 
@@ -528,8 +530,8 @@ type ValidationExceptionReason string
 // Enum values for ValidationExceptionReason
 const (
 	ValidationExceptionReasonFieldValidationFailed ValidationExceptionReason = "FIELD_VALIDATION_FAILED"
-	ValidationExceptionReasonInvalidCaSubject      ValidationExceptionReason = "INVALID_CA_SUBJECT"
 	ValidationExceptionReasonInvalidPermission     ValidationExceptionReason = "INVALID_PERMISSION"
+	ValidationExceptionReasonInvalidCaSubject      ValidationExceptionReason = "INVALID_CA_SUBJECT"
 	ValidationExceptionReasonInvalidState          ValidationExceptionReason = "INVALID_STATE"
 	ValidationExceptionReasonMismatchedConnector   ValidationExceptionReason = "MISMATCHED_CONNECTOR"
 	ValidationExceptionReasonMismatchedVpc         ValidationExceptionReason = "MISMATCHED_VPC"
@@ -545,8 +547,8 @@ const (
 func (ValidationExceptionReason) Values() []ValidationExceptionReason {
 	return []ValidationExceptionReason{
 		"FIELD_VALIDATION_FAILED",
-		"INVALID_CA_SUBJECT",
 		"INVALID_PERMISSION",
+		"INVALID_CA_SUBJECT",
 		"INVALID_STATE",
 		"MISMATCHED_CONNECTOR",
 		"MISMATCHED_VPC",

@@ -11,6 +11,7 @@ import (
 )
 
 // Describes the details of a connection proposal generated at a partner's portal.
+// This proposal is delivered in the form of an Activation Key.
 func (c *Client) DescribeConnectionProposal(ctx context.Context, params *DescribeConnectionProposalInput, optFns ...func(*Options)) (*DescribeConnectionProposalOutput, error) {
 	if params == nil {
 		params = &DescribeConnectionProposalInput{}

@@ -2271,6 +2271,11 @@ func TestCheckResponseSnapshot_CreateTargetGroup(t *testing.T) {
 				ProtocolVersion:   ptr.String("__ProtocolVersion__"),
 				IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
 				TargetControlPort: ptr.Int32(1),
+				QuicCidEncryption: &types.QuicCidEncryption{
+					SecretArn:    ptr.String("__SecretArn__"),
+					SecretStatus: types.QuicCidEncryptionSecretStatusEnum("active"),
+					Reason:       types.QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied"),
+				},
 			},
 			{
 				TargetGroupArn:             ptr.String("__TargetGroupArn__"),
@@ -2298,6 +2303,11 @@ func TestCheckResponseSnapshot_CreateTargetGroup(t *testing.T) {
 				ProtocolVersion:   ptr.String("__ProtocolVersion__"),
 				IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
 				TargetControlPort: ptr.Int32(1),
+				QuicCidEncryption: &types.QuicCidEncryption{
+					SecretArn:    ptr.String("__SecretArn__"),
+					SecretStatus: types.QuicCidEncryptionSecretStatusEnum("active"),
+					Reason:       types.QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied"),
+				},
 			},
 		},
 	}
@@ -2338,8 +2348,9 @@ func TestCheckResponseSnapshot_CreateTargetGroup(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
-		TargetControlPort: ptr.Int32(1),
+		IpAddressType:            types.TargetGroupIpAddressTypeEnum("ipv4"),
+		TargetControlPort:        ptr.Int32(1),
+		QuicCidEncryptionEnabled: ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -4327,6 +4338,11 @@ func TestCheckResponseSnapshot_DescribeTargetGroups(t *testing.T) {
 				ProtocolVersion:   ptr.String("__ProtocolVersion__"),
 				IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
 				TargetControlPort: ptr.Int32(1),
+				QuicCidEncryption: &types.QuicCidEncryption{
+					SecretArn:    ptr.String("__SecretArn__"),
+					SecretStatus: types.QuicCidEncryptionSecretStatusEnum("active"),
+					Reason:       types.QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied"),
+				},
 			},
 			{
 				TargetGroupArn:             ptr.String("__TargetGroupArn__"),
@@ -4354,6 +4370,11 @@ func TestCheckResponseSnapshot_DescribeTargetGroups(t *testing.T) {
 				ProtocolVersion:   ptr.String("__ProtocolVersion__"),
 				IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
 				TargetControlPort: ptr.Int32(1),
+				QuicCidEncryption: &types.QuicCidEncryption{
+					SecretArn:    ptr.String("__SecretArn__"),
+					SecretStatus: types.QuicCidEncryptionSecretStatusEnum("active"),
+					Reason:       types.QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied"),
+				},
 			},
 		},
 		NextMarker: ptr.String("__NextMarker__"),
@@ -6640,6 +6661,11 @@ func TestCheckResponseSnapshot_ModifyTargetGroup(t *testing.T) {
 				ProtocolVersion:   ptr.String("__ProtocolVersion__"),
 				IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
 				TargetControlPort: ptr.Int32(1),
+				QuicCidEncryption: &types.QuicCidEncryption{
+					SecretArn:    ptr.String("__SecretArn__"),
+					SecretStatus: types.QuicCidEncryptionSecretStatusEnum("active"),
+					Reason:       types.QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied"),
+				},
 			},
 			{
 				TargetGroupArn:             ptr.String("__TargetGroupArn__"),
@@ -6667,6 +6693,11 @@ func TestCheckResponseSnapshot_ModifyTargetGroup(t *testing.T) {
 				ProtocolVersion:   ptr.String("__ProtocolVersion__"),
 				IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
 				TargetControlPort: ptr.Int32(1),
+				QuicCidEncryption: &types.QuicCidEncryption{
+					SecretArn:    ptr.String("__SecretArn__"),
+					SecretStatus: types.QuicCidEncryptionSecretStatusEnum("active"),
+					Reason:       types.QuicCidEncryptionSecretReasonEnum("Secret.AccessDenied"),
+				},
 			},
 		},
 	}
@@ -8796,8 +8827,9 @@ func TestCheckResponseSnapshot_Error_DuplicateTargetGroupNameException(t *testin
 				Value: ptr.String("__Value__"),
 			},
 		},
-		IpAddressType:     types.TargetGroupIpAddressTypeEnum("ipv4"),
-		TargetControlPort: ptr.Int32(1),
+		IpAddressType:            types.TargetGroupIpAddressTypeEnum("ipv4"),
+		TargetControlPort:        ptr.Int32(1),
+		QuicCidEncryptionEnabled: ptr.Bool(true),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

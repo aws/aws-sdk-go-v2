@@ -1,0 +1,8 @@
+{
+    "id": "bc0ef946-f3a5-4e93-9d9c-0bc5135415a7",
+    "type": "feature",
+    "description": "Adds APIs to create, get, list, and cancel ingestion jobs, and to create, get, list, and delete ingestion streams, for ingesting data from Amazon S3 into Amazon OpenSearch Service.",
+    "modules": [
+        "service/opensearch"
+    ]
+}

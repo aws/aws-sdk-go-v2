@@ -1,0 +1,8 @@
+{
+    "id": "163ed781-7d1e-4f8c-bdc6-03287b37b0e9",
+    "type": "feature",
+    "description": "Adds the manifestLogStream field to the logLocation returned by GetRun. It names the CloudWatch Logs log stream that holds the run manifest.",
+    "modules": [
+        "service/omics"
+    ]
+}

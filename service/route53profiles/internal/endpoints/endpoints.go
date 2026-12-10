@@ -409,6 +409,9 @@ func defaultPartitions() endpoints.Partitions {
 						Hostname: "route53profiles.sa-east-1.api.aws",
 					},
 					endpoints.EndpointKey{
+						Region: "sa-west-1",
+					}: endpoints.Endpoint{},
+					endpoints.EndpointKey{
 						Region: "us-east-1",
 					}: endpoints.Endpoint{},
 					endpoints.EndpointKey{
