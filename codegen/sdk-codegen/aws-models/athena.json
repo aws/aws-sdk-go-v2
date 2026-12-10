@@ -1503,7 +1503,8 @@
                 "smithy.api#length": {
                     "min": 0,
                     "max": 2048
-                }
+                },
+                "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.athena#AuthenticationType": {
@@ -5488,7 +5489,7 @@
                     }
                 },
                 "AuthToken": {
-                    "target": "com.amazonaws.athena#String",
+                    "target": "com.amazonaws.athena#SessionEndpointAuthToken",
                     "traits": {
                         "smithy.api#documentation": "<p>Authentication token for the connection</p>",
                         "smithy.api#required": {}
@@ -9185,6 +9186,12 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Contains session configuration information.</p>"
+            }
+        },
+        "com.amazonaws.athena#SessionEndpointAuthToken": {
+            "type": "string",
+            "traits": {
+                "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.athena#SessionId": {

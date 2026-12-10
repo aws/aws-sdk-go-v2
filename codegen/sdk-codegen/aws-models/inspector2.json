@@ -19506,6 +19506,10 @@
                     {
                         "value": "NODEJS_20_X",
                         "name": "NODEJS_20_X"
+                    },
+                    {
+                        "value": "NODEJS_26_X",
+                        "name": "NODEJS_26_X"
                     }
                 ]
             }

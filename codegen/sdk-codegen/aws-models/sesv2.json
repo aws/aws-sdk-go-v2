@@ -2118,6 +2118,74 @@
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Creates an export job for a data source and destination.</p>\n         <p>Export jobs run asynchronously. This operation returns a <code>JobId</code>. Call\n                <code>GetExportJob</code> with that ID until <code>JobStatus</code> is\n                <code>COMPLETED</code>, <code>FAILED</code>, or <code>CANCELLED</code>. When the\n            status is <code>COMPLETED</code>, download the export file from the pre-signed URL in\n                <code>ExportDestination.S3Url</code>. When the status is <code>FAILED</code>, see\n                <code>FailureInfo</code>. To store a copy in your own bucket, upload the downloaded\n            file to your bucket. Do not include <code>S3Url</code> in the request.</p>\n         <p>You can execute this operation no more than once per second.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "Create Metrics export job",
+                        "documentation": "Creates a new export job for Metrics data",
+                        "input": {
+                            "ExportDestination": {
+                                "DataFormat": "CSV"
+                            },
+                            "ExportDataSource": {
+                                "MetricsDataSource": {
+                                    "Dimensions": {
+                                        "ISP": [
+                                            "*"
+                                        ]
+                                    },
+                                    "StartDate": "2023-07-01T00:00:00Z",
+                                    "EndDate": "2023-07-02T00:00:00Z",
+                                    "Metrics": [
+                                        {
+                                            "Name": "SEND",
+                                            "Aggregation": "VOLUME"
+                                        },
+                                        {
+                                            "Name": "COMPLAINT",
+                                            "Aggregation": "VOLUME"
+                                        },
+                                        {
+                                            "Name": "COMPLAINT",
+                                            "Aggregation": "RATE"
+                                        }
+                                    ],
+                                    "Namespace": "VDM"
+                                }
+                            }
+                        },
+                        "output": {
+                            "JobId": "ef28cf62-9d8e-4b60-9283-b09816c99a99"
+                        }
+                    },
+                    {
+                        "title": "Create Message Insights export job",
+                        "documentation": "Creates a new export job for Message Insights data",
+                        "input": {
+                            "ExportDataSource": {
+                                "MessageInsightsDataSource": {
+                                    "StartDate": "2023-07-01T00:00:00Z",
+                                    "EndDate": "2023-07-02T00:00:00Z",
+                                    "Include": {
+                                        "Subject": [
+                                            "Hello"
+                                        ]
+                                    },
+                                    "Exclude": {
+                                        "FromEmailAddress": [
+                                            "hello@example.com"
+                                        ]
+                                    }
+                                }
+                            },
+                            "ExportDestination": {
+                                "DataFormat": "CSV"
+                            }
+                        },
+                        "output": {
+                            "JobId": "ef28cf62-9d8e-4b60-9283-b09816c99a99"
+                        }
+                    }
+                ],
                 "smithy.api#http": {
                     "method": "POST",
                     "uri": "/v2/email/export-jobs",

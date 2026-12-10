@@ -3697,6 +3697,12 @@
                         "smithy.api#documentation": "<p>The approval levels of the plan, in the order they are evaluated. Approvers at a level can act only after the previous level is approved.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "policySource": {
+                    "target": "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalPolicySource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The approval policy that requires this approval plan, and the approval rules in it that matched the agreement request.</p>"
+                    }
                 }
             },
             "traits": {
@@ -3789,6 +3795,89 @@
                     "min": 1,
                     "max": 6
                 }
+            }
+        },
+        "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalPolicyId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[\\w\\-]+$"
+            }
+        },
+        "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalPolicyRevision": {
+            "type": "long",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1
+                }
+            }
+        },
+        "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalPolicyRule": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalPolicyRuleName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the approval rule, as defined in the approval policy.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An approval rule in an approval policy.</p>"
+            }
+        },
+        "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalPolicyRuleName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^(.)+$"
+            }
+        },
+        "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalPolicyRules": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalPolicyRule"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalPolicySource": {
+            "type": "structure",
+            "members": {
+                "approvalPolicyId": {
+                    "target": "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalPolicyId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the approval policy, a <code>ProcurementPolicy</code> entity in the AWS Marketplace Catalog API.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "approvalPolicyRevision": {
+                    "target": "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalPolicyRevision",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The revision of the approval policy that was evaluated for the agreement request.</p>"
+                    }
+                },
+                "matchedRules": {
+                    "target": "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalPolicyRules",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The approval rules in the approval policy that matched the agreement request and require this approval plan.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The approval policy, and the approval rules in it that matched the agreement request, that require an approval plan. One approval plan can come from several matched rules. Rules that use the same approval chain share one approval plan.</p>"
             }
         },
         "com.amazonaws.marketplaceagreement#BuyerAgreementApprovalRejectionInput": {
@@ -5910,6 +5999,12 @@
                         "smithy.api#documentation": "<p>The detailed description of the payment request, if provided.</p>"
                     }
                 },
+                "invoiceDescription": {
+                    "target": "com.amazonaws.marketplaceagreement#InvoiceDescription",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description included on the invoice for the payment request.</p>"
+                    }
+                },
                 "chargeId": {
                     "target": "com.amazonaws.marketplaceagreement#ChargeId",
                     "traits": {
@@ -5926,6 +6021,12 @@
                     "target": "com.amazonaws.marketplaceagreement#CurrencyCode",
                     "traits": {
                         "smithy.api#documentation": "<p>The currency code for the charge amount.</p>"
+                    }
+                },
+                "invoiceId": {
+                    "target": "com.amazonaws.marketplaceagreement#InvoiceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the invoice generated for the payment request.</p>"
                     }
                 },
                 "createdAt": {
@@ -6057,7 +6158,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Retrieves the approval plans that apply to an agreement request. Only the acceptor of the agreement request can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the <code>planReference</code> of an approval plan to <code>StartAgreementApprovals</code> to start an agreement approval for it.</p>",
+                "smithy.api#documentation": "<p>Retrieves the approval plans that apply to an agreement request. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the <code>planReference</code> of an approval plan to <code>StartAgreementApprovals</code> to start an agreement approval for it.</p>",
                 "smithy.api#examples": [
                     {
                         "title": "Get the approval plans of an agreement request",
@@ -6734,6 +6835,16 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The billing period for an invoice, specified by month and year.</p>"
+            }
+        },
+        "com.amazonaws.marketplaceagreement#InvoiceDescription": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.marketplaceagreement#InvoiceId": {
@@ -7834,6 +7945,23 @@
                     "traits": {
                         "smithy.api#enumValue": "WAIT_FOR_APPROVAL"
                     }
+                },
+                "AUTO_APPROVE_ON_CREATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AUTO_APPROVE_ON_CREATION"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.marketplaceagreement#PaymentRequestApprovalStrategyList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplaceagreement#PaymentRequestApprovalStrategy"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "max": 3
                 }
             }
         },
@@ -7963,6 +8091,12 @@
                     "target": "com.amazonaws.marketplaceagreement#CurrencyCode",
                     "traits": {
                         "smithy.api#documentation": "<p>The currency code for the charge amount.</p>"
+                    }
+                },
+                "invoiceId": {
+                    "target": "com.amazonaws.marketplaceagreement#InvoiceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the invoice generated for the payment request.</p>"
                     }
                 },
                 "createdAt": {
@@ -9423,6 +9557,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>An optional detailed description of the payment request (1-2000 characters).</p>"
                     }
+                },
+                "invoiceDescription": {
+                    "target": "com.amazonaws.marketplaceagreement#InvoiceDescription",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An optional description to include on the invoice generated for the payment request.</p>"
+                    }
                 }
             },
             "traits": {
@@ -9460,6 +9600,12 @@
                     "target": "com.amazonaws.marketplaceagreement#PaymentRequestDescription",
                     "traits": {
                         "smithy.api#documentation": "<p>The detailed description of the payment request, if provided.</p>"
+                    }
+                },
+                "invoiceDescription": {
+                    "target": "com.amazonaws.marketplaceagreement#InvoiceDescription",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description included on the invoice for the payment request.</p>"
                     }
                 },
                 "chargeAmount": {
@@ -10723,6 +10869,12 @@
                     "target": "com.amazonaws.marketplaceagreement#VariablePaymentTermConfiguration",
                     "traits": {
                         "smithy.api#documentation": "<p>Additional parameters specified by the acceptor while accepting the term.</p>"
+                    }
+                },
+                "paymentRequestApprovalStrategies": {
+                    "target": "com.amazonaws.marketplaceagreement#PaymentRequestApprovalStrategyList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The payment request approval strategies that the proposer allows acceptors to select when accepting the term. Supported values are <code>AUTO_APPROVE_ON_EXPIRATION</code>, <code>WAIT_FOR_APPROVAL</code>, and <code>AUTO_APPROVE_ON_CREATION</code>.</p>"
                     }
                 }
             },

@@ -427,7 +427,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>",
+                "smithy.api#documentation": "<p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href=\"https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html\">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 403
             }
@@ -776,6 +776,47 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.marketplacediscovery#AwsSupportedService"
+            }
+        },
+        "com.amazonaws.marketplacediscovery#AwsVpcSseConnectFulfillmentOption": {
+            "type": "structure",
+            "members": {
+                "fulfillmentOptionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the fulfillment option.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "fulfillmentOptionType": {
+                    "target": "com.amazonaws.marketplacediscovery#FulfillmentOptionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The category of the fulfillment option.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "fulfillmentOptionDisplayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A human-readable name for the fulfillment option type.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "usageInstructions": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Instructions on how to access and use this fulfillment option.</p>"
+                    }
+                },
+                "fulfillmentUrl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL where you complete fulfillment of the product after you subscribe.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes an AWS VPC SSE Connect fulfillment option.</p>"
             }
         },
         "com.amazonaws.marketplacediscovery#BillingPeriodType": {
@@ -1325,6 +1366,17 @@
                 "target": "com.amazonaws.marketplacediscovery#ContainerOperatingSystem"
             }
         },
+        "com.amazonaws.marketplacediscovery#CountryCode": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>An International Organization for Standardization (ISO) 3166-1 alpha-2 country code.</p>",
+                "smithy.api#length": {
+                    "min": 2,
+                    "max": 2
+                },
+                "smithy.api#pattern": "^[A-Z]{2}$"
+            }
+        },
         "com.amazonaws.marketplacediscovery#CurrencyCode": {
             "type": "string",
             "traits": {
@@ -1373,6 +1425,47 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.marketplacediscovery#DataArtifact"
+            }
+        },
+        "com.amazonaws.marketplacediscovery#DataAsAServiceFulfillmentOption": {
+            "type": "structure",
+            "members": {
+                "fulfillmentOptionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the fulfillment option.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "fulfillmentOptionType": {
+                    "target": "com.amazonaws.marketplacediscovery#FulfillmentOptionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The category of the fulfillment option.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "fulfillmentOptionDisplayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A human-readable name for the fulfillment option type.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "usageInstructions": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Instructions on how to access and use this fulfillment option.</p>"
+                    }
+                },
+                "fulfillmentUrl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL where you complete fulfillment of the product after you subscribe.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a Data as a Service fulfillment option, where the seller delivers data to you as a service.</p>"
             }
         },
         "com.amazonaws.marketplacediscovery#DataExchangeFulfillmentOption": {
@@ -1582,6 +1675,47 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Describes an Amazon Elastic Compute Cloud (Amazon EC2) Image Builder component fulfillment option.</p>"
+            }
+        },
+        "com.amazonaws.marketplacediscovery#EcrPublicFulfillmentOption": {
+            "type": "structure",
+            "members": {
+                "fulfillmentOptionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the fulfillment option.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "fulfillmentOptionType": {
+                    "target": "com.amazonaws.marketplacediscovery#FulfillmentOptionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The category of the fulfillment option.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "fulfillmentOptionDisplayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A human-readable name for the fulfillment option type.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "usageInstructions": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Instructions on how to access and use this fulfillment option.</p>"
+                    }
+                },
+                "fulfillmentUrl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL where you complete fulfillment of the product after you subscribe.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes an Amazon Elastic Container Registry (Amazon ECR) Public fulfillment option, where you pull the seller's container images from Amazon ECR Public.</p>"
             }
         },
         "com.amazonaws.marketplacediscovery#EksAddOnFulfillmentOption": {
@@ -1886,6 +2020,30 @@
                     "traits": {
                         "smithy.api#documentation": "<p>An Amazon SageMaker model fulfillment option.</p>"
                     }
+                },
+                "rtbModuleFulfillmentOption": {
+                    "target": "com.amazonaws.marketplacediscovery#RtbModuleFulfillmentOption",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An AWS RTB Fabric Module fulfillment option for a module that you attach to your AWS RTB Fabric links.</p>"
+                    }
+                },
+                "ecrPublicFulfillmentOption": {
+                    "target": "com.amazonaws.marketplacediscovery#EcrPublicFulfillmentOption",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An Amazon ECR Public fulfillment option for container images that you pull from Amazon ECR Public.</p>"
+                    }
+                },
+                "dataAsAServiceFulfillmentOption": {
+                    "target": "com.amazonaws.marketplacediscovery#DataAsAServiceFulfillmentOption",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A Data as a Service fulfillment option for data that the seller delivers to you as a service.</p>"
+                    }
+                },
+                "awsVpcSseConnectFulfillmentOption": {
+                    "target": "com.amazonaws.marketplacediscovery#AwsVpcSseConnectFulfillmentOption",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An AWS VPC SSE Connect fulfillment option.</p>"
+                    }
                 }
             },
             "traits": {
@@ -1999,10 +2157,34 @@
                     "traits": {
                         "smithy.api#enumValue": "SAGEMAKER_MODEL"
                     }
+                },
+                "RTB_MODULE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RTB_MODULE"
+                    }
+                },
+                "ECR_PUBLIC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ECR_PUBLIC"
+                    }
+                },
+                "DATA_AS_A_SERVICE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DATA_AS_A_SERVICE"
+                    }
+                },
+                "AWS_VPC_SSE_CONNECT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS_VPC_SSE_CONNECT"
+                    }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The type of a fulfillment option, which is how you deploy or access the product. This field has one of the following values:</p> <dl> <dt>AMAZON_MACHINE_IMAGE</dt> <dd> <p>An Amazon Machine Image (AMI) that you launch on Amazon EC2.</p> </dd> <dt>API</dt> <dd> <p>An API that you call, such as an agent, a guardrail, a knowledge base, or a Model Context Protocol (MCP) server.</p> </dd> <dt>CLOUDFORMATION_TEMPLATE</dt> <dd> <p>An AWS CloudFormation template that you deploy.</p> </dd> <dt>CONTAINER</dt> <dd> <p>A container image.</p> </dd> <dt>DATA_EXCHANGE</dt> <dd> <p>A data set that you access through AWS Data Exchange.</p> </dd> <dt>EC2_IMAGE_BUILDER_COMPONENT</dt> <dd> <p>An EC2 Image Builder component.</p> </dd> <dt>EKS_ADD_ON</dt> <dd> <p>An Amazon EKS add-on.</p> </dd> <dt>HELM</dt> <dd> <p>A Helm chart.</p> </dd> <dt>PROFESSIONAL_SERVICES</dt> <dd> <p>A professional service that the seller delivers to you.</p> </dd> <dt>SAAS</dt> <dd> <p>A Software as a Service (SaaS) product that you access through the seller's website.</p> </dd> <dt>SAGEMAKER_ALGORITHM</dt> <dd> <p>An Amazon SageMaker algorithm.</p> </dd> <dt>SAGEMAKER_MODEL</dt> <dd> <p>An Amazon SageMaker model.</p> </dd> </dl>"
+                "smithy.api#documentation": "<p>The type of a fulfillment option, which is how you deploy or access the product. This field has one of the following values:</p> <dl> <dt>AMAZON_MACHINE_IMAGE</dt> <dd> <p>An Amazon Machine Image (AMI) that you launch on Amazon EC2.</p> </dd> <dt>API</dt> <dd> <p>An API that you call, such as an agent, a guardrail, a knowledge base, or a Model Context Protocol (MCP) server.</p> </dd> <dt>AWS_VPC_SSE_CONNECT</dt> <dd> <p>An AWS VPC SSE Connect fulfillment option.</p> </dd> <dt>CLOUDFORMATION_TEMPLATE</dt> <dd> <p>An AWS CloudFormation template that you deploy.</p> </dd> <dt>CONTAINER</dt> <dd> <p>A container image.</p> </dd> <dt>DATA_AS_A_SERVICE</dt> <dd> <p>A Data as a Service fulfillment option.</p> </dd> <dt>DATA_EXCHANGE</dt> <dd> <p>A data set that you access through AWS Data Exchange.</p> </dd> <dt>EC2_IMAGE_BUILDER_COMPONENT</dt> <dd> <p>An EC2 Image Builder component.</p> </dd> <dt>ECR_PUBLIC</dt> <dd> <p>An Amazon Elastic Container Registry (Amazon ECR) Public fulfillment option.</p> </dd> <dt>EKS_ADD_ON</dt> <dd> <p>An Amazon EKS add-on.</p> </dd> <dt>HELM</dt> <dd> <p>A Helm chart.</p> </dd> <dt>PROFESSIONAL_SERVICES</dt> <dd> <p>A professional service that the seller delivers to you.</p> </dd> <dt>RTB_MODULE</dt> <dd> <p>An AWS RTB Fabric Module fulfillment option.</p> </dd> <dt>SAAS</dt> <dd> <p>A Software as a Service (SaaS) product that you access through the seller's website.</p> </dd> <dt>SAGEMAKER_ALGORITHM</dt> <dd> <p>An Amazon SageMaker algorithm.</p> </dd> <dt>SAGEMAKER_MODEL</dt> <dd> <p>An Amazon SageMaker model.</p> </dd> </dl>"
             }
         },
         "com.amazonaws.marketplacediscovery#FulfillmentOptionsList": {
@@ -2844,6 +3026,75 @@
                                         }
                                     }
                                 }
+                            ],
+                            "sellerComplianceDocuments": {
+                                "IN": [
+                                    {
+                                        "documentType": "IN_TAX_RESIDENCY_CERTIFICATE",
+                                        "contentType": "LINK",
+                                        "value": "https://awsmp-compliance.s3.amazonaws.com/seller-sampleContractId/in-trc.pdf",
+                                        "displayName": "Tax Residency Certificate"
+                                    },
+                                    {
+                                        "documentType": "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION",
+                                        "contentType": "LINK",
+                                        "value": "https://awsmp-compliance.s3.amazonaws.com/seller-sampleContractId/in-npe.pdf"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "title": "Invoke GetOffer for an amendment offer",
+                        "input": {
+                            "locale": "en-US",
+                            "offerId": "offer-sampleContractId"
+                        },
+                        "output": {
+                            "locale": "en-US",
+                            "offerId": "offer-sampleContractId",
+                            "catalog": "AWSMarketplace",
+                            "offerName": "sample contract offer",
+                            "agreementProposalId": "at-sampleToken",
+                            "availableFromTime": "2023-01-01T00:00:00.000Z",
+                            "expirationTime": "2023-10-08T21:40:43.644Z",
+                            "sellerOfRecord": {
+                                "sellerProfileId": "seller-sampleContractId",
+                                "displayName": "sample contract seller"
+                            },
+                            "amendmentAgreementId": "agmt-sampleId",
+                            "pricingModel": {
+                                "pricingModelType": "CONTRACT",
+                                "displayName": "Contract"
+                            },
+                            "badges": [
+                                {
+                                    "displayName": "Private Pricing",
+                                    "badgeType": "PRIVATE_PRICING"
+                                },
+                                {
+                                    "displayName": "Amendment",
+                                    "badgeType": "AMENDMENT"
+                                }
+                            ],
+                            "associatedEntities": [
+                                {
+                                    "product": {
+                                        "productId": "prod-sampleContractId",
+                                        "productName": "sample contract product",
+                                        "manufacturer": {
+                                            "sellerProfileId": "seller-sampleContractId",
+                                            "displayName": "sample contract seller"
+                                        }
+                                    },
+                                    "offerSet": {
+                                        "offerSetId": "offerset-sampleId",
+                                        "sellerOfRecord": {
+                                            "sellerProfileId": "seller-sampleContractId",
+                                            "displayName": "sample contract seller"
+                                        }
+                                    }
+                                }
                             ]
                         }
                     },
@@ -3078,6 +3329,12 @@
                         "smithy.api#documentation": "<p>The identifier of the existing agreement that this offer would replace.</p>"
                     }
                 },
+                "amendmentAgreementId": {
+                    "target": "com.amazonaws.marketplacediscovery#AgreementResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the existing agreement that this offer would amend.</p>"
+                    }
+                },
                 "pricingModel": {
                     "target": "com.amazonaws.marketplacediscovery#PricingModel",
                     "traits": {
@@ -3090,6 +3347,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Badges indicating special attributes of the offer, such as private pricing, future-dated, or replacement offer.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "sellerComplianceDocuments": {
+                    "target": "com.amazonaws.marketplacediscovery#SellerComplianceDocumentMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Compliance documents provided by the seller.</p>"
                     }
                 }
             },
@@ -3804,7 +4067,34 @@
                                         "id": "term-variable-001",
                                         "type": "VariablePaymentTerm",
                                         "currencyCode": "USD",
-                                        "maxTotalChargeAmount": "10000.00"
+                                        "maxTotalChargeAmount": "10000.00",
+                                        "paymentRequestApprovalStrategies": [
+                                            "AUTO_APPROVE_ON_EXPIRATION",
+                                            "WAIT_FOR_APPROVAL"
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "title": "GetOfferTerms for variable payment with payment requests approved on creation",
+                        "input": {
+                            "locale": "en-US",
+                            "offerId": "offer-sampleVariableAutoApproveId"
+                        },
+                        "output": {
+                            "locale": "en-US",
+                            "offerTerms": [
+                                {
+                                    "variablePaymentTerm": {
+                                        "id": "term-variable-002",
+                                        "type": "VariablePaymentTerm",
+                                        "currencyCode": "USD",
+                                        "maxTotalChargeAmount": "10000.00",
+                                        "paymentRequestApprovalStrategies": [
+                                            "AUTO_APPROVE_ON_CREATION"
+                                        ]
                                     }
                                 }
                             ]
@@ -5229,6 +5519,27 @@
                                 }
                             ]
                         }
+                    },
+                    {
+                        "title": "List ECR Public Fulfillment Options",
+                        "input": {
+                            "locale": "en-US",
+                            "productId": "prod-sampleEcrPublicId"
+                        },
+                        "output": {
+                            "locale": "en-US",
+                            "fulfillmentOptions": [
+                                {
+                                    "ecrPublicFulfillmentOption": {
+                                        "fulfillmentOptionId": "fo-sampleEcrPublicId",
+                                        "fulfillmentOptionType": "ECR_PUBLIC",
+                                        "fulfillmentOptionDisplayName": "ECR Public",
+                                        "usageInstructions": "Pull the image from the Amazon ECR Public Gallery.",
+                                        "fulfillmentUrl": "https://gallery.ecr.aws/"
+                                    }
+                                }
+                            ]
+                        }
                     }
                 ],
                 "smithy.api#http": {
@@ -5338,7 +5649,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>",
+                "smithy.api#documentation": "<p>Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p> <important> <p> <b>Do not depend on the order of attribute types in the response.</b> The order does not follow the order of the values in <code>attributeTypes</code>. The service does not guarantee any order between attribute types, and the order can change without notice. You should identify each entry by the attribute type it contains instead of relying on its position in the list.</p> </important>",
                 "smithy.api#examples": [
                     {
                         "title": "List case studies for a listing",
@@ -5776,7 +6087,7 @@
                 "attributeTypes": {
                     "target": "com.amazonaws.marketplacediscovery#ListingAttributeTypeList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The attribute types to retrieve. Specify one or more of the following values:</p> <dl> <dt>CASE_STUDY</dt> <dd> <p>Case studies associated with the listing.</p> </dd> <dt>SPECIALIZATION_DETAIL</dt> <dd> <p>Specializations earned for the listing.</p> </dd> <dt>TRUST_CENTER_CERTIFICATION</dt> <dd> <p>Trust center certifications associated with the listing.</p> </dd> <dt>TRUST_CENTER_CONTROL</dt> <dd> <p>Trust center controls associated with the listing.</p> </dd> <dt>TRUST_CENTER_DOCUMENT</dt> <dd> <p>Trust center documents associated with the listing.</p> </dd> <dt>TRUST_CENTER_FAQ</dt> <dd> <p>The trust center FAQ associated with the listing.</p> </dd> <dt>TRUST_CENTER_SOURCE</dt> <dd> <p>Trust center sources associated with the listing.</p> </dd> <dt>TRUST_CENTER_UPDATE</dt> <dd> <p>Trust center updates associated with the listing.</p> </dd> </dl>",
+                        "smithy.api#documentation": "<p>The attribute types to retrieve. Specify one or more of the following values:</p> <dl> <dt>CASE_STUDY</dt> <dd> <p>Case studies associated with the listing.</p> </dd> <dt>SPECIALIZATION_DETAIL</dt> <dd> <p>Specializations earned for the listing.</p> </dd> <dt>TRUST_CENTER_CERTIFICATION</dt> <dd> <p>Trust center certifications associated with the listing.</p> </dd> <dt>TRUST_CENTER_CONTROL</dt> <dd> <p>Trust center controls associated with the listing.</p> </dd> <dt>TRUST_CENTER_DOCUMENT</dt> <dd> <p>Trust center documents associated with the listing.</p> </dd> <dt>TRUST_CENTER_FAQ</dt> <dd> <p>The trust center FAQ associated with the listing.</p> </dd> <dt>TRUST_CENTER_SOURCE</dt> <dd> <p>Trust center sources associated with the listing.</p> </dd> <dt>TRUST_CENTER_UPDATE</dt> <dd> <p>Trust center updates associated with the listing.</p> </dd> </dl> <p>The order of these values does not control the order of attribute types in the response.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -5811,7 +6122,7 @@
                 "listingAttributes": {
                     "target": "com.amazonaws.marketplacediscovery#ListingAttributeResultsList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The requested attributes. Each entry contains one attribute type.</p>",
+                        "smithy.api#documentation": "<p>The requested attributes. Each entry contains one attribute type.</p> <p>The order of attribute types in this list is not guaranteed.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -6514,7 +6825,7 @@
         "com.amazonaws.marketplacediscovery#Locale": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "<p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p> <p>The service resolves a locale string to the nearest supported locale. If no supported locale matches, the service applies the fallback behavior described in the following lists.</p> <ul> <li> <p> <b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p> </li> <li> <p> <b>Fallback locale</b> (optional, second tag) – The service default locale (<code>en-US</code> or <code>en</code>). The service returns content in this locale when translated content for the preferred locale is unavailable.</p> </li> </ul> <p>The field is optional. If you omit this field or set it to null, the service returns content in the default locale (<code>en-US</code>).</p> <p>The service supports the following locales:</p> <dl> <dt>en-US</dt> <dd> <p>English (service default, also resolves from <code>en</code>)</p> </dd> <dt>fr</dt> <dd> <p>French</p> </dd> <dt>es</dt> <dd> <p>Spanish</p> </dd> <dt>ko</dt> <dd> <p>Korean</p> </dd> <dt>ja</dt> <dd> <p>Japanese</p> </dd> </dl> <p>The fallback behavior is as follows:</p> <ul> <li> <p>If translated content for the preferred locale is unavailable, the service returns content in the default locale.</p> </li> <li> <p>If the preferred locale is not supported and you provide no fallback, the service returns a <code>ValidationException</code>.</p> </li> <li> <p>If you provide an unsupported locale with the default locale as fallback (for example, <code>xx, en-US</code>), the service returns content in the default locale.</p> </li> </ul> <p>The <code>locale</code> field in Get API responses indicates the locale of the returned content. You can use this field to determine whether the response contains content in the requested locale or the default locale.</p> <p>The following examples show how the field works:</p> <dl> <dt>fr</dt> <dd> <p>Request French content. If unavailable, falls back to <code>en-US</code>.</p> </dd> <dt>fr, en-US</dt> <dd> <p>Request French content with explicit fallback to English.</p> </dd> <dt>en-US</dt> <dd> <p>Request content in the default locale.</p> </dd> </dl>",
+                "smithy.api#documentation": "<p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p> <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p> <ul> <li> <p> <b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p> </li> <li> <p> <b>Fallback locale</b> (optional, second tag) – The service default locale (<code>en-US</code> or <code>en</code>). The service returns content in this locale when translated content for the preferred locale is unavailable.</p> </li> </ul> <p>The field is optional. If you omit this field or set it to null, the service returns content in the default locale (<code>en-US</code>).</p> <p>The service supports the following locales:</p> <dl> <dt>en-US</dt> <dd> <p>English (service default, also resolves from <code>en</code>)</p> </dd> <dt>fr</dt> <dd> <p>French</p> </dd> <dt>es</dt> <dd> <p>Spanish</p> </dd> <dt>ko</dt> <dd> <p>Korean</p> </dd> <dt>ja</dt> <dd> <p>Japanese</p> </dd> </dl> <p>The fallback behavior is as follows:</p> <ul> <li> <p>If translated content for the preferred locale is unavailable, the service returns content in the default locale.</p> </li> <li> <p>If the preferred locale is not supported and you provide no fallback, the service returns a <code>ValidationException</code>.</p> </li> <li> <p>If you provide an unsupported locale with the default locale as fallback (for example, <code>xx, en-US</code>), the service returns content in the default locale.</p> </li> </ul> <p>The <code>locale</code> field in Get API responses indicates the locale of the returned content. You can use this field to determine whether the response contains content in the requested locale or the default locale.</p> <p>The following examples show how the field works:</p> <dl> <dt>fr</dt> <dd> <p>Request French content. If unavailable, falls back to <code>en-US</code>.</p> </dd> <dt>fr, en-US</dt> <dd> <p>Request French content with explicit fallback to English.</p> </dd> <dt>en-US</dt> <dd> <p>Request content in the default locale.</p> </dd> </dl>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 256
@@ -7284,7 +7595,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The type of purchase condition that applies to a product or listing.</p> <dl> <dt>AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION</dt> <dd> <p>Indicates the product can be used without a subscription.</p> </dd> <dt>NOT_AVAILABLE_FOR_SUBSCRIPTION</dt> <dd> <p>Indicates the product is not available for new subscriptions.</p> </dd> </dl>"
+                "smithy.api#documentation": "<p>The type of purchase condition that applies to a product or listing. This field has one of the following values:</p> <dl> <dt>AVAILABLE_FOR_USE_WITHOUT_SUBSCRIPTION</dt> <dd> <p>Indicates the product can be used without a subscription.</p> </dd> <dt>NOT_AVAILABLE_FOR_SUBSCRIPTION</dt> <dd> <p>Indicates the product is not available for new subscriptions.</p> </dd> </dl>"
             }
         },
         "com.amazonaws.marketplacediscovery#PurchaseOptionAssociatedEntity": {
@@ -7385,10 +7696,16 @@
                     "traits": {
                         "smithy.api#enumValue": "AUTO_RENEW"
                     }
+                },
+                "AMENDMENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AMENDMENT"
+                    }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The type of a purchase option badge. This field has one of the following values:</p> <dl> <dt>AUTO_RENEW</dt> <dd> <p>The purchase option includes auto-renewal terms that the seller configured.</p> </dd> <dt>FUTURE_DATED</dt> <dd> <p>The purchase option is future-dated.</p> </dd> <dt>PRIVATE_PRICING</dt> <dd> <p>The purchase option has private pricing.</p> </dd> <dt>REPLACEMENT_OFFER</dt> <dd> <p>The purchase option replaces an existing agreement.</p> </dd> </dl>"
+                "smithy.api#documentation": "<p>The type of a purchase option badge. This field has one of the following values:</p> <dl> <dt>AMENDMENT</dt> <dd> <p>The purchase option amends an existing agreement.</p> </dd> <dt>AUTO_RENEW</dt> <dd> <p>The purchase option includes auto-renewal terms that the seller configured.</p> </dd> <dt>FUTURE_DATED</dt> <dd> <p>The purchase option is future-dated.</p> </dd> <dt>PRIVATE_PRICING</dt> <dd> <p>The purchase option has private pricing.</p> </dd> <dt>REPLACEMENT_OFFER</dt> <dd> <p>The purchase option replaces an existing agreement.</p> </dd> </dl>"
             }
         },
         "com.amazonaws.marketplacediscovery#PurchaseOptionFilter": {
@@ -8000,6 +8317,47 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>A summary of customer reviews available for a listing, aggregated by review source.</p>"
+            }
+        },
+        "com.amazonaws.marketplacediscovery#RtbModuleFulfillmentOption": {
+            "type": "structure",
+            "members": {
+                "fulfillmentOptionId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the fulfillment option.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "fulfillmentOptionType": {
+                    "target": "com.amazonaws.marketplacediscovery#FulfillmentOptionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The category of the fulfillment option.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "fulfillmentOptionDisplayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A human-readable name for the fulfillment option type.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "usageInstructions": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Instructions on how to access and use this fulfillment option.</p>"
+                    }
+                },
+                "fulfillmentUrl": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL where you complete fulfillment of the product after you subscribe.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes an AWS RTB Fabric Module fulfillment option, where you attach the seller's module to your AWS RTB Fabric links.</p>"
             }
         },
         "com.amazonaws.marketplacediscovery#SaasCloudFormationDeploymentTemplate": {
@@ -8762,7 +9120,7 @@
                 "facetTypes": {
                     "target": "com.amazonaws.marketplacediscovery#FacetTypeList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets.</p>"
+                        "smithy.api#documentation": "<p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p> <dl> <dt>AVERAGE_CUSTOMER_RATING</dt> <dd> <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p> </dd> <dt>CATEGORY</dt> <dd> <p>Category identifiers.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>Publisher identifiers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p> <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>Specialization identifiers.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>Specialization category identifiers.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p> </dd> </dl>"
                     }
                 },
                 "nextToken": {
@@ -8817,7 +9175,7 @@
                 "filterValues": {
                     "target": "com.amazonaws.marketplacediscovery#SearchFilterValueList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. The supported values for each <code>filterType</code> are as follows:</p> <dl> <dt>CATEGORY</dt> <dd> <p>One or more category identifiers. Matches listings in those categories.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>One or more certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>. Matches listings that hold those certifications.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>. Matches listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>One or more fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>. Matches listings that you can deploy or access in those ways.</p> </dd> <dt>MAX_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or below that value.</p> </dd> <dt>MIN_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or above that value.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>One or more of <code>BYOL</code>, <code>CONTRACT</code>, <code>FREE</code>, and <code>USAGE</code>. Matches listings with offers that use those pricing models.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>One or more pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>. Matches listings that bill by those units.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers. Matches listings that contain those products.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>One or more publisher identifiers. Matches listings from those sellers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p>One or more <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>. Matches listings that offer those ways to engage with the seller.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>One or more specialization identifiers. Matches listings that earned those specializations.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>One or more specialization category identifiers. Matches listings that earned a category under a specialization.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p> </dd> </dl> <p>Use <code>SearchFacets</code> to retrieve the values available for <code>CATEGORY</code>, <code>PUBLISHER</code>, <code>CERTIFICATES</code>, <code>SPECIALIZATION</code>, and <code>SPECIALIZATION_CATEGORY</code>.</p>",
+                        "smithy.api#documentation": "<p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. For filter types that have a facet type of the same name, use <code>SearchFacets</code> to retrieve the available values. The supported values for each <code>filterType</code> are as follows:</p> <dl> <dt>CATEGORY</dt> <dd> <p>One or more category identifiers. Matches listings in those categories.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>One or more certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>. Matches listings that hold those certifications.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>. Matches listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>One or more fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>. Matches listings that you can deploy or access in those ways.</p> </dd> <dt>MAX_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or below that value.</p> </dd> <dt>MIN_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or above that value.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>One or more of <code>BYOL</code>, <code>CONTRACT</code>, <code>FREE</code>, and <code>USAGE</code>. Matches listings with offers that use those pricing models.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>One or more pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>. Matches listings that bill by those units.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers. Matches listings that contain those products.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>One or more publisher identifiers. Matches listings from those sellers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p>One or more <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>. Matches listings that offer those ways to engage with the seller.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>One or more specialization identifiers. Matches listings that earned those specializations.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>One or more specialization category identifiers. Matches listings that earned a category under a specialization.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p> </dd> </dl>",
                         "smithy.api#length": {
                             "min": 1,
                             "max": 30
@@ -9388,6 +9746,104 @@
                         "smithy.api#enumValue": "Duration"
                     }
                 }
+            }
+        },
+        "com.amazonaws.marketplacediscovery#SellerComplianceDocument": {
+            "type": "structure",
+            "members": {
+                "contentType": {
+                    "target": "com.amazonaws.marketplacediscovery#ResourceContentType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The format of the document value.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "value": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The document value.</p>",
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 8192
+                        },
+                        "smithy.api#required": {}
+                    }
+                },
+                "displayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The document name.</p>",
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 255
+                        },
+                        "smithy.api#recommended": {}
+                    }
+                },
+                "documentType": {
+                    "target": "com.amazonaws.marketplacediscovery#SellerComplianceDocumentType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of compliance document.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A tax or regulatory compliance document that the seller provides.</p>"
+            }
+        },
+        "com.amazonaws.marketplacediscovery#SellerComplianceDocumentList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacediscovery#SellerComplianceDocument"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of seller compliance documents.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacediscovery#SellerComplianceDocumentMap": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.marketplacediscovery#CountryCode"
+            },
+            "value": {
+                "target": "com.amazonaws.marketplacediscovery#SellerComplianceDocumentList"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Seller compliance documents, keyed by country code.</p>",
+                "smithy.api#length": {
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.marketplacediscovery#SellerComplianceDocumentType": {
+            "type": "enum",
+            "members": {
+                "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION"
+                    }
+                },
+                "IN_TAX_RESIDENCY_CERTIFICATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IN_TAX_RESIDENCY_CERTIFICATE"
+                    }
+                },
+                "IN_FORM_41": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IN_FORM_41"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of a seller compliance document. This field has one of the following values:</p> <dl> <dt>IN_FORM_41</dt> <dd> <p>A Form 41 tax filing.</p> </dd> <dt>IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION</dt> <dd> <p>A No Permanent Establishment declaration.</p> </dd> <dt>IN_TAX_RESIDENCY_CERTIFICATE</dt> <dd> <p>A tax residency certificate.</p> </dd> </dl>"
             }
         },
         "com.amazonaws.marketplacediscovery#SellerEngagement": {
@@ -10543,6 +10999,44 @@
                 "smithy.api#documentation": "<p>Describes a validity term that specifies the duration or date range of an agreement.</p>"
             }
         },
+        "com.amazonaws.marketplacediscovery#VariablePaymentRequestApprovalStrategy": {
+            "type": "enum",
+            "members": {
+                "AUTO_APPROVE_ON_CREATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AUTO_APPROVE_ON_CREATION"
+                    }
+                },
+                "AUTO_APPROVE_ON_EXPIRATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AUTO_APPROVE_ON_EXPIRATION"
+                    }
+                },
+                "WAIT_FOR_APPROVAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "WAIT_FOR_APPROVAL"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The approval strategy for payment requests that the seller submits under a variable payment term. This field has one of the following values:</p> <dl> <dt>AUTO_APPROVE_ON_CREATION</dt> <dd> <p>The payment request is approved when the seller submits it. You don't need to take any action.</p> </dd> <dt>AUTO_APPROVE_ON_EXPIRATION</dt> <dd> <p>The payment request is approved automatically if you don't approve or reject it before the approval period ends.</p> </dd> <dt>WAIT_FOR_APPROVAL</dt> <dd> <p>The payment request is charged only after you approve it.</p> </dd> </dl>"
+            }
+        },
+        "com.amazonaws.marketplacediscovery#VariablePaymentRequestApprovalStrategyList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.marketplacediscovery#VariablePaymentRequestApprovalStrategy"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of payment request approval strategies for a variable payment term.</p>",
+                "smithy.api#length": {
+                    "max": 3
+                }
+            }
+        },
         "com.amazonaws.marketplacediscovery#VariablePaymentTerm": {
             "type": "structure",
             "members": {
@@ -10571,6 +11065,14 @@
                     "target": "com.amazonaws.marketplacediscovery#BoundedString",
                     "traits": {
                         "smithy.api#documentation": "<p>The maximum total amount that can be charged under this term.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "paymentRequestApprovalStrategies": {
+                    "target": "com.amazonaws.marketplacediscovery#VariablePaymentRequestApprovalStrategyList",
+                    "traits": {
+                        "smithy.api#default": [],
+                        "smithy.api#documentation": "<p>The payment request approval strategies that you can choose from when you accept the term. See <code>VariablePaymentRequestApprovalStrategy</code> for the values.</p>",
                         "smithy.api#required": {}
                     }
                 }

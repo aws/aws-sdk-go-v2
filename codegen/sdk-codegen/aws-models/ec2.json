@@ -31594,6 +31594,12 @@
                         "smithy.api#idempotencyToken": {}
                     }
                 },
+                "VolumePlacement": {
+                    "target": "com.amazonaws.ec2#VolumePlacement",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Reserved for future use.</p>"
+                    }
+                },
                 "VolumeInitializationRate": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
@@ -66794,6 +66800,12 @@
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
                         "smithy.api#documentation": "<p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>"
+                    }
+                },
+                "VolumePlacement": {
+                    "target": "com.amazonaws.ec2#VolumePlacement",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Reserved for future use.</p>"
                     }
                 }
             },
@@ -156011,6 +156023,14 @@
                         "smithy.api#xmlName": "volumeInitializationRate"
                     }
                 },
+                "VolumePlacement": {
+                    "target": "com.amazonaws.ec2#VolumePlacementResponse",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "VolumePlacement",
+                        "smithy.api#documentation": "<p>Reserved for future use.</p>",
+                        "smithy.api#xmlName": "volumePlacement"
+                    }
+                },
                 "VolumeArn": {
                     "target": "com.amazonaws.ec2#String",
                     "traits": {
@@ -156618,6 +156638,50 @@
                         "smithy.api#enumValue": "failed"
                     }
                 }
+            }
+        },
+        "com.amazonaws.ec2#VolumePlacement": {
+            "type": "structure",
+            "members": {
+                "GroupId": {
+                    "target": "com.amazonaws.ec2#PlacementGroupId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Reserved for future use.</p>"
+                    }
+                },
+                "PartitionNumber": {
+                    "target": "com.amazonaws.ec2#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Reserved for future use.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Reserved for future use.</p>"
+            }
+        },
+        "com.amazonaws.ec2#VolumePlacementResponse": {
+            "type": "structure",
+            "members": {
+                "GroupId": {
+                    "target": "com.amazonaws.ec2#PlacementGroupId",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "GroupId",
+                        "smithy.api#documentation": "<p>Reserved for future use.</p>",
+                        "smithy.api#xmlName": "groupId"
+                    }
+                },
+                "PartitionNumber": {
+                    "target": "com.amazonaws.ec2#Integer",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "PartitionNumber",
+                        "smithy.api#documentation": "<p>Reserved for future use.</p>",
+                        "smithy.api#xmlName": "partitionNumber"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Reserved for future use.</p>"
             }
         },
         "com.amazonaws.ec2#VolumeRecycleBinInfo": {

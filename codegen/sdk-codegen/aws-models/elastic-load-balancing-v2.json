@@ -2000,6 +2000,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The port on which the target control agent and application load balancer exchange management traffic for the target optimizer feature.</p>"
                     }
+                },
+                "QuicCidEncryptionEnabled": {
+                    "target": "com.amazonaws.elasticloadbalancingv2#QuicCidEncryptionEnabled",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only\n      if the protocol is <code>QUIC</code> or <code>TCP_QUIC</code> and the IP address type is <code>ipv4</code>.\n      The default is <code>false</code>.</p>\n         <p>If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services account that it\n      manages for you in Amazon Web Services Secrets Manager (Secrets Manager), and rotates the encryption keys\n      automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the\n      nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you\n      create the target group. For more information, see <a href=\"https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html\">Encrypt QUIC connection IDs for your\n      Network Load Balancer target groups</a>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -8369,6 +8375,78 @@
                 "target": "com.amazonaws.elasticloadbalancingv2#QueryStringKeyValuePair"
             }
         },
+        "com.amazonaws.elasticloadbalancingv2#QuicCidEncryption": {
+            "type": "structure",
+            "members": {
+                "SecretArn": {
+                    "target": "com.amazonaws.elasticloadbalancingv2#QuicCidEncryptionSecretArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the secret that Elastic Load Balancing manages for you in Secrets\n      Manager. Your targets read their encryption keys from this secret.</p>"
+                    }
+                },
+                "SecretStatus": {
+                    "target": "com.amazonaws.elasticloadbalancingv2#QuicCidEncryptionSecretStatusEnum",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the secret. The possible values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>active</code> – The secret is available for normal use and rotation.</p>\n            </li>\n            <li>\n               <p>\n                  <code>impaired</code> – The load balancer can't rotate the secret. For the cause, see\n          <code>Reason</code>.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "Reason": {
+                    "target": "com.amazonaws.elasticloadbalancingv2#QuicCidEncryptionSecretReasonEnum",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason that the secret status is <code>impaired</code>. The possible values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>Secret.AccessDenied</code> – Your keys are still readable and your connections are unaffected,\n          but the load balancer can't rotate the secret. Restore access to the secret for Elastic Load\n          Balancing.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Secret.Deleted</code> – The secret no longer exists, so your targets can't read keys. If the\n          secret is still in its recovery window, restore it and then set a rotation schedule in Secrets Manager.\n          Otherwise, create a new target group.</p>\n            </li>\n         </ul>\n         <p>After you correct the condition, the status stays <code>impaired</code> until the next rotation.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes the QUIC connection ID encryption settings for a target group, including the secret that holds\n      the encryption keys and the status of that secret.</p>"
+            }
+        },
+        "com.amazonaws.elasticloadbalancingv2#QuicCidEncryptionEnabled": {
+            "type": "boolean"
+        },
+        "com.amazonaws.elasticloadbalancingv2#QuicCidEncryptionSecretArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                }
+            }
+        },
+        "com.amazonaws.elasticloadbalancingv2#QuicCidEncryptionSecretReasonEnum": {
+            "type": "enum",
+            "members": {
+                "SECRET_ACCESS_DENIED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Secret.AccessDenied"
+                    }
+                },
+                "SECRET_DELETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Secret.Deleted"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.elasticloadbalancingv2#QuicCidEncryptionSecretStatusEnum": {
+            "type": "enum",
+            "members": {
+                "ACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "active"
+                    }
+                },
+                "IMPAIRED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "impaired"
+                    }
+                }
+            }
+        },
         "com.amazonaws.elasticloadbalancingv2#QuicServerId": {
             "type": "string",
             "traits": {
@@ -10039,6 +10117,12 @@
                     "target": "com.amazonaws.elasticloadbalancingv2#TargetControlPort",
                     "traits": {
                         "smithy.api#documentation": "<p>The port on which the target control agent and application load balancer exchange management traffic for the target optimizer feature.</p>"
+                    }
+                },
+                "QuicCidEncryption": {
+                    "target": "com.amazonaws.elasticloadbalancingv2#QuicCidEncryption",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID\n      encryption is enabled for the target group.</p>"
                     }
                 }
             },
