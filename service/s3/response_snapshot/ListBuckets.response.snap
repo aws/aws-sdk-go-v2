@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListAllMyBucketsResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Buckets><Bucket><BucketArn>__BucketArn__</BucketArn><BucketRegion>__BucketRegion__</BucketRegion><CreationDate>2000-01-01T00:00:00Z</CreationDate><Name>__Name__</Name></Bucket><Bucket><BucketArn>__BucketArn__</BucketArn><BucketRegion>__BucketRegion__</BucketRegion><CreationDate>2000-01-01T00:00:00Z</CreationDate><Name>__Name__</Name></Bucket></Buckets><ContinuationToken>__ContinuationToken__</ContinuationToken><Owner><DisplayName>__DisplayName__</DisplayName><ID>__ID__</ID></Owner><Prefix>__Prefix__</Prefix></ListAllMyBucketsResult>

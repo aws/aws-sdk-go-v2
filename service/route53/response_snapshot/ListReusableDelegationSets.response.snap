@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListReusableDelegationSetsResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><DelegationSets><DelegationSet><CallerReference>__CallerReference__</CallerReference><Id>__Id__</Id><NameServers><NameServer>__Member__</NameServer><NameServer>__Member__</NameServer></NameServers></DelegationSet><DelegationSet><CallerReference>__CallerReference__</CallerReference><Id>__Id__</Id><NameServers><NameServer>__Member__</NameServer><NameServer>__Member__</NameServer></NameServers></DelegationSet></DelegationSets><IsTruncated>true</IsTruncated><Marker>__Marker__</Marker><MaxItems>1</MaxItems><NextMarker>__NextMarker__</NextMarker></ListReusableDelegationSetsResponse>

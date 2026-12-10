@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<PutAccessGrantsInstanceResourcePolicyResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><CreatedAt>2000-01-01T00:00:00Z</CreatedAt><Organization>__Organization__</Organization><Policy>__Policy__</Policy></PutAccessGrantsInstanceResourcePolicyResult>

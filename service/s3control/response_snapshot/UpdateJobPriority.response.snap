@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<UpdateJobPriorityResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><JobId>__JobId__</JobId><Priority>1</Priority></UpdateJobPriorityResult>

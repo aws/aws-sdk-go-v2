@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetGeoLocationResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><GeoLocationDetails><ContinentCode>__ContinentCode__</ContinentCode><ContinentName>__ContinentName__</ContinentName><CountryCode>__CountryCode__</CountryCode><CountryName>__CountryName__</CountryName><SubdivisionCode>__SubdivisionCode__</SubdivisionCode><SubdivisionName>__SubdivisionName__</SubdivisionName></GeoLocationDetails></GetGeoLocationResponse>

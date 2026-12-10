@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListMetricsConfigurationsResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><ContinuationToken>__ContinuationToken__</ContinuationToken><IsTruncated>true</IsTruncated><MetricsConfiguration><Filter><Prefix>__MetricsFilterMemberPrefix__</Prefix></Filter><Id>__Id__</Id></MetricsConfiguration><MetricsConfiguration><Filter><Prefix>__MetricsFilterMemberPrefix__</Prefix></Filter><Id>__Id__</Id></MetricsConfiguration><NextContinuationToken>__NextContinuationToken__</NextContinuationToken></ListMetricsConfigurationsResult>

@@ -1,0 +1,3 @@
+400
+
+<ErrorResponse><Error><Code>BucketAlreadyExists</Code></Error></ErrorResponse>

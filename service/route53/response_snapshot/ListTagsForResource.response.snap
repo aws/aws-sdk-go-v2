@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListTagsForResourceResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><ResourceTagSet><ResourceId>__ResourceId__</ResourceId><ResourceType>healthcheck</ResourceType><Tags><Tag><Key>__Key__</Key><Value>__Value__</Value></Tag><Tag><Key>__Key__</Key><Value>__Value__</Value></Tag></Tags></ResourceTagSet></ListTagsForResourceResponse>

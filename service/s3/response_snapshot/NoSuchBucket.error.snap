@@ -1,0 +1,4 @@
+404
+Content-Type: application/xml
+
+<Error><Code>NoSuchBucket</Code><Message>__Message__</Message></Error>

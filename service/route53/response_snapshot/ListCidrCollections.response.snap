@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListCidrCollectionsResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><CidrCollections><member><Arn>__Arn__</Arn><Id>__Id__</Id><Name>__Name__</Name><Version>1</Version></member><member><Arn>__Arn__</Arn><Id>__Id__</Id><Name>__Name__</Name><Version>1</Version></member></CidrCollections><NextToken>__NextToken__</NextToken></ListCidrCollectionsResponse>

@@ -1,0 +1,5 @@
+200
+Content-Type: application/xml
+Location: __Location__
+
+<CreateKeySigningKeyResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><ChangeInfo><Comment>__Comment__</Comment><Id>__Id__</Id><Status>PENDING</Status><SubmittedAt>2000-01-01T00:00:00Z</SubmittedAt></ChangeInfo><KeySigningKey><CreatedDate>2000-01-01T00:00:00Z</CreatedDate><DNSKEYRecord>__DNSKEYRecord__</DNSKEYRecord><DSRecord>__DSRecord__</DSRecord><DigestAlgorithmMnemonic>__DigestAlgorithmMnemonic__</DigestAlgorithmMnemonic><DigestAlgorithmType>1</DigestAlgorithmType><DigestValue>__DigestValue__</DigestValue><Flag>1</Flag><KeyTag>1</KeyTag><KmsArn>__KmsArn__</KmsArn><LastModifiedDate>2000-01-01T00:00:00Z</LastModifiedDate><Name>__Name__</Name><PublicKey>__PublicKey__</PublicKey><SigningAlgorithmMnemonic>__SigningAlgorithmMnemonic__</SigningAlgorithmMnemonic><SigningAlgorithmType>1</SigningAlgorithmType><Status>__Status__</Status><StatusMessage>__StatusMessage__</StatusMessage></KeySigningKey></CreateKeySigningKeyResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetMultiRegionAccessPointPolicyResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><Policy><Established><Policy>__Policy__</Policy></Established><Proposed><Policy>__Policy__</Policy></Proposed></Policy></GetMultiRegionAccessPointPolicyResult>

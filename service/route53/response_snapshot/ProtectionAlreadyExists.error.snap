@@ -1,0 +1,4 @@
+409
+Content-Type: application/xml
+
+<ErrorResponse><Error><Code>ProtectionAlreadyExists</Code><Errors><ProtectionError><Code>__Code__</Code><Message>__Message__</Message><RecordName>__RecordName__</RecordName><RecordType>SOA</RecordType></ProtectionError><ProtectionError><Code>__Code__</Code><Message>__Message__</Message><RecordName>__RecordName__</RecordName><RecordType>SOA</RecordType></ProtectionError></Errors><Message>__Message__</Message></Error></ErrorResponse>

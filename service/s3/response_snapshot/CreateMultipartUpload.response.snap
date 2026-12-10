@@ -1,0 +1,16 @@
+200
+Content-Type: application/xml
+X-Amz-Abort-Date: Sat, 01 Jan 2000 00:00:00 GMT
+X-Amz-Abort-Rule-Id: __AbortRuleId__
+X-Amz-Checksum-Algorithm: CRC32
+X-Amz-Checksum-Type: COMPOSITE
+X-Amz-Request-Charged: requester
+X-Amz-Server-Side-Encryption: AES256
+X-Amz-Server-Side-Encryption-Aws-Kms-Key-Id: __SSEKMSKeyId__
+X-Amz-Server-Side-Encryption-Bucket-Key-Enabled: true
+X-Amz-Server-Side-Encryption-Context: __SSEKMSEncryptionContext__
+X-Amz-Server-Side-Encryption-Customer-Algorithm: __SSECustomerAlgorithm__
+X-Amz-Server-Side-Encryption-Customer-Key-Md5: __SSECustomerKeyMD5__
+X-Amz-Version-Id: __VersionId__
+
+<InitiateMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Bucket>__Bucket__</Bucket><Key>__Key__</Key><UploadId>__UploadId__</UploadId></InitiateMultipartUploadResult>

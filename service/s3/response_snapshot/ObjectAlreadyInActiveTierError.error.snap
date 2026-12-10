@@ -1,0 +1,4 @@
+403
+Content-Type: application/xml
+
+<Error><Code>ObjectAlreadyInActiveTierError</Code><Message>__Message__</Message></Error>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetAccessPointPolicyStatusForObjectLambdaResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><PolicyStatus><IsPublic>true</IsPublic></PolicyStatus></GetAccessPointPolicyStatusForObjectLambdaResult>

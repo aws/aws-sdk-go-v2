@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListCallerAccessGrantsResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><CallerAccessGrantsList><AccessGrant><AccessGrantsInstanceArn>__AccessGrantsInstanceArn__</AccessGrantsInstanceArn><ApplicationArn>__ApplicationArn__</ApplicationArn><GrantScope>__GrantScope__</GrantScope><Permission>READ</Permission></AccessGrant><AccessGrant><AccessGrantsInstanceArn>__AccessGrantsInstanceArn__</AccessGrantsInstanceArn><ApplicationArn>__ApplicationArn__</ApplicationArn><GrantScope>__GrantScope__</GrantScope><Permission>READ</Permission></AccessGrant></CallerAccessGrantsList><NextToken>__NextToken__</NextToken></ListCallerAccessGrantsResult>

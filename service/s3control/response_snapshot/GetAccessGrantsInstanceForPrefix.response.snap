@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetAccessGrantsInstanceForPrefixResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><AccessGrantsInstanceArn>__AccessGrantsInstanceArn__</AccessGrantsInstanceArn><AccessGrantsInstanceId>__AccessGrantsInstanceId__</AccessGrantsInstanceId></GetAccessGrantsInstanceForPrefixResult>

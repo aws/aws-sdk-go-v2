@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetAccountLimitResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><Count>1</Count><Limit><Type>MAX_HEALTH_CHECKS_BY_OWNER</Type><Value>1</Value></Limit></GetAccountLimitResponse>
