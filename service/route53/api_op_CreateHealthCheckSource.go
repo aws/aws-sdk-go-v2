@@ -5,7 +5,9 @@ package route53
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -72,6 +74,26 @@ type CreateHealthCheckSourceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateHealthCheckSourceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateHealthCheckSourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateHealthCheckSourceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.CreateHealthCheckSourceRequest_CallerReference, *v.CallerReference)
+	}
+	if v.HealthCheckSourceConfig != nil {
+		s.WriteStruct(schemas.CreateHealthCheckSourceRequest_HealthCheckSourceConfig)
+		v.HealthCheckSourceConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateHealthCheckSourceRequest_Tags, v.Tags)
+	}
+}
+
 // Returns the ID, status, and location URL of the new health check source.
 type CreateHealthCheckSourceOutput struct {
 
@@ -100,13 +122,48 @@ type CreateHealthCheckSourceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateHealthCheckSourceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateHealthCheckSourceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateHealthCheckSourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheckSourceId != nil {
+		s.WriteString(schemas.CreateHealthCheckSourceResponse_HealthCheckSourceId, *v.HealthCheckSourceId)
+	}
+	if v.HealthCheckSourceStatus != "" {
+		s.WriteString(schemas.CreateHealthCheckSourceResponse_HealthCheckSourceStatus, string(v.HealthCheckSourceStatus))
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateHealthCheckSourceResponse_Location, *v.Location)
+	}
+}
+func (v *CreateHealthCheckSourceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateHealthCheckSourceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateHealthCheckSourceResponse_HealthCheckSourceId:
+			v.HealthCheckSourceId = new(string)
+			return d.ReadString(schemas.CreateHealthCheckSourceResponse_HealthCheckSourceId, v.HealthCheckSourceId)
+		case schemas.CreateHealthCheckSourceResponse_HealthCheckSourceStatus:
+			var ev string
+			if err := d.ReadString(schemas.CreateHealthCheckSourceResponse_HealthCheckSourceStatus, &ev); err != nil {
+				return err
+			}
+			v.HealthCheckSourceStatus = types.HealthCheckSourceStatus(ev)
+			return nil
+		case schemas.CreateHealthCheckSourceResponse_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateHealthCheckSourceResponse_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateHealthCheckSourceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateHealthCheckSource{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateHealthCheckSource, schemas.CreateHealthCheckSourceRequest, schemas.CreateHealthCheckSourceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateHealthCheckSource{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateHealthCheckSource, schemas.CreateHealthCheckSourceRequest, schemas.CreateHealthCheckSourceResponse), output: &CreateHealthCheckSourceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

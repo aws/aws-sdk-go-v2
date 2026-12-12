@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -31,6 +33,39 @@ type ActiveTrustedKeyGroups struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ActiveTrustedKeyGroups) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ActiveTrustedKeyGroups)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ActiveTrustedKeyGroups) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.ActiveTrustedKeyGroups_Enabled, *v.Enabled)
+	}
+	if v.Items != nil {
+		serializeKGKeyPairIdsList(s, schemas.ActiveTrustedKeyGroups_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.ActiveTrustedKeyGroups_Quantity, *v.Quantity)
+	}
+}
+func (v *ActiveTrustedKeyGroups) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ActiveTrustedKeyGroups, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ActiveTrustedKeyGroups_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.ActiveTrustedKeyGroups_Enabled, v.Enabled)
+		case schemas.ActiveTrustedKeyGroups_Items:
+			return deserializeKGKeyPairIdsList(d, schemas.ActiveTrustedKeyGroups_Items, &v.Items)
+		case schemas.ActiveTrustedKeyGroups_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.ActiveTrustedKeyGroups_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A list of Amazon Web Services accounts and the active CloudFront key pairs in
 // each account that CloudFront can use to verify the signatures of signed URLs and
 // signed cookies.
@@ -55,6 +90,39 @@ type ActiveTrustedSigners struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ActiveTrustedSigners) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ActiveTrustedSigners)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ActiveTrustedSigners) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.ActiveTrustedSigners_Enabled, *v.Enabled)
+	}
+	if v.Items != nil {
+		serializeSignerList(s, schemas.ActiveTrustedSigners_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.ActiveTrustedSigners_Quantity, *v.Quantity)
+	}
+}
+func (v *ActiveTrustedSigners) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ActiveTrustedSigners, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ActiveTrustedSigners_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.ActiveTrustedSigners_Enabled, v.Enabled)
+		case schemas.ActiveTrustedSigners_Items:
+			return deserializeSignerList(d, schemas.ActiveTrustedSigners_Items, &v.Items)
+		case schemas.ActiveTrustedSigners_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.ActiveTrustedSigners_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A complex type that contains information about CNAMEs (alternate domain names),
 // if any, for this distribution.
 type Aliases struct {
@@ -70,6 +138,33 @@ type Aliases struct {
 	Items []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Aliases) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Aliases)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Aliases) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeAliasList(s, schemas.Aliases_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.Aliases_Quantity, *v.Quantity)
+	}
+}
+func (v *Aliases) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Aliases, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Aliases_Items:
+			return deserializeAliasList(d, schemas.Aliases_Items, &v.Items)
+		case schemas.Aliases_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.Aliases_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // Amazon Web Services services in China customers must file for an Internet
@@ -110,6 +205,38 @@ type AliasICPRecordal struct {
 	ICPRecordalStatus ICPRecordalStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *AliasICPRecordal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AliasICPRecordal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AliasICPRecordal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CNAME != nil {
+		s.WriteString(schemas.AliasICPRecordal_CNAME, *v.CNAME)
+	}
+	if v.ICPRecordalStatus != "" {
+		s.WriteString(schemas.AliasICPRecordal_ICPRecordalStatus, string(v.ICPRecordalStatus))
+	}
+}
+func (v *AliasICPRecordal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AliasICPRecordal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AliasICPRecordal_CNAME:
+			v.CNAME = new(string)
+			return d.ReadString(schemas.AliasICPRecordal_CNAME, v.CNAME)
+		case schemas.AliasICPRecordal_ICPRecordalStatus:
+			var ev string
+			if err := d.ReadString(schemas.AliasICPRecordal_ICPRecordalStatus, &ev); err != nil {
+				return err
+			}
+			v.ICPRecordalStatus = ICPRecordalStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A complex type that controls which HTTP methods CloudFront processes and
@@ -156,6 +283,41 @@ type AllowedMethods struct {
 	CachedMethods *CachedMethods
 
 	noSmithyDocumentSerde
+}
+
+func (v *AllowedMethods) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AllowedMethods)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AllowedMethods) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CachedMethods != nil {
+		s.WriteStruct(schemas.AllowedMethods_CachedMethods)
+		v.CachedMethods.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Items != nil {
+		serializeMethodsList(s, schemas.AllowedMethods_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.AllowedMethods_Quantity, *v.Quantity)
+	}
+}
+func (v *AllowedMethods) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AllowedMethods, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AllowedMethods_CachedMethods:
+			v.CachedMethods = &CachedMethods{}
+			return v.CachedMethods.Deserialize(d)
+		case schemas.AllowedMethods_Items:
+			return deserializeMethodsList(d, schemas.AllowedMethods_Items, &v.Items)
+		case schemas.AllowedMethods_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.AllowedMethods_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // An Anycast static IP list. For more information, see [Request Anycast static IPs to use for allowlisting] in the Amazon CloudFront
@@ -210,6 +372,81 @@ type AnycastIpList struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AnycastIpList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnycastIpList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnycastIpList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnycastIps != nil {
+		serializeAnycastIps(s, schemas.AnycastIpList_AnycastIps, v.AnycastIps)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.AnycastIpList_Arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AnycastIpList_Id, *v.Id)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.AnycastIpList_IpAddressType, string(v.IpAddressType))
+	}
+	if v.IpCount != nil {
+		s.WriteInt32(schemas.AnycastIpList_IpCount, *v.IpCount)
+	}
+	if v.IpamConfig != nil {
+		s.WriteStruct(schemas.AnycastIpList_IpamConfig)
+		v.IpamConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.AnycastIpList_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AnycastIpList_Name, *v.Name)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.AnycastIpList_Status, *v.Status)
+	}
+}
+func (v *AnycastIpList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnycastIpList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnycastIpList_AnycastIps:
+			return deserializeAnycastIps(d, schemas.AnycastIpList_AnycastIps, &v.AnycastIps)
+		case schemas.AnycastIpList_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.AnycastIpList_Arn, v.Arn)
+		case schemas.AnycastIpList_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AnycastIpList_Id, v.Id)
+		case schemas.AnycastIpList_IpAddressType:
+			var ev string
+			if err := d.ReadString(schemas.AnycastIpList_IpAddressType, &ev); err != nil {
+				return err
+			}
+			v.IpAddressType = IpAddressType(ev)
+			return nil
+		case schemas.AnycastIpList_IpCount:
+			v.IpCount = new(int32)
+			return d.ReadInt32(schemas.AnycastIpList_IpCount, v.IpCount)
+		case schemas.AnycastIpList_IpamConfig:
+			v.IpamConfig = &IpamConfig{}
+			return v.IpamConfig.Deserialize(d)
+		case schemas.AnycastIpList_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.AnycastIpList_LastModifiedTime, v.LastModifiedTime)
+		case schemas.AnycastIpList_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AnycastIpList_Name, v.Name)
+		case schemas.AnycastIpList_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.AnycastIpList_Status, v.Status)
+		}
+		return nil
+	})
+}
+
 // The Anycast static IP list collection.
 type AnycastIpListCollection struct {
 
@@ -247,6 +484,57 @@ type AnycastIpListCollection struct {
 	NextMarker *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AnycastIpListCollection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnycastIpListCollection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnycastIpListCollection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsTruncated != nil {
+		s.WriteBool(schemas.AnycastIpListCollection_IsTruncated, *v.IsTruncated)
+	}
+	if v.Items != nil {
+		serializeAnycastIpListSummaries(s, schemas.AnycastIpListCollection_Items, v.Items)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.AnycastIpListCollection_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.AnycastIpListCollection_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.AnycastIpListCollection_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.AnycastIpListCollection_Quantity, *v.Quantity)
+	}
+}
+func (v *AnycastIpListCollection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnycastIpListCollection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnycastIpListCollection_IsTruncated:
+			v.IsTruncated = new(bool)
+			return d.ReadBool(schemas.AnycastIpListCollection_IsTruncated, v.IsTruncated)
+		case schemas.AnycastIpListCollection_Items:
+			return deserializeAnycastIpListSummaries(d, schemas.AnycastIpListCollection_Items, &v.Items)
+		case schemas.AnycastIpListCollection_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.AnycastIpListCollection_Marker, v.Marker)
+		case schemas.AnycastIpListCollection_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.AnycastIpListCollection_MaxItems, v.MaxItems)
+		case schemas.AnycastIpListCollection_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.AnycastIpListCollection_NextMarker, v.NextMarker)
+		case schemas.AnycastIpListCollection_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.AnycastIpListCollection_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // An abbreviated version of the AnycastIpList structure. Omits the allocated static IP
@@ -297,6 +585,82 @@ type AnycastIpListSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AnycastIpListSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AnycastIpListSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AnycastIpListSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.AnycastIpListSummary_Arn, *v.Arn)
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.AnycastIpListSummary_ETag, *v.ETag)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AnycastIpListSummary_Id, *v.Id)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.AnycastIpListSummary_IpAddressType, string(v.IpAddressType))
+	}
+	if v.IpCount != nil {
+		s.WriteInt32(schemas.AnycastIpListSummary_IpCount, *v.IpCount)
+	}
+	if v.IpamConfig != nil {
+		s.WriteStruct(schemas.AnycastIpListSummary_IpamConfig)
+		v.IpamConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.AnycastIpListSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AnycastIpListSummary_Name, *v.Name)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.AnycastIpListSummary_Status, *v.Status)
+	}
+}
+func (v *AnycastIpListSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AnycastIpListSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AnycastIpListSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.AnycastIpListSummary_Arn, v.Arn)
+		case schemas.AnycastIpListSummary_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.AnycastIpListSummary_ETag, v.ETag)
+		case schemas.AnycastIpListSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AnycastIpListSummary_Id, v.Id)
+		case schemas.AnycastIpListSummary_IpAddressType:
+			var ev string
+			if err := d.ReadString(schemas.AnycastIpListSummary_IpAddressType, &ev); err != nil {
+				return err
+			}
+			v.IpAddressType = IpAddressType(ev)
+			return nil
+		case schemas.AnycastIpListSummary_IpCount:
+			v.IpCount = new(int32)
+			return d.ReadInt32(schemas.AnycastIpListSummary_IpCount, v.IpCount)
+		case schemas.AnycastIpListSummary_IpamConfig:
+			v.IpamConfig = &IpamConfig{}
+			return v.IpamConfig.Deserialize(d)
+		case schemas.AnycastIpListSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.AnycastIpListSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.AnycastIpListSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AnycastIpListSummary_Name, v.Name)
+		case schemas.AnycastIpListSummary_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.AnycastIpListSummary_Status, v.Status)
+		}
+		return nil
+	})
+}
+
 // The CA certificates bundle location in Amazon S3.
 type CaCertificatesBundleS3Location struct {
 
@@ -321,6 +685,46 @@ type CaCertificatesBundleS3Location struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CaCertificatesBundleS3Location) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CaCertificatesBundleS3Location)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CaCertificatesBundleS3Location) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bucket != nil {
+		s.WriteString(schemas.CaCertificatesBundleS3Location_Bucket, *v.Bucket)
+	}
+	if v.Key != nil {
+		s.WriteString(schemas.CaCertificatesBundleS3Location_Key, *v.Key)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.CaCertificatesBundleS3Location_Region, *v.Region)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.CaCertificatesBundleS3Location_Version, *v.Version)
+	}
+}
+func (v *CaCertificatesBundleS3Location) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CaCertificatesBundleS3Location, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CaCertificatesBundleS3Location_Bucket:
+			v.Bucket = new(string)
+			return d.ReadString(schemas.CaCertificatesBundleS3Location_Bucket, v.Bucket)
+		case schemas.CaCertificatesBundleS3Location_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.CaCertificatesBundleS3Location_Key, v.Key)
+		case schemas.CaCertificatesBundleS3Location_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.CaCertificatesBundleS3Location_Region, v.Region)
+		case schemas.CaCertificatesBundleS3Location_Version:
+			v.Version = new(string)
+			return d.ReadString(schemas.CaCertificatesBundleS3Location_Version, v.Version)
+		}
+		return nil
+	})
+}
+
 // A CA certificates bundle source.
 //
 // The following types satisfy this interface:
@@ -338,6 +742,14 @@ type CaCertificatesBundleSourceMemberCaCertificatesBundleS3Location struct {
 }
 
 func (*CaCertificatesBundleSourceMemberCaCertificatesBundleS3Location) isCaCertificatesBundleSource() {
+}
+func (v *CaCertificatesBundleSourceMemberCaCertificatesBundleS3Location) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CaCertificatesBundleSource_CaCertificatesBundleS3Location)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CaCertificatesBundleSourceMemberCaCertificatesBundleS3Location) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // A complex type that describes how CloudFront processes requests.
@@ -649,6 +1061,160 @@ type CacheBehavior struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CacheBehavior) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CacheBehavior)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CacheBehavior) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowedMethods != nil {
+		s.WriteStruct(schemas.CacheBehavior_AllowedMethods)
+		v.AllowedMethods.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CachePolicyId != nil {
+		s.WriteString(schemas.CacheBehavior_CachePolicyId, *v.CachePolicyId)
+	}
+	if v.Compress != nil {
+		s.WriteBool(schemas.CacheBehavior_Compress, *v.Compress)
+	}
+	if v.DefaultTTL != nil {
+		s.WriteInt64(schemas.CacheBehavior_DefaultTTL, *v.DefaultTTL)
+	}
+	if v.FieldLevelEncryptionId != nil {
+		s.WriteString(schemas.CacheBehavior_FieldLevelEncryptionId, *v.FieldLevelEncryptionId)
+	}
+	if v.ForwardedValues != nil {
+		s.WriteStruct(schemas.CacheBehavior_ForwardedValues)
+		v.ForwardedValues.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FunctionAssociations != nil {
+		s.WriteStruct(schemas.CacheBehavior_FunctionAssociations)
+		v.FunctionAssociations.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.GrpcConfig != nil {
+		s.WriteStruct(schemas.CacheBehavior_GrpcConfig)
+		v.GrpcConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LambdaFunctionAssociations != nil {
+		s.WriteStruct(schemas.CacheBehavior_LambdaFunctionAssociations)
+		v.LambdaFunctionAssociations.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MaxTTL != nil {
+		s.WriteInt64(schemas.CacheBehavior_MaxTTL, *v.MaxTTL)
+	}
+	if v.MinTTL != nil {
+		s.WriteInt64(schemas.CacheBehavior_MinTTL, *v.MinTTL)
+	}
+	if v.OriginRequestPolicyId != nil {
+		s.WriteString(schemas.CacheBehavior_OriginRequestPolicyId, *v.OriginRequestPolicyId)
+	}
+	if v.PathPattern != nil {
+		s.WriteString(schemas.CacheBehavior_PathPattern, *v.PathPattern)
+	}
+	if v.RealtimeLogConfigArn != nil {
+		s.WriteString(schemas.CacheBehavior_RealtimeLogConfigArn, *v.RealtimeLogConfigArn)
+	}
+	if v.ResponseHeadersPolicyId != nil {
+		s.WriteString(schemas.CacheBehavior_ResponseHeadersPolicyId, *v.ResponseHeadersPolicyId)
+	}
+	if v.SmoothStreaming != nil {
+		s.WriteBool(schemas.CacheBehavior_SmoothStreaming, *v.SmoothStreaming)
+	}
+	if v.TargetOriginId != nil {
+		s.WriteString(schemas.CacheBehavior_TargetOriginId, *v.TargetOriginId)
+	}
+	if v.TrustedKeyGroups != nil {
+		s.WriteStruct(schemas.CacheBehavior_TrustedKeyGroups)
+		v.TrustedKeyGroups.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TrustedSigners != nil {
+		s.WriteStruct(schemas.CacheBehavior_TrustedSigners)
+		v.TrustedSigners.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ViewerProtocolPolicy != "" {
+		s.WriteString(schemas.CacheBehavior_ViewerProtocolPolicy, string(v.ViewerProtocolPolicy))
+	}
+}
+func (v *CacheBehavior) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CacheBehavior, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CacheBehavior_AllowedMethods:
+			v.AllowedMethods = &AllowedMethods{}
+			return v.AllowedMethods.Deserialize(d)
+		case schemas.CacheBehavior_CachePolicyId:
+			v.CachePolicyId = new(string)
+			return d.ReadString(schemas.CacheBehavior_CachePolicyId, v.CachePolicyId)
+		case schemas.CacheBehavior_Compress:
+			v.Compress = new(bool)
+			return d.ReadBool(schemas.CacheBehavior_Compress, v.Compress)
+		case schemas.CacheBehavior_DefaultTTL:
+			v.DefaultTTL = new(int64)
+			return d.ReadInt64(schemas.CacheBehavior_DefaultTTL, v.DefaultTTL)
+		case schemas.CacheBehavior_FieldLevelEncryptionId:
+			v.FieldLevelEncryptionId = new(string)
+			return d.ReadString(schemas.CacheBehavior_FieldLevelEncryptionId, v.FieldLevelEncryptionId)
+		case schemas.CacheBehavior_ForwardedValues:
+			v.ForwardedValues = &ForwardedValues{}
+			return v.ForwardedValues.Deserialize(d)
+		case schemas.CacheBehavior_FunctionAssociations:
+			v.FunctionAssociations = &FunctionAssociations{}
+			return v.FunctionAssociations.Deserialize(d)
+		case schemas.CacheBehavior_GrpcConfig:
+			v.GrpcConfig = &GrpcConfig{}
+			return v.GrpcConfig.Deserialize(d)
+		case schemas.CacheBehavior_LambdaFunctionAssociations:
+			v.LambdaFunctionAssociations = &LambdaFunctionAssociations{}
+			return v.LambdaFunctionAssociations.Deserialize(d)
+		case schemas.CacheBehavior_MaxTTL:
+			v.MaxTTL = new(int64)
+			return d.ReadInt64(schemas.CacheBehavior_MaxTTL, v.MaxTTL)
+		case schemas.CacheBehavior_MinTTL:
+			v.MinTTL = new(int64)
+			return d.ReadInt64(schemas.CacheBehavior_MinTTL, v.MinTTL)
+		case schemas.CacheBehavior_OriginRequestPolicyId:
+			v.OriginRequestPolicyId = new(string)
+			return d.ReadString(schemas.CacheBehavior_OriginRequestPolicyId, v.OriginRequestPolicyId)
+		case schemas.CacheBehavior_PathPattern:
+			v.PathPattern = new(string)
+			return d.ReadString(schemas.CacheBehavior_PathPattern, v.PathPattern)
+		case schemas.CacheBehavior_RealtimeLogConfigArn:
+			v.RealtimeLogConfigArn = new(string)
+			return d.ReadString(schemas.CacheBehavior_RealtimeLogConfigArn, v.RealtimeLogConfigArn)
+		case schemas.CacheBehavior_ResponseHeadersPolicyId:
+			v.ResponseHeadersPolicyId = new(string)
+			return d.ReadString(schemas.CacheBehavior_ResponseHeadersPolicyId, v.ResponseHeadersPolicyId)
+		case schemas.CacheBehavior_SmoothStreaming:
+			v.SmoothStreaming = new(bool)
+			return d.ReadBool(schemas.CacheBehavior_SmoothStreaming, v.SmoothStreaming)
+		case schemas.CacheBehavior_TargetOriginId:
+			v.TargetOriginId = new(string)
+			return d.ReadString(schemas.CacheBehavior_TargetOriginId, v.TargetOriginId)
+		case schemas.CacheBehavior_TrustedKeyGroups:
+			v.TrustedKeyGroups = &TrustedKeyGroups{}
+			return v.TrustedKeyGroups.Deserialize(d)
+		case schemas.CacheBehavior_TrustedSigners:
+			v.TrustedSigners = &TrustedSigners{}
+			return v.TrustedSigners.Deserialize(d)
+		case schemas.CacheBehavior_ViewerProtocolPolicy:
+			var ev string
+			if err := d.ReadString(schemas.CacheBehavior_ViewerProtocolPolicy, &ev); err != nil {
+				return err
+			}
+			v.ViewerProtocolPolicy = ViewerProtocolPolicy(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A complex type that contains zero or more CacheBehavior elements.
 type CacheBehaviors struct {
 
@@ -662,6 +1228,33 @@ type CacheBehaviors struct {
 	Items []CacheBehavior
 
 	noSmithyDocumentSerde
+}
+
+func (v *CacheBehaviors) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CacheBehaviors)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CacheBehaviors) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeCacheBehaviorList(s, schemas.CacheBehaviors_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.CacheBehaviors_Quantity, *v.Quantity)
+	}
+}
+func (v *CacheBehaviors) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CacheBehaviors, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CacheBehaviors_Items:
+			return deserializeCacheBehaviorList(d, schemas.CacheBehaviors_Items, &v.Items)
+		case schemas.CacheBehaviors_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.CacheBehaviors_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A complex type that controls whether CloudFront caches the response to requests
@@ -692,6 +1285,33 @@ type CachedMethods struct {
 	Quantity *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *CachedMethods) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CachedMethods)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CachedMethods) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeMethodsList(s, schemas.CachedMethods_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.CachedMethods_Quantity, *v.Quantity)
+	}
+}
+func (v *CachedMethods) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CachedMethods, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CachedMethods_Items:
+			return deserializeMethodsList(d, schemas.CachedMethods_Items, &v.Items)
+		case schemas.CachedMethods_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.CachedMethods_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A cache policy.
@@ -729,6 +1349,42 @@ type CachePolicy struct {
 	LastModifiedTime *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *CachePolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CachePolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CachePolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CachePolicyConfig != nil {
+		s.WriteStruct(schemas.CachePolicy_CachePolicyConfig)
+		v.CachePolicyConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CachePolicy_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.CachePolicy_LastModifiedTime, *v.LastModifiedTime)
+	}
+}
+func (v *CachePolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CachePolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CachePolicy_CachePolicyConfig:
+			v.CachePolicyConfig = &CachePolicyConfig{}
+			return v.CachePolicyConfig.Deserialize(d)
+		case schemas.CachePolicy_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CachePolicy_Id, v.Id)
+		case schemas.CachePolicy_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.CachePolicy_LastModifiedTime, v.LastModifiedTime)
+		}
+		return nil
+	})
 }
 
 // A cache policy configuration.
@@ -809,6 +1465,60 @@ type CachePolicyConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CachePolicyConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CachePolicyConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CachePolicyConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.CachePolicyConfig_Comment, *v.Comment)
+	}
+	if v.DefaultTTL != nil {
+		s.WriteInt64(schemas.CachePolicyConfig_DefaultTTL, *v.DefaultTTL)
+	}
+	if v.MaxTTL != nil {
+		s.WriteInt64(schemas.CachePolicyConfig_MaxTTL, *v.MaxTTL)
+	}
+	if v.MinTTL != nil {
+		s.WriteInt64(schemas.CachePolicyConfig_MinTTL, *v.MinTTL)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CachePolicyConfig_Name, *v.Name)
+	}
+	if v.ParametersInCacheKeyAndForwardedToOrigin != nil {
+		s.WriteStruct(schemas.CachePolicyConfig_ParametersInCacheKeyAndForwardedToOrigin)
+		v.ParametersInCacheKeyAndForwardedToOrigin.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CachePolicyConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CachePolicyConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CachePolicyConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.CachePolicyConfig_Comment, v.Comment)
+		case schemas.CachePolicyConfig_DefaultTTL:
+			v.DefaultTTL = new(int64)
+			return d.ReadInt64(schemas.CachePolicyConfig_DefaultTTL, v.DefaultTTL)
+		case schemas.CachePolicyConfig_MaxTTL:
+			v.MaxTTL = new(int64)
+			return d.ReadInt64(schemas.CachePolicyConfig_MaxTTL, v.MaxTTL)
+		case schemas.CachePolicyConfig_MinTTL:
+			v.MinTTL = new(int64)
+			return d.ReadInt64(schemas.CachePolicyConfig_MinTTL, v.MinTTL)
+		case schemas.CachePolicyConfig_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.CachePolicyConfig_Name, v.Name)
+		case schemas.CachePolicyConfig_ParametersInCacheKeyAndForwardedToOrigin:
+			v.ParametersInCacheKeyAndForwardedToOrigin = &ParametersInCacheKeyAndForwardedToOrigin{}
+			return v.ParametersInCacheKeyAndForwardedToOrigin.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // An object that determines whether any cookies in viewer requests (and if so,
 // which cookies) are included in the cache key and in requests that CloudFront
 // sends to the origin.
@@ -842,6 +1552,40 @@ type CachePolicyCookiesConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CachePolicyCookiesConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CachePolicyCookiesConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CachePolicyCookiesConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CookieBehavior != "" {
+		s.WriteString(schemas.CachePolicyCookiesConfig_CookieBehavior, string(v.CookieBehavior))
+	}
+	if v.Cookies != nil {
+		s.WriteStruct(schemas.CachePolicyCookiesConfig_Cookies)
+		v.Cookies.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CachePolicyCookiesConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CachePolicyCookiesConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CachePolicyCookiesConfig_CookieBehavior:
+			var ev string
+			if err := d.ReadString(schemas.CachePolicyCookiesConfig_CookieBehavior, &ev); err != nil {
+				return err
+			}
+			v.CookieBehavior = CachePolicyCookieBehavior(ev)
+			return nil
+		case schemas.CachePolicyCookiesConfig_Cookies:
+			v.Cookies = &CookieNames{}
+			return v.Cookies.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // An object that determines whether any HTTP headers (and if so, which headers)
 // are included in the cache key and in requests that CloudFront sends to the
 // origin.
@@ -867,6 +1611,40 @@ type CachePolicyHeadersConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CachePolicyHeadersConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CachePolicyHeadersConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CachePolicyHeadersConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HeaderBehavior != "" {
+		s.WriteString(schemas.CachePolicyHeadersConfig_HeaderBehavior, string(v.HeaderBehavior))
+	}
+	if v.Headers != nil {
+		s.WriteStruct(schemas.CachePolicyHeadersConfig_Headers)
+		v.Headers.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CachePolicyHeadersConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CachePolicyHeadersConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CachePolicyHeadersConfig_HeaderBehavior:
+			var ev string
+			if err := d.ReadString(schemas.CachePolicyHeadersConfig_HeaderBehavior, &ev); err != nil {
+				return err
+			}
+			v.HeaderBehavior = CachePolicyHeaderBehavior(ev)
+			return nil
+		case schemas.CachePolicyHeadersConfig_Headers:
+			v.Headers = &Headers{}
+			return v.Headers.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A list of cache policies.
 type CachePolicyList struct {
 
@@ -889,6 +1667,45 @@ type CachePolicyList struct {
 	NextMarker *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CachePolicyList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CachePolicyList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CachePolicyList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeCachePolicySummaryList(s, schemas.CachePolicyList_Items, v.Items)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.CachePolicyList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.CachePolicyList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.CachePolicyList_Quantity, *v.Quantity)
+	}
+}
+func (v *CachePolicyList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CachePolicyList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CachePolicyList_Items:
+			return deserializeCachePolicySummaryList(d, schemas.CachePolicyList_Items, &v.Items)
+		case schemas.CachePolicyList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.CachePolicyList_MaxItems, v.MaxItems)
+		case schemas.CachePolicyList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.CachePolicyList_NextMarker, v.NextMarker)
+		case schemas.CachePolicyList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.CachePolicyList_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // An object that determines whether any URL query strings in viewer requests (and
@@ -929,6 +1746,40 @@ type CachePolicyQueryStringsConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CachePolicyQueryStringsConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CachePolicyQueryStringsConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CachePolicyQueryStringsConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.QueryStringBehavior != "" {
+		s.WriteString(schemas.CachePolicyQueryStringsConfig_QueryStringBehavior, string(v.QueryStringBehavior))
+	}
+	if v.QueryStrings != nil {
+		s.WriteStruct(schemas.CachePolicyQueryStringsConfig_QueryStrings)
+		v.QueryStrings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CachePolicyQueryStringsConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CachePolicyQueryStringsConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CachePolicyQueryStringsConfig_QueryStringBehavior:
+			var ev string
+			if err := d.ReadString(schemas.CachePolicyQueryStringsConfig_QueryStringBehavior, &ev); err != nil {
+				return err
+			}
+			v.QueryStringBehavior = CachePolicyQueryStringBehavior(ev)
+			return nil
+		case schemas.CachePolicyQueryStringsConfig_QueryStrings:
+			v.QueryStrings = &QueryStringNames{}
+			return v.QueryStrings.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Contains a cache policy.
 type CachePolicySummary struct {
 
@@ -944,6 +1795,40 @@ type CachePolicySummary struct {
 	Type CachePolicyType
 
 	noSmithyDocumentSerde
+}
+
+func (v *CachePolicySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CachePolicySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CachePolicySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CachePolicy != nil {
+		s.WriteStruct(schemas.CachePolicySummary_CachePolicy)
+		v.CachePolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.CachePolicySummary_Type, string(v.Type))
+	}
+}
+func (v *CachePolicySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CachePolicySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CachePolicySummary_CachePolicy:
+			v.CachePolicy = &CachePolicy{}
+			return v.CachePolicy.Deserialize(d)
+		case schemas.CachePolicySummary_Type:
+			var ev string
+			if err := d.ReadString(schemas.CachePolicySummary_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = CachePolicyType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A complex type that specifies the HTTP header name from which CloudFront
@@ -964,6 +1849,28 @@ type CacheTagConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CacheTagConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CacheTagConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CacheTagConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HeaderName != nil {
+		s.WriteString(schemas.CacheTagConfig_HeaderName, *v.HeaderName)
+	}
+}
+func (v *CacheTagConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CacheTagConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CacheTagConfig_HeaderName:
+			v.HeaderName = new(string)
+			return d.ReadString(schemas.CacheTagConfig_HeaderName, v.HeaderName)
+		}
+		return nil
+	})
+}
+
 // The Certificate Manager (ACM) certificate associated with your distribution.
 type Certificate struct {
 
@@ -973,6 +1880,28 @@ type Certificate struct {
 	Arn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Certificate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Certificate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Certificate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.Certificate_Arn, *v.Arn)
+	}
+}
+func (v *Certificate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Certificate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Certificate_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.Certificate_Arn, v.Arn)
+		}
+		return nil
+	})
 }
 
 // CloudFront origin access identity.
@@ -993,6 +1922,42 @@ type CloudFrontOriginAccessIdentity struct {
 	CloudFrontOriginAccessIdentityConfig *CloudFrontOriginAccessIdentityConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *CloudFrontOriginAccessIdentity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudFrontOriginAccessIdentity)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudFrontOriginAccessIdentity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudFrontOriginAccessIdentityConfig != nil {
+		s.WriteStruct(schemas.CloudFrontOriginAccessIdentity_CloudFrontOriginAccessIdentityConfig)
+		v.CloudFrontOriginAccessIdentityConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CloudFrontOriginAccessIdentity_Id, *v.Id)
+	}
+	if v.S3CanonicalUserId != nil {
+		s.WriteString(schemas.CloudFrontOriginAccessIdentity_S3CanonicalUserId, *v.S3CanonicalUserId)
+	}
+}
+func (v *CloudFrontOriginAccessIdentity) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudFrontOriginAccessIdentity, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudFrontOriginAccessIdentity_CloudFrontOriginAccessIdentityConfig:
+			v.CloudFrontOriginAccessIdentityConfig = &CloudFrontOriginAccessIdentityConfig{}
+			return v.CloudFrontOriginAccessIdentityConfig.Deserialize(d)
+		case schemas.CloudFrontOriginAccessIdentity_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CloudFrontOriginAccessIdentity_Id, v.Id)
+		case schemas.CloudFrontOriginAccessIdentity_S3CanonicalUserId:
+			v.S3CanonicalUserId = new(string)
+			return d.ReadString(schemas.CloudFrontOriginAccessIdentity_S3CanonicalUserId, v.S3CanonicalUserId)
+		}
+		return nil
+	})
 }
 
 // Origin access identity configuration. Send a GET request to the /CloudFront API
@@ -1026,6 +1991,34 @@ type CloudFrontOriginAccessIdentityConfig struct {
 	Comment *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CloudFrontOriginAccessIdentityConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudFrontOriginAccessIdentityConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudFrontOriginAccessIdentityConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.CloudFrontOriginAccessIdentityConfig_CallerReference, *v.CallerReference)
+	}
+	if v.Comment != nil {
+		s.WriteString(schemas.CloudFrontOriginAccessIdentityConfig_Comment, *v.Comment)
+	}
+}
+func (v *CloudFrontOriginAccessIdentityConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudFrontOriginAccessIdentityConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudFrontOriginAccessIdentityConfig_CallerReference:
+			v.CallerReference = new(string)
+			return d.ReadString(schemas.CloudFrontOriginAccessIdentityConfig_CallerReference, v.CallerReference)
+		case schemas.CloudFrontOriginAccessIdentityConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.CloudFrontOriginAccessIdentityConfig_Comment, v.Comment)
+		}
+		return nil
+	})
 }
 
 // Lists the origin access identities for CloudFront.Send a GET request to the
@@ -1076,6 +2069,57 @@ type CloudFrontOriginAccessIdentityList struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CloudFrontOriginAccessIdentityList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudFrontOriginAccessIdentityList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudFrontOriginAccessIdentityList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsTruncated != nil {
+		s.WriteBool(schemas.CloudFrontOriginAccessIdentityList_IsTruncated, *v.IsTruncated)
+	}
+	if v.Items != nil {
+		serializeCloudFrontOriginAccessIdentitySummaryList(s, schemas.CloudFrontOriginAccessIdentityList_Items, v.Items)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.CloudFrontOriginAccessIdentityList_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.CloudFrontOriginAccessIdentityList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.CloudFrontOriginAccessIdentityList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.CloudFrontOriginAccessIdentityList_Quantity, *v.Quantity)
+	}
+}
+func (v *CloudFrontOriginAccessIdentityList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudFrontOriginAccessIdentityList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudFrontOriginAccessIdentityList_IsTruncated:
+			v.IsTruncated = new(bool)
+			return d.ReadBool(schemas.CloudFrontOriginAccessIdentityList_IsTruncated, v.IsTruncated)
+		case schemas.CloudFrontOriginAccessIdentityList_Items:
+			return deserializeCloudFrontOriginAccessIdentitySummaryList(d, schemas.CloudFrontOriginAccessIdentityList_Items, &v.Items)
+		case schemas.CloudFrontOriginAccessIdentityList_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.CloudFrontOriginAccessIdentityList_Marker, v.Marker)
+		case schemas.CloudFrontOriginAccessIdentityList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.CloudFrontOriginAccessIdentityList_MaxItems, v.MaxItems)
+		case schemas.CloudFrontOriginAccessIdentityList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.CloudFrontOriginAccessIdentityList_NextMarker, v.NextMarker)
+		case schemas.CloudFrontOriginAccessIdentityList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.CloudFrontOriginAccessIdentityList_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // Summary of the information about a CloudFront origin access identity.
 type CloudFrontOriginAccessIdentitySummary struct {
 
@@ -1100,6 +2144,40 @@ type CloudFrontOriginAccessIdentitySummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CloudFrontOriginAccessIdentitySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudFrontOriginAccessIdentitySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudFrontOriginAccessIdentitySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.CloudFrontOriginAccessIdentitySummary_Comment, *v.Comment)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CloudFrontOriginAccessIdentitySummary_Id, *v.Id)
+	}
+	if v.S3CanonicalUserId != nil {
+		s.WriteString(schemas.CloudFrontOriginAccessIdentitySummary_S3CanonicalUserId, *v.S3CanonicalUserId)
+	}
+}
+func (v *CloudFrontOriginAccessIdentitySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudFrontOriginAccessIdentitySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudFrontOriginAccessIdentitySummary_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.CloudFrontOriginAccessIdentitySummary_Comment, v.Comment)
+		case schemas.CloudFrontOriginAccessIdentitySummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CloudFrontOriginAccessIdentitySummary_Id, v.Id)
+		case schemas.CloudFrontOriginAccessIdentitySummary_S3CanonicalUserId:
+			v.S3CanonicalUserId = new(string)
+			return d.ReadString(schemas.CloudFrontOriginAccessIdentitySummary_S3CanonicalUserId, v.S3CanonicalUserId)
+		}
+		return nil
+	})
+}
+
 // An alias (also called a CNAME) and the CloudFront standard distribution and
 // Amazon Web Services account ID that it's associated with. The standard
 // distribution and account IDs are partially hidden, which allows you to identify
@@ -1119,6 +2197,40 @@ type ConflictingAlias struct {
 	DistributionId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConflictingAlias) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConflictingAlias)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConflictingAlias) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.ConflictingAlias_AccountId, *v.AccountId)
+	}
+	if v.Alias != nil {
+		s.WriteString(schemas.ConflictingAlias_Alias, *v.Alias)
+	}
+	if v.DistributionId != nil {
+		s.WriteString(schemas.ConflictingAlias_DistributionId, *v.DistributionId)
+	}
+}
+func (v *ConflictingAlias) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConflictingAlias, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConflictingAlias_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.ConflictingAlias_AccountId, v.AccountId)
+		case schemas.ConflictingAlias_Alias:
+			v.Alias = new(string)
+			return d.ReadString(schemas.ConflictingAlias_Alias, v.Alias)
+		case schemas.ConflictingAlias_DistributionId:
+			v.DistributionId = new(string)
+			return d.ReadString(schemas.ConflictingAlias_DistributionId, v.DistributionId)
+		}
+		return nil
+	})
 }
 
 // A list of aliases (also called CNAMEs) and the CloudFront standard
@@ -1145,6 +2257,45 @@ type ConflictingAliasesList struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ConflictingAliasesList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConflictingAliasesList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConflictingAliasesList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeConflictingAliases(s, schemas.ConflictingAliasesList_Items, v.Items)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ConflictingAliasesList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ConflictingAliasesList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.ConflictingAliasesList_Quantity, *v.Quantity)
+	}
+}
+func (v *ConflictingAliasesList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConflictingAliasesList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConflictingAliasesList_Items:
+			return deserializeConflictingAliases(d, schemas.ConflictingAliasesList_Items, &v.Items)
+		case schemas.ConflictingAliasesList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.ConflictingAliasesList_MaxItems, v.MaxItems)
+		case schemas.ConflictingAliasesList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ConflictingAliasesList_NextMarker, v.NextMarker)
+		case schemas.ConflictingAliasesList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.ConflictingAliasesList_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A connection function association.
 type ConnectionFunctionAssociation struct {
 
@@ -1154,6 +2305,28 @@ type ConnectionFunctionAssociation struct {
 	Id *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConnectionFunctionAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectionFunctionAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectionFunctionAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.ConnectionFunctionAssociation_Id, *v.Id)
+	}
+}
+func (v *ConnectionFunctionAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectionFunctionAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectionFunctionAssociation_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ConnectionFunctionAssociation_Id, v.Id)
+		}
+		return nil
+	})
 }
 
 // A connection function summary.
@@ -1202,6 +2375,76 @@ type ConnectionFunctionSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ConnectionFunctionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectionFunctionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectionFunctionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionFunctionArn != nil {
+		s.WriteString(schemas.ConnectionFunctionSummary_ConnectionFunctionArn, *v.ConnectionFunctionArn)
+	}
+	if v.ConnectionFunctionConfig != nil {
+		s.WriteStruct(schemas.ConnectionFunctionSummary_ConnectionFunctionConfig)
+		v.ConnectionFunctionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.ConnectionFunctionSummary_CreatedTime, *v.CreatedTime)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ConnectionFunctionSummary_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.ConnectionFunctionSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ConnectionFunctionSummary_Name, *v.Name)
+	}
+	if v.Stage != "" {
+		s.WriteString(schemas.ConnectionFunctionSummary_Stage, string(v.Stage))
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.ConnectionFunctionSummary_Status, *v.Status)
+	}
+}
+func (v *ConnectionFunctionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectionFunctionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectionFunctionSummary_ConnectionFunctionArn:
+			v.ConnectionFunctionArn = new(string)
+			return d.ReadString(schemas.ConnectionFunctionSummary_ConnectionFunctionArn, v.ConnectionFunctionArn)
+		case schemas.ConnectionFunctionSummary_ConnectionFunctionConfig:
+			v.ConnectionFunctionConfig = &FunctionConfig{}
+			return v.ConnectionFunctionConfig.Deserialize(d)
+		case schemas.ConnectionFunctionSummary_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.ConnectionFunctionSummary_CreatedTime, v.CreatedTime)
+		case schemas.ConnectionFunctionSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ConnectionFunctionSummary_Id, v.Id)
+		case schemas.ConnectionFunctionSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.ConnectionFunctionSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.ConnectionFunctionSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ConnectionFunctionSummary_Name, v.Name)
+		case schemas.ConnectionFunctionSummary_Stage:
+			var ev string
+			if err := d.ReadString(schemas.ConnectionFunctionSummary_Stage, &ev); err != nil {
+				return err
+			}
+			v.Stage = FunctionStage(ev)
+			return nil
+		case schemas.ConnectionFunctionSummary_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.ConnectionFunctionSummary_Status, v.Status)
+		}
+		return nil
+	})
+}
+
 // A connection function test result.
 type ConnectionFunctionTestResult struct {
 
@@ -1221,6 +2464,53 @@ type ConnectionFunctionTestResult struct {
 	ConnectionFunctionSummary *ConnectionFunctionSummary
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConnectionFunctionTestResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectionFunctionTestResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectionFunctionTestResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ComputeUtilization != nil {
+		s.WriteString(schemas.ConnectionFunctionTestResult_ComputeUtilization, *v.ComputeUtilization)
+	}
+	if v.ConnectionFunctionErrorMessage != nil {
+		s.WriteString(schemas.ConnectionFunctionTestResult_ConnectionFunctionErrorMessage, *v.ConnectionFunctionErrorMessage)
+	}
+	if v.ConnectionFunctionExecutionLogs != nil {
+		serializeFunctionExecutionLogList(s, schemas.ConnectionFunctionTestResult_ConnectionFunctionExecutionLogs, v.ConnectionFunctionExecutionLogs)
+	}
+	if v.ConnectionFunctionOutput != nil {
+		s.WriteString(schemas.ConnectionFunctionTestResult_ConnectionFunctionOutput, *v.ConnectionFunctionOutput)
+	}
+	if v.ConnectionFunctionSummary != nil {
+		s.WriteStruct(schemas.ConnectionFunctionTestResult_ConnectionFunctionSummary)
+		v.ConnectionFunctionSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ConnectionFunctionTestResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectionFunctionTestResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectionFunctionTestResult_ComputeUtilization:
+			v.ComputeUtilization = new(string)
+			return d.ReadString(schemas.ConnectionFunctionTestResult_ComputeUtilization, v.ComputeUtilization)
+		case schemas.ConnectionFunctionTestResult_ConnectionFunctionErrorMessage:
+			v.ConnectionFunctionErrorMessage = new(string)
+			return d.ReadString(schemas.ConnectionFunctionTestResult_ConnectionFunctionErrorMessage, v.ConnectionFunctionErrorMessage)
+		case schemas.ConnectionFunctionTestResult_ConnectionFunctionExecutionLogs:
+			return deserializeFunctionExecutionLogList(d, schemas.ConnectionFunctionTestResult_ConnectionFunctionExecutionLogs, &v.ConnectionFunctionExecutionLogs)
+		case schemas.ConnectionFunctionTestResult_ConnectionFunctionOutput:
+			v.ConnectionFunctionOutput = new(string)
+			return d.ReadString(schemas.ConnectionFunctionTestResult_ConnectionFunctionOutput, v.ConnectionFunctionOutput)
+		case schemas.ConnectionFunctionTestResult_ConnectionFunctionSummary:
+			v.ConnectionFunctionSummary = &ConnectionFunctionSummary{}
+			return v.ConnectionFunctionSummary.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The connection group for your distribution tenants. When you first create a
@@ -1276,6 +2566,104 @@ type ConnectionGroup struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ConnectionGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectionGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectionGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnycastIpListId != nil {
+		s.WriteString(schemas.ConnectionGroup_AnycastIpListId, *v.AnycastIpListId)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.ConnectionGroup_Arn, *v.Arn)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.ConnectionGroup_CreatedTime, *v.CreatedTime)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.ConnectionGroup_Enabled, *v.Enabled)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ConnectionGroup_Id, *v.Id)
+	}
+	if v.Ipv6Enabled != nil {
+		s.WriteBool(schemas.ConnectionGroup_Ipv6Enabled, *v.Ipv6Enabled)
+	}
+	if v.IsDefault != nil {
+		s.WriteBool(schemas.ConnectionGroup_IsDefault, *v.IsDefault)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.ConnectionGroup_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ConnectionGroup_Name, *v.Name)
+	}
+	if v.RoutingEndpoint != nil {
+		s.WriteString(schemas.ConnectionGroup_RoutingEndpoint, *v.RoutingEndpoint)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.ConnectionGroup_Status, *v.Status)
+	}
+	if v.Tags != nil {
+		s.WriteStruct(schemas.ConnectionGroup_Tags)
+		v.Tags.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ViewerFallback != nil {
+		s.WriteStruct(schemas.ConnectionGroup_ViewerFallback)
+		v.ViewerFallback.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ConnectionGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectionGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectionGroup_AnycastIpListId:
+			v.AnycastIpListId = new(string)
+			return d.ReadString(schemas.ConnectionGroup_AnycastIpListId, v.AnycastIpListId)
+		case schemas.ConnectionGroup_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ConnectionGroup_Arn, v.Arn)
+		case schemas.ConnectionGroup_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.ConnectionGroup_CreatedTime, v.CreatedTime)
+		case schemas.ConnectionGroup_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.ConnectionGroup_Enabled, v.Enabled)
+		case schemas.ConnectionGroup_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ConnectionGroup_Id, v.Id)
+		case schemas.ConnectionGroup_Ipv6Enabled:
+			v.Ipv6Enabled = new(bool)
+			return d.ReadBool(schemas.ConnectionGroup_Ipv6Enabled, v.Ipv6Enabled)
+		case schemas.ConnectionGroup_IsDefault:
+			v.IsDefault = new(bool)
+			return d.ReadBool(schemas.ConnectionGroup_IsDefault, v.IsDefault)
+		case schemas.ConnectionGroup_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.ConnectionGroup_LastModifiedTime, v.LastModifiedTime)
+		case schemas.ConnectionGroup_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ConnectionGroup_Name, v.Name)
+		case schemas.ConnectionGroup_RoutingEndpoint:
+			v.RoutingEndpoint = new(string)
+			return d.ReadString(schemas.ConnectionGroup_RoutingEndpoint, v.RoutingEndpoint)
+		case schemas.ConnectionGroup_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.ConnectionGroup_Status, v.Status)
+		case schemas.ConnectionGroup_Tags:
+			v.Tags = &Tags{}
+			return v.Tags.Deserialize(d)
+		case schemas.ConnectionGroup_ViewerFallback:
+			v.ViewerFallback = &ViewerFallback{}
+			return v.ViewerFallback.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Contains information about what CloudFront resources your connection groups are
 // associated with.
 type ConnectionGroupAssociationFilter struct {
@@ -1284,6 +2672,28 @@ type ConnectionGroupAssociationFilter struct {
 	AnycastIpListId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConnectionGroupAssociationFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectionGroupAssociationFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectionGroupAssociationFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnycastIpListId != nil {
+		s.WriteString(schemas.ConnectionGroupAssociationFilter_AnycastIpListId, *v.AnycastIpListId)
+	}
+}
+func (v *ConnectionGroupAssociationFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectionGroupAssociationFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectionGroupAssociationFilter_AnycastIpListId:
+			v.AnycastIpListId = new(string)
+			return d.ReadString(schemas.ConnectionGroupAssociationFilter_AnycastIpListId, v.AnycastIpListId)
+		}
+		return nil
+	})
 }
 
 // A summary that contains details about your connection groups.
@@ -1346,6 +2756,96 @@ type ConnectionGroupSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ConnectionGroupSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectionGroupSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectionGroupSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnycastIpListId != nil {
+		s.WriteString(schemas.ConnectionGroupSummary_AnycastIpListId, *v.AnycastIpListId)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.ConnectionGroupSummary_Arn, *v.Arn)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.ConnectionGroupSummary_CreatedTime, *v.CreatedTime)
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.ConnectionGroupSummary_ETag, *v.ETag)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.ConnectionGroupSummary_Enabled, *v.Enabled)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ConnectionGroupSummary_Id, *v.Id)
+	}
+	if v.IsDefault != nil {
+		s.WriteBool(schemas.ConnectionGroupSummary_IsDefault, *v.IsDefault)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.ConnectionGroupSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ConnectionGroupSummary_Name, *v.Name)
+	}
+	if v.RoutingEndpoint != nil {
+		s.WriteString(schemas.ConnectionGroupSummary_RoutingEndpoint, *v.RoutingEndpoint)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.ConnectionGroupSummary_Status, *v.Status)
+	}
+	if v.ViewerFallback != nil {
+		s.WriteStruct(schemas.ConnectionGroupSummary_ViewerFallback)
+		v.ViewerFallback.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ConnectionGroupSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectionGroupSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectionGroupSummary_AnycastIpListId:
+			v.AnycastIpListId = new(string)
+			return d.ReadString(schemas.ConnectionGroupSummary_AnycastIpListId, v.AnycastIpListId)
+		case schemas.ConnectionGroupSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ConnectionGroupSummary_Arn, v.Arn)
+		case schemas.ConnectionGroupSummary_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.ConnectionGroupSummary_CreatedTime, v.CreatedTime)
+		case schemas.ConnectionGroupSummary_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.ConnectionGroupSummary_ETag, v.ETag)
+		case schemas.ConnectionGroupSummary_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.ConnectionGroupSummary_Enabled, v.Enabled)
+		case schemas.ConnectionGroupSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ConnectionGroupSummary_Id, v.Id)
+		case schemas.ConnectionGroupSummary_IsDefault:
+			v.IsDefault = new(bool)
+			return d.ReadBool(schemas.ConnectionGroupSummary_IsDefault, v.IsDefault)
+		case schemas.ConnectionGroupSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.ConnectionGroupSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.ConnectionGroupSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ConnectionGroupSummary_Name, v.Name)
+		case schemas.ConnectionGroupSummary_RoutingEndpoint:
+			v.RoutingEndpoint = new(string)
+			return d.ReadString(schemas.ConnectionGroupSummary_RoutingEndpoint, v.RoutingEndpoint)
+		case schemas.ConnectionGroupSummary_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.ConnectionGroupSummary_Status, v.Status)
+		case schemas.ConnectionGroupSummary_ViewerFallback:
+			v.ViewerFallback = &ViewerFallback{}
+			return v.ViewerFallback.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A field-level encryption content type profile.
 type ContentTypeProfile struct {
 
@@ -1363,6 +2863,44 @@ type ContentTypeProfile struct {
 	ProfileId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ContentTypeProfile) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContentTypeProfile)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContentTypeProfile) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentType != nil {
+		s.WriteString(schemas.ContentTypeProfile_ContentType, *v.ContentType)
+	}
+	if v.Format != "" {
+		s.WriteString(schemas.ContentTypeProfile_Format, string(v.Format))
+	}
+	if v.ProfileId != nil {
+		s.WriteString(schemas.ContentTypeProfile_ProfileId, *v.ProfileId)
+	}
+}
+func (v *ContentTypeProfile) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContentTypeProfile, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContentTypeProfile_ContentType:
+			v.ContentType = new(string)
+			return d.ReadString(schemas.ContentTypeProfile_ContentType, v.ContentType)
+		case schemas.ContentTypeProfile_Format:
+			var ev string
+			if err := d.ReadString(schemas.ContentTypeProfile_Format, &ev); err != nil {
+				return err
+			}
+			v.Format = Format(ev)
+			return nil
+		case schemas.ContentTypeProfile_ProfileId:
+			v.ProfileId = new(string)
+			return d.ReadString(schemas.ContentTypeProfile_ProfileId, v.ProfileId)
+		}
+		return nil
+	})
 }
 
 // The configuration for a field-level encryption content type-profile mapping.
@@ -1383,6 +2921,36 @@ type ContentTypeProfileConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContentTypeProfileConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContentTypeProfileConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContentTypeProfileConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentTypeProfiles != nil {
+		s.WriteStruct(schemas.ContentTypeProfileConfig_ContentTypeProfiles)
+		v.ContentTypeProfiles.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ForwardWhenContentTypeIsUnknown != nil {
+		s.WriteBool(schemas.ContentTypeProfileConfig_ForwardWhenContentTypeIsUnknown, *v.ForwardWhenContentTypeIsUnknown)
+	}
+}
+func (v *ContentTypeProfileConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContentTypeProfileConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContentTypeProfileConfig_ContentTypeProfiles:
+			v.ContentTypeProfiles = &ContentTypeProfiles{}
+			return v.ContentTypeProfiles.Deserialize(d)
+		case schemas.ContentTypeProfileConfig_ForwardWhenContentTypeIsUnknown:
+			v.ForwardWhenContentTypeIsUnknown = new(bool)
+			return d.ReadBool(schemas.ContentTypeProfileConfig_ForwardWhenContentTypeIsUnknown, v.ForwardWhenContentTypeIsUnknown)
+		}
+		return nil
+	})
+}
+
 // Field-level encryption content type-profile.
 type ContentTypeProfiles struct {
 
@@ -1395,6 +2963,33 @@ type ContentTypeProfiles struct {
 	Items []ContentTypeProfile
 
 	noSmithyDocumentSerde
+}
+
+func (v *ContentTypeProfiles) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContentTypeProfiles)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContentTypeProfiles) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeContentTypeProfileList(s, schemas.ContentTypeProfiles_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.ContentTypeProfiles_Quantity, *v.Quantity)
+	}
+}
+func (v *ContentTypeProfiles) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContentTypeProfiles, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContentTypeProfiles_Items:
+			return deserializeContentTypeProfileList(d, schemas.ContentTypeProfiles_Items, &v.Items)
+		case schemas.ContentTypeProfiles_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.ContentTypeProfiles_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A continuous deployment policy.
@@ -1418,6 +3013,42 @@ type ContinuousDeploymentPolicy struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContinuousDeploymentPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContinuousDeploymentPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContinuousDeploymentPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContinuousDeploymentPolicyConfig != nil {
+		s.WriteStruct(schemas.ContinuousDeploymentPolicy_ContinuousDeploymentPolicyConfig)
+		v.ContinuousDeploymentPolicyConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ContinuousDeploymentPolicy_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.ContinuousDeploymentPolicy_LastModifiedTime, *v.LastModifiedTime)
+	}
+}
+func (v *ContinuousDeploymentPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContinuousDeploymentPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContinuousDeploymentPolicy_ContinuousDeploymentPolicyConfig:
+			v.ContinuousDeploymentPolicyConfig = &ContinuousDeploymentPolicyConfig{}
+			return v.ContinuousDeploymentPolicyConfig.Deserialize(d)
+		case schemas.ContinuousDeploymentPolicy_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ContinuousDeploymentPolicy_Id, v.Id)
+		case schemas.ContinuousDeploymentPolicy_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.ContinuousDeploymentPolicy_LastModifiedTime, v.LastModifiedTime)
+		}
+		return nil
+	})
+}
+
 // Contains the configuration for a continuous deployment policy.
 type ContinuousDeploymentPolicyConfig struct {
 
@@ -1439,6 +3070,44 @@ type ContinuousDeploymentPolicyConfig struct {
 	TrafficConfig *TrafficConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *ContinuousDeploymentPolicyConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContinuousDeploymentPolicyConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContinuousDeploymentPolicyConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.ContinuousDeploymentPolicyConfig_Enabled, *v.Enabled)
+	}
+	if v.StagingDistributionDnsNames != nil {
+		s.WriteStruct(schemas.ContinuousDeploymentPolicyConfig_StagingDistributionDnsNames)
+		v.StagingDistributionDnsNames.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TrafficConfig != nil {
+		s.WriteStruct(schemas.ContinuousDeploymentPolicyConfig_TrafficConfig)
+		v.TrafficConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ContinuousDeploymentPolicyConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContinuousDeploymentPolicyConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContinuousDeploymentPolicyConfig_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.ContinuousDeploymentPolicyConfig_Enabled, v.Enabled)
+		case schemas.ContinuousDeploymentPolicyConfig_StagingDistributionDnsNames:
+			v.StagingDistributionDnsNames = &StagingDistributionDnsNames{}
+			return v.StagingDistributionDnsNames.Deserialize(d)
+		case schemas.ContinuousDeploymentPolicyConfig_TrafficConfig:
+			v.TrafficConfig = &TrafficConfig{}
+			return v.TrafficConfig.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Contains a list of continuous deployment policies.
@@ -1466,6 +3135,45 @@ type ContinuousDeploymentPolicyList struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContinuousDeploymentPolicyList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContinuousDeploymentPolicyList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContinuousDeploymentPolicyList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeContinuousDeploymentPolicySummaryList(s, schemas.ContinuousDeploymentPolicyList_Items, v.Items)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ContinuousDeploymentPolicyList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ContinuousDeploymentPolicyList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.ContinuousDeploymentPolicyList_Quantity, *v.Quantity)
+	}
+}
+func (v *ContinuousDeploymentPolicyList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContinuousDeploymentPolicyList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContinuousDeploymentPolicyList_Items:
+			return deserializeContinuousDeploymentPolicySummaryList(d, schemas.ContinuousDeploymentPolicyList_Items, &v.Items)
+		case schemas.ContinuousDeploymentPolicyList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.ContinuousDeploymentPolicyList_MaxItems, v.MaxItems)
+		case schemas.ContinuousDeploymentPolicyList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ContinuousDeploymentPolicyList_NextMarker, v.NextMarker)
+		case schemas.ContinuousDeploymentPolicyList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.ContinuousDeploymentPolicyList_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A summary of the information about your continuous deployment policies.
 type ContinuousDeploymentPolicySummary struct {
 
@@ -1475,6 +3183,30 @@ type ContinuousDeploymentPolicySummary struct {
 	ContinuousDeploymentPolicy *ContinuousDeploymentPolicy
 
 	noSmithyDocumentSerde
+}
+
+func (v *ContinuousDeploymentPolicySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContinuousDeploymentPolicySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContinuousDeploymentPolicySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContinuousDeploymentPolicy != nil {
+		s.WriteStruct(schemas.ContinuousDeploymentPolicySummary_ContinuousDeploymentPolicy)
+		v.ContinuousDeploymentPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ContinuousDeploymentPolicySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContinuousDeploymentPolicySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContinuousDeploymentPolicySummary_ContinuousDeploymentPolicy:
+			v.ContinuousDeploymentPolicy = &ContinuousDeploymentPolicy{}
+			return v.ContinuousDeploymentPolicy.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // This configuration determines which HTTP requests are sent to the staging
@@ -1497,6 +3229,34 @@ type ContinuousDeploymentSingleHeaderConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContinuousDeploymentSingleHeaderConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContinuousDeploymentSingleHeaderConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContinuousDeploymentSingleHeaderConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Header != nil {
+		s.WriteString(schemas.ContinuousDeploymentSingleHeaderConfig_Header, *v.Header)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.ContinuousDeploymentSingleHeaderConfig_Value, *v.Value)
+	}
+}
+func (v *ContinuousDeploymentSingleHeaderConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContinuousDeploymentSingleHeaderConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContinuousDeploymentSingleHeaderConfig_Header:
+			v.Header = new(string)
+			return d.ReadString(schemas.ContinuousDeploymentSingleHeaderConfig_Header, v.Header)
+		case schemas.ContinuousDeploymentSingleHeaderConfig_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.ContinuousDeploymentSingleHeaderConfig_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // Contains the percentage of traffic to send to a staging distribution.
 type ContinuousDeploymentSingleWeightConfig struct {
 
@@ -1517,6 +3277,36 @@ type ContinuousDeploymentSingleWeightConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ContinuousDeploymentSingleWeightConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContinuousDeploymentSingleWeightConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContinuousDeploymentSingleWeightConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SessionStickinessConfig != nil {
+		s.WriteStruct(schemas.ContinuousDeploymentSingleWeightConfig_SessionStickinessConfig)
+		v.SessionStickinessConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Weight != nil {
+		s.WriteFloat32(schemas.ContinuousDeploymentSingleWeightConfig_Weight, *v.Weight)
+	}
+}
+func (v *ContinuousDeploymentSingleWeightConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContinuousDeploymentSingleWeightConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContinuousDeploymentSingleWeightConfig_SessionStickinessConfig:
+			v.SessionStickinessConfig = &SessionStickinessConfig{}
+			return v.SessionStickinessConfig.Deserialize(d)
+		case schemas.ContinuousDeploymentSingleWeightConfig_Weight:
+			v.Weight = new(float32)
+			return d.ReadFloat32(schemas.ContinuousDeploymentSingleWeightConfig_Weight, v.Weight)
+		}
+		return nil
+	})
+}
+
 // Contains a list of cookie names.
 type CookieNames struct {
 
@@ -1529,6 +3319,33 @@ type CookieNames struct {
 	Items []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CookieNames) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CookieNames)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CookieNames) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeCookieNameList(s, schemas.CookieNames_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.CookieNames_Quantity, *v.Quantity)
+	}
+}
+func (v *CookieNames) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CookieNames, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CookieNames_Items:
+			return deserializeCookieNameList(d, schemas.CookieNames_Items, &v.Items)
+		case schemas.CookieNames_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.CookieNames_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // This field is deprecated. We recommend that you use a cache policy or an origin
@@ -1598,6 +3415,40 @@ type CookiePreference struct {
 	WhitelistedNames *CookieNames
 
 	noSmithyDocumentSerde
+}
+
+func (v *CookiePreference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CookiePreference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CookiePreference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Forward != "" {
+		s.WriteString(schemas.CookiePreference_Forward, string(v.Forward))
+	}
+	if v.WhitelistedNames != nil {
+		s.WriteStruct(schemas.CookiePreference_WhitelistedNames)
+		v.WhitelistedNames.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CookiePreference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CookiePreference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CookiePreference_Forward:
+			var ev string
+			if err := d.ReadString(schemas.CookiePreference_Forward, &ev); err != nil {
+				return err
+			}
+			v.Forward = ItemSelection(ev)
+			return nil
+		case schemas.CookiePreference_WhitelistedNames:
+			v.WhitelistedNames = &CookieNames{}
+			return v.WhitelistedNames.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A complex type that controls:
@@ -1676,6 +3527,46 @@ type CustomErrorResponse struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CustomErrorResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomErrorResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomErrorResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCachingMinTTL != nil {
+		s.WriteInt64(schemas.CustomErrorResponse_ErrorCachingMinTTL, *v.ErrorCachingMinTTL)
+	}
+	if v.ErrorCode != nil {
+		s.WriteInt32(schemas.CustomErrorResponse_ErrorCode, *v.ErrorCode)
+	}
+	if v.ResponseCode != nil {
+		s.WriteString(schemas.CustomErrorResponse_ResponseCode, *v.ResponseCode)
+	}
+	if v.ResponsePagePath != nil {
+		s.WriteString(schemas.CustomErrorResponse_ResponsePagePath, *v.ResponsePagePath)
+	}
+}
+func (v *CustomErrorResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomErrorResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomErrorResponse_ErrorCachingMinTTL:
+			v.ErrorCachingMinTTL = new(int64)
+			return d.ReadInt64(schemas.CustomErrorResponse_ErrorCachingMinTTL, v.ErrorCachingMinTTL)
+		case schemas.CustomErrorResponse_ErrorCode:
+			v.ErrorCode = new(int32)
+			return d.ReadInt32(schemas.CustomErrorResponse_ErrorCode, v.ErrorCode)
+		case schemas.CustomErrorResponse_ResponseCode:
+			v.ResponseCode = new(string)
+			return d.ReadString(schemas.CustomErrorResponse_ResponseCode, v.ResponseCode)
+		case schemas.CustomErrorResponse_ResponsePagePath:
+			v.ResponsePagePath = new(string)
+			return d.ReadString(schemas.CustomErrorResponse_ResponsePagePath, v.ResponsePagePath)
+		}
+		return nil
+	})
+}
+
 // A complex type that controls:
 //
 //   - Whether CloudFront replaces HTTP status codes in the 4xx and 5xx range with
@@ -1703,6 +3594,33 @@ type CustomErrorResponses struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CustomErrorResponses) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomErrorResponses)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomErrorResponses) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeCustomErrorResponseList(s, schemas.CustomErrorResponses_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.CustomErrorResponses_Quantity, *v.Quantity)
+	}
+}
+func (v *CustomErrorResponses) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomErrorResponses, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomErrorResponses_Items:
+			return deserializeCustomErrorResponseList(d, schemas.CustomErrorResponses_Items, &v.Items)
+		case schemas.CustomErrorResponses_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.CustomErrorResponses_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A complex type that contains the list of Custom Headers for each origin.
 type CustomHeaders struct {
 
@@ -1717,6 +3635,33 @@ type CustomHeaders struct {
 	Items []OriginCustomHeader
 
 	noSmithyDocumentSerde
+}
+
+func (v *CustomHeaders) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomHeaders)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomHeaders) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeOriginCustomHeadersList(s, schemas.CustomHeaders_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.CustomHeaders_Quantity, *v.Quantity)
+	}
+}
+func (v *CustomHeaders) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomHeaders, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomHeaders_Items:
+			return deserializeOriginCustomHeadersList(d, schemas.CustomHeaders_Items, &v.Items)
+		case schemas.CustomHeaders_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.CustomHeaders_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // Customizations for the distribution tenant. For each distribution tenant, you
@@ -1736,6 +3681,46 @@ type Customizations struct {
 	WebAcl *WebAclCustomization
 
 	noSmithyDocumentSerde
+}
+
+func (v *Customizations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Customizations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Customizations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Certificate != nil {
+		s.WriteStruct(schemas.Customizations_Certificate)
+		v.Certificate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.GeoRestrictions != nil {
+		s.WriteStruct(schemas.Customizations_GeoRestrictions)
+		v.GeoRestrictions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.WebAcl != nil {
+		s.WriteStruct(schemas.Customizations_WebAcl)
+		v.WebAcl.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Customizations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Customizations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Customizations_Certificate:
+			v.Certificate = &Certificate{}
+			return v.Certificate.Deserialize(d)
+		case schemas.Customizations_GeoRestrictions:
+			v.GeoRestrictions = &GeoRestrictionCustomization{}
+			return v.GeoRestrictions.Deserialize(d)
+		case schemas.Customizations_WebAcl:
+			v.WebAcl = &WebAclCustomization{}
+			return v.WebAcl.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A custom origin. A custom origin is any origin that is not an Amazon S3 bucket,
@@ -1824,6 +3809,92 @@ type CustomOriginConfig struct {
 	OriginSslProtocols *OriginSslProtocols
 
 	noSmithyDocumentSerde
+}
+
+func (v *CustomOriginConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomOriginConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomOriginConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HTTPPort != nil {
+		s.WriteInt32(schemas.CustomOriginConfig_HTTPPort, *v.HTTPPort)
+	}
+	if v.HTTPSPort != nil {
+		s.WriteInt32(schemas.CustomOriginConfig_HTTPSPort, *v.HTTPSPort)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.CustomOriginConfig_IpAddressType, string(v.IpAddressType))
+	}
+	if v.OriginHttpVersion != "" {
+		s.WriteString(schemas.CustomOriginConfig_OriginHttpVersion, string(v.OriginHttpVersion))
+	}
+	if v.OriginKeepaliveTimeout != nil {
+		s.WriteInt32(schemas.CustomOriginConfig_OriginKeepaliveTimeout, *v.OriginKeepaliveTimeout)
+	}
+	if v.OriginMtlsConfig != nil {
+		s.WriteStruct(schemas.CustomOriginConfig_OriginMtlsConfig)
+		v.OriginMtlsConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OriginProtocolPolicy != "" {
+		s.WriteString(schemas.CustomOriginConfig_OriginProtocolPolicy, string(v.OriginProtocolPolicy))
+	}
+	if v.OriginReadTimeout != nil {
+		s.WriteInt32(schemas.CustomOriginConfig_OriginReadTimeout, *v.OriginReadTimeout)
+	}
+	if v.OriginSslProtocols != nil {
+		s.WriteStruct(schemas.CustomOriginConfig_OriginSslProtocols)
+		v.OriginSslProtocols.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CustomOriginConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomOriginConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomOriginConfig_HTTPPort:
+			v.HTTPPort = new(int32)
+			return d.ReadInt32(schemas.CustomOriginConfig_HTTPPort, v.HTTPPort)
+		case schemas.CustomOriginConfig_HTTPSPort:
+			v.HTTPSPort = new(int32)
+			return d.ReadInt32(schemas.CustomOriginConfig_HTTPSPort, v.HTTPSPort)
+		case schemas.CustomOriginConfig_IpAddressType:
+			var ev string
+			if err := d.ReadString(schemas.CustomOriginConfig_IpAddressType, &ev); err != nil {
+				return err
+			}
+			v.IpAddressType = IpAddressType(ev)
+			return nil
+		case schemas.CustomOriginConfig_OriginHttpVersion:
+			var ev string
+			if err := d.ReadString(schemas.CustomOriginConfig_OriginHttpVersion, &ev); err != nil {
+				return err
+			}
+			v.OriginHttpVersion = OriginHttpVersion(ev)
+			return nil
+		case schemas.CustomOriginConfig_OriginKeepaliveTimeout:
+			v.OriginKeepaliveTimeout = new(int32)
+			return d.ReadInt32(schemas.CustomOriginConfig_OriginKeepaliveTimeout, v.OriginKeepaliveTimeout)
+		case schemas.CustomOriginConfig_OriginMtlsConfig:
+			v.OriginMtlsConfig = &OriginMtlsConfig{}
+			return v.OriginMtlsConfig.Deserialize(d)
+		case schemas.CustomOriginConfig_OriginProtocolPolicy:
+			var ev string
+			if err := d.ReadString(schemas.CustomOriginConfig_OriginProtocolPolicy, &ev); err != nil {
+				return err
+			}
+			v.OriginProtocolPolicy = OriginProtocolPolicy(ev)
+			return nil
+		case schemas.CustomOriginConfig_OriginReadTimeout:
+			v.OriginReadTimeout = new(int32)
+			return d.ReadInt32(schemas.CustomOriginConfig_OriginReadTimeout, v.OriginReadTimeout)
+		case schemas.CustomOriginConfig_OriginSslProtocols:
+			v.OriginSslProtocols = &OriginSslProtocols{}
+			return v.OriginSslProtocols.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A complex type that describes the default cache behavior if you don't specify a
@@ -2089,6 +4160,154 @@ type DefaultCacheBehavior struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DefaultCacheBehavior) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DefaultCacheBehavior)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DefaultCacheBehavior) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowedMethods != nil {
+		s.WriteStruct(schemas.DefaultCacheBehavior_AllowedMethods)
+		v.AllowedMethods.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CachePolicyId != nil {
+		s.WriteString(schemas.DefaultCacheBehavior_CachePolicyId, *v.CachePolicyId)
+	}
+	if v.Compress != nil {
+		s.WriteBool(schemas.DefaultCacheBehavior_Compress, *v.Compress)
+	}
+	if v.DefaultTTL != nil {
+		s.WriteInt64(schemas.DefaultCacheBehavior_DefaultTTL, *v.DefaultTTL)
+	}
+	if v.FieldLevelEncryptionId != nil {
+		s.WriteString(schemas.DefaultCacheBehavior_FieldLevelEncryptionId, *v.FieldLevelEncryptionId)
+	}
+	if v.ForwardedValues != nil {
+		s.WriteStruct(schemas.DefaultCacheBehavior_ForwardedValues)
+		v.ForwardedValues.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FunctionAssociations != nil {
+		s.WriteStruct(schemas.DefaultCacheBehavior_FunctionAssociations)
+		v.FunctionAssociations.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.GrpcConfig != nil {
+		s.WriteStruct(schemas.DefaultCacheBehavior_GrpcConfig)
+		v.GrpcConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LambdaFunctionAssociations != nil {
+		s.WriteStruct(schemas.DefaultCacheBehavior_LambdaFunctionAssociations)
+		v.LambdaFunctionAssociations.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MaxTTL != nil {
+		s.WriteInt64(schemas.DefaultCacheBehavior_MaxTTL, *v.MaxTTL)
+	}
+	if v.MinTTL != nil {
+		s.WriteInt64(schemas.DefaultCacheBehavior_MinTTL, *v.MinTTL)
+	}
+	if v.OriginRequestPolicyId != nil {
+		s.WriteString(schemas.DefaultCacheBehavior_OriginRequestPolicyId, *v.OriginRequestPolicyId)
+	}
+	if v.RealtimeLogConfigArn != nil {
+		s.WriteString(schemas.DefaultCacheBehavior_RealtimeLogConfigArn, *v.RealtimeLogConfigArn)
+	}
+	if v.ResponseHeadersPolicyId != nil {
+		s.WriteString(schemas.DefaultCacheBehavior_ResponseHeadersPolicyId, *v.ResponseHeadersPolicyId)
+	}
+	if v.SmoothStreaming != nil {
+		s.WriteBool(schemas.DefaultCacheBehavior_SmoothStreaming, *v.SmoothStreaming)
+	}
+	if v.TargetOriginId != nil {
+		s.WriteString(schemas.DefaultCacheBehavior_TargetOriginId, *v.TargetOriginId)
+	}
+	if v.TrustedKeyGroups != nil {
+		s.WriteStruct(schemas.DefaultCacheBehavior_TrustedKeyGroups)
+		v.TrustedKeyGroups.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TrustedSigners != nil {
+		s.WriteStruct(schemas.DefaultCacheBehavior_TrustedSigners)
+		v.TrustedSigners.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ViewerProtocolPolicy != "" {
+		s.WriteString(schemas.DefaultCacheBehavior_ViewerProtocolPolicy, string(v.ViewerProtocolPolicy))
+	}
+}
+func (v *DefaultCacheBehavior) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DefaultCacheBehavior, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DefaultCacheBehavior_AllowedMethods:
+			v.AllowedMethods = &AllowedMethods{}
+			return v.AllowedMethods.Deserialize(d)
+		case schemas.DefaultCacheBehavior_CachePolicyId:
+			v.CachePolicyId = new(string)
+			return d.ReadString(schemas.DefaultCacheBehavior_CachePolicyId, v.CachePolicyId)
+		case schemas.DefaultCacheBehavior_Compress:
+			v.Compress = new(bool)
+			return d.ReadBool(schemas.DefaultCacheBehavior_Compress, v.Compress)
+		case schemas.DefaultCacheBehavior_DefaultTTL:
+			v.DefaultTTL = new(int64)
+			return d.ReadInt64(schemas.DefaultCacheBehavior_DefaultTTL, v.DefaultTTL)
+		case schemas.DefaultCacheBehavior_FieldLevelEncryptionId:
+			v.FieldLevelEncryptionId = new(string)
+			return d.ReadString(schemas.DefaultCacheBehavior_FieldLevelEncryptionId, v.FieldLevelEncryptionId)
+		case schemas.DefaultCacheBehavior_ForwardedValues:
+			v.ForwardedValues = &ForwardedValues{}
+			return v.ForwardedValues.Deserialize(d)
+		case schemas.DefaultCacheBehavior_FunctionAssociations:
+			v.FunctionAssociations = &FunctionAssociations{}
+			return v.FunctionAssociations.Deserialize(d)
+		case schemas.DefaultCacheBehavior_GrpcConfig:
+			v.GrpcConfig = &GrpcConfig{}
+			return v.GrpcConfig.Deserialize(d)
+		case schemas.DefaultCacheBehavior_LambdaFunctionAssociations:
+			v.LambdaFunctionAssociations = &LambdaFunctionAssociations{}
+			return v.LambdaFunctionAssociations.Deserialize(d)
+		case schemas.DefaultCacheBehavior_MaxTTL:
+			v.MaxTTL = new(int64)
+			return d.ReadInt64(schemas.DefaultCacheBehavior_MaxTTL, v.MaxTTL)
+		case schemas.DefaultCacheBehavior_MinTTL:
+			v.MinTTL = new(int64)
+			return d.ReadInt64(schemas.DefaultCacheBehavior_MinTTL, v.MinTTL)
+		case schemas.DefaultCacheBehavior_OriginRequestPolicyId:
+			v.OriginRequestPolicyId = new(string)
+			return d.ReadString(schemas.DefaultCacheBehavior_OriginRequestPolicyId, v.OriginRequestPolicyId)
+		case schemas.DefaultCacheBehavior_RealtimeLogConfigArn:
+			v.RealtimeLogConfigArn = new(string)
+			return d.ReadString(schemas.DefaultCacheBehavior_RealtimeLogConfigArn, v.RealtimeLogConfigArn)
+		case schemas.DefaultCacheBehavior_ResponseHeadersPolicyId:
+			v.ResponseHeadersPolicyId = new(string)
+			return d.ReadString(schemas.DefaultCacheBehavior_ResponseHeadersPolicyId, v.ResponseHeadersPolicyId)
+		case schemas.DefaultCacheBehavior_SmoothStreaming:
+			v.SmoothStreaming = new(bool)
+			return d.ReadBool(schemas.DefaultCacheBehavior_SmoothStreaming, v.SmoothStreaming)
+		case schemas.DefaultCacheBehavior_TargetOriginId:
+			v.TargetOriginId = new(string)
+			return d.ReadString(schemas.DefaultCacheBehavior_TargetOriginId, v.TargetOriginId)
+		case schemas.DefaultCacheBehavior_TrustedKeyGroups:
+			v.TrustedKeyGroups = &TrustedKeyGroups{}
+			return v.TrustedKeyGroups.Deserialize(d)
+		case schemas.DefaultCacheBehavior_TrustedSigners:
+			v.TrustedSigners = &TrustedSigners{}
+			return v.TrustedSigners.Deserialize(d)
+		case schemas.DefaultCacheBehavior_ViewerProtocolPolicy:
+			var ev string
+			if err := d.ReadString(schemas.DefaultCacheBehavior_ViewerProtocolPolicy, &ev); err != nil {
+				return err
+			}
+			v.ViewerProtocolPolicy = ViewerProtocolPolicy(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A distribution tells CloudFront where you want content to be delivered from,
 // and the details about how to track and manage content delivery.
 type Distribution struct {
@@ -2155,6 +4374,87 @@ type Distribution struct {
 	AliasICPRecordals []AliasICPRecordal
 
 	noSmithyDocumentSerde
+}
+
+func (v *Distribution) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Distribution)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Distribution) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.Distribution_ARN, *v.ARN)
+	}
+	if v.ActiveTrustedKeyGroups != nil {
+		s.WriteStruct(schemas.Distribution_ActiveTrustedKeyGroups)
+		v.ActiveTrustedKeyGroups.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ActiveTrustedSigners != nil {
+		s.WriteStruct(schemas.Distribution_ActiveTrustedSigners)
+		v.ActiveTrustedSigners.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AliasICPRecordals != nil {
+		serializeAliasICPRecordals(s, schemas.Distribution_AliasICPRecordals, v.AliasICPRecordals)
+	}
+	if v.DistributionConfig != nil {
+		s.WriteStruct(schemas.Distribution_DistributionConfig)
+		v.DistributionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.Distribution_DomainName, *v.DomainName)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.Distribution_Id, *v.Id)
+	}
+	if v.InProgressInvalidationBatches != nil {
+		s.WriteInt32(schemas.Distribution_InProgressInvalidationBatches, *v.InProgressInvalidationBatches)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.Distribution_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.Distribution_Status, *v.Status)
+	}
+}
+func (v *Distribution) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Distribution, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Distribution_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.Distribution_ARN, v.ARN)
+		case schemas.Distribution_ActiveTrustedKeyGroups:
+			v.ActiveTrustedKeyGroups = &ActiveTrustedKeyGroups{}
+			return v.ActiveTrustedKeyGroups.Deserialize(d)
+		case schemas.Distribution_ActiveTrustedSigners:
+			v.ActiveTrustedSigners = &ActiveTrustedSigners{}
+			return v.ActiveTrustedSigners.Deserialize(d)
+		case schemas.Distribution_AliasICPRecordals:
+			return deserializeAliasICPRecordals(d, schemas.Distribution_AliasICPRecordals, &v.AliasICPRecordals)
+		case schemas.Distribution_DistributionConfig:
+			v.DistributionConfig = &DistributionConfig{}
+			return v.DistributionConfig.Deserialize(d)
+		case schemas.Distribution_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.Distribution_DomainName, v.DomainName)
+		case schemas.Distribution_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.Distribution_Id, v.Id)
+		case schemas.Distribution_InProgressInvalidationBatches:
+			v.InProgressInvalidationBatches = new(int32)
+			return d.ReadInt32(schemas.Distribution_InProgressInvalidationBatches, v.InProgressInvalidationBatches)
+		case schemas.Distribution_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.Distribution_LastModifiedTime, v.LastModifiedTime)
+		case schemas.Distribution_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.Distribution_Status, v.Status)
+		}
+		return nil
+	})
 }
 
 // A distribution configuration.
@@ -2436,6 +4736,210 @@ type DistributionConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DistributionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Aliases != nil {
+		s.WriteStruct(schemas.DistributionConfig_Aliases)
+		v.Aliases.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AnycastIpListId != nil {
+		s.WriteString(schemas.DistributionConfig_AnycastIpListId, *v.AnycastIpListId)
+	}
+	if v.CacheBehaviors != nil {
+		s.WriteStruct(schemas.DistributionConfig_CacheBehaviors)
+		v.CacheBehaviors.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CacheTagConfig != nil {
+		s.WriteStruct(schemas.DistributionConfig_CacheTagConfig)
+		v.CacheTagConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CallerReference != nil {
+		s.WriteString(schemas.DistributionConfig_CallerReference, *v.CallerReference)
+	}
+	if v.Comment != nil {
+		s.WriteString(schemas.DistributionConfig_Comment, *v.Comment)
+	}
+	if v.ConnectionFunctionAssociation != nil {
+		s.WriteStruct(schemas.DistributionConfig_ConnectionFunctionAssociation)
+		v.ConnectionFunctionAssociation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ConnectionMode != "" {
+		s.WriteString(schemas.DistributionConfig_ConnectionMode, string(v.ConnectionMode))
+	}
+	if v.ContinuousDeploymentPolicyId != nil {
+		s.WriteString(schemas.DistributionConfig_ContinuousDeploymentPolicyId, *v.ContinuousDeploymentPolicyId)
+	}
+	if v.CustomErrorResponses != nil {
+		s.WriteStruct(schemas.DistributionConfig_CustomErrorResponses)
+		v.CustomErrorResponses.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DefaultCacheBehavior != nil {
+		s.WriteStruct(schemas.DistributionConfig_DefaultCacheBehavior)
+		v.DefaultCacheBehavior.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DefaultRootObject != nil {
+		s.WriteString(schemas.DistributionConfig_DefaultRootObject, *v.DefaultRootObject)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.DistributionConfig_Enabled, *v.Enabled)
+	}
+	if v.HttpVersion != "" {
+		s.WriteString(schemas.DistributionConfig_HttpVersion, string(v.HttpVersion))
+	}
+	if v.IsIPV6Enabled != nil {
+		s.WriteBool(schemas.DistributionConfig_IsIPV6Enabled, *v.IsIPV6Enabled)
+	}
+	if v.Logging != nil {
+		s.WriteStruct(schemas.DistributionConfig_Logging)
+		v.Logging.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OriginGroups != nil {
+		s.WriteStruct(schemas.DistributionConfig_OriginGroups)
+		v.OriginGroups.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Origins != nil {
+		s.WriteStruct(schemas.DistributionConfig_Origins)
+		v.Origins.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PriceClass != "" {
+		s.WriteString(schemas.DistributionConfig_PriceClass, string(v.PriceClass))
+	}
+	if v.Restrictions != nil {
+		s.WriteStruct(schemas.DistributionConfig_Restrictions)
+		v.Restrictions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Staging != nil {
+		s.WriteBool(schemas.DistributionConfig_Staging, *v.Staging)
+	}
+	if v.TenantConfig != nil {
+		s.WriteStruct(schemas.DistributionConfig_TenantConfig)
+		v.TenantConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ViewerCertificate != nil {
+		s.WriteStruct(schemas.DistributionConfig_ViewerCertificate)
+		v.ViewerCertificate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ViewerMtlsConfig != nil {
+		s.WriteStruct(schemas.DistributionConfig_ViewerMtlsConfig)
+		v.ViewerMtlsConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.WebACLId != nil {
+		s.WriteString(schemas.DistributionConfig_WebACLId, *v.WebACLId)
+	}
+}
+func (v *DistributionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionConfig_Aliases:
+			v.Aliases = &Aliases{}
+			return v.Aliases.Deserialize(d)
+		case schemas.DistributionConfig_AnycastIpListId:
+			v.AnycastIpListId = new(string)
+			return d.ReadString(schemas.DistributionConfig_AnycastIpListId, v.AnycastIpListId)
+		case schemas.DistributionConfig_CacheBehaviors:
+			v.CacheBehaviors = &CacheBehaviors{}
+			return v.CacheBehaviors.Deserialize(d)
+		case schemas.DistributionConfig_CacheTagConfig:
+			v.CacheTagConfig = &CacheTagConfig{}
+			return v.CacheTagConfig.Deserialize(d)
+		case schemas.DistributionConfig_CallerReference:
+			v.CallerReference = new(string)
+			return d.ReadString(schemas.DistributionConfig_CallerReference, v.CallerReference)
+		case schemas.DistributionConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.DistributionConfig_Comment, v.Comment)
+		case schemas.DistributionConfig_ConnectionFunctionAssociation:
+			v.ConnectionFunctionAssociation = &ConnectionFunctionAssociation{}
+			return v.ConnectionFunctionAssociation.Deserialize(d)
+		case schemas.DistributionConfig_ConnectionMode:
+			var ev string
+			if err := d.ReadString(schemas.DistributionConfig_ConnectionMode, &ev); err != nil {
+				return err
+			}
+			v.ConnectionMode = ConnectionMode(ev)
+			return nil
+		case schemas.DistributionConfig_ContinuousDeploymentPolicyId:
+			v.ContinuousDeploymentPolicyId = new(string)
+			return d.ReadString(schemas.DistributionConfig_ContinuousDeploymentPolicyId, v.ContinuousDeploymentPolicyId)
+		case schemas.DistributionConfig_CustomErrorResponses:
+			v.CustomErrorResponses = &CustomErrorResponses{}
+			return v.CustomErrorResponses.Deserialize(d)
+		case schemas.DistributionConfig_DefaultCacheBehavior:
+			v.DefaultCacheBehavior = &DefaultCacheBehavior{}
+			return v.DefaultCacheBehavior.Deserialize(d)
+		case schemas.DistributionConfig_DefaultRootObject:
+			v.DefaultRootObject = new(string)
+			return d.ReadString(schemas.DistributionConfig_DefaultRootObject, v.DefaultRootObject)
+		case schemas.DistributionConfig_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.DistributionConfig_Enabled, v.Enabled)
+		case schemas.DistributionConfig_HttpVersion:
+			var ev string
+			if err := d.ReadString(schemas.DistributionConfig_HttpVersion, &ev); err != nil {
+				return err
+			}
+			v.HttpVersion = HttpVersion(ev)
+			return nil
+		case schemas.DistributionConfig_IsIPV6Enabled:
+			v.IsIPV6Enabled = new(bool)
+			return d.ReadBool(schemas.DistributionConfig_IsIPV6Enabled, v.IsIPV6Enabled)
+		case schemas.DistributionConfig_Logging:
+			v.Logging = &LoggingConfig{}
+			return v.Logging.Deserialize(d)
+		case schemas.DistributionConfig_OriginGroups:
+			v.OriginGroups = &OriginGroups{}
+			return v.OriginGroups.Deserialize(d)
+		case schemas.DistributionConfig_Origins:
+			v.Origins = &Origins{}
+			return v.Origins.Deserialize(d)
+		case schemas.DistributionConfig_PriceClass:
+			var ev string
+			if err := d.ReadString(schemas.DistributionConfig_PriceClass, &ev); err != nil {
+				return err
+			}
+			v.PriceClass = PriceClass(ev)
+			return nil
+		case schemas.DistributionConfig_Restrictions:
+			v.Restrictions = &Restrictions{}
+			return v.Restrictions.Deserialize(d)
+		case schemas.DistributionConfig_Staging:
+			v.Staging = new(bool)
+			return d.ReadBool(schemas.DistributionConfig_Staging, v.Staging)
+		case schemas.DistributionConfig_TenantConfig:
+			v.TenantConfig = &TenantConfig{}
+			return v.TenantConfig.Deserialize(d)
+		case schemas.DistributionConfig_ViewerCertificate:
+			v.ViewerCertificate = &ViewerCertificate{}
+			return v.ViewerCertificate.Deserialize(d)
+		case schemas.DistributionConfig_ViewerMtlsConfig:
+			v.ViewerMtlsConfig = &ViewerMtlsConfig{}
+			return v.ViewerMtlsConfig.Deserialize(d)
+		case schemas.DistributionConfig_WebACLId:
+			v.WebACLId = new(string)
+			return d.ReadString(schemas.DistributionConfig_WebACLId, v.WebACLId)
+		}
+		return nil
+	})
+}
+
 // A distribution Configuration and a list of tags to be associated with the
 // distribution.
 type DistributionConfigWithTags struct {
@@ -2451,6 +4955,38 @@ type DistributionConfigWithTags struct {
 	Tags *Tags
 
 	noSmithyDocumentSerde
+}
+
+func (v *DistributionConfigWithTags) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionConfigWithTags)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionConfigWithTags) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionConfig != nil {
+		s.WriteStruct(schemas.DistributionConfigWithTags_DistributionConfig)
+		v.DistributionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		s.WriteStruct(schemas.DistributionConfigWithTags_Tags)
+		v.Tags.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DistributionConfigWithTags) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionConfigWithTags, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionConfigWithTags_DistributionConfig:
+			v.DistributionConfig = &DistributionConfig{}
+			return v.DistributionConfig.Deserialize(d)
+		case schemas.DistributionConfigWithTags_Tags:
+			v.Tags = &Tags{}
+			return v.Tags.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A list of distribution IDs.
@@ -2488,6 +5024,57 @@ type DistributionIdList struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DistributionIdList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionIdList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionIdList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsTruncated != nil {
+		s.WriteBool(schemas.DistributionIdList_IsTruncated, *v.IsTruncated)
+	}
+	if v.Items != nil {
+		serializeDistributionIdListSummary(s, schemas.DistributionIdList_Items, v.Items)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DistributionIdList_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.DistributionIdList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.DistributionIdList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.DistributionIdList_Quantity, *v.Quantity)
+	}
+}
+func (v *DistributionIdList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionIdList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionIdList_IsTruncated:
+			v.IsTruncated = new(bool)
+			return d.ReadBool(schemas.DistributionIdList_IsTruncated, v.IsTruncated)
+		case schemas.DistributionIdList_Items:
+			return deserializeDistributionIdListSummary(d, schemas.DistributionIdList_Items, &v.Items)
+		case schemas.DistributionIdList_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.DistributionIdList_Marker, v.Marker)
+		case schemas.DistributionIdList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.DistributionIdList_MaxItems, v.MaxItems)
+		case schemas.DistributionIdList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.DistributionIdList_NextMarker, v.NextMarker)
+		case schemas.DistributionIdList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.DistributionIdList_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A structure that pairs a CloudFront distribution ID with its owning Amazon Web
 // Services account ID.
 type DistributionIdOwner struct {
@@ -2503,6 +5090,34 @@ type DistributionIdOwner struct {
 	OwnerAccountId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DistributionIdOwner) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionIdOwner)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionIdOwner) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionId != nil {
+		s.WriteString(schemas.DistributionIdOwner_DistributionId, *v.DistributionId)
+	}
+	if v.OwnerAccountId != nil {
+		s.WriteString(schemas.DistributionIdOwner_OwnerAccountId, *v.OwnerAccountId)
+	}
+}
+func (v *DistributionIdOwner) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionIdOwner, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionIdOwner_DistributionId:
+			v.DistributionId = new(string)
+			return d.ReadString(schemas.DistributionIdOwner_DistributionId, v.DistributionId)
+		case schemas.DistributionIdOwner_OwnerAccountId:
+			v.OwnerAccountId = new(string)
+			return d.ReadString(schemas.DistributionIdOwner_OwnerAccountId, v.OwnerAccountId)
+		}
+		return nil
+	})
 }
 
 // The list of distribution IDs and the Amazon Web Services accounts that they
@@ -2546,6 +5161,57 @@ type DistributionIdOwnerList struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DistributionIdOwnerList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionIdOwnerList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionIdOwnerList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsTruncated != nil {
+		s.WriteBool(schemas.DistributionIdOwnerList_IsTruncated, *v.IsTruncated)
+	}
+	if v.Items != nil {
+		serializeDistributionIdOwnerItemList(s, schemas.DistributionIdOwnerList_Items, v.Items)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DistributionIdOwnerList_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.DistributionIdOwnerList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.DistributionIdOwnerList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.DistributionIdOwnerList_Quantity, *v.Quantity)
+	}
+}
+func (v *DistributionIdOwnerList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionIdOwnerList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionIdOwnerList_IsTruncated:
+			v.IsTruncated = new(bool)
+			return d.ReadBool(schemas.DistributionIdOwnerList_IsTruncated, v.IsTruncated)
+		case schemas.DistributionIdOwnerList_Items:
+			return deserializeDistributionIdOwnerItemList(d, schemas.DistributionIdOwnerList_Items, &v.Items)
+		case schemas.DistributionIdOwnerList_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.DistributionIdOwnerList_Marker, v.Marker)
+		case schemas.DistributionIdOwnerList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.DistributionIdOwnerList_MaxItems, v.MaxItems)
+		case schemas.DistributionIdOwnerList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.DistributionIdOwnerList_NextMarker, v.NextMarker)
+		case schemas.DistributionIdOwnerList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.DistributionIdOwnerList_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A distribution list.
 type DistributionList struct {
 
@@ -2584,6 +5250,57 @@ type DistributionList struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DistributionList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsTruncated != nil {
+		s.WriteBool(schemas.DistributionList_IsTruncated, *v.IsTruncated)
+	}
+	if v.Items != nil {
+		serializeDistributionSummaryList(s, schemas.DistributionList_Items, v.Items)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.DistributionList_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.DistributionList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.DistributionList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.DistributionList_Quantity, *v.Quantity)
+	}
+}
+func (v *DistributionList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionList_IsTruncated:
+			v.IsTruncated = new(bool)
+			return d.ReadBool(schemas.DistributionList_IsTruncated, v.IsTruncated)
+		case schemas.DistributionList_Items:
+			return deserializeDistributionSummaryList(d, schemas.DistributionList_Items, &v.Items)
+		case schemas.DistributionList_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.DistributionList_Marker, v.Marker)
+		case schemas.DistributionList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.DistributionList_MaxItems, v.MaxItems)
+		case schemas.DistributionList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.DistributionList_NextMarker, v.NextMarker)
+		case schemas.DistributionList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.DistributionList_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // The IDs for the distribution resources.
 type DistributionResourceId struct {
 
@@ -2594,6 +5311,34 @@ type DistributionResourceId struct {
 	DistributionTenantId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DistributionResourceId) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionResourceId)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionResourceId) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionId != nil {
+		s.WriteString(schemas.DistributionResourceId_DistributionId, *v.DistributionId)
+	}
+	if v.DistributionTenantId != nil {
+		s.WriteString(schemas.DistributionResourceId_DistributionTenantId, *v.DistributionTenantId)
+	}
+}
+func (v *DistributionResourceId) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionResourceId, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionResourceId_DistributionId:
+			v.DistributionId = new(string)
+			return d.ReadString(schemas.DistributionResourceId_DistributionId, v.DistributionId)
+		case schemas.DistributionResourceId_DistributionTenantId:
+			v.DistributionTenantId = new(string)
+			return d.ReadString(schemas.DistributionResourceId_DistributionTenantId, v.DistributionTenantId)
+		}
+		return nil
+	})
 }
 
 // A summary of the information about a CloudFront distribution.
@@ -2751,6 +5496,209 @@ type DistributionSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DistributionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.DistributionSummary_ARN, *v.ARN)
+	}
+	if v.AliasICPRecordals != nil {
+		serializeAliasICPRecordals(s, schemas.DistributionSummary_AliasICPRecordals, v.AliasICPRecordals)
+	}
+	if v.Aliases != nil {
+		s.WriteStruct(schemas.DistributionSummary_Aliases)
+		v.Aliases.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AnycastIpListId != nil {
+		s.WriteString(schemas.DistributionSummary_AnycastIpListId, *v.AnycastIpListId)
+	}
+	if v.CacheBehaviors != nil {
+		s.WriteStruct(schemas.DistributionSummary_CacheBehaviors)
+		v.CacheBehaviors.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Comment != nil {
+		s.WriteString(schemas.DistributionSummary_Comment, *v.Comment)
+	}
+	if v.ConnectionFunctionAssociation != nil {
+		s.WriteStruct(schemas.DistributionSummary_ConnectionFunctionAssociation)
+		v.ConnectionFunctionAssociation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ConnectionMode != "" {
+		s.WriteString(schemas.DistributionSummary_ConnectionMode, string(v.ConnectionMode))
+	}
+	if v.CustomErrorResponses != nil {
+		s.WriteStruct(schemas.DistributionSummary_CustomErrorResponses)
+		v.CustomErrorResponses.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DefaultCacheBehavior != nil {
+		s.WriteStruct(schemas.DistributionSummary_DefaultCacheBehavior)
+		v.DefaultCacheBehavior.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.DistributionSummary_DomainName, *v.DomainName)
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.DistributionSummary_ETag, *v.ETag)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.DistributionSummary_Enabled, *v.Enabled)
+	}
+	if v.HttpVersion != "" {
+		s.WriteString(schemas.DistributionSummary_HttpVersion, string(v.HttpVersion))
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DistributionSummary_Id, *v.Id)
+	}
+	if v.IsIPV6Enabled != nil {
+		s.WriteBool(schemas.DistributionSummary_IsIPV6Enabled, *v.IsIPV6Enabled)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.DistributionSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.OriginGroups != nil {
+		s.WriteStruct(schemas.DistributionSummary_OriginGroups)
+		v.OriginGroups.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Origins != nil {
+		s.WriteStruct(schemas.DistributionSummary_Origins)
+		v.Origins.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PriceClass != "" {
+		s.WriteString(schemas.DistributionSummary_PriceClass, string(v.PriceClass))
+	}
+	if v.Restrictions != nil {
+		s.WriteStruct(schemas.DistributionSummary_Restrictions)
+		v.Restrictions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Staging != nil {
+		s.WriteBool(schemas.DistributionSummary_Staging, *v.Staging)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.DistributionSummary_Status, *v.Status)
+	}
+	if v.ViewerCertificate != nil {
+		s.WriteStruct(schemas.DistributionSummary_ViewerCertificate)
+		v.ViewerCertificate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ViewerMtlsConfig != nil {
+		s.WriteStruct(schemas.DistributionSummary_ViewerMtlsConfig)
+		v.ViewerMtlsConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.WebACLId != nil {
+		s.WriteString(schemas.DistributionSummary_WebACLId, *v.WebACLId)
+	}
+}
+func (v *DistributionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionSummary_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.DistributionSummary_ARN, v.ARN)
+		case schemas.DistributionSummary_AliasICPRecordals:
+			return deserializeAliasICPRecordals(d, schemas.DistributionSummary_AliasICPRecordals, &v.AliasICPRecordals)
+		case schemas.DistributionSummary_Aliases:
+			v.Aliases = &Aliases{}
+			return v.Aliases.Deserialize(d)
+		case schemas.DistributionSummary_AnycastIpListId:
+			v.AnycastIpListId = new(string)
+			return d.ReadString(schemas.DistributionSummary_AnycastIpListId, v.AnycastIpListId)
+		case schemas.DistributionSummary_CacheBehaviors:
+			v.CacheBehaviors = &CacheBehaviors{}
+			return v.CacheBehaviors.Deserialize(d)
+		case schemas.DistributionSummary_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.DistributionSummary_Comment, v.Comment)
+		case schemas.DistributionSummary_ConnectionFunctionAssociation:
+			v.ConnectionFunctionAssociation = &ConnectionFunctionAssociation{}
+			return v.ConnectionFunctionAssociation.Deserialize(d)
+		case schemas.DistributionSummary_ConnectionMode:
+			var ev string
+			if err := d.ReadString(schemas.DistributionSummary_ConnectionMode, &ev); err != nil {
+				return err
+			}
+			v.ConnectionMode = ConnectionMode(ev)
+			return nil
+		case schemas.DistributionSummary_CustomErrorResponses:
+			v.CustomErrorResponses = &CustomErrorResponses{}
+			return v.CustomErrorResponses.Deserialize(d)
+		case schemas.DistributionSummary_DefaultCacheBehavior:
+			v.DefaultCacheBehavior = &DefaultCacheBehavior{}
+			return v.DefaultCacheBehavior.Deserialize(d)
+		case schemas.DistributionSummary_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.DistributionSummary_DomainName, v.DomainName)
+		case schemas.DistributionSummary_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.DistributionSummary_ETag, v.ETag)
+		case schemas.DistributionSummary_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.DistributionSummary_Enabled, v.Enabled)
+		case schemas.DistributionSummary_HttpVersion:
+			var ev string
+			if err := d.ReadString(schemas.DistributionSummary_HttpVersion, &ev); err != nil {
+				return err
+			}
+			v.HttpVersion = HttpVersion(ev)
+			return nil
+		case schemas.DistributionSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DistributionSummary_Id, v.Id)
+		case schemas.DistributionSummary_IsIPV6Enabled:
+			v.IsIPV6Enabled = new(bool)
+			return d.ReadBool(schemas.DistributionSummary_IsIPV6Enabled, v.IsIPV6Enabled)
+		case schemas.DistributionSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.DistributionSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.DistributionSummary_OriginGroups:
+			v.OriginGroups = &OriginGroups{}
+			return v.OriginGroups.Deserialize(d)
+		case schemas.DistributionSummary_Origins:
+			v.Origins = &Origins{}
+			return v.Origins.Deserialize(d)
+		case schemas.DistributionSummary_PriceClass:
+			var ev string
+			if err := d.ReadString(schemas.DistributionSummary_PriceClass, &ev); err != nil {
+				return err
+			}
+			v.PriceClass = PriceClass(ev)
+			return nil
+		case schemas.DistributionSummary_Restrictions:
+			v.Restrictions = &Restrictions{}
+			return v.Restrictions.Deserialize(d)
+		case schemas.DistributionSummary_Staging:
+			v.Staging = new(bool)
+			return d.ReadBool(schemas.DistributionSummary_Staging, v.Staging)
+		case schemas.DistributionSummary_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.DistributionSummary_Status, v.Status)
+		case schemas.DistributionSummary_ViewerCertificate:
+			v.ViewerCertificate = &ViewerCertificate{}
+			return v.ViewerCertificate.Deserialize(d)
+		case schemas.DistributionSummary_ViewerMtlsConfig:
+			v.ViewerMtlsConfig = &ViewerMtlsConfig{}
+			return v.ViewerMtlsConfig.Deserialize(d)
+		case schemas.DistributionSummary_WebACLId:
+			v.WebACLId = new(string)
+			return d.ReadString(schemas.DistributionSummary_WebACLId, v.WebACLId)
+		}
+		return nil
+	})
+}
+
 // The distribution tenant.
 type DistributionTenant struct {
 
@@ -2804,6 +5752,102 @@ type DistributionTenant struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DistributionTenant) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionTenant)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionTenant) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.DistributionTenant_Arn, *v.Arn)
+	}
+	if v.ConnectionGroupId != nil {
+		s.WriteString(schemas.DistributionTenant_ConnectionGroupId, *v.ConnectionGroupId)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.DistributionTenant_CreatedTime, *v.CreatedTime)
+	}
+	if v.Customizations != nil {
+		s.WriteStruct(schemas.DistributionTenant_Customizations)
+		v.Customizations.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DistributionId != nil {
+		s.WriteString(schemas.DistributionTenant_DistributionId, *v.DistributionId)
+	}
+	if v.Domains != nil {
+		serializeDomainResultList(s, schemas.DistributionTenant_Domains, v.Domains)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.DistributionTenant_Enabled, *v.Enabled)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DistributionTenant_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.DistributionTenant_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DistributionTenant_Name, *v.Name)
+	}
+	if v.Parameters != nil {
+		serializeParameters(s, schemas.DistributionTenant_Parameters, v.Parameters)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.DistributionTenant_Status, *v.Status)
+	}
+	if v.Tags != nil {
+		s.WriteStruct(schemas.DistributionTenant_Tags)
+		v.Tags.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DistributionTenant) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionTenant, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionTenant_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.DistributionTenant_Arn, v.Arn)
+		case schemas.DistributionTenant_ConnectionGroupId:
+			v.ConnectionGroupId = new(string)
+			return d.ReadString(schemas.DistributionTenant_ConnectionGroupId, v.ConnectionGroupId)
+		case schemas.DistributionTenant_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.DistributionTenant_CreatedTime, v.CreatedTime)
+		case schemas.DistributionTenant_Customizations:
+			v.Customizations = &Customizations{}
+			return v.Customizations.Deserialize(d)
+		case schemas.DistributionTenant_DistributionId:
+			v.DistributionId = new(string)
+			return d.ReadString(schemas.DistributionTenant_DistributionId, v.DistributionId)
+		case schemas.DistributionTenant_Domains:
+			return deserializeDomainResultList(d, schemas.DistributionTenant_Domains, &v.Domains)
+		case schemas.DistributionTenant_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.DistributionTenant_Enabled, v.Enabled)
+		case schemas.DistributionTenant_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DistributionTenant_Id, v.Id)
+		case schemas.DistributionTenant_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.DistributionTenant_LastModifiedTime, v.LastModifiedTime)
+		case schemas.DistributionTenant_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.DistributionTenant_Name, v.Name)
+		case schemas.DistributionTenant_Parameters:
+			return deserializeParameters(d, schemas.DistributionTenant_Parameters, &v.Parameters)
+		case schemas.DistributionTenant_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.DistributionTenant_Status, v.Status)
+		case schemas.DistributionTenant_Tags:
+			v.Tags = &Tags{}
+			return v.Tags.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Filter by the associated distribution ID or connection group ID.
 type DistributionTenantAssociationFilter struct {
 
@@ -2816,6 +5860,34 @@ type DistributionTenantAssociationFilter struct {
 	DistributionId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DistributionTenantAssociationFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionTenantAssociationFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionTenantAssociationFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionGroupId != nil {
+		s.WriteString(schemas.DistributionTenantAssociationFilter_ConnectionGroupId, *v.ConnectionGroupId)
+	}
+	if v.DistributionId != nil {
+		s.WriteString(schemas.DistributionTenantAssociationFilter_DistributionId, *v.DistributionId)
+	}
+}
+func (v *DistributionTenantAssociationFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionTenantAssociationFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionTenantAssociationFilter_ConnectionGroupId:
+			v.ConnectionGroupId = new(string)
+			return d.ReadString(schemas.DistributionTenantAssociationFilter_ConnectionGroupId, v.ConnectionGroupId)
+		case schemas.DistributionTenantAssociationFilter_DistributionId:
+			v.DistributionId = new(string)
+			return d.ReadString(schemas.DistributionTenantAssociationFilter_DistributionId, v.DistributionId)
+		}
+		return nil
+	})
 }
 
 // A summary of the information about a distribution tenant.
@@ -2882,6 +5954,95 @@ type DistributionTenantSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DistributionTenantSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionTenantSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionTenantSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.DistributionTenantSummary_Arn, *v.Arn)
+	}
+	if v.ConnectionGroupId != nil {
+		s.WriteString(schemas.DistributionTenantSummary_ConnectionGroupId, *v.ConnectionGroupId)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.DistributionTenantSummary_CreatedTime, *v.CreatedTime)
+	}
+	if v.Customizations != nil {
+		s.WriteStruct(schemas.DistributionTenantSummary_Customizations)
+		v.Customizations.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DistributionId != nil {
+		s.WriteString(schemas.DistributionTenantSummary_DistributionId, *v.DistributionId)
+	}
+	if v.Domains != nil {
+		serializeDomainResultList(s, schemas.DistributionTenantSummary_Domains, v.Domains)
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.DistributionTenantSummary_ETag, *v.ETag)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.DistributionTenantSummary_Enabled, *v.Enabled)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DistributionTenantSummary_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.DistributionTenantSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DistributionTenantSummary_Name, *v.Name)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.DistributionTenantSummary_Status, *v.Status)
+	}
+}
+func (v *DistributionTenantSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionTenantSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionTenantSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.DistributionTenantSummary_Arn, v.Arn)
+		case schemas.DistributionTenantSummary_ConnectionGroupId:
+			v.ConnectionGroupId = new(string)
+			return d.ReadString(schemas.DistributionTenantSummary_ConnectionGroupId, v.ConnectionGroupId)
+		case schemas.DistributionTenantSummary_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.DistributionTenantSummary_CreatedTime, v.CreatedTime)
+		case schemas.DistributionTenantSummary_Customizations:
+			v.Customizations = &Customizations{}
+			return v.Customizations.Deserialize(d)
+		case schemas.DistributionTenantSummary_DistributionId:
+			v.DistributionId = new(string)
+			return d.ReadString(schemas.DistributionTenantSummary_DistributionId, v.DistributionId)
+		case schemas.DistributionTenantSummary_Domains:
+			return deserializeDomainResultList(d, schemas.DistributionTenantSummary_Domains, &v.Domains)
+		case schemas.DistributionTenantSummary_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.DistributionTenantSummary_ETag, v.ETag)
+		case schemas.DistributionTenantSummary_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.DistributionTenantSummary_Enabled, v.Enabled)
+		case schemas.DistributionTenantSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DistributionTenantSummary_Id, v.Id)
+		case schemas.DistributionTenantSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.DistributionTenantSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.DistributionTenantSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.DistributionTenantSummary_Name, v.Name)
+		case schemas.DistributionTenantSummary_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.DistributionTenantSummary_Status, v.Status)
+		}
+		return nil
+	})
+}
+
 // The DNS configuration for your domain names.
 type DnsConfiguration struct {
 
@@ -2912,6 +6073,44 @@ type DnsConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DnsConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DnsConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DnsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domain != nil {
+		s.WriteString(schemas.DnsConfiguration_Domain, *v.Domain)
+	}
+	if v.Reason != nil {
+		s.WriteString(schemas.DnsConfiguration_Reason, *v.Reason)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DnsConfiguration_Status, string(v.Status))
+	}
+}
+func (v *DnsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DnsConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DnsConfiguration_Domain:
+			v.Domain = new(string)
+			return d.ReadString(schemas.DnsConfiguration_Domain, v.Domain)
+		case schemas.DnsConfiguration_Reason:
+			v.Reason = new(string)
+			return d.ReadString(schemas.DnsConfiguration_Reason, v.Reason)
+		case schemas.DnsConfiguration_Status:
+			var ev string
+			if err := d.ReadString(schemas.DnsConfiguration_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = DnsConfigurationStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains information about the domain conflict. Use this information to
 // determine the affected domain, the related resource, and the affected Amazon Web
 // Services account.
@@ -2940,6 +6139,50 @@ type DomainConflict struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DomainConflict) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DomainConflict)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DomainConflict) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.DomainConflict_AccountId, *v.AccountId)
+	}
+	if v.Domain != nil {
+		s.WriteString(schemas.DomainConflict_Domain, *v.Domain)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.DomainConflict_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.DomainConflict_ResourceType, string(v.ResourceType))
+	}
+}
+func (v *DomainConflict) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DomainConflict, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DomainConflict_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.DomainConflict_AccountId, v.AccountId)
+		case schemas.DomainConflict_Domain:
+			v.Domain = new(string)
+			return d.ReadString(schemas.DomainConflict_Domain, v.Domain)
+		case schemas.DomainConflict_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.DomainConflict_ResourceId, v.ResourceId)
+		case schemas.DomainConflict_ResourceType:
+			var ev string
+			if err := d.ReadString(schemas.DomainConflict_ResourceType, &ev); err != nil {
+				return err
+			}
+			v.ResourceType = DistributionResourceType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The domain for the specified distribution tenant.
 type DomainItem struct {
 
@@ -2962,6 +6205,38 @@ type DomainItem struct {
 	ServeOn ServeOn
 
 	noSmithyDocumentSerde
+}
+
+func (v *DomainItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DomainItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DomainItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domain != nil {
+		s.WriteString(schemas.DomainItem_Domain, *v.Domain)
+	}
+	if v.ServeOn != "" {
+		s.WriteString(schemas.DomainItem_ServeOn, string(v.ServeOn))
+	}
+}
+func (v *DomainItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DomainItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DomainItem_Domain:
+			v.Domain = new(string)
+			return d.ReadString(schemas.DomainItem_Domain, v.Domain)
+		case schemas.DomainItem_ServeOn:
+			var ev string
+			if err := d.ReadString(schemas.DomainItem_ServeOn, &ev); err != nil {
+				return err
+			}
+			v.ServeOn = ServeOn(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The details about the domain result.
@@ -2991,6 +6266,48 @@ type DomainResult struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DomainResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DomainResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DomainResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domain != nil {
+		s.WriteString(schemas.DomainResult_Domain, *v.Domain)
+	}
+	if v.ServeOn != "" {
+		s.WriteString(schemas.DomainResult_ServeOn, string(v.ServeOn))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DomainResult_Status, string(v.Status))
+	}
+}
+func (v *DomainResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DomainResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DomainResult_Domain:
+			v.Domain = new(string)
+			return d.ReadString(schemas.DomainResult_Domain, v.Domain)
+		case schemas.DomainResult_ServeOn:
+			var ev string
+			if err := d.ReadString(schemas.DomainResult_ServeOn, &ev); err != nil {
+				return err
+			}
+			v.ServeOn = ServeOn(ev)
+			return nil
+		case schemas.DomainResult_Status:
+			var ev string
+			if err := d.ReadString(schemas.DomainResult_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = DomainStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Complex data type for field-level encryption profiles that includes all of the
 // encryption entities.
 type EncryptionEntities struct {
@@ -3006,6 +6323,33 @@ type EncryptionEntities struct {
 	Items []EncryptionEntity
 
 	noSmithyDocumentSerde
+}
+
+func (v *EncryptionEntities) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EncryptionEntities)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EncryptionEntities) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeEncryptionEntityList(s, schemas.EncryptionEntities_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.EncryptionEntities_Quantity, *v.Quantity)
+	}
+}
+func (v *EncryptionEntities) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EncryptionEntities, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EncryptionEntities_Items:
+			return deserializeEncryptionEntityList(d, schemas.EncryptionEntities_Items, &v.Items)
+		case schemas.EncryptionEntities_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.EncryptionEntities_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // Complex data type for field-level encryption profiles that includes the
@@ -3037,6 +6381,42 @@ type EncryptionEntity struct {
 	noSmithyDocumentSerde
 }
 
+func (v *EncryptionEntity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EncryptionEntity)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EncryptionEntity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldPatterns != nil {
+		s.WriteStruct(schemas.EncryptionEntity_FieldPatterns)
+		v.FieldPatterns.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProviderId != nil {
+		s.WriteString(schemas.EncryptionEntity_ProviderId, *v.ProviderId)
+	}
+	if v.PublicKeyId != nil {
+		s.WriteString(schemas.EncryptionEntity_PublicKeyId, *v.PublicKeyId)
+	}
+}
+func (v *EncryptionEntity) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EncryptionEntity, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EncryptionEntity_FieldPatterns:
+			v.FieldPatterns = &FieldPatterns{}
+			return v.FieldPatterns.Deserialize(d)
+		case schemas.EncryptionEntity_ProviderId:
+			v.ProviderId = new(string)
+			return d.ReadString(schemas.EncryptionEntity_ProviderId, v.ProviderId)
+		case schemas.EncryptionEntity_PublicKeyId:
+			v.PublicKeyId = new(string)
+			return d.ReadString(schemas.EncryptionEntity_PublicKeyId, v.PublicKeyId)
+		}
+		return nil
+	})
+}
+
 // Contains information about the Amazon Kinesis data stream where you're sending
 // real-time log data in a real-time log configuration.
 type EndPoint struct {
@@ -3052,6 +6432,36 @@ type EndPoint struct {
 	KinesisStreamConfig *KinesisStreamConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *EndPoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EndPoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EndPoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KinesisStreamConfig != nil {
+		s.WriteStruct(schemas.EndPoint_KinesisStreamConfig)
+		v.KinesisStreamConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StreamType != nil {
+		s.WriteString(schemas.EndPoint_StreamType, *v.StreamType)
+	}
+}
+func (v *EndPoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EndPoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EndPoint_KinesisStreamConfig:
+			v.KinesisStreamConfig = &KinesisStreamConfig{}
+			return v.KinesisStreamConfig.Deserialize(d)
+		case schemas.EndPoint_StreamType:
+			v.StreamType = new(string)
+			return d.ReadString(schemas.EndPoint_StreamType, v.StreamType)
+		}
+		return nil
+	})
 }
 
 // A complex data type that includes the profile configurations and other options
@@ -3079,6 +6489,42 @@ type FieldLevelEncryption struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FieldLevelEncryption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldLevelEncryptionConfig != nil {
+		s.WriteStruct(schemas.FieldLevelEncryption_FieldLevelEncryptionConfig)
+		v.FieldLevelEncryptionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.FieldLevelEncryption_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.FieldLevelEncryption_LastModifiedTime, *v.LastModifiedTime)
+	}
+}
+func (v *FieldLevelEncryption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryption_FieldLevelEncryptionConfig:
+			v.FieldLevelEncryptionConfig = &FieldLevelEncryptionConfig{}
+			return v.FieldLevelEncryptionConfig.Deserialize(d)
+		case schemas.FieldLevelEncryption_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.FieldLevelEncryption_Id, v.Id)
+		case schemas.FieldLevelEncryption_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.FieldLevelEncryption_LastModifiedTime, v.LastModifiedTime)
+		}
+		return nil
+	})
+}
+
 // A complex data type that includes the profile configurations specified for
 // field-level encryption.
 type FieldLevelEncryptionConfig struct {
@@ -3102,6 +6548,50 @@ type FieldLevelEncryptionConfig struct {
 	QueryArgProfileConfig *QueryArgProfileConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *FieldLevelEncryptionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryptionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryptionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.FieldLevelEncryptionConfig_CallerReference, *v.CallerReference)
+	}
+	if v.Comment != nil {
+		s.WriteString(schemas.FieldLevelEncryptionConfig_Comment, *v.Comment)
+	}
+	if v.ContentTypeProfileConfig != nil {
+		s.WriteStruct(schemas.FieldLevelEncryptionConfig_ContentTypeProfileConfig)
+		v.ContentTypeProfileConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.QueryArgProfileConfig != nil {
+		s.WriteStruct(schemas.FieldLevelEncryptionConfig_QueryArgProfileConfig)
+		v.QueryArgProfileConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *FieldLevelEncryptionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryptionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryptionConfig_CallerReference:
+			v.CallerReference = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionConfig_CallerReference, v.CallerReference)
+		case schemas.FieldLevelEncryptionConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionConfig_Comment, v.Comment)
+		case schemas.FieldLevelEncryptionConfig_ContentTypeProfileConfig:
+			v.ContentTypeProfileConfig = &ContentTypeProfileConfig{}
+			return v.ContentTypeProfileConfig.Deserialize(d)
+		case schemas.FieldLevelEncryptionConfig_QueryArgProfileConfig:
+			v.QueryArgProfileConfig = &QueryArgProfileConfig{}
+			return v.QueryArgProfileConfig.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // List of field-level encryption configurations.
@@ -3128,6 +6618,45 @@ type FieldLevelEncryptionList struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FieldLevelEncryptionList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryptionList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryptionList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeFieldLevelEncryptionSummaryList(s, schemas.FieldLevelEncryptionList_Items, v.Items)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.FieldLevelEncryptionList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.FieldLevelEncryptionList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.FieldLevelEncryptionList_Quantity, *v.Quantity)
+	}
+}
+func (v *FieldLevelEncryptionList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryptionList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryptionList_Items:
+			return deserializeFieldLevelEncryptionSummaryList(d, schemas.FieldLevelEncryptionList_Items, &v.Items)
+		case schemas.FieldLevelEncryptionList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.FieldLevelEncryptionList_MaxItems, v.MaxItems)
+		case schemas.FieldLevelEncryptionList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionList_NextMarker, v.NextMarker)
+		case schemas.FieldLevelEncryptionList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.FieldLevelEncryptionList_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A complex data type for field-level encryption profiles.
 type FieldLevelEncryptionProfile struct {
 
@@ -3150,6 +6679,42 @@ type FieldLevelEncryptionProfile struct {
 	LastModifiedTime *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *FieldLevelEncryptionProfile) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryptionProfile)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryptionProfile) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldLevelEncryptionProfileConfig != nil {
+		s.WriteStruct(schemas.FieldLevelEncryptionProfile_FieldLevelEncryptionProfileConfig)
+		v.FieldLevelEncryptionProfileConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.FieldLevelEncryptionProfile_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.FieldLevelEncryptionProfile_LastModifiedTime, *v.LastModifiedTime)
+	}
+}
+func (v *FieldLevelEncryptionProfile) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryptionProfile, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryptionProfile_FieldLevelEncryptionProfileConfig:
+			v.FieldLevelEncryptionProfileConfig = &FieldLevelEncryptionProfileConfig{}
+			return v.FieldLevelEncryptionProfileConfig.Deserialize(d)
+		case schemas.FieldLevelEncryptionProfile_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionProfile_Id, v.Id)
+		case schemas.FieldLevelEncryptionProfile_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.FieldLevelEncryptionProfile_LastModifiedTime, v.LastModifiedTime)
+		}
+		return nil
+	})
 }
 
 // A complex data type of profiles for the field-level encryption.
@@ -3179,6 +6744,48 @@ type FieldLevelEncryptionProfileConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FieldLevelEncryptionProfileConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryptionProfileConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryptionProfileConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.FieldLevelEncryptionProfileConfig_CallerReference, *v.CallerReference)
+	}
+	if v.Comment != nil {
+		s.WriteString(schemas.FieldLevelEncryptionProfileConfig_Comment, *v.Comment)
+	}
+	if v.EncryptionEntities != nil {
+		s.WriteStruct(schemas.FieldLevelEncryptionProfileConfig_EncryptionEntities)
+		v.EncryptionEntities.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FieldLevelEncryptionProfileConfig_Name, *v.Name)
+	}
+}
+func (v *FieldLevelEncryptionProfileConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryptionProfileConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryptionProfileConfig_CallerReference:
+			v.CallerReference = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionProfileConfig_CallerReference, v.CallerReference)
+		case schemas.FieldLevelEncryptionProfileConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionProfileConfig_Comment, v.Comment)
+		case schemas.FieldLevelEncryptionProfileConfig_EncryptionEntities:
+			v.EncryptionEntities = &EncryptionEntities{}
+			return v.EncryptionEntities.Deserialize(d)
+		case schemas.FieldLevelEncryptionProfileConfig_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionProfileConfig_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // List of field-level encryption profiles.
 type FieldLevelEncryptionProfileList struct {
 
@@ -3202,6 +6809,45 @@ type FieldLevelEncryptionProfileList struct {
 	NextMarker *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *FieldLevelEncryptionProfileList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryptionProfileList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryptionProfileList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeFieldLevelEncryptionProfileSummaryList(s, schemas.FieldLevelEncryptionProfileList_Items, v.Items)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.FieldLevelEncryptionProfileList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.FieldLevelEncryptionProfileList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.FieldLevelEncryptionProfileList_Quantity, *v.Quantity)
+	}
+}
+func (v *FieldLevelEncryptionProfileList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryptionProfileList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryptionProfileList_Items:
+			return deserializeFieldLevelEncryptionProfileSummaryList(d, schemas.FieldLevelEncryptionProfileList_Items, &v.Items)
+		case schemas.FieldLevelEncryptionProfileList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.FieldLevelEncryptionProfileList_MaxItems, v.MaxItems)
+		case schemas.FieldLevelEncryptionProfileList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionProfileList_NextMarker, v.NextMarker)
+		case schemas.FieldLevelEncryptionProfileList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.FieldLevelEncryptionProfileList_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // The field-level encryption profile summary.
@@ -3236,6 +6882,54 @@ type FieldLevelEncryptionProfileSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FieldLevelEncryptionProfileSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryptionProfileSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryptionProfileSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.FieldLevelEncryptionProfileSummary_Comment, *v.Comment)
+	}
+	if v.EncryptionEntities != nil {
+		s.WriteStruct(schemas.FieldLevelEncryptionProfileSummary_EncryptionEntities)
+		v.EncryptionEntities.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.FieldLevelEncryptionProfileSummary_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.FieldLevelEncryptionProfileSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FieldLevelEncryptionProfileSummary_Name, *v.Name)
+	}
+}
+func (v *FieldLevelEncryptionProfileSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryptionProfileSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryptionProfileSummary_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionProfileSummary_Comment, v.Comment)
+		case schemas.FieldLevelEncryptionProfileSummary_EncryptionEntities:
+			v.EncryptionEntities = &EncryptionEntities{}
+			return v.EncryptionEntities.Deserialize(d)
+		case schemas.FieldLevelEncryptionProfileSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionProfileSummary_Id, v.Id)
+		case schemas.FieldLevelEncryptionProfileSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.FieldLevelEncryptionProfileSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.FieldLevelEncryptionProfileSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionProfileSummary_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // A summary of a field-level encryption item.
 type FieldLevelEncryptionSummary struct {
 
@@ -3262,6 +6956,56 @@ type FieldLevelEncryptionSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FieldLevelEncryptionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryptionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryptionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.FieldLevelEncryptionSummary_Comment, *v.Comment)
+	}
+	if v.ContentTypeProfileConfig != nil {
+		s.WriteStruct(schemas.FieldLevelEncryptionSummary_ContentTypeProfileConfig)
+		v.ContentTypeProfileConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.FieldLevelEncryptionSummary_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.FieldLevelEncryptionSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.QueryArgProfileConfig != nil {
+		s.WriteStruct(schemas.FieldLevelEncryptionSummary_QueryArgProfileConfig)
+		v.QueryArgProfileConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *FieldLevelEncryptionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryptionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryptionSummary_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionSummary_Comment, v.Comment)
+		case schemas.FieldLevelEncryptionSummary_ContentTypeProfileConfig:
+			v.ContentTypeProfileConfig = &ContentTypeProfileConfig{}
+			return v.ContentTypeProfileConfig.Deserialize(d)
+		case schemas.FieldLevelEncryptionSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionSummary_Id, v.Id)
+		case schemas.FieldLevelEncryptionSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.FieldLevelEncryptionSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.FieldLevelEncryptionSummary_QueryArgProfileConfig:
+			v.QueryArgProfileConfig = &QueryArgProfileConfig{}
+			return v.QueryArgProfileConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A complex data type that includes the field patterns to match for field-level
 // encryption.
 type FieldPatterns struct {
@@ -3275,6 +7019,33 @@ type FieldPatterns struct {
 	Items []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *FieldPatterns) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldPatterns)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldPatterns) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeFieldPatternList(s, schemas.FieldPatterns_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.FieldPatterns_Quantity, *v.Quantity)
+	}
+}
+func (v *FieldPatterns) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldPatterns, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldPatterns_Items:
+			return deserializeFieldPatternList(d, schemas.FieldPatterns_Items, &v.Items)
+		case schemas.FieldPatterns_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.FieldPatterns_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // This field only supports standard distributions. You can't specify this field
@@ -3401,6 +7172,52 @@ type ForwardedValues struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ForwardedValues) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ForwardedValues)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ForwardedValues) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cookies != nil {
+		s.WriteStruct(schemas.ForwardedValues_Cookies)
+		v.Cookies.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Headers != nil {
+		s.WriteStruct(schemas.ForwardedValues_Headers)
+		v.Headers.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.QueryString != nil {
+		s.WriteBool(schemas.ForwardedValues_QueryString, *v.QueryString)
+	}
+	if v.QueryStringCacheKeys != nil {
+		s.WriteStruct(schemas.ForwardedValues_QueryStringCacheKeys)
+		v.QueryStringCacheKeys.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ForwardedValues) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ForwardedValues, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ForwardedValues_Cookies:
+			v.Cookies = &CookiePreference{}
+			return v.Cookies.Deserialize(d)
+		case schemas.ForwardedValues_Headers:
+			v.Headers = &Headers{}
+			return v.Headers.Deserialize(d)
+		case schemas.ForwardedValues_QueryString:
+			v.QueryString = new(bool)
+			return d.ReadBool(schemas.ForwardedValues_QueryString, v.QueryString)
+		case schemas.ForwardedValues_QueryStringCacheKeys:
+			v.QueryStringCacheKeys = &QueryStringCacheKeys{}
+			return v.QueryStringCacheKeys.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A CloudFront function that is associated with a cache behavior in a CloudFront
 // distribution.
 type FunctionAssociation struct {
@@ -3418,6 +7235,38 @@ type FunctionAssociation struct {
 	FunctionARN *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *FunctionAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FunctionAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EventType != "" {
+		s.WriteString(schemas.FunctionAssociation_EventType, string(v.EventType))
+	}
+	if v.FunctionARN != nil {
+		s.WriteString(schemas.FunctionAssociation_FunctionARN, *v.FunctionARN)
+	}
+}
+func (v *FunctionAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FunctionAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FunctionAssociation_EventType:
+			var ev string
+			if err := d.ReadString(schemas.FunctionAssociation_EventType, &ev); err != nil {
+				return err
+			}
+			v.EventType = EventType(ev)
+			return nil
+		case schemas.FunctionAssociation_FunctionARN:
+			v.FunctionARN = new(string)
+			return d.ReadString(schemas.FunctionAssociation_FunctionARN, v.FunctionARN)
+		}
+		return nil
+	})
 }
 
 // A list of CloudFront functions that are associated with a cache behavior in a
@@ -3438,6 +7287,33 @@ type FunctionAssociations struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FunctionAssociations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionAssociations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FunctionAssociations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeFunctionAssociationList(s, schemas.FunctionAssociations_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.FunctionAssociations_Quantity, *v.Quantity)
+	}
+}
+func (v *FunctionAssociations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FunctionAssociations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FunctionAssociations_Items:
+			return deserializeFunctionAssociationList(d, schemas.FunctionAssociations_Items, &v.Items)
+		case schemas.FunctionAssociations_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.FunctionAssociations_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // Contains configuration information about a CloudFront function.
 type FunctionConfig struct {
 
@@ -3455,6 +7331,46 @@ type FunctionConfig struct {
 	KeyValueStoreAssociations *KeyValueStoreAssociations
 
 	noSmithyDocumentSerde
+}
+
+func (v *FunctionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FunctionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.FunctionConfig_Comment, *v.Comment)
+	}
+	if v.KeyValueStoreAssociations != nil {
+		s.WriteStruct(schemas.FunctionConfig_KeyValueStoreAssociations)
+		v.KeyValueStoreAssociations.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Runtime != "" {
+		s.WriteString(schemas.FunctionConfig_Runtime, string(v.Runtime))
+	}
+}
+func (v *FunctionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FunctionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FunctionConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.FunctionConfig_Comment, v.Comment)
+		case schemas.FunctionConfig_KeyValueStoreAssociations:
+			v.KeyValueStoreAssociations = &KeyValueStoreAssociations{}
+			return v.KeyValueStoreAssociations.Deserialize(d)
+		case schemas.FunctionConfig_Runtime:
+			var ev string
+			if err := d.ReadString(schemas.FunctionConfig_Runtime, &ev); err != nil {
+				return err
+			}
+			v.Runtime = FunctionRuntime(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A list of CloudFront functions.
@@ -3479,6 +7395,45 @@ type FunctionList struct {
 	NextMarker *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *FunctionList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FunctionList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeFunctionSummaryList(s, schemas.FunctionList_Items, v.Items)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.FunctionList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.FunctionList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.FunctionList_Quantity, *v.Quantity)
+	}
+}
+func (v *FunctionList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FunctionList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FunctionList_Items:
+			return deserializeFunctionSummaryList(d, schemas.FunctionList_Items, &v.Items)
+		case schemas.FunctionList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.FunctionList_MaxItems, v.MaxItems)
+		case schemas.FunctionList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.FunctionList_NextMarker, v.NextMarker)
+		case schemas.FunctionList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.FunctionList_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // Contains metadata about a CloudFront function.
@@ -3510,6 +7465,50 @@ type FunctionMetadata struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FunctionMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FunctionMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.FunctionMetadata_CreatedTime, *v.CreatedTime)
+	}
+	if v.FunctionARN != nil {
+		s.WriteString(schemas.FunctionMetadata_FunctionARN, *v.FunctionARN)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.FunctionMetadata_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Stage != "" {
+		s.WriteString(schemas.FunctionMetadata_Stage, string(v.Stage))
+	}
+}
+func (v *FunctionMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FunctionMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FunctionMetadata_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.FunctionMetadata_CreatedTime, v.CreatedTime)
+		case schemas.FunctionMetadata_FunctionARN:
+			v.FunctionARN = new(string)
+			return d.ReadString(schemas.FunctionMetadata_FunctionARN, v.FunctionARN)
+		case schemas.FunctionMetadata_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.FunctionMetadata_LastModifiedTime, v.LastModifiedTime)
+		case schemas.FunctionMetadata_Stage:
+			var ev string
+			if err := d.ReadString(schemas.FunctionMetadata_Stage, &ev); err != nil {
+				return err
+			}
+			v.Stage = FunctionStage(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains configuration information and metadata about a CloudFront function.
 type FunctionSummary struct {
 
@@ -3532,6 +7531,50 @@ type FunctionSummary struct {
 	Status *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *FunctionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FunctionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FunctionConfig != nil {
+		s.WriteStruct(schemas.FunctionSummary_FunctionConfig)
+		v.FunctionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FunctionMetadata != nil {
+		s.WriteStruct(schemas.FunctionSummary_FunctionMetadata)
+		v.FunctionMetadata.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.FunctionSummary_Name, *v.Name)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.FunctionSummary_Status, *v.Status)
+	}
+}
+func (v *FunctionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FunctionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FunctionSummary_FunctionConfig:
+			v.FunctionConfig = &FunctionConfig{}
+			return v.FunctionConfig.Deserialize(d)
+		case schemas.FunctionSummary_FunctionMetadata:
+			v.FunctionMetadata = &FunctionMetadata{}
+			return v.FunctionMetadata.Deserialize(d)
+		case schemas.FunctionSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.FunctionSummary_Name, v.Name)
+		case schemas.FunctionSummary_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.FunctionSummary_Status, v.Status)
+		}
+		return nil
+	})
 }
 
 // A complex type that controls the countries in which your content is
@@ -3579,6 +7622,43 @@ type GeoRestriction struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GeoRestriction) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GeoRestriction)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GeoRestriction) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeLocationList(s, schemas.GeoRestriction_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.GeoRestriction_Quantity, *v.Quantity)
+	}
+	if v.RestrictionType != "" {
+		s.WriteString(schemas.GeoRestriction_RestrictionType, string(v.RestrictionType))
+	}
+}
+func (v *GeoRestriction) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GeoRestriction, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GeoRestriction_Items:
+			return deserializeLocationList(d, schemas.GeoRestriction_Items, &v.Items)
+		case schemas.GeoRestriction_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.GeoRestriction_Quantity, v.Quantity)
+		case schemas.GeoRestriction_RestrictionType:
+			var ev string
+			if err := d.ReadString(schemas.GeoRestriction_RestrictionType, &ev); err != nil {
+				return err
+			}
+			v.RestrictionType = GeoRestrictionType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The customizations that you specified for the distribution tenant for
 // geographic restrictions.
 type GeoRestrictionCustomization struct {
@@ -3604,6 +7684,37 @@ type GeoRestrictionCustomization struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GeoRestrictionCustomization) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GeoRestrictionCustomization)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GeoRestrictionCustomization) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Locations != nil {
+		serializeLocationList(s, schemas.GeoRestrictionCustomization_Locations, v.Locations)
+	}
+	if v.RestrictionType != "" {
+		s.WriteString(schemas.GeoRestrictionCustomization_RestrictionType, string(v.RestrictionType))
+	}
+}
+func (v *GeoRestrictionCustomization) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GeoRestrictionCustomization, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GeoRestrictionCustomization_Locations:
+			return deserializeLocationList(d, schemas.GeoRestrictionCustomization_Locations, &v.Locations)
+		case schemas.GeoRestrictionCustomization_RestrictionType:
+			var ev string
+			if err := d.ReadString(schemas.GeoRestrictionCustomization_RestrictionType, &ev); err != nil {
+				return err
+			}
+			v.RestrictionType = GeoRestrictionType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Amazon CloudFront supports gRPC, an open-source remote procedure call (RPC)
 // framework built on HTTP/2. gRPC offers bi-directional streaming and binary
 // protocol that buffers payloads, making it suitable for applications that require
@@ -3626,6 +7737,28 @@ type GrpcConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GrpcConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GrpcConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GrpcConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.GrpcConfig_Enabled, *v.Enabled)
+	}
+}
+func (v *GrpcConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GrpcConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GrpcConfig_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.GrpcConfig_Enabled, v.Enabled)
+		}
+		return nil
+	})
+}
+
 // Contains a list of HTTP header names.
 type Headers struct {
 
@@ -3638,6 +7771,33 @@ type Headers struct {
 	Items []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Headers) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Headers)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Headers) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeHeaderList(s, schemas.Headers_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.Headers_Quantity, *v.Quantity)
+	}
+}
+func (v *Headers) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Headers, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Headers_Items:
+			return deserializeHeaderList(d, schemas.Headers_Items, &v.Items)
+		case schemas.Headers_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.Headers_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // The import source for the key value store.
@@ -3654,6 +7814,38 @@ type ImportSource struct {
 	SourceType ImportSourceType
 
 	noSmithyDocumentSerde
+}
+
+func (v *ImportSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ImportSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ImportSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceARN != nil {
+		s.WriteString(schemas.ImportSource_SourceARN, *v.SourceARN)
+	}
+	if v.SourceType != "" {
+		s.WriteString(schemas.ImportSource_SourceType, string(v.SourceType))
+	}
+}
+func (v *ImportSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ImportSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ImportSource_SourceARN:
+			v.SourceARN = new(string)
+			return d.ReadString(schemas.ImportSource_SourceARN, v.SourceARN)
+		case schemas.ImportSource_SourceType:
+			var ev string
+			if err := d.ReadString(schemas.ImportSource_SourceType, &ev); err != nil {
+				return err
+			}
+			v.SourceType = ImportSourceType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // An invalidation.
@@ -3681,6 +7873,48 @@ type Invalidation struct {
 	Status *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Invalidation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Invalidation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Invalidation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreateTime != nil {
+		s.WriteTime(schemas.Invalidation_CreateTime, *v.CreateTime)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.Invalidation_Id, *v.Id)
+	}
+	if v.InvalidationBatch != nil {
+		s.WriteStruct(schemas.Invalidation_InvalidationBatch)
+		v.InvalidationBatch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.Invalidation_Status, *v.Status)
+	}
+}
+func (v *Invalidation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Invalidation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Invalidation_CreateTime:
+			v.CreateTime = new(time.Time)
+			return d.ReadTime(schemas.Invalidation_CreateTime, v.CreateTime)
+		case schemas.Invalidation_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.Invalidation_Id, v.Id)
+		case schemas.Invalidation_InvalidationBatch:
+			v.InvalidationBatch = &InvalidationBatch{}
+			return v.InvalidationBatch.Deserialize(d)
+		case schemas.Invalidation_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.Invalidation_Status, v.Status)
+		}
+		return nil
+	})
 }
 
 // An invalidation batch.
@@ -3715,6 +7949,36 @@ type InvalidationBatch struct {
 	Paths *Paths
 
 	noSmithyDocumentSerde
+}
+
+func (v *InvalidationBatch) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidationBatch)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidationBatch) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.InvalidationBatch_CallerReference, *v.CallerReference)
+	}
+	if v.Paths != nil {
+		s.WriteStruct(schemas.InvalidationBatch_Paths)
+		v.Paths.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *InvalidationBatch) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidationBatch, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidationBatch_CallerReference:
+			v.CallerReference = new(string)
+			return d.ReadString(schemas.InvalidationBatch_CallerReference, v.CallerReference)
+		case schemas.InvalidationBatch_Paths:
+			v.Paths = &Paths{}
+			return v.Paths.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The InvalidationList complex type describes the list of invalidation objects.
@@ -3760,6 +8024,57 @@ type InvalidationList struct {
 	noSmithyDocumentSerde
 }
 
+func (v *InvalidationList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidationList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidationList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsTruncated != nil {
+		s.WriteBool(schemas.InvalidationList_IsTruncated, *v.IsTruncated)
+	}
+	if v.Items != nil {
+		serializeInvalidationSummaryList(s, schemas.InvalidationList_Items, v.Items)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.InvalidationList_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.InvalidationList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.InvalidationList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.InvalidationList_Quantity, *v.Quantity)
+	}
+}
+func (v *InvalidationList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidationList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidationList_IsTruncated:
+			v.IsTruncated = new(bool)
+			return d.ReadBool(schemas.InvalidationList_IsTruncated, v.IsTruncated)
+		case schemas.InvalidationList_Items:
+			return deserializeInvalidationSummaryList(d, schemas.InvalidationList_Items, &v.Items)
+		case schemas.InvalidationList_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.InvalidationList_Marker, v.Marker)
+		case schemas.InvalidationList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.InvalidationList_MaxItems, v.MaxItems)
+		case schemas.InvalidationList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.InvalidationList_NextMarker, v.NextMarker)
+		case schemas.InvalidationList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.InvalidationList_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A summary of an invalidation request.
 type InvalidationSummary struct {
 
@@ -3779,6 +8094,40 @@ type InvalidationSummary struct {
 	Status *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *InvalidationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreateTime != nil {
+		s.WriteTime(schemas.InvalidationSummary_CreateTime, *v.CreateTime)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.InvalidationSummary_Id, *v.Id)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.InvalidationSummary_Status, *v.Status)
+	}
+}
+func (v *InvalidationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidationSummary_CreateTime:
+			v.CreateTime = new(time.Time)
+			return d.ReadTime(schemas.InvalidationSummary_CreateTime, v.CreateTime)
+		case schemas.InvalidationSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.InvalidationSummary_Id, v.Id)
+		case schemas.InvalidationSummary_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.InvalidationSummary_Status, v.Status)
+		}
+		return nil
+	})
 }
 
 // Configuration for an IPAM CIDR that defines a specific IP address range, IPAM
@@ -3806,6 +8155,50 @@ type IpamCidrConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *IpamCidrConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IpamCidrConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IpamCidrConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnycastIp != nil {
+		s.WriteString(schemas.IpamCidrConfig_AnycastIp, *v.AnycastIp)
+	}
+	if v.Cidr != nil {
+		s.WriteString(schemas.IpamCidrConfig_Cidr, *v.Cidr)
+	}
+	if v.IpamPoolArn != nil {
+		s.WriteString(schemas.IpamCidrConfig_IpamPoolArn, *v.IpamPoolArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.IpamCidrConfig_Status, string(v.Status))
+	}
+}
+func (v *IpamCidrConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IpamCidrConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IpamCidrConfig_AnycastIp:
+			v.AnycastIp = new(string)
+			return d.ReadString(schemas.IpamCidrConfig_AnycastIp, v.AnycastIp)
+		case schemas.IpamCidrConfig_Cidr:
+			v.Cidr = new(string)
+			return d.ReadString(schemas.IpamCidrConfig_Cidr, v.Cidr)
+		case schemas.IpamCidrConfig_IpamPoolArn:
+			v.IpamPoolArn = new(string)
+			return d.ReadString(schemas.IpamCidrConfig_IpamPoolArn, v.IpamPoolArn)
+		case schemas.IpamCidrConfig_Status:
+			var ev string
+			if err := d.ReadString(schemas.IpamCidrConfig_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = IpamCidrStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The configuration IPAM settings that includes the quantity of CIDR
 // configurations and the list of IPAM CIDR configurations.
 type IpamConfig struct {
@@ -3822,6 +8215,33 @@ type IpamConfig struct {
 	Quantity *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *IpamConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IpamConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IpamConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpamCidrConfigs != nil {
+		serializeIpamCidrConfigList(s, schemas.IpamConfig_IpamCidrConfigs, v.IpamCidrConfigs)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.IpamConfig_Quantity, *v.Quantity)
+	}
+}
+func (v *IpamConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IpamConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IpamConfig_IpamCidrConfigs:
+			return deserializeIpamCidrConfigList(d, schemas.IpamConfig_IpamCidrConfigs, &v.IpamCidrConfigs)
+		case schemas.IpamConfig_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.IpamConfig_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A key group.
@@ -3849,6 +8269,42 @@ type KeyGroup struct {
 	noSmithyDocumentSerde
 }
 
+func (v *KeyGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.KeyGroup_Id, *v.Id)
+	}
+	if v.KeyGroupConfig != nil {
+		s.WriteStruct(schemas.KeyGroup_KeyGroupConfig)
+		v.KeyGroupConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.KeyGroup_LastModifiedTime, *v.LastModifiedTime)
+	}
+}
+func (v *KeyGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyGroup_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.KeyGroup_Id, v.Id)
+		case schemas.KeyGroup_KeyGroupConfig:
+			v.KeyGroupConfig = &KeyGroupConfig{}
+			return v.KeyGroupConfig.Deserialize(d)
+		case schemas.KeyGroup_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.KeyGroup_LastModifiedTime, v.LastModifiedTime)
+		}
+		return nil
+	})
+}
+
 // A key group configuration.
 //
 // A key group contains a list of public keys that you can use with [CloudFront signed URLs and signed cookies].
@@ -3871,6 +8327,39 @@ type KeyGroupConfig struct {
 	Comment *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *KeyGroupConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyGroupConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyGroupConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.KeyGroupConfig_Comment, *v.Comment)
+	}
+	if v.Items != nil {
+		serializePublicKeyIdList(s, schemas.KeyGroupConfig_Items, v.Items)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.KeyGroupConfig_Name, *v.Name)
+	}
+}
+func (v *KeyGroupConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyGroupConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyGroupConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.KeyGroupConfig_Comment, v.Comment)
+		case schemas.KeyGroupConfig_Items:
+			return deserializePublicKeyIdList(d, schemas.KeyGroupConfig_Items, &v.Items)
+		case schemas.KeyGroupConfig_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.KeyGroupConfig_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // A list of key groups.
@@ -3897,6 +8386,45 @@ type KeyGroupList struct {
 	noSmithyDocumentSerde
 }
 
+func (v *KeyGroupList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyGroupList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyGroupList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeKeyGroupSummaryList(s, schemas.KeyGroupList_Items, v.Items)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.KeyGroupList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.KeyGroupList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.KeyGroupList_Quantity, *v.Quantity)
+	}
+}
+func (v *KeyGroupList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyGroupList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyGroupList_Items:
+			return deserializeKeyGroupSummaryList(d, schemas.KeyGroupList_Items, &v.Items)
+		case schemas.KeyGroupList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.KeyGroupList_MaxItems, v.MaxItems)
+		case schemas.KeyGroupList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.KeyGroupList_NextMarker, v.NextMarker)
+		case schemas.KeyGroupList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.KeyGroupList_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // Contains information about a key group.
 type KeyGroupSummary struct {
 
@@ -3906,6 +8434,30 @@ type KeyGroupSummary struct {
 	KeyGroup *KeyGroup
 
 	noSmithyDocumentSerde
+}
+
+func (v *KeyGroupSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyGroupSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyGroupSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyGroup != nil {
+		s.WriteStruct(schemas.KeyGroupSummary_KeyGroup)
+		v.KeyGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *KeyGroupSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyGroupSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyGroupSummary_KeyGroup:
+			v.KeyGroup = &KeyGroup{}
+			return v.KeyGroup.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A list of CloudFront key pair identifiers.
@@ -3920,6 +8472,33 @@ type KeyPairIds struct {
 	Items []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *KeyPairIds) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyPairIds)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyPairIds) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeKeyPairIdList(s, schemas.KeyPairIds_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.KeyPairIds_Quantity, *v.Quantity)
+	}
+}
+func (v *KeyPairIds) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyPairIds, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyPairIds_Items:
+			return deserializeKeyPairIdList(d, schemas.KeyPairIds_Items, &v.Items)
+		case schemas.KeyPairIds_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.KeyPairIds_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // The key value store. Use this to separate data from function code, allowing you
@@ -3958,6 +8537,58 @@ type KeyValueStore struct {
 	noSmithyDocumentSerde
 }
 
+func (v *KeyValueStore) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyValueStore)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyValueStore) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.KeyValueStore_ARN, *v.ARN)
+	}
+	if v.Comment != nil {
+		s.WriteString(schemas.KeyValueStore_Comment, *v.Comment)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.KeyValueStore_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.KeyValueStore_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.KeyValueStore_Name, *v.Name)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.KeyValueStore_Status, *v.Status)
+	}
+}
+func (v *KeyValueStore) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyValueStore, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyValueStore_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.KeyValueStore_ARN, v.ARN)
+		case schemas.KeyValueStore_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.KeyValueStore_Comment, v.Comment)
+		case schemas.KeyValueStore_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.KeyValueStore_Id, v.Id)
+		case schemas.KeyValueStore_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.KeyValueStore_LastModifiedTime, v.LastModifiedTime)
+		case schemas.KeyValueStore_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.KeyValueStore_Name, v.Name)
+		case schemas.KeyValueStore_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.KeyValueStore_Status, v.Status)
+		}
+		return nil
+	})
+}
+
 // The key value store association.
 type KeyValueStoreAssociation struct {
 
@@ -3967,6 +8598,28 @@ type KeyValueStoreAssociation struct {
 	KeyValueStoreARN *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *KeyValueStoreAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyValueStoreAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyValueStoreAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyValueStoreARN != nil {
+		s.WriteString(schemas.KeyValueStoreAssociation_KeyValueStoreARN, *v.KeyValueStoreARN)
+	}
+}
+func (v *KeyValueStoreAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyValueStoreAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyValueStoreAssociation_KeyValueStoreARN:
+			v.KeyValueStoreARN = new(string)
+			return d.ReadString(schemas.KeyValueStoreAssociation_KeyValueStoreARN, v.KeyValueStoreARN)
+		}
+		return nil
+	})
 }
 
 // The key value store associations.
@@ -3981,6 +8634,33 @@ type KeyValueStoreAssociations struct {
 	Items []KeyValueStoreAssociation
 
 	noSmithyDocumentSerde
+}
+
+func (v *KeyValueStoreAssociations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyValueStoreAssociations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyValueStoreAssociations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeKeyValueStoreAssociationList(s, schemas.KeyValueStoreAssociations_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.KeyValueStoreAssociations_Quantity, *v.Quantity)
+	}
+}
+func (v *KeyValueStoreAssociations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyValueStoreAssociations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyValueStoreAssociations_Items:
+			return deserializeKeyValueStoreAssociationList(d, schemas.KeyValueStoreAssociations_Items, &v.Items)
+		case schemas.KeyValueStoreAssociations_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.KeyValueStoreAssociations_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // The key value store list.
@@ -4005,6 +8685,45 @@ type KeyValueStoreList struct {
 	noSmithyDocumentSerde
 }
 
+func (v *KeyValueStoreList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyValueStoreList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyValueStoreList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeKeyValueStoreSummaryList(s, schemas.KeyValueStoreList_Items, v.Items)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.KeyValueStoreList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.KeyValueStoreList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.KeyValueStoreList_Quantity, *v.Quantity)
+	}
+}
+func (v *KeyValueStoreList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyValueStoreList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyValueStoreList_Items:
+			return deserializeKeyValueStoreSummaryList(d, schemas.KeyValueStoreList_Items, &v.Items)
+		case schemas.KeyValueStoreList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.KeyValueStoreList_MaxItems, v.MaxItems)
+		case schemas.KeyValueStoreList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.KeyValueStoreList_NextMarker, v.NextMarker)
+		case schemas.KeyValueStoreList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.KeyValueStoreList_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A list of identifiers for the public keys that CloudFront can use to verify the
 // signatures of signed URLs and signed cookies.
 type KGKeyPairIds struct {
@@ -4016,6 +8735,36 @@ type KGKeyPairIds struct {
 	KeyPairIds *KeyPairIds
 
 	noSmithyDocumentSerde
+}
+
+func (v *KGKeyPairIds) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KGKeyPairIds)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KGKeyPairIds) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyGroupId != nil {
+		s.WriteString(schemas.KGKeyPairIds_KeyGroupId, *v.KeyGroupId)
+	}
+	if v.KeyPairIds != nil {
+		s.WriteStruct(schemas.KGKeyPairIds_KeyPairIds)
+		v.KeyPairIds.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *KGKeyPairIds) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KGKeyPairIds, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KGKeyPairIds_KeyGroupId:
+			v.KeyGroupId = new(string)
+			return d.ReadString(schemas.KGKeyPairIds_KeyGroupId, v.KeyGroupId)
+		case schemas.KGKeyPairIds_KeyPairIds:
+			v.KeyPairIds = &KeyPairIds{}
+			return v.KeyPairIds.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Contains information about the Amazon Kinesis data stream where you are sending
@@ -4040,6 +8789,34 @@ type KinesisStreamConfig struct {
 	StreamARN *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *KinesisStreamConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KinesisStreamConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KinesisStreamConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RoleARN != nil {
+		s.WriteString(schemas.KinesisStreamConfig_RoleARN, *v.RoleARN)
+	}
+	if v.StreamARN != nil {
+		s.WriteString(schemas.KinesisStreamConfig_StreamARN, *v.StreamARN)
+	}
+}
+func (v *KinesisStreamConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KinesisStreamConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KinesisStreamConfig_RoleARN:
+			v.RoleARN = new(string)
+			return d.ReadString(schemas.KinesisStreamConfig_RoleARN, v.RoleARN)
+		case schemas.KinesisStreamConfig_StreamARN:
+			v.StreamARN = new(string)
+			return d.ReadString(schemas.KinesisStreamConfig_StreamARN, v.StreamARN)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains a Lambda@Edge function association.
@@ -4085,6 +8862,44 @@ type LambdaFunctionAssociation struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LambdaFunctionAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LambdaFunctionAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LambdaFunctionAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EventType != "" {
+		s.WriteString(schemas.LambdaFunctionAssociation_EventType, string(v.EventType))
+	}
+	if v.IncludeBody != nil {
+		s.WriteBool(schemas.LambdaFunctionAssociation_IncludeBody, *v.IncludeBody)
+	}
+	if v.LambdaFunctionARN != nil {
+		s.WriteString(schemas.LambdaFunctionAssociation_LambdaFunctionARN, *v.LambdaFunctionARN)
+	}
+}
+func (v *LambdaFunctionAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LambdaFunctionAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LambdaFunctionAssociation_EventType:
+			var ev string
+			if err := d.ReadString(schemas.LambdaFunctionAssociation_EventType, &ev); err != nil {
+				return err
+			}
+			v.EventType = EventType(ev)
+			return nil
+		case schemas.LambdaFunctionAssociation_IncludeBody:
+			v.IncludeBody = new(bool)
+			return d.ReadBool(schemas.LambdaFunctionAssociation_IncludeBody, v.IncludeBody)
+		case schemas.LambdaFunctionAssociation_LambdaFunctionARN:
+			v.LambdaFunctionARN = new(string)
+			return d.ReadString(schemas.LambdaFunctionAssociation_LambdaFunctionARN, v.LambdaFunctionARN)
+		}
+		return nil
+	})
+}
+
 // A complex type that specifies a list of Lambda@Edge functions associations for
 // a cache behavior.
 //
@@ -4108,6 +8923,33 @@ type LambdaFunctionAssociations struct {
 	Items []LambdaFunctionAssociation
 
 	noSmithyDocumentSerde
+}
+
+func (v *LambdaFunctionAssociations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LambdaFunctionAssociations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LambdaFunctionAssociations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeLambdaFunctionAssociationList(s, schemas.LambdaFunctionAssociations_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.LambdaFunctionAssociations_Quantity, *v.Quantity)
+	}
+}
+func (v *LambdaFunctionAssociations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LambdaFunctionAssociations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LambdaFunctionAssociations_Items:
+			return deserializeLambdaFunctionAssociationList(d, schemas.LambdaFunctionAssociations_Items, &v.Items)
+		case schemas.LambdaFunctionAssociations_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.LambdaFunctionAssociations_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A complex type that specifies whether access logs are written for the
@@ -4153,6 +8995,46 @@ type LoggingConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LoggingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LoggingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LoggingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bucket != nil {
+		s.WriteString(schemas.LoggingConfig_Bucket, *v.Bucket)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.LoggingConfig_Enabled, *v.Enabled)
+	}
+	if v.IncludeCookies != nil {
+		s.WriteBool(schemas.LoggingConfig_IncludeCookies, *v.IncludeCookies)
+	}
+	if v.Prefix != nil {
+		s.WriteString(schemas.LoggingConfig_Prefix, *v.Prefix)
+	}
+}
+func (v *LoggingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LoggingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LoggingConfig_Bucket:
+			v.Bucket = new(string)
+			return d.ReadString(schemas.LoggingConfig_Bucket, v.Bucket)
+		case schemas.LoggingConfig_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.LoggingConfig_Enabled, v.Enabled)
+		case schemas.LoggingConfig_IncludeCookies:
+			v.IncludeCookies = new(bool)
+			return d.ReadBool(schemas.LoggingConfig_IncludeCookies, v.IncludeCookies)
+		case schemas.LoggingConfig_Prefix:
+			v.Prefix = new(string)
+			return d.ReadString(schemas.LoggingConfig_Prefix, v.Prefix)
+		}
+		return nil
+	})
+}
+
 // Contains details about the CloudFront managed ACM certificate.
 type ManagedCertificateDetails struct {
 
@@ -4191,6 +9073,53 @@ type ManagedCertificateDetails struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ManagedCertificateDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedCertificateDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedCertificateDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateArn != nil {
+		s.WriteString(schemas.ManagedCertificateDetails_CertificateArn, *v.CertificateArn)
+	}
+	if v.CertificateStatus != "" {
+		s.WriteString(schemas.ManagedCertificateDetails_CertificateStatus, string(v.CertificateStatus))
+	}
+	if v.ValidationTokenDetails != nil {
+		serializeValidationTokenDetailList(s, schemas.ManagedCertificateDetails_ValidationTokenDetails, v.ValidationTokenDetails)
+	}
+	if v.ValidationTokenHost != "" {
+		s.WriteString(schemas.ManagedCertificateDetails_ValidationTokenHost, string(v.ValidationTokenHost))
+	}
+}
+func (v *ManagedCertificateDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedCertificateDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedCertificateDetails_CertificateArn:
+			v.CertificateArn = new(string)
+			return d.ReadString(schemas.ManagedCertificateDetails_CertificateArn, v.CertificateArn)
+		case schemas.ManagedCertificateDetails_CertificateStatus:
+			var ev string
+			if err := d.ReadString(schemas.ManagedCertificateDetails_CertificateStatus, &ev); err != nil {
+				return err
+			}
+			v.CertificateStatus = ManagedCertificateStatus(ev)
+			return nil
+		case schemas.ManagedCertificateDetails_ValidationTokenDetails:
+			return deserializeValidationTokenDetailList(d, schemas.ManagedCertificateDetails_ValidationTokenDetails, &v.ValidationTokenDetails)
+		case schemas.ManagedCertificateDetails_ValidationTokenHost:
+			var ev string
+			if err := d.ReadString(schemas.ManagedCertificateDetails_ValidationTokenHost, &ev); err != nil {
+				return err
+			}
+			v.ValidationTokenHost = ValidationTokenHost(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // An object that represents the request for the Amazon CloudFront managed ACM
 // certificate.
 type ManagedCertificateRequest struct {
@@ -4223,6 +9152,48 @@ type ManagedCertificateRequest struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ManagedCertificateRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedCertificateRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedCertificateRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateTransparencyLoggingPreference != "" {
+		s.WriteString(schemas.ManagedCertificateRequest_CertificateTransparencyLoggingPreference, string(v.CertificateTransparencyLoggingPreference))
+	}
+	if v.PrimaryDomainName != nil {
+		s.WriteString(schemas.ManagedCertificateRequest_PrimaryDomainName, *v.PrimaryDomainName)
+	}
+	if v.ValidationTokenHost != "" {
+		s.WriteString(schemas.ManagedCertificateRequest_ValidationTokenHost, string(v.ValidationTokenHost))
+	}
+}
+func (v *ManagedCertificateRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedCertificateRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedCertificateRequest_CertificateTransparencyLoggingPreference:
+			var ev string
+			if err := d.ReadString(schemas.ManagedCertificateRequest_CertificateTransparencyLoggingPreference, &ev); err != nil {
+				return err
+			}
+			v.CertificateTransparencyLoggingPreference = CertificateTransparencyLoggingPreference(ev)
+			return nil
+		case schemas.ManagedCertificateRequest_PrimaryDomainName:
+			v.PrimaryDomainName = new(string)
+			return d.ReadString(schemas.ManagedCertificateRequest_PrimaryDomainName, v.PrimaryDomainName)
+		case schemas.ManagedCertificateRequest_ValidationTokenHost:
+			var ev string
+			if err := d.ReadString(schemas.ManagedCertificateRequest_ValidationTokenHost, &ev); err != nil {
+				return err
+			}
+			v.ValidationTokenHost = ValidationTokenHost(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A monitoring subscription. This structure contains information about whether
 // additional CloudWatch metrics are enabled for a given CloudFront distribution.
 type MonitoringSubscription struct {
@@ -4231,6 +9202,30 @@ type MonitoringSubscription struct {
 	RealtimeMetricsSubscriptionConfig *RealtimeMetricsSubscriptionConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *MonitoringSubscription) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MonitoringSubscription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MonitoringSubscription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RealtimeMetricsSubscriptionConfig != nil {
+		s.WriteStruct(schemas.MonitoringSubscription_RealtimeMetricsSubscriptionConfig)
+		v.RealtimeMetricsSubscriptionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *MonitoringSubscription) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MonitoringSubscription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MonitoringSubscription_RealtimeMetricsSubscriptionConfig:
+			v.RealtimeMetricsSubscriptionConfig = &RealtimeMetricsSubscriptionConfig{}
+			return v.RealtimeMetricsSubscriptionConfig.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // An origin.
@@ -4366,6 +9361,104 @@ type Origin struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Origin) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Origin)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Origin) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionAttempts != nil {
+		s.WriteInt32(schemas.Origin_ConnectionAttempts, *v.ConnectionAttempts)
+	}
+	if v.ConnectionTimeout != nil {
+		s.WriteInt32(schemas.Origin_ConnectionTimeout, *v.ConnectionTimeout)
+	}
+	if v.CustomHeaders != nil {
+		s.WriteStruct(schemas.Origin_CustomHeaders)
+		v.CustomHeaders.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CustomOriginConfig != nil {
+		s.WriteStruct(schemas.Origin_CustomOriginConfig)
+		v.CustomOriginConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.Origin_DomainName, *v.DomainName)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.Origin_Id, *v.Id)
+	}
+	if v.OriginAccessControlId != nil {
+		s.WriteString(schemas.Origin_OriginAccessControlId, *v.OriginAccessControlId)
+	}
+	if v.OriginPath != nil {
+		s.WriteString(schemas.Origin_OriginPath, *v.OriginPath)
+	}
+	if v.OriginShield != nil {
+		s.WriteStruct(schemas.Origin_OriginShield)
+		v.OriginShield.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResponseCompletionTimeout != nil {
+		s.WriteInt32(schemas.Origin_ResponseCompletionTimeout, *v.ResponseCompletionTimeout)
+	}
+	if v.S3OriginConfig != nil {
+		s.WriteStruct(schemas.Origin_S3OriginConfig)
+		v.S3OriginConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VpcOriginConfig != nil {
+		s.WriteStruct(schemas.Origin_VpcOriginConfig)
+		v.VpcOriginConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Origin) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Origin, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Origin_ConnectionAttempts:
+			v.ConnectionAttempts = new(int32)
+			return d.ReadInt32(schemas.Origin_ConnectionAttempts, v.ConnectionAttempts)
+		case schemas.Origin_ConnectionTimeout:
+			v.ConnectionTimeout = new(int32)
+			return d.ReadInt32(schemas.Origin_ConnectionTimeout, v.ConnectionTimeout)
+		case schemas.Origin_CustomHeaders:
+			v.CustomHeaders = &CustomHeaders{}
+			return v.CustomHeaders.Deserialize(d)
+		case schemas.Origin_CustomOriginConfig:
+			v.CustomOriginConfig = &CustomOriginConfig{}
+			return v.CustomOriginConfig.Deserialize(d)
+		case schemas.Origin_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.Origin_DomainName, v.DomainName)
+		case schemas.Origin_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.Origin_Id, v.Id)
+		case schemas.Origin_OriginAccessControlId:
+			v.OriginAccessControlId = new(string)
+			return d.ReadString(schemas.Origin_OriginAccessControlId, v.OriginAccessControlId)
+		case schemas.Origin_OriginPath:
+			v.OriginPath = new(string)
+			return d.ReadString(schemas.Origin_OriginPath, v.OriginPath)
+		case schemas.Origin_OriginShield:
+			v.OriginShield = &OriginShield{}
+			return v.OriginShield.Deserialize(d)
+		case schemas.Origin_ResponseCompletionTimeout:
+			v.ResponseCompletionTimeout = new(int32)
+			return d.ReadInt32(schemas.Origin_ResponseCompletionTimeout, v.ResponseCompletionTimeout)
+		case schemas.Origin_S3OriginConfig:
+			v.S3OriginConfig = &S3OriginConfig{}
+			return v.S3OriginConfig.Deserialize(d)
+		case schemas.Origin_VpcOriginConfig:
+			v.VpcOriginConfig = &VpcOriginConfig{}
+			return v.VpcOriginConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A CloudFront origin access control, including its unique identifier.
 type OriginAccessControl struct {
 
@@ -4378,6 +9471,36 @@ type OriginAccessControl struct {
 	OriginAccessControlConfig *OriginAccessControlConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *OriginAccessControl) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginAccessControl)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginAccessControl) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.OriginAccessControl_Id, *v.Id)
+	}
+	if v.OriginAccessControlConfig != nil {
+		s.WriteStruct(schemas.OriginAccessControl_OriginAccessControlConfig)
+		v.OriginAccessControlConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OriginAccessControl) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginAccessControl, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginAccessControl_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.OriginAccessControl_Id, v.Id)
+		case schemas.OriginAccessControl_OriginAccessControlConfig:
+			v.OriginAccessControlConfig = &OriginAccessControlConfig{}
+			return v.OriginAccessControlConfig.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A CloudFront origin access control configuration.
@@ -4442,6 +9565,64 @@ type OriginAccessControlConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OriginAccessControlConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginAccessControlConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginAccessControlConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.OriginAccessControlConfig_Description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.OriginAccessControlConfig_Name, *v.Name)
+	}
+	if v.OriginAccessControlOriginType != "" {
+		s.WriteString(schemas.OriginAccessControlConfig_OriginAccessControlOriginType, string(v.OriginAccessControlOriginType))
+	}
+	if v.SigningBehavior != "" {
+		s.WriteString(schemas.OriginAccessControlConfig_SigningBehavior, string(v.SigningBehavior))
+	}
+	if v.SigningProtocol != "" {
+		s.WriteString(schemas.OriginAccessControlConfig_SigningProtocol, string(v.SigningProtocol))
+	}
+}
+func (v *OriginAccessControlConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginAccessControlConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginAccessControlConfig_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.OriginAccessControlConfig_Description, v.Description)
+		case schemas.OriginAccessControlConfig_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.OriginAccessControlConfig_Name, v.Name)
+		case schemas.OriginAccessControlConfig_OriginAccessControlOriginType:
+			var ev string
+			if err := d.ReadString(schemas.OriginAccessControlConfig_OriginAccessControlOriginType, &ev); err != nil {
+				return err
+			}
+			v.OriginAccessControlOriginType = OriginAccessControlOriginTypes(ev)
+			return nil
+		case schemas.OriginAccessControlConfig_SigningBehavior:
+			var ev string
+			if err := d.ReadString(schemas.OriginAccessControlConfig_SigningBehavior, &ev); err != nil {
+				return err
+			}
+			v.SigningBehavior = OriginAccessControlSigningBehaviors(ev)
+			return nil
+		case schemas.OriginAccessControlConfig_SigningProtocol:
+			var ev string
+			if err := d.ReadString(schemas.OriginAccessControlConfig_SigningProtocol, &ev); err != nil {
+				return err
+			}
+			v.SigningProtocol = OriginAccessControlSigningProtocols(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A list of CloudFront origin access controls.
 type OriginAccessControlList struct {
 
@@ -4475,6 +9656,57 @@ type OriginAccessControlList struct {
 	NextMarker *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *OriginAccessControlList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginAccessControlList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginAccessControlList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsTruncated != nil {
+		s.WriteBool(schemas.OriginAccessControlList_IsTruncated, *v.IsTruncated)
+	}
+	if v.Items != nil {
+		serializeOriginAccessControlSummaryList(s, schemas.OriginAccessControlList_Items, v.Items)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.OriginAccessControlList_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.OriginAccessControlList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.OriginAccessControlList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.OriginAccessControlList_Quantity, *v.Quantity)
+	}
+}
+func (v *OriginAccessControlList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginAccessControlList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginAccessControlList_IsTruncated:
+			v.IsTruncated = new(bool)
+			return d.ReadBool(schemas.OriginAccessControlList_IsTruncated, v.IsTruncated)
+		case schemas.OriginAccessControlList_Items:
+			return deserializeOriginAccessControlSummaryList(d, schemas.OriginAccessControlList_Items, &v.Items)
+		case schemas.OriginAccessControlList_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.OriginAccessControlList_Marker, v.Marker)
+		case schemas.OriginAccessControlList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.OriginAccessControlList_MaxItems, v.MaxItems)
+		case schemas.OriginAccessControlList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.OriginAccessControlList_NextMarker, v.NextMarker)
+		case schemas.OriginAccessControlList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.OriginAccessControlList_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A CloudFront origin access control.
@@ -4530,6 +9762,70 @@ type OriginAccessControlSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OriginAccessControlSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginAccessControlSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginAccessControlSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.OriginAccessControlSummary_Description, *v.Description)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.OriginAccessControlSummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.OriginAccessControlSummary_Name, *v.Name)
+	}
+	if v.OriginAccessControlOriginType != "" {
+		s.WriteString(schemas.OriginAccessControlSummary_OriginAccessControlOriginType, string(v.OriginAccessControlOriginType))
+	}
+	if v.SigningBehavior != "" {
+		s.WriteString(schemas.OriginAccessControlSummary_SigningBehavior, string(v.SigningBehavior))
+	}
+	if v.SigningProtocol != "" {
+		s.WriteString(schemas.OriginAccessControlSummary_SigningProtocol, string(v.SigningProtocol))
+	}
+}
+func (v *OriginAccessControlSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginAccessControlSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginAccessControlSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.OriginAccessControlSummary_Description, v.Description)
+		case schemas.OriginAccessControlSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.OriginAccessControlSummary_Id, v.Id)
+		case schemas.OriginAccessControlSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.OriginAccessControlSummary_Name, v.Name)
+		case schemas.OriginAccessControlSummary_OriginAccessControlOriginType:
+			var ev string
+			if err := d.ReadString(schemas.OriginAccessControlSummary_OriginAccessControlOriginType, &ev); err != nil {
+				return err
+			}
+			v.OriginAccessControlOriginType = OriginAccessControlOriginTypes(ev)
+			return nil
+		case schemas.OriginAccessControlSummary_SigningBehavior:
+			var ev string
+			if err := d.ReadString(schemas.OriginAccessControlSummary_SigningBehavior, &ev); err != nil {
+				return err
+			}
+			v.SigningBehavior = OriginAccessControlSigningBehaviors(ev)
+			return nil
+		case schemas.OriginAccessControlSummary_SigningProtocol:
+			var ev string
+			if err := d.ReadString(schemas.OriginAccessControlSummary_SigningProtocol, &ev); err != nil {
+				return err
+			}
+			v.SigningProtocol = OriginAccessControlSigningProtocols(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A complex type that contains HeaderName and HeaderValue elements, if any, for
 // this distribution.
 type OriginCustomHeader struct {
@@ -4548,6 +9844,34 @@ type OriginCustomHeader struct {
 	HeaderValue *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *OriginCustomHeader) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginCustomHeader)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginCustomHeader) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HeaderName != nil {
+		s.WriteString(schemas.OriginCustomHeader_HeaderName, *v.HeaderName)
+	}
+	if v.HeaderValue != nil {
+		s.WriteString(schemas.OriginCustomHeader_HeaderValue, *v.HeaderValue)
+	}
+}
+func (v *OriginCustomHeader) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginCustomHeader, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginCustomHeader_HeaderName:
+			v.HeaderName = new(string)
+			return d.ReadString(schemas.OriginCustomHeader_HeaderName, v.HeaderName)
+		case schemas.OriginCustomHeader_HeaderValue:
+			v.HeaderValue = new(string)
+			return d.ReadString(schemas.OriginCustomHeader_HeaderValue, v.HeaderValue)
+		}
+		return nil
+	})
 }
 
 // An origin group includes two origins (a primary origin and a secondary origin
@@ -4586,6 +9910,54 @@ type OriginGroup struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OriginGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailoverCriteria != nil {
+		s.WriteStruct(schemas.OriginGroup_FailoverCriteria)
+		v.FailoverCriteria.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.OriginGroup_Id, *v.Id)
+	}
+	if v.Members != nil {
+		s.WriteStruct(schemas.OriginGroup_Members)
+		v.Members.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SelectionCriteria != "" {
+		s.WriteString(schemas.OriginGroup_SelectionCriteria, string(v.SelectionCriteria))
+	}
+}
+func (v *OriginGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginGroup_FailoverCriteria:
+			v.FailoverCriteria = &OriginGroupFailoverCriteria{}
+			return v.FailoverCriteria.Deserialize(d)
+		case schemas.OriginGroup_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.OriginGroup_Id, v.Id)
+		case schemas.OriginGroup_Members:
+			v.Members = &OriginGroupMembers{}
+			return v.Members.Deserialize(d)
+		case schemas.OriginGroup_SelectionCriteria:
+			var ev string
+			if err := d.ReadString(schemas.OriginGroup_SelectionCriteria, &ev); err != nil {
+				return err
+			}
+			v.SelectionCriteria = OriginGroupSelectionCriteria(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A complex data type that includes information about the failover criteria for
 // an origin group, including the status codes for which CloudFront will failover
 // from the primary origin to the second origin.
@@ -4600,6 +9972,30 @@ type OriginGroupFailoverCriteria struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OriginGroupFailoverCriteria) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginGroupFailoverCriteria)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginGroupFailoverCriteria) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StatusCodes != nil {
+		s.WriteStruct(schemas.OriginGroupFailoverCriteria_StatusCodes)
+		v.StatusCodes.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OriginGroupFailoverCriteria) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginGroupFailoverCriteria, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginGroupFailoverCriteria_StatusCodes:
+			v.StatusCodes = &StatusCodes{}
+			return v.StatusCodes.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // An origin in an origin group.
 type OriginGroupMember struct {
 
@@ -4609,6 +10005,28 @@ type OriginGroupMember struct {
 	OriginId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *OriginGroupMember) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginGroupMember)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginGroupMember) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OriginId != nil {
+		s.WriteString(schemas.OriginGroupMember_OriginId, *v.OriginId)
+	}
+}
+func (v *OriginGroupMember) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginGroupMember, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginGroupMember_OriginId:
+			v.OriginId = new(string)
+			return d.ReadString(schemas.OriginGroupMember_OriginId, v.OriginId)
+		}
+		return nil
+	})
 }
 
 // A complex data type for the origins included in an origin group.
@@ -4627,6 +10045,33 @@ type OriginGroupMembers struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OriginGroupMembers) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginGroupMembers)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginGroupMembers) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeOriginGroupMemberList(s, schemas.OriginGroupMembers_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.OriginGroupMembers_Quantity, *v.Quantity)
+	}
+}
+func (v *OriginGroupMembers) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginGroupMembers, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginGroupMembers_Items:
+			return deserializeOriginGroupMemberList(d, schemas.OriginGroupMembers_Items, &v.Items)
+		case schemas.OriginGroupMembers_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.OriginGroupMembers_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A complex data type for the origin groups specified for a distribution.
 type OriginGroups struct {
 
@@ -4641,6 +10086,33 @@ type OriginGroups struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OriginGroups) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginGroups)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginGroups) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeOriginGroupList(s, schemas.OriginGroups_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.OriginGroups_Quantity, *v.Quantity)
+	}
+}
+func (v *OriginGroups) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginGroups, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginGroups_Items:
+			return deserializeOriginGroupList(d, schemas.OriginGroups_Items, &v.Items)
+		case schemas.OriginGroups_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.OriginGroups_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // Configures mutual TLS authentication between CloudFront and your origin server.
 type OriginMtlsConfig struct {
 
@@ -4652,6 +10124,28 @@ type OriginMtlsConfig struct {
 	ClientCertificateArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *OriginMtlsConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginMtlsConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginMtlsConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientCertificateArn != nil {
+		s.WriteString(schemas.OriginMtlsConfig_ClientCertificateArn, *v.ClientCertificateArn)
+	}
+}
+func (v *OriginMtlsConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginMtlsConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginMtlsConfig_ClientCertificateArn:
+			v.ClientCertificateArn = new(string)
+			return d.ReadString(schemas.OriginMtlsConfig_ClientCertificateArn, v.ClientCertificateArn)
+		}
+		return nil
+	})
 }
 
 // An origin request policy.
@@ -4692,6 +10186,42 @@ type OriginRequestPolicy struct {
 	OriginRequestPolicyConfig *OriginRequestPolicyConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *OriginRequestPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginRequestPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginRequestPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.OriginRequestPolicy_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.OriginRequestPolicy_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.OriginRequestPolicyConfig != nil {
+		s.WriteStruct(schemas.OriginRequestPolicy_OriginRequestPolicyConfig)
+		v.OriginRequestPolicyConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OriginRequestPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginRequestPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginRequestPolicy_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.OriginRequestPolicy_Id, v.Id)
+		case schemas.OriginRequestPolicy_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.OriginRequestPolicy_LastModifiedTime, v.LastModifiedTime)
+		case schemas.OriginRequestPolicy_OriginRequestPolicyConfig:
+			v.OriginRequestPolicyConfig = &OriginRequestPolicyConfig{}
+			return v.OriginRequestPolicyConfig.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // An origin request policy configuration.
@@ -4744,6 +10274,58 @@ type OriginRequestPolicyConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OriginRequestPolicyConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginRequestPolicyConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginRequestPolicyConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.OriginRequestPolicyConfig_Comment, *v.Comment)
+	}
+	if v.CookiesConfig != nil {
+		s.WriteStruct(schemas.OriginRequestPolicyConfig_CookiesConfig)
+		v.CookiesConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HeadersConfig != nil {
+		s.WriteStruct(schemas.OriginRequestPolicyConfig_HeadersConfig)
+		v.HeadersConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.OriginRequestPolicyConfig_Name, *v.Name)
+	}
+	if v.QueryStringsConfig != nil {
+		s.WriteStruct(schemas.OriginRequestPolicyConfig_QueryStringsConfig)
+		v.QueryStringsConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OriginRequestPolicyConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginRequestPolicyConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginRequestPolicyConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.OriginRequestPolicyConfig_Comment, v.Comment)
+		case schemas.OriginRequestPolicyConfig_CookiesConfig:
+			v.CookiesConfig = &OriginRequestPolicyCookiesConfig{}
+			return v.CookiesConfig.Deserialize(d)
+		case schemas.OriginRequestPolicyConfig_HeadersConfig:
+			v.HeadersConfig = &OriginRequestPolicyHeadersConfig{}
+			return v.HeadersConfig.Deserialize(d)
+		case schemas.OriginRequestPolicyConfig_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.OriginRequestPolicyConfig_Name, v.Name)
+		case schemas.OriginRequestPolicyConfig_QueryStringsConfig:
+			v.QueryStringsConfig = &OriginRequestPolicyQueryStringsConfig{}
+			return v.QueryStringsConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // An object that determines whether any cookies in viewer requests (and if so,
 // which cookies) are included in requests that CloudFront sends to the origin.
 type OriginRequestPolicyCookiesConfig struct {
@@ -4772,6 +10354,40 @@ type OriginRequestPolicyCookiesConfig struct {
 	Cookies *CookieNames
 
 	noSmithyDocumentSerde
+}
+
+func (v *OriginRequestPolicyCookiesConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginRequestPolicyCookiesConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginRequestPolicyCookiesConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CookieBehavior != "" {
+		s.WriteString(schemas.OriginRequestPolicyCookiesConfig_CookieBehavior, string(v.CookieBehavior))
+	}
+	if v.Cookies != nil {
+		s.WriteStruct(schemas.OriginRequestPolicyCookiesConfig_Cookies)
+		v.Cookies.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OriginRequestPolicyCookiesConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginRequestPolicyCookiesConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginRequestPolicyCookiesConfig_CookieBehavior:
+			var ev string
+			if err := d.ReadString(schemas.OriginRequestPolicyCookiesConfig_CookieBehavior, &ev); err != nil {
+				return err
+			}
+			v.CookieBehavior = OriginRequestPolicyCookieBehavior(ev)
+			return nil
+		case schemas.OriginRequestPolicyCookiesConfig_Cookies:
+			v.Cookies = &CookieNames{}
+			return v.Cookies.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // An object that determines whether any HTTP headers (and if so, which headers)
@@ -4809,6 +10425,40 @@ type OriginRequestPolicyHeadersConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OriginRequestPolicyHeadersConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginRequestPolicyHeadersConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginRequestPolicyHeadersConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HeaderBehavior != "" {
+		s.WriteString(schemas.OriginRequestPolicyHeadersConfig_HeaderBehavior, string(v.HeaderBehavior))
+	}
+	if v.Headers != nil {
+		s.WriteStruct(schemas.OriginRequestPolicyHeadersConfig_Headers)
+		v.Headers.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OriginRequestPolicyHeadersConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginRequestPolicyHeadersConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginRequestPolicyHeadersConfig_HeaderBehavior:
+			var ev string
+			if err := d.ReadString(schemas.OriginRequestPolicyHeadersConfig_HeaderBehavior, &ev); err != nil {
+				return err
+			}
+			v.HeaderBehavior = OriginRequestPolicyHeaderBehavior(ev)
+			return nil
+		case schemas.OriginRequestPolicyHeadersConfig_Headers:
+			v.Headers = &Headers{}
+			return v.Headers.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A list of origin request policies.
 type OriginRequestPolicyList struct {
 
@@ -4832,6 +10482,45 @@ type OriginRequestPolicyList struct {
 	NextMarker *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *OriginRequestPolicyList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginRequestPolicyList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginRequestPolicyList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeOriginRequestPolicySummaryList(s, schemas.OriginRequestPolicyList_Items, v.Items)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.OriginRequestPolicyList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.OriginRequestPolicyList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.OriginRequestPolicyList_Quantity, *v.Quantity)
+	}
+}
+func (v *OriginRequestPolicyList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginRequestPolicyList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginRequestPolicyList_Items:
+			return deserializeOriginRequestPolicySummaryList(d, schemas.OriginRequestPolicyList_Items, &v.Items)
+		case schemas.OriginRequestPolicyList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.OriginRequestPolicyList_MaxItems, v.MaxItems)
+		case schemas.OriginRequestPolicyList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.OriginRequestPolicyList_NextMarker, v.NextMarker)
+		case schemas.OriginRequestPolicyList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.OriginRequestPolicyList_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // An object that determines whether any URL query strings in viewer requests (and
@@ -4871,6 +10560,40 @@ type OriginRequestPolicyQueryStringsConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OriginRequestPolicyQueryStringsConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginRequestPolicyQueryStringsConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginRequestPolicyQueryStringsConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.QueryStringBehavior != "" {
+		s.WriteString(schemas.OriginRequestPolicyQueryStringsConfig_QueryStringBehavior, string(v.QueryStringBehavior))
+	}
+	if v.QueryStrings != nil {
+		s.WriteStruct(schemas.OriginRequestPolicyQueryStringsConfig_QueryStrings)
+		v.QueryStrings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *OriginRequestPolicyQueryStringsConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginRequestPolicyQueryStringsConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginRequestPolicyQueryStringsConfig_QueryStringBehavior:
+			var ev string
+			if err := d.ReadString(schemas.OriginRequestPolicyQueryStringsConfig_QueryStringBehavior, &ev); err != nil {
+				return err
+			}
+			v.QueryStringBehavior = OriginRequestPolicyQueryStringBehavior(ev)
+			return nil
+		case schemas.OriginRequestPolicyQueryStringsConfig_QueryStrings:
+			v.QueryStrings = &QueryStringNames{}
+			return v.QueryStrings.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Contains an origin request policy.
 type OriginRequestPolicySummary struct {
 
@@ -4888,6 +10611,40 @@ type OriginRequestPolicySummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OriginRequestPolicySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginRequestPolicySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginRequestPolicySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OriginRequestPolicy != nil {
+		s.WriteStruct(schemas.OriginRequestPolicySummary_OriginRequestPolicy)
+		v.OriginRequestPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.OriginRequestPolicySummary_Type, string(v.Type))
+	}
+}
+func (v *OriginRequestPolicySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginRequestPolicySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginRequestPolicySummary_OriginRequestPolicy:
+			v.OriginRequestPolicy = &OriginRequestPolicy{}
+			return v.OriginRequestPolicy.Deserialize(d)
+		case schemas.OriginRequestPolicySummary_Type:
+			var ev string
+			if err := d.ReadString(schemas.OriginRequestPolicySummary_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = OriginRequestPolicyType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains information about the origins for this distribution.
 type Origins struct {
 
@@ -4902,6 +10659,33 @@ type Origins struct {
 	Quantity *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *Origins) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Origins)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Origins) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeOriginList(s, schemas.Origins_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.Origins_Quantity, *v.Quantity)
+	}
+}
+func (v *Origins) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Origins, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Origins_Items:
+			return deserializeOriginList(d, schemas.Origins_Items, &v.Items)
+		case schemas.Origins_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.Origins_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // CloudFront Origin Shield.
@@ -4938,6 +10722,34 @@ type OriginShield struct {
 	noSmithyDocumentSerde
 }
 
+func (v *OriginShield) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginShield)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginShield) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.OriginShield_Enabled, *v.Enabled)
+	}
+	if v.OriginShieldRegion != nil {
+		s.WriteString(schemas.OriginShield_OriginShieldRegion, *v.OriginShieldRegion)
+	}
+}
+func (v *OriginShield) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginShield, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginShield_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.OriginShield_Enabled, v.Enabled)
+		case schemas.OriginShield_OriginShieldRegion:
+			v.OriginShieldRegion = new(string)
+			return d.ReadString(schemas.OriginShield_OriginShieldRegion, v.OriginShieldRegion)
+		}
+		return nil
+	})
+}
+
 // A complex type that contains information about the SSL/TLS protocols that
 // CloudFront can use when establishing an HTTPS connection with your origin.
 type OriginSslProtocols struct {
@@ -4954,6 +10766,33 @@ type OriginSslProtocols struct {
 	Quantity *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *OriginSslProtocols) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginSslProtocols)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginSslProtocols) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeSslProtocolsList(s, schemas.OriginSslProtocols_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.OriginSslProtocols_Quantity, *v.Quantity)
+	}
+}
+func (v *OriginSslProtocols) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginSslProtocols, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginSslProtocols_Items:
+			return deserializeSslProtocolsList(d, schemas.OriginSslProtocols_Items, &v.Items)
+		case schemas.OriginSslProtocols_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.OriginSslProtocols_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A list of parameter values to add to the resource. A parameter is specified as
@@ -4974,6 +10813,34 @@ type Parameter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Parameter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Parameter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Parameter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.Parameter_Name, *v.Name)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Parameter_Value, *v.Value)
+	}
+}
+func (v *Parameter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Parameter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Parameter_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Parameter_Name, v.Name)
+		case schemas.Parameter_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Parameter_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // A list of parameter values to add to the resource. A parameter is specified as
 // a key-value pair. A valid parameter value must exist for any parameter that is
 // marked as required in the multi-tenant distribution.
@@ -4992,6 +10859,36 @@ type ParameterDefinition struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ParameterDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ParameterDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ParameterDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Definition != nil {
+		s.WriteStruct(schemas.ParameterDefinition_Definition)
+		v.Definition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ParameterDefinition_Name, *v.Name)
+	}
+}
+func (v *ParameterDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ParameterDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ParameterDefinition_Definition:
+			v.Definition = &ParameterDefinitionSchema{}
+			return v.Definition.Deserialize(d)
+		case schemas.ParameterDefinition_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ParameterDefinition_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // An object that contains information about the parameter definition.
 type ParameterDefinitionSchema struct {
 
@@ -4999,6 +10896,30 @@ type ParameterDefinitionSchema struct {
 	StringSchema *StringSchemaConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *ParameterDefinitionSchema) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ParameterDefinitionSchema)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ParameterDefinitionSchema) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StringSchema != nil {
+		s.WriteStruct(schemas.ParameterDefinitionSchema_StringSchema)
+		v.StringSchema.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ParameterDefinitionSchema) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ParameterDefinitionSchema, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ParameterDefinitionSchema_StringSchema:
+			v.StringSchema = &StringSchemaConfig{}
+			return v.StringSchema.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // This object determines the values that CloudFront includes in the cache key.
@@ -5101,6 +11022,58 @@ type ParametersInCacheKeyAndForwardedToOrigin struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ParametersInCacheKeyAndForwardedToOrigin) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ParametersInCacheKeyAndForwardedToOrigin)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ParametersInCacheKeyAndForwardedToOrigin) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CookiesConfig != nil {
+		s.WriteStruct(schemas.ParametersInCacheKeyAndForwardedToOrigin_CookiesConfig)
+		v.CookiesConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EnableAcceptEncodingBrotli != nil {
+		s.WriteBool(schemas.ParametersInCacheKeyAndForwardedToOrigin_EnableAcceptEncodingBrotli, *v.EnableAcceptEncodingBrotli)
+	}
+	if v.EnableAcceptEncodingGzip != nil {
+		s.WriteBool(schemas.ParametersInCacheKeyAndForwardedToOrigin_EnableAcceptEncodingGzip, *v.EnableAcceptEncodingGzip)
+	}
+	if v.HeadersConfig != nil {
+		s.WriteStruct(schemas.ParametersInCacheKeyAndForwardedToOrigin_HeadersConfig)
+		v.HeadersConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.QueryStringsConfig != nil {
+		s.WriteStruct(schemas.ParametersInCacheKeyAndForwardedToOrigin_QueryStringsConfig)
+		v.QueryStringsConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ParametersInCacheKeyAndForwardedToOrigin) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ParametersInCacheKeyAndForwardedToOrigin, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ParametersInCacheKeyAndForwardedToOrigin_CookiesConfig:
+			v.CookiesConfig = &CachePolicyCookiesConfig{}
+			return v.CookiesConfig.Deserialize(d)
+		case schemas.ParametersInCacheKeyAndForwardedToOrigin_EnableAcceptEncodingBrotli:
+			v.EnableAcceptEncodingBrotli = new(bool)
+			return d.ReadBool(schemas.ParametersInCacheKeyAndForwardedToOrigin_EnableAcceptEncodingBrotli, v.EnableAcceptEncodingBrotli)
+		case schemas.ParametersInCacheKeyAndForwardedToOrigin_EnableAcceptEncodingGzip:
+			v.EnableAcceptEncodingGzip = new(bool)
+			return d.ReadBool(schemas.ParametersInCacheKeyAndForwardedToOrigin_EnableAcceptEncodingGzip, v.EnableAcceptEncodingGzip)
+		case schemas.ParametersInCacheKeyAndForwardedToOrigin_HeadersConfig:
+			v.HeadersConfig = &CachePolicyHeadersConfig{}
+			return v.HeadersConfig.Deserialize(d)
+		case schemas.ParametersInCacheKeyAndForwardedToOrigin_QueryStringsConfig:
+			v.QueryStringsConfig = &CachePolicyQueryStringsConfig{}
+			return v.QueryStringsConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A complex type that contains information about the objects that you want to
 // invalidate. For more information, see [Specifying the Objects to Invalidate]in the Amazon CloudFront Developer Guide.
 //
@@ -5117,6 +11090,33 @@ type Paths struct {
 	Items []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Paths) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Paths)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Paths) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializePathList(s, schemas.Paths_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.Paths_Quantity, *v.Quantity)
+	}
+}
+func (v *Paths) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Paths, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Paths_Items:
+			return deserializePathList(d, schemas.Paths_Items, &v.Items)
+		case schemas.Paths_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.Paths_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A public key that you can use with [signed URLs and signed cookies], or with [field-level encryption].
@@ -5148,6 +11148,42 @@ type PublicKey struct {
 	PublicKeyConfig *PublicKeyConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *PublicKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.PublicKey_CreatedTime, *v.CreatedTime)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.PublicKey_Id, *v.Id)
+	}
+	if v.PublicKeyConfig != nil {
+		s.WriteStruct(schemas.PublicKey_PublicKeyConfig)
+		v.PublicKeyConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PublicKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublicKey_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.PublicKey_CreatedTime, v.CreatedTime)
+		case schemas.PublicKey_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.PublicKey_Id, v.Id)
+		case schemas.PublicKey_PublicKeyConfig:
+			v.PublicKeyConfig = &PublicKeyConfig{}
+			return v.PublicKeyConfig.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Configuration information about a public key that you can use with [signed URLs and signed cookies], or with [field-level encryption].
@@ -5186,6 +11222,46 @@ type PublicKeyConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PublicKeyConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicKeyConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicKeyConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.PublicKeyConfig_CallerReference, *v.CallerReference)
+	}
+	if v.Comment != nil {
+		s.WriteString(schemas.PublicKeyConfig_Comment, *v.Comment)
+	}
+	if v.EncodedKey != nil {
+		s.WriteString(schemas.PublicKeyConfig_EncodedKey, *v.EncodedKey)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PublicKeyConfig_Name, *v.Name)
+	}
+}
+func (v *PublicKeyConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicKeyConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublicKeyConfig_CallerReference:
+			v.CallerReference = new(string)
+			return d.ReadString(schemas.PublicKeyConfig_CallerReference, v.CallerReference)
+		case schemas.PublicKeyConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.PublicKeyConfig_Comment, v.Comment)
+		case schemas.PublicKeyConfig_EncodedKey:
+			v.EncodedKey = new(string)
+			return d.ReadString(schemas.PublicKeyConfig_EncodedKey, v.EncodedKey)
+		case schemas.PublicKeyConfig_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PublicKeyConfig_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // A list of public keys that you can use with [signed URLs and signed cookies], or with [field-level encryption].
 //
 // [signed URLs and signed cookies]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html
@@ -5211,6 +11287,45 @@ type PublicKeyList struct {
 	NextMarker *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *PublicKeyList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicKeyList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicKeyList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializePublicKeySummaryList(s, schemas.PublicKeyList_Items, v.Items)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.PublicKeyList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.PublicKeyList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.PublicKeyList_Quantity, *v.Quantity)
+	}
+}
+func (v *PublicKeyList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicKeyList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublicKeyList_Items:
+			return deserializePublicKeySummaryList(d, schemas.PublicKeyList_Items, &v.Items)
+		case schemas.PublicKeyList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.PublicKeyList_MaxItems, v.MaxItems)
+		case schemas.PublicKeyList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.PublicKeyList_NextMarker, v.NextMarker)
+		case schemas.PublicKeyList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.PublicKeyList_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // Contains information about a public key.
@@ -5243,6 +11358,52 @@ type PublicKeySummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PublicKeySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicKeySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicKeySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.PublicKeySummary_Comment, *v.Comment)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.PublicKeySummary_CreatedTime, *v.CreatedTime)
+	}
+	if v.EncodedKey != nil {
+		s.WriteString(schemas.PublicKeySummary_EncodedKey, *v.EncodedKey)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.PublicKeySummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PublicKeySummary_Name, *v.Name)
+	}
+}
+func (v *PublicKeySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicKeySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublicKeySummary_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.PublicKeySummary_Comment, v.Comment)
+		case schemas.PublicKeySummary_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.PublicKeySummary_CreatedTime, v.CreatedTime)
+		case schemas.PublicKeySummary_EncodedKey:
+			v.EncodedKey = new(string)
+			return d.ReadString(schemas.PublicKeySummary_EncodedKey, v.EncodedKey)
+		case schemas.PublicKeySummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.PublicKeySummary_Id, v.Id)
+		case schemas.PublicKeySummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PublicKeySummary_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // Query argument-profile mapping for field-level encryption.
 type QueryArgProfile struct {
 
@@ -5257,6 +11418,34 @@ type QueryArgProfile struct {
 	QueryArg *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *QueryArgProfile) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryArgProfile)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryArgProfile) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProfileId != nil {
+		s.WriteString(schemas.QueryArgProfile_ProfileId, *v.ProfileId)
+	}
+	if v.QueryArg != nil {
+		s.WriteString(schemas.QueryArgProfile_QueryArg, *v.QueryArg)
+	}
+}
+func (v *QueryArgProfile) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryArgProfile, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueryArgProfile_ProfileId:
+			v.ProfileId = new(string)
+			return d.ReadString(schemas.QueryArgProfile_ProfileId, v.ProfileId)
+		case schemas.QueryArgProfile_QueryArg:
+			v.QueryArg = new(string)
+			return d.ReadString(schemas.QueryArgProfile_QueryArg, v.QueryArg)
+		}
+		return nil
+	})
 }
 
 // Configuration for query argument-profile mapping for field-level encryption.
@@ -5276,6 +11465,36 @@ type QueryArgProfileConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *QueryArgProfileConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryArgProfileConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryArgProfileConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ForwardWhenQueryArgProfileIsUnknown != nil {
+		s.WriteBool(schemas.QueryArgProfileConfig_ForwardWhenQueryArgProfileIsUnknown, *v.ForwardWhenQueryArgProfileIsUnknown)
+	}
+	if v.QueryArgProfiles != nil {
+		s.WriteStruct(schemas.QueryArgProfileConfig_QueryArgProfiles)
+		v.QueryArgProfiles.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *QueryArgProfileConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryArgProfileConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueryArgProfileConfig_ForwardWhenQueryArgProfileIsUnknown:
+			v.ForwardWhenQueryArgProfileIsUnknown = new(bool)
+			return d.ReadBool(schemas.QueryArgProfileConfig_ForwardWhenQueryArgProfileIsUnknown, v.ForwardWhenQueryArgProfileIsUnknown)
+		case schemas.QueryArgProfileConfig_QueryArgProfiles:
+			v.QueryArgProfiles = &QueryArgProfiles{}
+			return v.QueryArgProfiles.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Query argument-profile mapping for field-level encryption.
 type QueryArgProfiles struct {
 
@@ -5289,6 +11508,33 @@ type QueryArgProfiles struct {
 	Items []QueryArgProfile
 
 	noSmithyDocumentSerde
+}
+
+func (v *QueryArgProfiles) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryArgProfiles)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryArgProfiles) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeQueryArgProfileList(s, schemas.QueryArgProfiles_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.QueryArgProfiles_Quantity, *v.Quantity)
+	}
+}
+func (v *QueryArgProfiles) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryArgProfiles, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueryArgProfiles_Items:
+			return deserializeQueryArgProfileList(d, schemas.QueryArgProfiles_Items, &v.Items)
+		case schemas.QueryArgProfiles_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.QueryArgProfiles_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // This field is deprecated. We recommend that you use a cache policy or an origin
@@ -5318,6 +11564,33 @@ type QueryStringCacheKeys struct {
 	noSmithyDocumentSerde
 }
 
+func (v *QueryStringCacheKeys) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryStringCacheKeys)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryStringCacheKeys) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeQueryStringCacheKeysList(s, schemas.QueryStringCacheKeys_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.QueryStringCacheKeys_Quantity, *v.Quantity)
+	}
+}
+func (v *QueryStringCacheKeys) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryStringCacheKeys, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueryStringCacheKeys_Items:
+			return deserializeQueryStringCacheKeysList(d, schemas.QueryStringCacheKeys_Items, &v.Items)
+		case schemas.QueryStringCacheKeys_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.QueryStringCacheKeys_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // Contains a list of query string names.
 type QueryStringNames struct {
 
@@ -5330,6 +11603,33 @@ type QueryStringNames struct {
 	Items []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *QueryStringNames) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryStringNames)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryStringNames) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeQueryStringNamesList(s, schemas.QueryStringNames_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.QueryStringNames_Quantity, *v.Quantity)
+	}
+}
+func (v *QueryStringNames) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryStringNames, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueryStringNames_Items:
+			return deserializeQueryStringNamesList(d, schemas.QueryStringNames_Items, &v.Items)
+		case schemas.QueryStringNames_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.QueryStringNames_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A real-time log configuration.
@@ -5374,6 +11674,50 @@ type RealtimeLogConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RealtimeLogConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RealtimeLogConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RealtimeLogConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.RealtimeLogConfig_ARN, *v.ARN)
+	}
+	if v.EndPoints != nil {
+		serializeEndPointList(s, schemas.RealtimeLogConfig_EndPoints, v.EndPoints)
+	}
+	if v.Fields != nil {
+		serializeFieldList(s, schemas.RealtimeLogConfig_Fields, v.Fields)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RealtimeLogConfig_Name, *v.Name)
+	}
+	if v.SamplingRate != nil {
+		s.WriteInt64(schemas.RealtimeLogConfig_SamplingRate, *v.SamplingRate)
+	}
+}
+func (v *RealtimeLogConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RealtimeLogConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RealtimeLogConfig_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.RealtimeLogConfig_ARN, v.ARN)
+		case schemas.RealtimeLogConfig_EndPoints:
+			return deserializeEndPointList(d, schemas.RealtimeLogConfig_EndPoints, &v.EndPoints)
+		case schemas.RealtimeLogConfig_Fields:
+			return deserializeFieldList(d, schemas.RealtimeLogConfig_Fields, &v.Fields)
+		case schemas.RealtimeLogConfig_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RealtimeLogConfig_Name, v.Name)
+		case schemas.RealtimeLogConfig_SamplingRate:
+			v.SamplingRate = new(int64)
+			return d.ReadInt64(schemas.RealtimeLogConfig_SamplingRate, v.SamplingRate)
+		}
+		return nil
+	})
+}
+
 // A list of real-time log configurations.
 type RealtimeLogConfigs struct {
 
@@ -5407,6 +11751,51 @@ type RealtimeLogConfigs struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RealtimeLogConfigs) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RealtimeLogConfigs)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RealtimeLogConfigs) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsTruncated != nil {
+		s.WriteBool(schemas.RealtimeLogConfigs_IsTruncated, *v.IsTruncated)
+	}
+	if v.Items != nil {
+		serializeRealtimeLogConfigList(s, schemas.RealtimeLogConfigs_Items, v.Items)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.RealtimeLogConfigs_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.RealtimeLogConfigs_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.RealtimeLogConfigs_NextMarker, *v.NextMarker)
+	}
+}
+func (v *RealtimeLogConfigs) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RealtimeLogConfigs, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RealtimeLogConfigs_IsTruncated:
+			v.IsTruncated = new(bool)
+			return d.ReadBool(schemas.RealtimeLogConfigs_IsTruncated, v.IsTruncated)
+		case schemas.RealtimeLogConfigs_Items:
+			return deserializeRealtimeLogConfigList(d, schemas.RealtimeLogConfigs_Items, &v.Items)
+		case schemas.RealtimeLogConfigs_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.RealtimeLogConfigs_Marker, v.Marker)
+		case schemas.RealtimeLogConfigs_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.RealtimeLogConfigs_MaxItems, v.MaxItems)
+		case schemas.RealtimeLogConfigs_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.RealtimeLogConfigs_NextMarker, v.NextMarker)
+		}
+		return nil
+	})
+}
+
 // A subscription configuration for additional CloudWatch metrics.
 type RealtimeMetricsSubscriptionConfig struct {
 
@@ -5417,6 +11806,32 @@ type RealtimeMetricsSubscriptionConfig struct {
 	RealtimeMetricsSubscriptionStatus RealtimeMetricsSubscriptionStatus
 
 	noSmithyDocumentSerde
+}
+
+func (v *RealtimeMetricsSubscriptionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RealtimeMetricsSubscriptionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RealtimeMetricsSubscriptionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RealtimeMetricsSubscriptionStatus != "" {
+		s.WriteString(schemas.RealtimeMetricsSubscriptionConfig_RealtimeMetricsSubscriptionStatus, string(v.RealtimeMetricsSubscriptionStatus))
+	}
+}
+func (v *RealtimeMetricsSubscriptionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RealtimeMetricsSubscriptionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RealtimeMetricsSubscriptionConfig_RealtimeMetricsSubscriptionStatus:
+			var ev string
+			if err := d.ReadString(schemas.RealtimeMetricsSubscriptionConfig_RealtimeMetricsSubscriptionStatus, &ev); err != nil {
+				return err
+			}
+			v.RealtimeMetricsSubscriptionStatus = RealtimeMetricsSubscriptionStatus(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A response headers policy.
@@ -5454,6 +11869,42 @@ type ResponseHeadersPolicy struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.ResponseHeadersPolicy_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.ResponseHeadersPolicy_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.ResponseHeadersPolicyConfig != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicy_ResponseHeadersPolicyConfig)
+		v.ResponseHeadersPolicyConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResponseHeadersPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicy_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ResponseHeadersPolicy_Id, v.Id)
+		case schemas.ResponseHeadersPolicy_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.ResponseHeadersPolicy_LastModifiedTime, v.LastModifiedTime)
+		case schemas.ResponseHeadersPolicy_ResponseHeadersPolicyConfig:
+			v.ResponseHeadersPolicyConfig = &ResponseHeadersPolicyConfig{}
+			return v.ResponseHeadersPolicyConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A list of HTTP header names that CloudFront includes as values for the
 // Access-Control-Allow-Headers HTTP response header.
 //
@@ -5474,6 +11925,33 @@ type ResponseHeadersPolicyAccessControlAllowHeaders struct {
 	Quantity *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResponseHeadersPolicyAccessControlAllowHeaders) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyAccessControlAllowHeaders)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyAccessControlAllowHeaders) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeAccessControlAllowHeadersList(s, schemas.ResponseHeadersPolicyAccessControlAllowHeaders_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.ResponseHeadersPolicyAccessControlAllowHeaders_Quantity, *v.Quantity)
+	}
+}
+func (v *ResponseHeadersPolicyAccessControlAllowHeaders) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyAccessControlAllowHeaders, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyAccessControlAllowHeaders_Items:
+			return deserializeAccessControlAllowHeadersList(d, schemas.ResponseHeadersPolicyAccessControlAllowHeaders_Items, &v.Items)
+		case schemas.ResponseHeadersPolicyAccessControlAllowHeaders_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.ResponseHeadersPolicyAccessControlAllowHeaders_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A list of HTTP methods that CloudFront includes as values for the
@@ -5516,6 +11994,33 @@ type ResponseHeadersPolicyAccessControlAllowMethods struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicyAccessControlAllowMethods) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyAccessControlAllowMethods)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyAccessControlAllowMethods) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeAccessControlAllowMethodsList(s, schemas.ResponseHeadersPolicyAccessControlAllowMethods_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.ResponseHeadersPolicyAccessControlAllowMethods_Quantity, *v.Quantity)
+	}
+}
+func (v *ResponseHeadersPolicyAccessControlAllowMethods) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyAccessControlAllowMethods, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyAccessControlAllowMethods_Items:
+			return deserializeAccessControlAllowMethodsList(d, schemas.ResponseHeadersPolicyAccessControlAllowMethods_Items, &v.Items)
+		case schemas.ResponseHeadersPolicyAccessControlAllowMethods_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.ResponseHeadersPolicyAccessControlAllowMethods_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A list of origins (domain names) that CloudFront can use as the value for the
 // Access-Control-Allow-Origin HTTP response header.
 //
@@ -5538,6 +12043,33 @@ type ResponseHeadersPolicyAccessControlAllowOrigins struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicyAccessControlAllowOrigins) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyAccessControlAllowOrigins)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyAccessControlAllowOrigins) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeAccessControlAllowOriginsList(s, schemas.ResponseHeadersPolicyAccessControlAllowOrigins_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.ResponseHeadersPolicyAccessControlAllowOrigins_Quantity, *v.Quantity)
+	}
+}
+func (v *ResponseHeadersPolicyAccessControlAllowOrigins) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyAccessControlAllowOrigins, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyAccessControlAllowOrigins_Items:
+			return deserializeAccessControlAllowOriginsList(d, schemas.ResponseHeadersPolicyAccessControlAllowOrigins_Items, &v.Items)
+		case schemas.ResponseHeadersPolicyAccessControlAllowOrigins_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.ResponseHeadersPolicyAccessControlAllowOrigins_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A list of HTTP headers that CloudFront includes as values for the
 // Access-Control-Expose-Headers HTTP response header.
 //
@@ -5556,6 +12088,33 @@ type ResponseHeadersPolicyAccessControlExposeHeaders struct {
 	Items []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResponseHeadersPolicyAccessControlExposeHeaders) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyAccessControlExposeHeaders)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyAccessControlExposeHeaders) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeAccessControlExposeHeadersList(s, schemas.ResponseHeadersPolicyAccessControlExposeHeaders_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.ResponseHeadersPolicyAccessControlExposeHeaders_Quantity, *v.Quantity)
+	}
+}
+func (v *ResponseHeadersPolicyAccessControlExposeHeaders) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyAccessControlExposeHeaders, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyAccessControlExposeHeaders_Items:
+			return deserializeAccessControlExposeHeadersList(d, schemas.ResponseHeadersPolicyAccessControlExposeHeaders_Items, &v.Items)
+		case schemas.ResponseHeadersPolicyAccessControlExposeHeaders_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.ResponseHeadersPolicyAccessControlExposeHeaders_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A response headers policy configuration.
@@ -5597,6 +12156,74 @@ type ResponseHeadersPolicyConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicyConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.ResponseHeadersPolicyConfig_Comment, *v.Comment)
+	}
+	if v.CorsConfig != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicyConfig_CorsConfig)
+		v.CorsConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CustomHeadersConfig != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicyConfig_CustomHeadersConfig)
+		v.CustomHeadersConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ResponseHeadersPolicyConfig_Name, *v.Name)
+	}
+	if v.RemoveHeadersConfig != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicyConfig_RemoveHeadersConfig)
+		v.RemoveHeadersConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SecurityHeadersConfig != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicyConfig_SecurityHeadersConfig)
+		v.SecurityHeadersConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ServerTimingHeadersConfig != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicyConfig_ServerTimingHeadersConfig)
+		v.ServerTimingHeadersConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResponseHeadersPolicyConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.ResponseHeadersPolicyConfig_Comment, v.Comment)
+		case schemas.ResponseHeadersPolicyConfig_CorsConfig:
+			v.CorsConfig = &ResponseHeadersPolicyCorsConfig{}
+			return v.CorsConfig.Deserialize(d)
+		case schemas.ResponseHeadersPolicyConfig_CustomHeadersConfig:
+			v.CustomHeadersConfig = &ResponseHeadersPolicyCustomHeadersConfig{}
+			return v.CustomHeadersConfig.Deserialize(d)
+		case schemas.ResponseHeadersPolicyConfig_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ResponseHeadersPolicyConfig_Name, v.Name)
+		case schemas.ResponseHeadersPolicyConfig_RemoveHeadersConfig:
+			v.RemoveHeadersConfig = &ResponseHeadersPolicyRemoveHeadersConfig{}
+			return v.RemoveHeadersConfig.Deserialize(d)
+		case schemas.ResponseHeadersPolicyConfig_SecurityHeadersConfig:
+			v.SecurityHeadersConfig = &ResponseHeadersPolicySecurityHeadersConfig{}
+			return v.SecurityHeadersConfig.Deserialize(d)
+		case schemas.ResponseHeadersPolicyConfig_ServerTimingHeadersConfig:
+			v.ServerTimingHeadersConfig = &ResponseHeadersPolicyServerTimingHeadersConfig{}
+			return v.ServerTimingHeadersConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The policy directives and their values that CloudFront includes as values for
 // the Content-Security-Policy HTTP response header.
 //
@@ -5622,6 +12249,34 @@ type ResponseHeadersPolicyContentSecurityPolicy struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicyContentSecurityPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyContentSecurityPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyContentSecurityPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentSecurityPolicy != nil {
+		s.WriteString(schemas.ResponseHeadersPolicyContentSecurityPolicy_ContentSecurityPolicy, *v.ContentSecurityPolicy)
+	}
+	if v.Override != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyContentSecurityPolicy_Override, *v.Override)
+	}
+}
+func (v *ResponseHeadersPolicyContentSecurityPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyContentSecurityPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyContentSecurityPolicy_ContentSecurityPolicy:
+			v.ContentSecurityPolicy = new(string)
+			return d.ReadString(schemas.ResponseHeadersPolicyContentSecurityPolicy_ContentSecurityPolicy, v.ContentSecurityPolicy)
+		case schemas.ResponseHeadersPolicyContentSecurityPolicy_Override:
+			v.Override = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyContentSecurityPolicy_Override, v.Override)
+		}
+		return nil
+	})
+}
+
 // Determines whether CloudFront includes the X-Content-Type-Options HTTP response
 // header with its value set to nosniff .
 //
@@ -5639,6 +12294,28 @@ type ResponseHeadersPolicyContentTypeOptions struct {
 	Override *bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResponseHeadersPolicyContentTypeOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyContentTypeOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyContentTypeOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Override != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyContentTypeOptions_Override, *v.Override)
+	}
+}
+func (v *ResponseHeadersPolicyContentTypeOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyContentTypeOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyContentTypeOptions_Override:
+			v.Override = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyContentTypeOptions_Override, v.Override)
+		}
+		return nil
+	})
 }
 
 // A configuration for a set of HTTP response headers that are used for
@@ -5723,6 +12400,72 @@ type ResponseHeadersPolicyCorsConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicyCorsConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyCorsConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyCorsConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessControlAllowCredentials != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyCorsConfig_AccessControlAllowCredentials, *v.AccessControlAllowCredentials)
+	}
+	if v.AccessControlAllowHeaders != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicyCorsConfig_AccessControlAllowHeaders)
+		v.AccessControlAllowHeaders.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AccessControlAllowMethods != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicyCorsConfig_AccessControlAllowMethods)
+		v.AccessControlAllowMethods.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AccessControlAllowOrigins != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicyCorsConfig_AccessControlAllowOrigins)
+		v.AccessControlAllowOrigins.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AccessControlExposeHeaders != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicyCorsConfig_AccessControlExposeHeaders)
+		v.AccessControlExposeHeaders.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AccessControlMaxAgeSec != nil {
+		s.WriteInt32(schemas.ResponseHeadersPolicyCorsConfig_AccessControlMaxAgeSec, *v.AccessControlMaxAgeSec)
+	}
+	if v.OriginOverride != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyCorsConfig_OriginOverride, *v.OriginOverride)
+	}
+}
+func (v *ResponseHeadersPolicyCorsConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyCorsConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyCorsConfig_AccessControlAllowCredentials:
+			v.AccessControlAllowCredentials = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyCorsConfig_AccessControlAllowCredentials, v.AccessControlAllowCredentials)
+		case schemas.ResponseHeadersPolicyCorsConfig_AccessControlAllowHeaders:
+			v.AccessControlAllowHeaders = &ResponseHeadersPolicyAccessControlAllowHeaders{}
+			return v.AccessControlAllowHeaders.Deserialize(d)
+		case schemas.ResponseHeadersPolicyCorsConfig_AccessControlAllowMethods:
+			v.AccessControlAllowMethods = &ResponseHeadersPolicyAccessControlAllowMethods{}
+			return v.AccessControlAllowMethods.Deserialize(d)
+		case schemas.ResponseHeadersPolicyCorsConfig_AccessControlAllowOrigins:
+			v.AccessControlAllowOrigins = &ResponseHeadersPolicyAccessControlAllowOrigins{}
+			return v.AccessControlAllowOrigins.Deserialize(d)
+		case schemas.ResponseHeadersPolicyCorsConfig_AccessControlExposeHeaders:
+			v.AccessControlExposeHeaders = &ResponseHeadersPolicyAccessControlExposeHeaders{}
+			return v.AccessControlExposeHeaders.Deserialize(d)
+		case schemas.ResponseHeadersPolicyCorsConfig_AccessControlMaxAgeSec:
+			v.AccessControlMaxAgeSec = new(int32)
+			return d.ReadInt32(schemas.ResponseHeadersPolicyCorsConfig_AccessControlMaxAgeSec, v.AccessControlMaxAgeSec)
+		case schemas.ResponseHeadersPolicyCorsConfig_OriginOverride:
+			v.OriginOverride = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyCorsConfig_OriginOverride, v.OriginOverride)
+		}
+		return nil
+	})
+}
+
 // An HTTP response header name and its value. CloudFront includes this header in
 // HTTP responses that it sends for requests that match a cache behavior that's
 // associated with this response headers policy.
@@ -5747,6 +12490,40 @@ type ResponseHeadersPolicyCustomHeader struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicyCustomHeader) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyCustomHeader)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyCustomHeader) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Header != nil {
+		s.WriteString(schemas.ResponseHeadersPolicyCustomHeader_Header, *v.Header)
+	}
+	if v.Override != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyCustomHeader_Override, *v.Override)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.ResponseHeadersPolicyCustomHeader_Value, *v.Value)
+	}
+}
+func (v *ResponseHeadersPolicyCustomHeader) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyCustomHeader, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyCustomHeader_Header:
+			v.Header = new(string)
+			return d.ReadString(schemas.ResponseHeadersPolicyCustomHeader_Header, v.Header)
+		case schemas.ResponseHeadersPolicyCustomHeader_Override:
+			v.Override = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyCustomHeader_Override, v.Override)
+		case schemas.ResponseHeadersPolicyCustomHeader_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.ResponseHeadersPolicyCustomHeader_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // A list of HTTP response header names and their values. CloudFront includes
 // these headers in HTTP responses that it sends for requests that match a cache
 // behavior that's associated with this response headers policy.
@@ -5761,6 +12538,33 @@ type ResponseHeadersPolicyCustomHeadersConfig struct {
 	Items []ResponseHeadersPolicyCustomHeader
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResponseHeadersPolicyCustomHeadersConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyCustomHeadersConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyCustomHeadersConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeResponseHeadersPolicyCustomHeaderList(s, schemas.ResponseHeadersPolicyCustomHeadersConfig_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.ResponseHeadersPolicyCustomHeadersConfig_Quantity, *v.Quantity)
+	}
+}
+func (v *ResponseHeadersPolicyCustomHeadersConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyCustomHeadersConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyCustomHeadersConfig_Items:
+			return deserializeResponseHeadersPolicyCustomHeaderList(d, schemas.ResponseHeadersPolicyCustomHeadersConfig_Items, &v.Items)
+		case schemas.ResponseHeadersPolicyCustomHeadersConfig_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.ResponseHeadersPolicyCustomHeadersConfig_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // Determines whether CloudFront includes the X-Frame-Options HTTP response header
@@ -5792,6 +12596,38 @@ type ResponseHeadersPolicyFrameOptions struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicyFrameOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyFrameOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyFrameOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FrameOption != "" {
+		s.WriteString(schemas.ResponseHeadersPolicyFrameOptions_FrameOption, string(v.FrameOption))
+	}
+	if v.Override != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyFrameOptions_Override, *v.Override)
+	}
+}
+func (v *ResponseHeadersPolicyFrameOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyFrameOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyFrameOptions_FrameOption:
+			var ev string
+			if err := d.ReadString(schemas.ResponseHeadersPolicyFrameOptions_FrameOption, &ev); err != nil {
+				return err
+			}
+			v.FrameOption = FrameOptionsList(ev)
+			return nil
+		case schemas.ResponseHeadersPolicyFrameOptions_Override:
+			v.Override = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyFrameOptions_Override, v.Override)
+		}
+		return nil
+	})
+}
+
 // A list of response headers policies.
 type ResponseHeadersPolicyList struct {
 
@@ -5815,6 +12651,45 @@ type ResponseHeadersPolicyList struct {
 	NextMarker *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResponseHeadersPolicyList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeResponseHeadersPolicySummaryList(s, schemas.ResponseHeadersPolicyList_Items, v.Items)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ResponseHeadersPolicyList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ResponseHeadersPolicyList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.ResponseHeadersPolicyList_Quantity, *v.Quantity)
+	}
+}
+func (v *ResponseHeadersPolicyList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyList_Items:
+			return deserializeResponseHeadersPolicySummaryList(d, schemas.ResponseHeadersPolicyList_Items, &v.Items)
+		case schemas.ResponseHeadersPolicyList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.ResponseHeadersPolicyList_MaxItems, v.MaxItems)
+		case schemas.ResponseHeadersPolicyList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ResponseHeadersPolicyList_NextMarker, v.NextMarker)
+		case schemas.ResponseHeadersPolicyList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.ResponseHeadersPolicyList_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // Determines whether CloudFront includes the Referrer-Policy HTTP response header
@@ -5861,6 +12736,38 @@ type ResponseHeadersPolicyReferrerPolicy struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicyReferrerPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyReferrerPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyReferrerPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Override != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyReferrerPolicy_Override, *v.Override)
+	}
+	if v.ReferrerPolicy != "" {
+		s.WriteString(schemas.ResponseHeadersPolicyReferrerPolicy_ReferrerPolicy, string(v.ReferrerPolicy))
+	}
+}
+func (v *ResponseHeadersPolicyReferrerPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyReferrerPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyReferrerPolicy_Override:
+			v.Override = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyReferrerPolicy_Override, v.Override)
+		case schemas.ResponseHeadersPolicyReferrerPolicy_ReferrerPolicy:
+			var ev string
+			if err := d.ReadString(schemas.ResponseHeadersPolicyReferrerPolicy_ReferrerPolicy, &ev); err != nil {
+				return err
+			}
+			v.ReferrerPolicy = ReferrerPolicyList(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The name of an HTTP header that CloudFront removes from HTTP responses to
 // requests that match the cache behavior that this response headers policy is
 // attached to.
@@ -5872,6 +12779,28 @@ type ResponseHeadersPolicyRemoveHeader struct {
 	Header *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResponseHeadersPolicyRemoveHeader) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyRemoveHeader)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyRemoveHeader) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Header != nil {
+		s.WriteString(schemas.ResponseHeadersPolicyRemoveHeader_Header, *v.Header)
+	}
+}
+func (v *ResponseHeadersPolicyRemoveHeader) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyRemoveHeader, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyRemoveHeader_Header:
+			v.Header = new(string)
+			return d.ReadString(schemas.ResponseHeadersPolicyRemoveHeader_Header, v.Header)
+		}
+		return nil
+	})
 }
 
 // A list of HTTP header names that CloudFront removes from HTTP responses to
@@ -5888,6 +12817,33 @@ type ResponseHeadersPolicyRemoveHeadersConfig struct {
 	Items []ResponseHeadersPolicyRemoveHeader
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResponseHeadersPolicyRemoveHeadersConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyRemoveHeadersConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyRemoveHeadersConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeResponseHeadersPolicyRemoveHeaderList(s, schemas.ResponseHeadersPolicyRemoveHeadersConfig_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.ResponseHeadersPolicyRemoveHeadersConfig_Quantity, *v.Quantity)
+	}
+}
+func (v *ResponseHeadersPolicyRemoveHeadersConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyRemoveHeadersConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyRemoveHeadersConfig_Items:
+			return deserializeResponseHeadersPolicyRemoveHeaderList(d, schemas.ResponseHeadersPolicyRemoveHeadersConfig_Items, &v.Items)
+		case schemas.ResponseHeadersPolicyRemoveHeadersConfig_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.ResponseHeadersPolicyRemoveHeadersConfig_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A configuration for a set of security-related HTTP response headers. CloudFront
@@ -5953,6 +12909,70 @@ type ResponseHeadersPolicySecurityHeadersConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicySecurityHeadersConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicySecurityHeadersConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicySecurityHeadersConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentSecurityPolicy != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicySecurityHeadersConfig_ContentSecurityPolicy)
+		v.ContentSecurityPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ContentTypeOptions != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicySecurityHeadersConfig_ContentTypeOptions)
+		v.ContentTypeOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FrameOptions != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicySecurityHeadersConfig_FrameOptions)
+		v.FrameOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ReferrerPolicy != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicySecurityHeadersConfig_ReferrerPolicy)
+		v.ReferrerPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StrictTransportSecurity != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicySecurityHeadersConfig_StrictTransportSecurity)
+		v.StrictTransportSecurity.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.XSSProtection != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicySecurityHeadersConfig_XSSProtection)
+		v.XSSProtection.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResponseHeadersPolicySecurityHeadersConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicySecurityHeadersConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicySecurityHeadersConfig_ContentSecurityPolicy:
+			v.ContentSecurityPolicy = &ResponseHeadersPolicyContentSecurityPolicy{}
+			return v.ContentSecurityPolicy.Deserialize(d)
+		case schemas.ResponseHeadersPolicySecurityHeadersConfig_ContentTypeOptions:
+			v.ContentTypeOptions = &ResponseHeadersPolicyContentTypeOptions{}
+			return v.ContentTypeOptions.Deserialize(d)
+		case schemas.ResponseHeadersPolicySecurityHeadersConfig_FrameOptions:
+			v.FrameOptions = &ResponseHeadersPolicyFrameOptions{}
+			return v.FrameOptions.Deserialize(d)
+		case schemas.ResponseHeadersPolicySecurityHeadersConfig_ReferrerPolicy:
+			v.ReferrerPolicy = &ResponseHeadersPolicyReferrerPolicy{}
+			return v.ReferrerPolicy.Deserialize(d)
+		case schemas.ResponseHeadersPolicySecurityHeadersConfig_StrictTransportSecurity:
+			v.StrictTransportSecurity = &ResponseHeadersPolicyStrictTransportSecurity{}
+			return v.StrictTransportSecurity.Deserialize(d)
+		case schemas.ResponseHeadersPolicySecurityHeadersConfig_XSSProtection:
+			v.XSSProtection = &ResponseHeadersPolicyXSSProtection{}
+			return v.XSSProtection.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A configuration for enabling the Server-Timing header in HTTP responses sent
 // from CloudFront. CloudFront adds this header to HTTP responses that it sends in
 // response to requests that match a cache behavior that's associated with this
@@ -5988,6 +13008,34 @@ type ResponseHeadersPolicyServerTimingHeadersConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicyServerTimingHeadersConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyServerTimingHeadersConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyServerTimingHeadersConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyServerTimingHeadersConfig_Enabled, *v.Enabled)
+	}
+	if v.SamplingRate != nil {
+		s.WriteFloat64(schemas.ResponseHeadersPolicyServerTimingHeadersConfig_SamplingRate, *v.SamplingRate)
+	}
+}
+func (v *ResponseHeadersPolicyServerTimingHeadersConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyServerTimingHeadersConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyServerTimingHeadersConfig_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyServerTimingHeadersConfig_Enabled, v.Enabled)
+		case schemas.ResponseHeadersPolicyServerTimingHeadersConfig_SamplingRate:
+			v.SamplingRate = new(float64)
+			return d.ReadFloat64(schemas.ResponseHeadersPolicyServerTimingHeadersConfig_SamplingRate, v.SamplingRate)
+		}
+		return nil
+	})
+}
+
 // Determines whether CloudFront includes the Strict-Transport-Security HTTP
 // response header and the header's value.
 //
@@ -6021,6 +13069,46 @@ type ResponseHeadersPolicyStrictTransportSecurity struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicyStrictTransportSecurity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyStrictTransportSecurity)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyStrictTransportSecurity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessControlMaxAgeSec != nil {
+		s.WriteInt32(schemas.ResponseHeadersPolicyStrictTransportSecurity_AccessControlMaxAgeSec, *v.AccessControlMaxAgeSec)
+	}
+	if v.IncludeSubdomains != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyStrictTransportSecurity_IncludeSubdomains, *v.IncludeSubdomains)
+	}
+	if v.Override != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyStrictTransportSecurity_Override, *v.Override)
+	}
+	if v.Preload != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyStrictTransportSecurity_Preload, *v.Preload)
+	}
+}
+func (v *ResponseHeadersPolicyStrictTransportSecurity) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyStrictTransportSecurity, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyStrictTransportSecurity_AccessControlMaxAgeSec:
+			v.AccessControlMaxAgeSec = new(int32)
+			return d.ReadInt32(schemas.ResponseHeadersPolicyStrictTransportSecurity_AccessControlMaxAgeSec, v.AccessControlMaxAgeSec)
+		case schemas.ResponseHeadersPolicyStrictTransportSecurity_IncludeSubdomains:
+			v.IncludeSubdomains = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyStrictTransportSecurity_IncludeSubdomains, v.IncludeSubdomains)
+		case schemas.ResponseHeadersPolicyStrictTransportSecurity_Override:
+			v.Override = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyStrictTransportSecurity_Override, v.Override)
+		case schemas.ResponseHeadersPolicyStrictTransportSecurity_Preload:
+			v.Preload = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyStrictTransportSecurity_Preload, v.Preload)
+		}
+		return nil
+	})
+}
+
 // Contains a response headers policy.
 type ResponseHeadersPolicySummary struct {
 
@@ -6036,6 +13124,40 @@ type ResponseHeadersPolicySummary struct {
 	Type ResponseHeadersPolicyType
 
 	noSmithyDocumentSerde
+}
+
+func (v *ResponseHeadersPolicySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResponseHeadersPolicy != nil {
+		s.WriteStruct(schemas.ResponseHeadersPolicySummary_ResponseHeadersPolicy)
+		v.ResponseHeadersPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ResponseHeadersPolicySummary_Type, string(v.Type))
+	}
+}
+func (v *ResponseHeadersPolicySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicySummary_ResponseHeadersPolicy:
+			v.ResponseHeadersPolicy = &ResponseHeadersPolicy{}
+			return v.ResponseHeadersPolicy.Deserialize(d)
+		case schemas.ResponseHeadersPolicySummary_Type:
+			var ev string
+			if err := d.ReadString(schemas.ResponseHeadersPolicySummary_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ResponseHeadersPolicyType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Determines whether CloudFront includes the X-XSS-Protection HTTP response
@@ -6086,6 +13208,46 @@ type ResponseHeadersPolicyXSSProtection struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ResponseHeadersPolicyXSSProtection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyXSSProtection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyXSSProtection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ModeBlock != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyXSSProtection_ModeBlock, *v.ModeBlock)
+	}
+	if v.Override != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyXSSProtection_Override, *v.Override)
+	}
+	if v.Protection != nil {
+		s.WriteBool(schemas.ResponseHeadersPolicyXSSProtection_Protection, *v.Protection)
+	}
+	if v.ReportUri != nil {
+		s.WriteString(schemas.ResponseHeadersPolicyXSSProtection_ReportUri, *v.ReportUri)
+	}
+}
+func (v *ResponseHeadersPolicyXSSProtection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyXSSProtection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyXSSProtection_ModeBlock:
+			v.ModeBlock = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyXSSProtection_ModeBlock, v.ModeBlock)
+		case schemas.ResponseHeadersPolicyXSSProtection_Override:
+			v.Override = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyXSSProtection_Override, v.Override)
+		case schemas.ResponseHeadersPolicyXSSProtection_Protection:
+			v.Protection = new(bool)
+			return d.ReadBool(schemas.ResponseHeadersPolicyXSSProtection_Protection, v.Protection)
+		case schemas.ResponseHeadersPolicyXSSProtection_ReportUri:
+			v.ReportUri = new(string)
+			return d.ReadString(schemas.ResponseHeadersPolicyXSSProtection_ReportUri, v.ReportUri)
+		}
+		return nil
+	})
+}
+
 // A complex type that identifies ways in which you want to restrict distribution
 // of your content.
 type Restrictions struct {
@@ -6098,6 +13260,30 @@ type Restrictions struct {
 	GeoRestriction *GeoRestriction
 
 	noSmithyDocumentSerde
+}
+
+func (v *Restrictions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Restrictions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Restrictions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GeoRestriction != nil {
+		s.WriteStruct(schemas.Restrictions_GeoRestriction)
+		v.GeoRestriction.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Restrictions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Restrictions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Restrictions_GeoRestriction:
+			v.GeoRestriction = &GeoRestriction{}
+			return v.GeoRestriction.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains information about the Amazon S3 bucket from which
@@ -6130,6 +13316,34 @@ type S3Origin struct {
 	OriginAccessIdentity *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *S3Origin) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3Origin)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3Origin) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.S3Origin_DomainName, *v.DomainName)
+	}
+	if v.OriginAccessIdentity != nil {
+		s.WriteString(schemas.S3Origin_OriginAccessIdentity, *v.OriginAccessIdentity)
+	}
+}
+func (v *S3Origin) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3Origin, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3Origin_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.S3Origin_DomainName, v.DomainName)
+		case schemas.S3Origin_OriginAccessIdentity:
+			v.OriginAccessIdentity = new(string)
+			return d.ReadString(schemas.S3Origin_OriginAccessIdentity, v.OriginAccessIdentity)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains information about the Amazon S3 origin. If the
@@ -6181,6 +13395,34 @@ type S3OriginConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *S3OriginConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3OriginConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3OriginConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OriginAccessIdentity != nil {
+		s.WriteString(schemas.S3OriginConfig_OriginAccessIdentity, *v.OriginAccessIdentity)
+	}
+	if v.OriginReadTimeout != nil {
+		s.WriteInt32(schemas.S3OriginConfig_OriginReadTimeout, *v.OriginReadTimeout)
+	}
+}
+func (v *S3OriginConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3OriginConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3OriginConfig_OriginAccessIdentity:
+			v.OriginAccessIdentity = new(string)
+			return d.ReadString(schemas.S3OriginConfig_OriginAccessIdentity, v.OriginAccessIdentity)
+		case schemas.S3OriginConfig_OriginReadTimeout:
+			v.OriginReadTimeout = new(int32)
+			return d.ReadInt32(schemas.S3OriginConfig_OriginReadTimeout, v.OriginReadTimeout)
+		}
+		return nil
+	})
+}
+
 // Session stickiness provides the ability to define multiple requests from a
 // single viewer as a single session. This prevents the potentially inconsistent
 // experience of sending some of a given user's requests to your staging
@@ -6207,6 +13449,34 @@ type SessionStickinessConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SessionStickinessConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SessionStickinessConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SessionStickinessConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IdleTTL != nil {
+		s.WriteInt32(schemas.SessionStickinessConfig_IdleTTL, *v.IdleTTL)
+	}
+	if v.MaximumTTL != nil {
+		s.WriteInt32(schemas.SessionStickinessConfig_MaximumTTL, *v.MaximumTTL)
+	}
+}
+func (v *SessionStickinessConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SessionStickinessConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SessionStickinessConfig_IdleTTL:
+			v.IdleTTL = new(int32)
+			return d.ReadInt32(schemas.SessionStickinessConfig_IdleTTL, v.IdleTTL)
+		case schemas.SessionStickinessConfig_MaximumTTL:
+			v.MaximumTTL = new(int32)
+			return d.ReadInt32(schemas.SessionStickinessConfig_MaximumTTL, v.MaximumTTL)
+		}
+		return nil
+	})
+}
+
 // A list of Amazon Web Services accounts and the active CloudFront key pairs in
 // each account that CloudFront can use to verify the signatures of signed URLs and
 // signed cookies.
@@ -6224,6 +13494,36 @@ type Signer struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Signer) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Signer)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Signer) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsAccountNumber != nil {
+		s.WriteString(schemas.Signer_AwsAccountNumber, *v.AwsAccountNumber)
+	}
+	if v.KeyPairIds != nil {
+		s.WriteStruct(schemas.Signer_KeyPairIds)
+		v.KeyPairIds.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Signer) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Signer, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Signer_AwsAccountNumber:
+			v.AwsAccountNumber = new(string)
+			return d.ReadString(schemas.Signer_AwsAccountNumber, v.AwsAccountNumber)
+		case schemas.Signer_KeyPairIds:
+			v.KeyPairIds = &KeyPairIds{}
+			return v.KeyPairIds.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The CloudFront domain name of the staging distribution.
 type StagingDistributionDnsNames struct {
 
@@ -6236,6 +13536,33 @@ type StagingDistributionDnsNames struct {
 	Items []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *StagingDistributionDnsNames) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StagingDistributionDnsNames)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StagingDistributionDnsNames) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeStagingDistributionDnsNameList(s, schemas.StagingDistributionDnsNames_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.StagingDistributionDnsNames_Quantity, *v.Quantity)
+	}
+}
+func (v *StagingDistributionDnsNames) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StagingDistributionDnsNames, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StagingDistributionDnsNames_Items:
+			return deserializeStagingDistributionDnsNameList(d, schemas.StagingDistributionDnsNames_Items, &v.Items)
+		case schemas.StagingDistributionDnsNames_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.StagingDistributionDnsNames_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A complex data type for the status codes that you specify that, when returned
@@ -6253,6 +13580,33 @@ type StatusCodes struct {
 	Quantity *int32
 
 	noSmithyDocumentSerde
+}
+
+func (v *StatusCodes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StatusCodes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StatusCodes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeStatusCodeList(s, schemas.StatusCodes_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.StatusCodes_Quantity, *v.Quantity)
+	}
+}
+func (v *StatusCodes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StatusCodes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StatusCodes_Items:
+			return deserializeStatusCodeList(d, schemas.StatusCodes_Items, &v.Items)
+		case schemas.StatusCodes_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.StatusCodes_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A streaming distribution tells CloudFront where you want RTMP content to be
@@ -6310,6 +13664,68 @@ type StreamingDistribution struct {
 	LastModifiedTime *time.Time
 
 	noSmithyDocumentSerde
+}
+
+func (v *StreamingDistribution) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamingDistribution)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamingDistribution) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.StreamingDistribution_ARN, *v.ARN)
+	}
+	if v.ActiveTrustedSigners != nil {
+		s.WriteStruct(schemas.StreamingDistribution_ActiveTrustedSigners)
+		v.ActiveTrustedSigners.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.StreamingDistribution_DomainName, *v.DomainName)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.StreamingDistribution_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.StreamingDistribution_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.StreamingDistribution_Status, *v.Status)
+	}
+	if v.StreamingDistributionConfig != nil {
+		s.WriteStruct(schemas.StreamingDistribution_StreamingDistributionConfig)
+		v.StreamingDistributionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *StreamingDistribution) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamingDistribution, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamingDistribution_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.StreamingDistribution_ARN, v.ARN)
+		case schemas.StreamingDistribution_ActiveTrustedSigners:
+			v.ActiveTrustedSigners = &ActiveTrustedSigners{}
+			return v.ActiveTrustedSigners.Deserialize(d)
+		case schemas.StreamingDistribution_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.StreamingDistribution_DomainName, v.DomainName)
+		case schemas.StreamingDistribution_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.StreamingDistribution_Id, v.Id)
+		case schemas.StreamingDistribution_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.StreamingDistribution_LastModifiedTime, v.LastModifiedTime)
+		case schemas.StreamingDistribution_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.StreamingDistribution_Status, v.Status)
+		case schemas.StreamingDistribution_StreamingDistributionConfig:
+			v.StreamingDistributionConfig = &StreamingDistributionConfig{}
+			return v.StreamingDistributionConfig.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // The RTMP distribution's configuration information.
@@ -6370,6 +13786,82 @@ type StreamingDistributionConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StreamingDistributionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamingDistributionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamingDistributionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Aliases != nil {
+		s.WriteStruct(schemas.StreamingDistributionConfig_Aliases)
+		v.Aliases.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CallerReference != nil {
+		s.WriteString(schemas.StreamingDistributionConfig_CallerReference, *v.CallerReference)
+	}
+	if v.Comment != nil {
+		s.WriteString(schemas.StreamingDistributionConfig_Comment, *v.Comment)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.StreamingDistributionConfig_Enabled, *v.Enabled)
+	}
+	if v.Logging != nil {
+		s.WriteStruct(schemas.StreamingDistributionConfig_Logging)
+		v.Logging.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PriceClass != "" {
+		s.WriteString(schemas.StreamingDistributionConfig_PriceClass, string(v.PriceClass))
+	}
+	if v.S3Origin != nil {
+		s.WriteStruct(schemas.StreamingDistributionConfig_S3Origin)
+		v.S3Origin.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TrustedSigners != nil {
+		s.WriteStruct(schemas.StreamingDistributionConfig_TrustedSigners)
+		v.TrustedSigners.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *StreamingDistributionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamingDistributionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamingDistributionConfig_Aliases:
+			v.Aliases = &Aliases{}
+			return v.Aliases.Deserialize(d)
+		case schemas.StreamingDistributionConfig_CallerReference:
+			v.CallerReference = new(string)
+			return d.ReadString(schemas.StreamingDistributionConfig_CallerReference, v.CallerReference)
+		case schemas.StreamingDistributionConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.StreamingDistributionConfig_Comment, v.Comment)
+		case schemas.StreamingDistributionConfig_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.StreamingDistributionConfig_Enabled, v.Enabled)
+		case schemas.StreamingDistributionConfig_Logging:
+			v.Logging = &StreamingLoggingConfig{}
+			return v.Logging.Deserialize(d)
+		case schemas.StreamingDistributionConfig_PriceClass:
+			var ev string
+			if err := d.ReadString(schemas.StreamingDistributionConfig_PriceClass, &ev); err != nil {
+				return err
+			}
+			v.PriceClass = PriceClass(ev)
+			return nil
+		case schemas.StreamingDistributionConfig_S3Origin:
+			v.S3Origin = &S3Origin{}
+			return v.S3Origin.Deserialize(d)
+		case schemas.StreamingDistributionConfig_TrustedSigners:
+			v.TrustedSigners = &TrustedSigners{}
+			return v.TrustedSigners.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A streaming distribution Configuration and a list of tags to be associated with
 // the streaming distribution.
 type StreamingDistributionConfigWithTags struct {
@@ -6385,6 +13877,38 @@ type StreamingDistributionConfigWithTags struct {
 	Tags *Tags
 
 	noSmithyDocumentSerde
+}
+
+func (v *StreamingDistributionConfigWithTags) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamingDistributionConfigWithTags)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamingDistributionConfigWithTags) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StreamingDistributionConfig != nil {
+		s.WriteStruct(schemas.StreamingDistributionConfigWithTags_StreamingDistributionConfig)
+		v.StreamingDistributionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		s.WriteStruct(schemas.StreamingDistributionConfigWithTags_Tags)
+		v.Tags.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *StreamingDistributionConfigWithTags) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamingDistributionConfigWithTags, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamingDistributionConfigWithTags_StreamingDistributionConfig:
+			v.StreamingDistributionConfig = &StreamingDistributionConfig{}
+			return v.StreamingDistributionConfig.Deserialize(d)
+		case schemas.StreamingDistributionConfigWithTags_Tags:
+			v.Tags = &Tags{}
+			return v.Tags.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A streaming distribution list.
@@ -6423,6 +13947,57 @@ type StreamingDistributionList struct {
 	NextMarker *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *StreamingDistributionList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamingDistributionList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamingDistributionList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsTruncated != nil {
+		s.WriteBool(schemas.StreamingDistributionList_IsTruncated, *v.IsTruncated)
+	}
+	if v.Items != nil {
+		serializeStreamingDistributionSummaryList(s, schemas.StreamingDistributionList_Items, v.Items)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.StreamingDistributionList_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.StreamingDistributionList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.StreamingDistributionList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.StreamingDistributionList_Quantity, *v.Quantity)
+	}
+}
+func (v *StreamingDistributionList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamingDistributionList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamingDistributionList_IsTruncated:
+			v.IsTruncated = new(bool)
+			return d.ReadBool(schemas.StreamingDistributionList_IsTruncated, v.IsTruncated)
+		case schemas.StreamingDistributionList_Items:
+			return deserializeStreamingDistributionSummaryList(d, schemas.StreamingDistributionList_Items, &v.Items)
+		case schemas.StreamingDistributionList_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.StreamingDistributionList_Marker, v.Marker)
+		case schemas.StreamingDistributionList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.StreamingDistributionList_MaxItems, v.MaxItems)
+		case schemas.StreamingDistributionList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.StreamingDistributionList_NextMarker, v.NextMarker)
+		case schemas.StreamingDistributionList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.StreamingDistributionList_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A summary of the information for a CloudFront streaming distribution.
@@ -6507,6 +14082,98 @@ type StreamingDistributionSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StreamingDistributionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamingDistributionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamingDistributionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.StreamingDistributionSummary_ARN, *v.ARN)
+	}
+	if v.Aliases != nil {
+		s.WriteStruct(schemas.StreamingDistributionSummary_Aliases)
+		v.Aliases.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Comment != nil {
+		s.WriteString(schemas.StreamingDistributionSummary_Comment, *v.Comment)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.StreamingDistributionSummary_DomainName, *v.DomainName)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.StreamingDistributionSummary_Enabled, *v.Enabled)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.StreamingDistributionSummary_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.StreamingDistributionSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.PriceClass != "" {
+		s.WriteString(schemas.StreamingDistributionSummary_PriceClass, string(v.PriceClass))
+	}
+	if v.S3Origin != nil {
+		s.WriteStruct(schemas.StreamingDistributionSummary_S3Origin)
+		v.S3Origin.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.StreamingDistributionSummary_Status, *v.Status)
+	}
+	if v.TrustedSigners != nil {
+		s.WriteStruct(schemas.StreamingDistributionSummary_TrustedSigners)
+		v.TrustedSigners.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *StreamingDistributionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamingDistributionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamingDistributionSummary_ARN:
+			v.ARN = new(string)
+			return d.ReadString(schemas.StreamingDistributionSummary_ARN, v.ARN)
+		case schemas.StreamingDistributionSummary_Aliases:
+			v.Aliases = &Aliases{}
+			return v.Aliases.Deserialize(d)
+		case schemas.StreamingDistributionSummary_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.StreamingDistributionSummary_Comment, v.Comment)
+		case schemas.StreamingDistributionSummary_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.StreamingDistributionSummary_DomainName, v.DomainName)
+		case schemas.StreamingDistributionSummary_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.StreamingDistributionSummary_Enabled, v.Enabled)
+		case schemas.StreamingDistributionSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.StreamingDistributionSummary_Id, v.Id)
+		case schemas.StreamingDistributionSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.StreamingDistributionSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.StreamingDistributionSummary_PriceClass:
+			var ev string
+			if err := d.ReadString(schemas.StreamingDistributionSummary_PriceClass, &ev); err != nil {
+				return err
+			}
+			v.PriceClass = PriceClass(ev)
+			return nil
+		case schemas.StreamingDistributionSummary_S3Origin:
+			v.S3Origin = &S3Origin{}
+			return v.S3Origin.Deserialize(d)
+		case schemas.StreamingDistributionSummary_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.StreamingDistributionSummary_Status, v.Status)
+		case schemas.StreamingDistributionSummary_TrustedSigners:
+			v.TrustedSigners = &TrustedSigners{}
+			return v.TrustedSigners.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A complex type that controls whether access logs are written for this streaming
 // distribution.
 type StreamingLoggingConfig struct {
@@ -6538,6 +14205,40 @@ type StreamingLoggingConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StreamingLoggingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamingLoggingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamingLoggingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bucket != nil {
+		s.WriteString(schemas.StreamingLoggingConfig_Bucket, *v.Bucket)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.StreamingLoggingConfig_Enabled, *v.Enabled)
+	}
+	if v.Prefix != nil {
+		s.WriteString(schemas.StreamingLoggingConfig_Prefix, *v.Prefix)
+	}
+}
+func (v *StreamingLoggingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamingLoggingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamingLoggingConfig_Bucket:
+			v.Bucket = new(string)
+			return d.ReadString(schemas.StreamingLoggingConfig_Bucket, v.Bucket)
+		case schemas.StreamingLoggingConfig_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.StreamingLoggingConfig_Enabled, v.Enabled)
+		case schemas.StreamingLoggingConfig_Prefix:
+			v.Prefix = new(string)
+			return d.ReadString(schemas.StreamingLoggingConfig_Prefix, v.Prefix)
+		}
+		return nil
+	})
+}
+
 // The configuration for a string schema.
 type StringSchemaConfig struct {
 
@@ -6553,6 +14254,40 @@ type StringSchemaConfig struct {
 	DefaultValue *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *StringSchemaConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StringSchemaConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StringSchemaConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.StringSchemaConfig_Comment, *v.Comment)
+	}
+	if v.DefaultValue != nil {
+		s.WriteString(schemas.StringSchemaConfig_DefaultValue, *v.DefaultValue)
+	}
+	if v.Required != nil {
+		s.WriteBool(schemas.StringSchemaConfig_Required, *v.Required)
+	}
+}
+func (v *StringSchemaConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StringSchemaConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StringSchemaConfig_Comment:
+			v.Comment = new(string)
+			return d.ReadString(schemas.StringSchemaConfig_Comment, v.Comment)
+		case schemas.StringSchemaConfig_DefaultValue:
+			v.DefaultValue = new(string)
+			return d.ReadString(schemas.StringSchemaConfig_DefaultValue, v.DefaultValue)
+		case schemas.StringSchemaConfig_Required:
+			v.Required = new(bool)
+			return d.ReadBool(schemas.StringSchemaConfig_Required, v.Required)
+		}
+		return nil
+	})
 }
 
 // A complex type that contains Tag key and Tag value.
@@ -6575,6 +14310,34 @@ type Tag struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Tag) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Tag)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Tag) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.Tag_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.Tag_Value, *v.Value)
+	}
+}
+func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Tag, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Tag_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.Tag_Key, v.Key)
+		case schemas.Tag_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.Tag_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // A complex type that contains zero or more Tag elements.
 type TagKeys struct {
 
@@ -6584,6 +14347,27 @@ type TagKeys struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TagKeys) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TagKeys)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TagKeys) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeTagKeyList(s, schemas.TagKeys_Items, v.Items)
+	}
+}
+func (v *TagKeys) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TagKeys, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TagKeys_Items:
+			return deserializeTagKeyList(d, schemas.TagKeys_Items, &v.Items)
+		}
+		return nil
+	})
+}
+
 // A complex type that contains zero or more Tag elements.
 type Tags struct {
 
@@ -6591,6 +14375,27 @@ type Tags struct {
 	Items []Tag
 
 	noSmithyDocumentSerde
+}
+
+func (v *Tags) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Tags)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Tags) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Items != nil {
+		serializeTagList(s, schemas.Tags_Items, v.Items)
+	}
+}
+func (v *Tags) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Tags, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Tags_Items:
+			return deserializeTagList(d, schemas.Tags_Items, &v.Items)
+		}
+		return nil
+	})
 }
 
 // This field only supports multi-tenant distributions. You can't specify this
@@ -6606,6 +14411,27 @@ type TenantConfig struct {
 	ParameterDefinitions []ParameterDefinition
 
 	noSmithyDocumentSerde
+}
+
+func (v *TenantConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TenantConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TenantConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ParameterDefinitions != nil {
+		serializeParameterDefinitions(s, schemas.TenantConfig_ParameterDefinitions, v.ParameterDefinitions)
+	}
+}
+func (v *TenantConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TenantConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TenantConfig_ParameterDefinitions:
+			return deserializeParameterDefinitions(d, schemas.TenantConfig_ParameterDefinitions, &v.ParameterDefinitions)
+		}
+		return nil
+	})
 }
 
 // Contains the result of testing a CloudFront function with TestFunction .
@@ -6636,6 +14462,53 @@ type TestResult struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TestResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ComputeUtilization != nil {
+		s.WriteString(schemas.TestResult_ComputeUtilization, *v.ComputeUtilization)
+	}
+	if v.FunctionErrorMessage != nil {
+		s.WriteString(schemas.TestResult_FunctionErrorMessage, *v.FunctionErrorMessage)
+	}
+	if v.FunctionExecutionLogs != nil {
+		serializeFunctionExecutionLogList(s, schemas.TestResult_FunctionExecutionLogs, v.FunctionExecutionLogs)
+	}
+	if v.FunctionOutput != nil {
+		s.WriteString(schemas.TestResult_FunctionOutput, *v.FunctionOutput)
+	}
+	if v.FunctionSummary != nil {
+		s.WriteStruct(schemas.TestResult_FunctionSummary)
+		v.FunctionSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TestResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestResult_ComputeUtilization:
+			v.ComputeUtilization = new(string)
+			return d.ReadString(schemas.TestResult_ComputeUtilization, v.ComputeUtilization)
+		case schemas.TestResult_FunctionErrorMessage:
+			v.FunctionErrorMessage = new(string)
+			return d.ReadString(schemas.TestResult_FunctionErrorMessage, v.FunctionErrorMessage)
+		case schemas.TestResult_FunctionExecutionLogs:
+			return deserializeFunctionExecutionLogList(d, schemas.TestResult_FunctionExecutionLogs, &v.FunctionExecutionLogs)
+		case schemas.TestResult_FunctionOutput:
+			v.FunctionOutput = new(string)
+			return d.ReadString(schemas.TestResult_FunctionOutput, v.FunctionOutput)
+		case schemas.TestResult_FunctionSummary:
+			v.FunctionSummary = &FunctionSummary{}
+			return v.FunctionSummary.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // The traffic configuration of your continuous deployment.
 type TrafficConfig struct {
 
@@ -6651,6 +14524,48 @@ type TrafficConfig struct {
 	SingleWeightConfig *ContinuousDeploymentSingleWeightConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *TrafficConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrafficConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrafficConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SingleHeaderConfig != nil {
+		s.WriteStruct(schemas.TrafficConfig_SingleHeaderConfig)
+		v.SingleHeaderConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SingleWeightConfig != nil {
+		s.WriteStruct(schemas.TrafficConfig_SingleWeightConfig)
+		v.SingleWeightConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.TrafficConfig_Type, string(v.Type))
+	}
+}
+func (v *TrafficConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrafficConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrafficConfig_SingleHeaderConfig:
+			v.SingleHeaderConfig = &ContinuousDeploymentSingleHeaderConfig{}
+			return v.SingleHeaderConfig.Deserialize(d)
+		case schemas.TrafficConfig_SingleWeightConfig:
+			v.SingleWeightConfig = &ContinuousDeploymentSingleWeightConfig{}
+			return v.SingleWeightConfig.Deserialize(d)
+		case schemas.TrafficConfig_Type:
+			var ev string
+			if err := d.ReadString(schemas.TrafficConfig_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ContinuousDeploymentPolicyType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A list of key groups whose public keys CloudFront can use to verify the
@@ -6675,6 +14590,39 @@ type TrustedKeyGroups struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TrustedKeyGroups) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrustedKeyGroups)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrustedKeyGroups) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.TrustedKeyGroups_Enabled, *v.Enabled)
+	}
+	if v.Items != nil {
+		serializeTrustedKeyGroupIdList(s, schemas.TrustedKeyGroups_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.TrustedKeyGroups_Quantity, *v.Quantity)
+	}
+}
+func (v *TrustedKeyGroups) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrustedKeyGroups, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrustedKeyGroups_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.TrustedKeyGroups_Enabled, v.Enabled)
+		case schemas.TrustedKeyGroups_Items:
+			return deserializeTrustedKeyGroupIdList(d, schemas.TrustedKeyGroups_Items, &v.Items)
+		case schemas.TrustedKeyGroups_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.TrustedKeyGroups_Quantity, v.Quantity)
+		}
+		return nil
+	})
+}
+
 // A list of Amazon Web Services accounts whose public keys CloudFront can use to
 // verify the signatures of signed URLs and signed cookies.
 type TrustedSigners struct {
@@ -6694,6 +14642,39 @@ type TrustedSigners struct {
 	Items []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *TrustedSigners) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrustedSigners)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrustedSigners) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.TrustedSigners_Enabled, *v.Enabled)
+	}
+	if v.Items != nil {
+		serializeAwsAccountNumberList(s, schemas.TrustedSigners_Items, v.Items)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.TrustedSigners_Quantity, *v.Quantity)
+	}
+}
+func (v *TrustedSigners) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrustedSigners, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrustedSigners_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.TrustedSigners_Enabled, v.Enabled)
+		case schemas.TrustedSigners_Items:
+			return deserializeAwsAccountNumberList(d, schemas.TrustedSigners_Items, &v.Items)
+		case schemas.TrustedSigners_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.TrustedSigners_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A trust store.
@@ -6727,6 +14708,74 @@ type TrustStore struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TrustStore) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrustStore)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrustStore) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.TrustStore_Arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.TrustStore_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.TrustStore_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TrustStore_Name, *v.Name)
+	}
+	if v.NumberOfCaCertificates != nil {
+		s.WriteInt32(schemas.TrustStore_NumberOfCaCertificates, *v.NumberOfCaCertificates)
+	}
+	if v.Reason != nil {
+		s.WriteString(schemas.TrustStore_Reason, *v.Reason)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.TrustStore_Status, string(v.Status))
+	}
+	if v.UseClientCertificateOCSPEndpoint != nil {
+		s.WriteBool(schemas.TrustStore_UseClientCertificateOCSPEndpoint, *v.UseClientCertificateOCSPEndpoint)
+	}
+}
+func (v *TrustStore) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrustStore, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrustStore_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.TrustStore_Arn, v.Arn)
+		case schemas.TrustStore_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.TrustStore_Id, v.Id)
+		case schemas.TrustStore_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.TrustStore_LastModifiedTime, v.LastModifiedTime)
+		case schemas.TrustStore_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TrustStore_Name, v.Name)
+		case schemas.TrustStore_NumberOfCaCertificates:
+			v.NumberOfCaCertificates = new(int32)
+			return d.ReadInt32(schemas.TrustStore_NumberOfCaCertificates, v.NumberOfCaCertificates)
+		case schemas.TrustStore_Reason:
+			v.Reason = new(string)
+			return d.ReadString(schemas.TrustStore_Reason, v.Reason)
+		case schemas.TrustStore_Status:
+			var ev string
+			if err := d.ReadString(schemas.TrustStore_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = TrustStoreStatus(ev)
+			return nil
+		case schemas.TrustStore_UseClientCertificateOCSPEndpoint:
+			v.UseClientCertificateOCSPEndpoint = new(bool)
+			return d.ReadBool(schemas.TrustStore_UseClientCertificateOCSPEndpoint, v.UseClientCertificateOCSPEndpoint)
+		}
+		return nil
+	})
+}
+
 // A trust store configuration.
 type TrustStoreConfig struct {
 
@@ -6742,6 +14791,40 @@ type TrustStoreConfig struct {
 	IgnoreCertificateExpiry *bool
 
 	noSmithyDocumentSerde
+}
+
+func (v *TrustStoreConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrustStoreConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrustStoreConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdvertiseTrustStoreCaNames != nil {
+		s.WriteBool(schemas.TrustStoreConfig_AdvertiseTrustStoreCaNames, *v.AdvertiseTrustStoreCaNames)
+	}
+	if v.IgnoreCertificateExpiry != nil {
+		s.WriteBool(schemas.TrustStoreConfig_IgnoreCertificateExpiry, *v.IgnoreCertificateExpiry)
+	}
+	if v.TrustStoreId != nil {
+		s.WriteString(schemas.TrustStoreConfig_TrustStoreId, *v.TrustStoreId)
+	}
+}
+func (v *TrustStoreConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrustStoreConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrustStoreConfig_AdvertiseTrustStoreCaNames:
+			v.AdvertiseTrustStoreCaNames = new(bool)
+			return d.ReadBool(schemas.TrustStoreConfig_AdvertiseTrustStoreCaNames, v.AdvertiseTrustStoreCaNames)
+		case schemas.TrustStoreConfig_IgnoreCertificateExpiry:
+			v.IgnoreCertificateExpiry = new(bool)
+			return d.ReadBool(schemas.TrustStoreConfig_IgnoreCertificateExpiry, v.IgnoreCertificateExpiry)
+		case schemas.TrustStoreConfig_TrustStoreId:
+			v.TrustStoreId = new(string)
+			return d.ReadString(schemas.TrustStoreConfig_TrustStoreId, v.TrustStoreId)
+		}
+		return nil
+	})
 }
 
 // A trust store summary.
@@ -6788,6 +14871,74 @@ type TrustStoreSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TrustStoreSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrustStoreSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrustStoreSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.TrustStoreSummary_Arn, *v.Arn)
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.TrustStoreSummary_ETag, *v.ETag)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.TrustStoreSummary_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.TrustStoreSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TrustStoreSummary_Name, *v.Name)
+	}
+	if v.NumberOfCaCertificates != nil {
+		s.WriteInt32(schemas.TrustStoreSummary_NumberOfCaCertificates, *v.NumberOfCaCertificates)
+	}
+	if v.Reason != nil {
+		s.WriteString(schemas.TrustStoreSummary_Reason, *v.Reason)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.TrustStoreSummary_Status, string(v.Status))
+	}
+}
+func (v *TrustStoreSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrustStoreSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrustStoreSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.TrustStoreSummary_Arn, v.Arn)
+		case schemas.TrustStoreSummary_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.TrustStoreSummary_ETag, v.ETag)
+		case schemas.TrustStoreSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.TrustStoreSummary_Id, v.Id)
+		case schemas.TrustStoreSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.TrustStoreSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.TrustStoreSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TrustStoreSummary_Name, v.Name)
+		case schemas.TrustStoreSummary_NumberOfCaCertificates:
+			v.NumberOfCaCertificates = new(int32)
+			return d.ReadInt32(schemas.TrustStoreSummary_NumberOfCaCertificates, v.NumberOfCaCertificates)
+		case schemas.TrustStoreSummary_Reason:
+			v.Reason = new(string)
+			return d.ReadString(schemas.TrustStoreSummary_Reason, v.Reason)
+		case schemas.TrustStoreSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.TrustStoreSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = TrustStoreStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains details about the validation token.
 type ValidationTokenDetail struct {
 
@@ -6803,6 +14954,40 @@ type ValidationTokenDetail struct {
 	RedirectTo *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ValidationTokenDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationTokenDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationTokenDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domain != nil {
+		s.WriteString(schemas.ValidationTokenDetail_Domain, *v.Domain)
+	}
+	if v.RedirectFrom != nil {
+		s.WriteString(schemas.ValidationTokenDetail_RedirectFrom, *v.RedirectFrom)
+	}
+	if v.RedirectTo != nil {
+		s.WriteString(schemas.ValidationTokenDetail_RedirectTo, *v.RedirectTo)
+	}
+}
+func (v *ValidationTokenDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationTokenDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationTokenDetail_Domain:
+			v.Domain = new(string)
+			return d.ReadString(schemas.ValidationTokenDetail_Domain, v.Domain)
+		case schemas.ValidationTokenDetail_RedirectFrom:
+			v.RedirectFrom = new(string)
+			return d.ReadString(schemas.ValidationTokenDetail_RedirectFrom, v.RedirectFrom)
+		case schemas.ValidationTokenDetail_RedirectTo:
+			v.RedirectTo = new(string)
+			return d.ReadString(schemas.ValidationTokenDetail_RedirectTo, v.RedirectTo)
+		}
+		return nil
+	})
 }
 
 // A complex type that determines the distribution's SSL/TLS configuration for
@@ -6966,6 +15151,76 @@ type ViewerCertificate struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ViewerCertificate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ViewerCertificate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ViewerCertificate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ACMCertificateArn != nil {
+		s.WriteString(schemas.ViewerCertificate_ACMCertificateArn, *v.ACMCertificateArn)
+	}
+	if v.Certificate != nil {
+		s.WriteString(schemas.ViewerCertificate_Certificate, *v.Certificate)
+	}
+	if v.CertificateSource != "" {
+		s.WriteString(schemas.ViewerCertificate_CertificateSource, string(v.CertificateSource))
+	}
+	if v.CloudFrontDefaultCertificate != nil {
+		s.WriteBool(schemas.ViewerCertificate_CloudFrontDefaultCertificate, *v.CloudFrontDefaultCertificate)
+	}
+	if v.IAMCertificateId != nil {
+		s.WriteString(schemas.ViewerCertificate_IAMCertificateId, *v.IAMCertificateId)
+	}
+	if v.MinimumProtocolVersion != "" {
+		s.WriteString(schemas.ViewerCertificate_MinimumProtocolVersion, string(v.MinimumProtocolVersion))
+	}
+	if v.SSLSupportMethod != "" {
+		s.WriteString(schemas.ViewerCertificate_SSLSupportMethod, string(v.SSLSupportMethod))
+	}
+}
+func (v *ViewerCertificate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ViewerCertificate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ViewerCertificate_ACMCertificateArn:
+			v.ACMCertificateArn = new(string)
+			return d.ReadString(schemas.ViewerCertificate_ACMCertificateArn, v.ACMCertificateArn)
+		case schemas.ViewerCertificate_Certificate:
+			v.Certificate = new(string)
+			return d.ReadString(schemas.ViewerCertificate_Certificate, v.Certificate)
+		case schemas.ViewerCertificate_CertificateSource:
+			var ev string
+			if err := d.ReadString(schemas.ViewerCertificate_CertificateSource, &ev); err != nil {
+				return err
+			}
+			v.CertificateSource = CertificateSource(ev)
+			return nil
+		case schemas.ViewerCertificate_CloudFrontDefaultCertificate:
+			v.CloudFrontDefaultCertificate = new(bool)
+			return d.ReadBool(schemas.ViewerCertificate_CloudFrontDefaultCertificate, v.CloudFrontDefaultCertificate)
+		case schemas.ViewerCertificate_IAMCertificateId:
+			v.IAMCertificateId = new(string)
+			return d.ReadString(schemas.ViewerCertificate_IAMCertificateId, v.IAMCertificateId)
+		case schemas.ViewerCertificate_MinimumProtocolVersion:
+			var ev string
+			if err := d.ReadString(schemas.ViewerCertificate_MinimumProtocolVersion, &ev); err != nil {
+				return err
+			}
+			v.MinimumProtocolVersion = MinimumProtocolVersion(ev)
+			return nil
+		case schemas.ViewerCertificate_SSLSupportMethod:
+			var ev string
+			if err := d.ReadString(schemas.ViewerCertificate_SSLSupportMethod, &ev); err != nil {
+				return err
+			}
+			v.SSLSupportMethod = SSLSupportMethod(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The distribution whose certificate CloudFront uses for viewer requests that
 // arrive on the connection group's Anycast static IPs without Server Name
 // Indication (SNI). You can specify one distribution per Anycast static IP list.
@@ -6978,6 +15233,28 @@ type ViewerFallback struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ViewerFallback) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ViewerFallback)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ViewerFallback) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionId != nil {
+		s.WriteString(schemas.ViewerFallback_DistributionId, *v.DistributionId)
+	}
+}
+func (v *ViewerFallback) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ViewerFallback, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ViewerFallback_DistributionId:
+			v.DistributionId = new(string)
+			return d.ReadString(schemas.ViewerFallback_DistributionId, v.DistributionId)
+		}
+		return nil
+	})
+}
+
 // A viewer mTLS configuration.
 type ViewerMtlsConfig struct {
 
@@ -6988,6 +15265,40 @@ type ViewerMtlsConfig struct {
 	TrustStoreConfig *TrustStoreConfig
 
 	noSmithyDocumentSerde
+}
+
+func (v *ViewerMtlsConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ViewerMtlsConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ViewerMtlsConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Mode != "" {
+		s.WriteString(schemas.ViewerMtlsConfig_Mode, string(v.Mode))
+	}
+	if v.TrustStoreConfig != nil {
+		s.WriteStruct(schemas.ViewerMtlsConfig_TrustStoreConfig)
+		v.TrustStoreConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ViewerMtlsConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ViewerMtlsConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ViewerMtlsConfig_Mode:
+			var ev string
+			if err := d.ReadString(schemas.ViewerMtlsConfig_Mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = ViewerMtlsMode(ev)
+			return nil
+		case schemas.ViewerMtlsConfig_TrustStoreConfig:
+			v.TrustStoreConfig = &TrustStoreConfig{}
+			return v.TrustStoreConfig.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // An Amazon CloudFront VPC origin.
@@ -7027,6 +15338,66 @@ type VpcOrigin struct {
 	AccountId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *VpcOrigin) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcOrigin)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcOrigin) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.VpcOrigin_AccountId, *v.AccountId)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.VpcOrigin_Arn, *v.Arn)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.VpcOrigin_CreatedTime, *v.CreatedTime)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.VpcOrigin_Id, *v.Id)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.VpcOrigin_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.VpcOrigin_Status, *v.Status)
+	}
+	if v.VpcOriginEndpointConfig != nil {
+		s.WriteStruct(schemas.VpcOrigin_VpcOriginEndpointConfig)
+		v.VpcOriginEndpointConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *VpcOrigin) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcOrigin, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcOrigin_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.VpcOrigin_AccountId, v.AccountId)
+		case schemas.VpcOrigin_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.VpcOrigin_Arn, v.Arn)
+		case schemas.VpcOrigin_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.VpcOrigin_CreatedTime, v.CreatedTime)
+		case schemas.VpcOrigin_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.VpcOrigin_Id, v.Id)
+		case schemas.VpcOrigin_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.VpcOrigin_LastModifiedTime, v.LastModifiedTime)
+		case schemas.VpcOrigin_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.VpcOrigin_Status, v.Status)
+		case schemas.VpcOrigin_VpcOriginEndpointConfig:
+			v.VpcOriginEndpointConfig = &VpcOriginEndpointConfig{}
+			return v.VpcOriginEndpointConfig.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // An Amazon CloudFront VPC origin configuration.
@@ -7080,6 +15451,56 @@ type VpcOriginConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VpcOriginConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcOriginConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcOriginConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OriginHttpVersion != "" {
+		s.WriteString(schemas.VpcOriginConfig_OriginHttpVersion, string(v.OriginHttpVersion))
+	}
+	if v.OriginKeepaliveTimeout != nil {
+		s.WriteInt32(schemas.VpcOriginConfig_OriginKeepaliveTimeout, *v.OriginKeepaliveTimeout)
+	}
+	if v.OriginReadTimeout != nil {
+		s.WriteInt32(schemas.VpcOriginConfig_OriginReadTimeout, *v.OriginReadTimeout)
+	}
+	if v.OwnerAccountId != nil {
+		s.WriteString(schemas.VpcOriginConfig_OwnerAccountId, *v.OwnerAccountId)
+	}
+	if v.VpcOriginId != nil {
+		s.WriteString(schemas.VpcOriginConfig_VpcOriginId, *v.VpcOriginId)
+	}
+}
+func (v *VpcOriginConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcOriginConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcOriginConfig_OriginHttpVersion:
+			var ev string
+			if err := d.ReadString(schemas.VpcOriginConfig_OriginHttpVersion, &ev); err != nil {
+				return err
+			}
+			v.OriginHttpVersion = OriginHttpVersion(ev)
+			return nil
+		case schemas.VpcOriginConfig_OriginKeepaliveTimeout:
+			v.OriginKeepaliveTimeout = new(int32)
+			return d.ReadInt32(schemas.VpcOriginConfig_OriginKeepaliveTimeout, v.OriginKeepaliveTimeout)
+		case schemas.VpcOriginConfig_OriginReadTimeout:
+			v.OriginReadTimeout = new(int32)
+			return d.ReadInt32(schemas.VpcOriginConfig_OriginReadTimeout, v.OriginReadTimeout)
+		case schemas.VpcOriginConfig_OwnerAccountId:
+			v.OwnerAccountId = new(string)
+			return d.ReadString(schemas.VpcOriginConfig_OwnerAccountId, v.OwnerAccountId)
+		case schemas.VpcOriginConfig_VpcOriginId:
+			v.VpcOriginId = new(string)
+			return d.ReadString(schemas.VpcOriginConfig_VpcOriginId, v.VpcOriginId)
+		}
+		return nil
+	})
+}
+
 // An Amazon CloudFront VPC origin endpoint configuration.
 type VpcOriginEndpointConfig struct {
 
@@ -7121,6 +15542,74 @@ type VpcOriginEndpointConfig struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VpcOriginEndpointConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcOriginEndpointConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcOriginEndpointConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.VpcOriginEndpointConfig_Arn, *v.Arn)
+	}
+	if v.HTTPPort != nil {
+		s.WriteInt32(schemas.VpcOriginEndpointConfig_HTTPPort, *v.HTTPPort)
+	}
+	if v.HTTPSPort != nil {
+		s.WriteInt32(schemas.VpcOriginEndpointConfig_HTTPSPort, *v.HTTPSPort)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.VpcOriginEndpointConfig_IpAddressType, string(v.IpAddressType))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.VpcOriginEndpointConfig_Name, *v.Name)
+	}
+	if v.OriginProtocolPolicy != "" {
+		s.WriteString(schemas.VpcOriginEndpointConfig_OriginProtocolPolicy, string(v.OriginProtocolPolicy))
+	}
+	if v.OriginSslProtocols != nil {
+		s.WriteStruct(schemas.VpcOriginEndpointConfig_OriginSslProtocols)
+		v.OriginSslProtocols.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *VpcOriginEndpointConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcOriginEndpointConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcOriginEndpointConfig_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.VpcOriginEndpointConfig_Arn, v.Arn)
+		case schemas.VpcOriginEndpointConfig_HTTPPort:
+			v.HTTPPort = new(int32)
+			return d.ReadInt32(schemas.VpcOriginEndpointConfig_HTTPPort, v.HTTPPort)
+		case schemas.VpcOriginEndpointConfig_HTTPSPort:
+			v.HTTPSPort = new(int32)
+			return d.ReadInt32(schemas.VpcOriginEndpointConfig_HTTPSPort, v.HTTPSPort)
+		case schemas.VpcOriginEndpointConfig_IpAddressType:
+			var ev string
+			if err := d.ReadString(schemas.VpcOriginEndpointConfig_IpAddressType, &ev); err != nil {
+				return err
+			}
+			v.IpAddressType = VpcIpAddressType(ev)
+			return nil
+		case schemas.VpcOriginEndpointConfig_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.VpcOriginEndpointConfig_Name, v.Name)
+		case schemas.VpcOriginEndpointConfig_OriginProtocolPolicy:
+			var ev string
+			if err := d.ReadString(schemas.VpcOriginEndpointConfig_OriginProtocolPolicy, &ev); err != nil {
+				return err
+			}
+			v.OriginProtocolPolicy = OriginProtocolPolicy(ev)
+			return nil
+		case schemas.VpcOriginEndpointConfig_OriginSslProtocols:
+			v.OriginSslProtocols = &OriginSslProtocols{}
+			return v.OriginSslProtocols.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A list of CloudFront VPC origins.
 type VpcOriginList struct {
 
@@ -7153,6 +15642,57 @@ type VpcOriginList struct {
 	NextMarker *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *VpcOriginList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcOriginList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcOriginList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsTruncated != nil {
+		s.WriteBool(schemas.VpcOriginList_IsTruncated, *v.IsTruncated)
+	}
+	if v.Items != nil {
+		serializeVpcOriginSummaryList(s, schemas.VpcOriginList_Items, v.Items)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.VpcOriginList_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.VpcOriginList_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.VpcOriginList_NextMarker, *v.NextMarker)
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.VpcOriginList_Quantity, *v.Quantity)
+	}
+}
+func (v *VpcOriginList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcOriginList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcOriginList_IsTruncated:
+			v.IsTruncated = new(bool)
+			return d.ReadBool(schemas.VpcOriginList_IsTruncated, v.IsTruncated)
+		case schemas.VpcOriginList_Items:
+			return deserializeVpcOriginSummaryList(d, schemas.VpcOriginList_Items, &v.Items)
+		case schemas.VpcOriginList_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.VpcOriginList_Marker, v.Marker)
+		case schemas.VpcOriginList_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.VpcOriginList_MaxItems, v.MaxItems)
+		case schemas.VpcOriginList_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.VpcOriginList_NextMarker, v.NextMarker)
+		case schemas.VpcOriginList_Quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.VpcOriginList_Quantity, v.Quantity)
+		}
+		return nil
+	})
 }
 
 // A summary of the CloudFront VPC origin.
@@ -7203,6 +15743,80 @@ type VpcOriginSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VpcOriginSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VpcOriginSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VpcOriginSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.VpcOriginSummary_AccountId, *v.AccountId)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.VpcOriginSummary_Arn, *v.Arn)
+	}
+	if v.CreatedTime != nil {
+		s.WriteTime(schemas.VpcOriginSummary_CreatedTime, *v.CreatedTime)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.VpcOriginSummary_Id, *v.Id)
+	}
+	if v.IpAddressType != "" {
+		s.WriteString(schemas.VpcOriginSummary_IpAddressType, string(v.IpAddressType))
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.VpcOriginSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.VpcOriginSummary_Name, *v.Name)
+	}
+	if v.OriginEndpointArn != nil {
+		s.WriteString(schemas.VpcOriginSummary_OriginEndpointArn, *v.OriginEndpointArn)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.VpcOriginSummary_Status, *v.Status)
+	}
+}
+func (v *VpcOriginSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VpcOriginSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VpcOriginSummary_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.VpcOriginSummary_AccountId, v.AccountId)
+		case schemas.VpcOriginSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.VpcOriginSummary_Arn, v.Arn)
+		case schemas.VpcOriginSummary_CreatedTime:
+			v.CreatedTime = new(time.Time)
+			return d.ReadTime(schemas.VpcOriginSummary_CreatedTime, v.CreatedTime)
+		case schemas.VpcOriginSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.VpcOriginSummary_Id, v.Id)
+		case schemas.VpcOriginSummary_IpAddressType:
+			var ev string
+			if err := d.ReadString(schemas.VpcOriginSummary_IpAddressType, &ev); err != nil {
+				return err
+			}
+			v.IpAddressType = VpcIpAddressType(ev)
+			return nil
+		case schemas.VpcOriginSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.VpcOriginSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.VpcOriginSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.VpcOriginSummary_Name, v.Name)
+		case schemas.VpcOriginSummary_OriginEndpointArn:
+			v.OriginEndpointArn = new(string)
+			return d.ReadString(schemas.VpcOriginSummary_OriginEndpointArn, v.OriginEndpointArn)
+		case schemas.VpcOriginSummary_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.VpcOriginSummary_Status, v.Status)
+		}
+		return nil
+	})
+}
+
 // The WAF web ACL customization specified for the distribution tenant.
 type WebAclCustomization struct {
 
@@ -7218,6 +15832,38 @@ type WebAclCustomization struct {
 	Arn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *WebAclCustomization) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WebAclCustomization)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WebAclCustomization) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.WebAclCustomization_Action, string(v.Action))
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.WebAclCustomization_Arn, *v.Arn)
+	}
+}
+func (v *WebAclCustomization) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WebAclCustomization, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WebAclCustomization_Action:
+			var ev string
+			if err := d.ReadString(schemas.WebAclCustomization_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = CustomizationActionType(ev)
+			return nil
+		case schemas.WebAclCustomization_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.WebAclCustomization_Arn, v.Arn)
+		}
+		return nil
+	})
 }
 
 type noSmithyDocumentSerde = smithydocument.NoSerde

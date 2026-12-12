@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -65,6 +66,20 @@ type AssociateAccessGrantsIdentityCenterInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateAccessGrantsIdentityCenterInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateAccessGrantsIdentityCenterRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateAccessGrantsIdentityCenterInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.AssociateAccessGrantsIdentityCenterRequest_AccountId, *v.AccountId)
+	}
+	if v.IdentityCenterArn != nil {
+		s.WriteString(schemas.AssociateAccessGrantsIdentityCenterRequest_IdentityCenterArn, *v.IdentityCenterArn)
+	}
+}
 func (in *AssociateAccessGrantsIdentityCenterInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -78,13 +93,26 @@ type AssociateAccessGrantsIdentityCenterOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateAccessGrantsIdentityCenterOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateAccessGrantsIdentityCenterOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *AssociateAccessGrantsIdentityCenterOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAssociateAccessGrantsIdentityCenterMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpAssociateAccessGrantsIdentityCenter{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateAccessGrantsIdentityCenter, schemas.AssociateAccessGrantsIdentityCenterRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpAssociateAccessGrantsIdentityCenter{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateAccessGrantsIdentityCenter, schemas.AssociateAccessGrantsIdentityCenterRequest, nil), output: &AssociateAccessGrantsIdentityCenterOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

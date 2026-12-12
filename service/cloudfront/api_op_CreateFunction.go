@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -63,6 +65,31 @@ type CreateFunctionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateFunctionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateFunctionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateFunctionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FunctionCode != nil {
+		s.WriteBlob(schemas.CreateFunctionRequest_FunctionCode, v.FunctionCode)
+	}
+	if v.FunctionConfig != nil {
+		s.WriteStruct(schemas.CreateFunctionRequest_FunctionConfig)
+		v.FunctionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateFunctionRequest_Name, *v.Name)
+	}
+	if v.Tags != nil {
+		s.WriteStruct(schemas.CreateFunctionRequest_Tags)
+		v.Tags.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type CreateFunctionOutput struct {
 
 	// The version identifier for the current version of the CloudFront function.
@@ -81,13 +108,46 @@ type CreateFunctionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateFunctionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateFunctionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateFunctionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.CreateFunctionResult_ETag, *v.ETag)
+	}
+	if v.FunctionSummary != nil {
+		s.WriteStruct(schemas.CreateFunctionResult_FunctionSummary)
+		v.FunctionSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateFunctionResult_Location, *v.Location)
+	}
+}
+func (v *CreateFunctionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateFunctionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateFunctionResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.CreateFunctionResult_ETag, v.ETag)
+		case schemas.CreateFunctionResult_FunctionSummary:
+			v.FunctionSummary = &types.FunctionSummary{}
+			return v.FunctionSummary.Deserialize(d)
+		case schemas.CreateFunctionResult_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateFunctionResult_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateFunctionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateFunction, schemas.CreateFunctionRequest, schemas.CreateFunctionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateFunction, schemas.CreateFunctionRequest, schemas.CreateFunctionResult), output: &CreateFunctionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

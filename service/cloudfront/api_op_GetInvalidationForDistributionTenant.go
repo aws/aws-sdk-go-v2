@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
 	smithywaiter "github.com/aws/smithy-go/waiter"
@@ -43,6 +45,21 @@ type GetInvalidationForDistributionTenantInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetInvalidationForDistributionTenantInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetInvalidationForDistributionTenantRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetInvalidationForDistributionTenantInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionTenantId != nil {
+		s.WriteString(schemas.GetInvalidationForDistributionTenantRequest_DistributionTenantId, *v.DistributionTenantId)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GetInvalidationForDistributionTenantRequest_Id, *v.Id)
+	}
+}
+
 type GetInvalidationForDistributionTenantOutput struct {
 
 	// An invalidation.
@@ -54,13 +71,34 @@ type GetInvalidationForDistributionTenantOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetInvalidationForDistributionTenantOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetInvalidationForDistributionTenantResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetInvalidationForDistributionTenantOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Invalidation != nil {
+		s.WriteStruct(schemas.GetInvalidationForDistributionTenantResult_Invalidation)
+		v.Invalidation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetInvalidationForDistributionTenantOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetInvalidationForDistributionTenantResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetInvalidationForDistributionTenantResult_Invalidation:
+			v.Invalidation = &types.Invalidation{}
+			return v.Invalidation.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetInvalidationForDistributionTenantMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetInvalidationForDistributionTenant{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetInvalidationForDistributionTenant, schemas.GetInvalidationForDistributionTenantRequest, schemas.GetInvalidationForDistributionTenantResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetInvalidationForDistributionTenant{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetInvalidationForDistributionTenant, schemas.GetInvalidationForDistributionTenantRequest, schemas.GetInvalidationForDistributionTenantResult), output: &GetInvalidationForDistributionTenantOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

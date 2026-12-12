@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -63,6 +64,20 @@ type GetJobTaggingInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetJobTaggingInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetJobTaggingRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetJobTaggingInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetJobTaggingRequest_AccountId, *v.AccountId)
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.GetJobTaggingRequest_JobId, *v.JobId)
+	}
+}
 func (in *GetJobTaggingInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -80,13 +95,31 @@ type GetJobTaggingOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetJobTaggingOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetJobTaggingResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetJobTaggingOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Tags != nil {
+		serializeS3TagSet(s, schemas.GetJobTaggingResult_Tags, v.Tags)
+	}
+}
+func (v *GetJobTaggingOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetJobTaggingResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetJobTaggingResult_Tags:
+			return deserializeS3TagSet(d, schemas.GetJobTaggingResult_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetJobTaggingMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetJobTagging{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetJobTagging, schemas.GetJobTaggingRequest, schemas.GetJobTaggingResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetJobTagging{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetJobTagging, schemas.GetJobTaggingRequest, schemas.GetJobTaggingResult), output: &GetJobTaggingOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

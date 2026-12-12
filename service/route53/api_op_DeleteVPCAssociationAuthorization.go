@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -57,6 +59,23 @@ type DeleteVPCAssociationAuthorizationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteVPCAssociationAuthorizationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteVPCAssociationAuthorizationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteVPCAssociationAuthorizationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.DeleteVPCAssociationAuthorizationRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.VPC != nil {
+		s.WriteStruct(schemas.DeleteVPCAssociationAuthorizationRequest_VPC)
+		v.VPC.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 // Empty response for the request.
 type DeleteVPCAssociationAuthorizationOutput struct {
 	// Metadata pertaining to the operation's result.
@@ -65,13 +84,26 @@ type DeleteVPCAssociationAuthorizationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteVPCAssociationAuthorizationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteVPCAssociationAuthorizationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteVPCAssociationAuthorizationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteVPCAssociationAuthorizationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteVPCAssociationAuthorizationResponse, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteVPCAssociationAuthorizationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteVPCAssociationAuthorization{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteVPCAssociationAuthorization, schemas.DeleteVPCAssociationAuthorizationRequest, schemas.DeleteVPCAssociationAuthorizationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteVPCAssociationAuthorization{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteVPCAssociationAuthorization, schemas.DeleteVPCAssociationAuthorizationRequest, schemas.DeleteVPCAssociationAuthorizationResponse), output: &DeleteVPCAssociationAuthorizationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

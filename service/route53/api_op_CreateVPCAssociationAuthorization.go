@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -53,6 +55,23 @@ type CreateVPCAssociationAuthorizationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateVPCAssociationAuthorizationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateVPCAssociationAuthorizationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateVPCAssociationAuthorizationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.CreateVPCAssociationAuthorizationRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.VPC != nil {
+		s.WriteStruct(schemas.CreateVPCAssociationAuthorizationRequest_VPC)
+		v.VPC.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 // A complex type that contains the response information from a
 // CreateVPCAssociationAuthorization request.
 type CreateVPCAssociationAuthorizationOutput struct {
@@ -73,13 +92,40 @@ type CreateVPCAssociationAuthorizationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateVPCAssociationAuthorizationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateVPCAssociationAuthorizationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateVPCAssociationAuthorizationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.CreateVPCAssociationAuthorizationResponse_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.VPC != nil {
+		s.WriteStruct(schemas.CreateVPCAssociationAuthorizationResponse_VPC)
+		v.VPC.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateVPCAssociationAuthorizationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateVPCAssociationAuthorizationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateVPCAssociationAuthorizationResponse_HostedZoneId:
+			v.HostedZoneId = new(string)
+			return d.ReadString(schemas.CreateVPCAssociationAuthorizationResponse_HostedZoneId, v.HostedZoneId)
+		case schemas.CreateVPCAssociationAuthorizationResponse_VPC:
+			v.VPC = &types.VPC{}
+			return v.VPC.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateVPCAssociationAuthorizationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateVPCAssociationAuthorization{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateVPCAssociationAuthorization, schemas.CreateVPCAssociationAuthorizationRequest, schemas.CreateVPCAssociationAuthorizationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateVPCAssociationAuthorization{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateVPCAssociationAuthorization, schemas.CreateVPCAssociationAuthorizationRequest, schemas.CreateVPCAssociationAuthorizationResponse), output: &CreateVPCAssociationAuthorizationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

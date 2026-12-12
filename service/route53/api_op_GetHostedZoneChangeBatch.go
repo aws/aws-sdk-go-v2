@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -50,6 +52,21 @@ type GetHostedZoneChangeBatchInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetHostedZoneChangeBatchInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetHostedZoneChangeBatchRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetHostedZoneChangeBatchInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeId != nil {
+		s.WriteString(schemas.GetHostedZoneChangeBatchRequest_ChangeId, *v.ChangeId)
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.GetHostedZoneChangeBatchRequest_HostedZoneId, *v.HostedZoneId)
+	}
+}
+
 type GetHostedZoneChangeBatchOutput struct {
 
 	// The changes in the change batch. Each resource record set is in the same form
@@ -70,13 +87,42 @@ type GetHostedZoneChangeBatchOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetHostedZoneChangeBatchOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetHostedZoneChangeBatchResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetHostedZoneChangeBatchOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeBatch != nil {
+		s.WriteStruct(schemas.GetHostedZoneChangeBatchResponse_ChangeBatch)
+		v.ChangeBatch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ChangeBatchSummary != nil {
+		s.WriteStruct(schemas.GetHostedZoneChangeBatchResponse_ChangeBatchSummary)
+		v.ChangeBatchSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetHostedZoneChangeBatchOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetHostedZoneChangeBatchResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetHostedZoneChangeBatchResponse_ChangeBatch:
+			v.ChangeBatch = &types.ChangeBatch{}
+			return v.ChangeBatch.Deserialize(d)
+		case schemas.GetHostedZoneChangeBatchResponse_ChangeBatchSummary:
+			v.ChangeBatchSummary = &types.ChangeBatchSummary{}
+			return v.ChangeBatchSummary.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetHostedZoneChangeBatchMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetHostedZoneChangeBatch{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetHostedZoneChangeBatch, schemas.GetHostedZoneChangeBatchRequest, schemas.GetHostedZoneChangeBatchResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetHostedZoneChangeBatch{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetHostedZoneChangeBatch, schemas.GetHostedZoneChangeBatchRequest, schemas.GetHostedZoneChangeBatchResponse), output: &GetHostedZoneChangeBatchOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -84,6 +86,29 @@ type ListDomainConflictsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDomainConflictsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDomainConflictsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDomainConflictsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domain != nil {
+		s.WriteString(schemas.ListDomainConflictsRequest_Domain, *v.Domain)
+	}
+	if v.DomainControlValidationResource != nil {
+		s.WriteStruct(schemas.ListDomainConflictsRequest_DomainControlValidationResource)
+		v.DomainControlValidationResource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDomainConflictsRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDomainConflictsRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListDomainConflictsOutput struct {
 
 	// Contains details about the domain conflicts.
@@ -100,13 +125,37 @@ type ListDomainConflictsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDomainConflictsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDomainConflictsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDomainConflictsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainConflicts != nil {
+		serializeDomainConflictsList(s, schemas.ListDomainConflictsResult_DomainConflicts, v.DomainConflicts)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ListDomainConflictsResult_NextMarker, *v.NextMarker)
+	}
+}
+func (v *ListDomainConflictsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDomainConflictsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDomainConflictsResult_DomainConflicts:
+			return deserializeDomainConflictsList(d, schemas.ListDomainConflictsResult_DomainConflicts, &v.DomainConflicts)
+		case schemas.ListDomainConflictsResult_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ListDomainConflictsResult_NextMarker, v.NextMarker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDomainConflictsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDomainConflicts{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDomainConflicts, schemas.ListDomainConflictsRequest, schemas.ListDomainConflictsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDomainConflicts{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDomainConflicts, schemas.ListDomainConflictsRequest, schemas.ListDomainConflictsResult), output: &ListDomainConflictsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -57,6 +58,20 @@ type GetStorageLensGroupInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetStorageLensGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetStorageLensGroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetStorageLensGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetStorageLensGroupRequest_AccountId, *v.AccountId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GetStorageLensGroupRequest_Name, *v.Name)
+	}
+}
 func (in *GetStorageLensGroupInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -75,13 +90,34 @@ type GetStorageLensGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetStorageLensGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetStorageLensGroupResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetStorageLensGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StorageLensGroup != nil {
+		s.WriteStruct(schemas.GetStorageLensGroupResult_StorageLensGroup)
+		v.StorageLensGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetStorageLensGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetStorageLensGroupResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetStorageLensGroupResult_StorageLensGroup:
+			v.StorageLensGroup = &types.StorageLensGroup{}
+			return v.StorageLensGroup.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetStorageLensGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetStorageLensGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetStorageLensGroup, schemas.GetStorageLensGroupRequest, schemas.GetStorageLensGroupResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetStorageLensGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetStorageLensGroup, schemas.GetStorageLensGroupRequest, schemas.GetStorageLensGroupResult), output: &GetStorageLensGroupOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

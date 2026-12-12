@@ -4,6 +4,7 @@ package types
 
 import (
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	smithy "github.com/aws/smithy-go"
 )
 
@@ -32,6 +33,27 @@ func (e *AccessDenied) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *AccessDenied) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *AccessDenied) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessDenied)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessDenied) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.AccessDenied_Message, *v.Message)
+	}
+}
+func (v *AccessDenied) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessDenied, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessDenied_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.AccessDenied_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Invalidation batch specified is too large.
 type BatchTooLarge struct {
@@ -58,6 +80,27 @@ func (e *BatchTooLarge) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *BatchTooLarge) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *BatchTooLarge) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchTooLarge)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchTooLarge) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.BatchTooLarge_Message, *v.Message)
+	}
+}
+func (v *BatchTooLarge) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchTooLarge, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchTooLarge_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BatchTooLarge_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A cache policy with this name already exists. You must provide a unique name.
 // To modify an existing cache policy, use UpdateCachePolicy .
@@ -85,6 +128,27 @@ func (e *CachePolicyAlreadyExists) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CachePolicyAlreadyExists) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *CachePolicyAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CachePolicyAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CachePolicyAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.CachePolicyAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *CachePolicyAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CachePolicyAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CachePolicyAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.CachePolicyAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Cannot delete the cache policy because it is attached to one or more cache
 // behaviors.
@@ -112,6 +176,27 @@ func (e *CachePolicyInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CachePolicyInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *CachePolicyInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CachePolicyInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CachePolicyInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.CachePolicyInUse_Message, *v.Message)
+	}
+}
+func (v *CachePolicyInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CachePolicyInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CachePolicyInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.CachePolicyInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You can't change the value of a public key.
 type CannotChangeImmutablePublicKeyFields struct {
@@ -140,6 +225,27 @@ func (e *CannotChangeImmutablePublicKeyFields) ErrorCode() string {
 func (e *CannotChangeImmutablePublicKeyFields) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *CannotChangeImmutablePublicKeyFields) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CannotChangeImmutablePublicKeyFields)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CannotChangeImmutablePublicKeyFields) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.CannotChangeImmutablePublicKeyFields_Message, *v.Message)
+	}
+}
+func (v *CannotChangeImmutablePublicKeyFields) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CannotChangeImmutablePublicKeyFields, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CannotChangeImmutablePublicKeyFields_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.CannotChangeImmutablePublicKeyFields_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The entity cannot be deleted while it is in use.
 type CannotDeleteEntityWhileInUse struct {
@@ -166,6 +272,27 @@ func (e *CannotDeleteEntityWhileInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CannotDeleteEntityWhileInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *CannotDeleteEntityWhileInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CannotDeleteEntityWhileInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CannotDeleteEntityWhileInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.CannotDeleteEntityWhileInUse_Message, *v.Message)
+	}
+}
+func (v *CannotDeleteEntityWhileInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CannotDeleteEntityWhileInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CannotDeleteEntityWhileInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.CannotDeleteEntityWhileInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The entity cannot be updated while it is in use.
 type CannotUpdateEntityWhileInUse struct {
@@ -192,6 +319,27 @@ func (e *CannotUpdateEntityWhileInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CannotUpdateEntityWhileInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *CannotUpdateEntityWhileInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CannotUpdateEntityWhileInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CannotUpdateEntityWhileInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.CannotUpdateEntityWhileInUse_Message, *v.Message)
+	}
+}
+func (v *CannotUpdateEntityWhileInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CannotUpdateEntityWhileInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CannotUpdateEntityWhileInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.CannotUpdateEntityWhileInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // If the CallerReference is a value you already sent in a previous request to
 // create an identity but the content of the CloudFrontOriginAccessIdentityConfig
@@ -223,6 +371,27 @@ func (e *CloudFrontOriginAccessIdentityAlreadyExists) ErrorCode() string {
 func (e *CloudFrontOriginAccessIdentityAlreadyExists) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *CloudFrontOriginAccessIdentityAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudFrontOriginAccessIdentityAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudFrontOriginAccessIdentityAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.CloudFrontOriginAccessIdentityAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *CloudFrontOriginAccessIdentityAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudFrontOriginAccessIdentityAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudFrontOriginAccessIdentityAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.CloudFrontOriginAccessIdentityAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The Origin Access Identity specified is already in use.
 type CloudFrontOriginAccessIdentityInUse struct {
@@ -251,6 +420,27 @@ func (e *CloudFrontOriginAccessIdentityInUse) ErrorCode() string {
 func (e *CloudFrontOriginAccessIdentityInUse) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *CloudFrontOriginAccessIdentityInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudFrontOriginAccessIdentityInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudFrontOriginAccessIdentityInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.CloudFrontOriginAccessIdentityInUse_Message, *v.Message)
+	}
+}
+func (v *CloudFrontOriginAccessIdentityInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudFrontOriginAccessIdentityInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudFrontOriginAccessIdentityInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.CloudFrontOriginAccessIdentityInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The CNAME specified is already defined for CloudFront.
 type CNAMEAlreadyExists struct {
@@ -277,6 +467,27 @@ func (e *CNAMEAlreadyExists) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *CNAMEAlreadyExists) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *CNAMEAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CNAMEAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CNAMEAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.CNAMEAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *CNAMEAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CNAMEAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CNAMEAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.CNAMEAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A continuous deployment policy with this configuration already exists.
 type ContinuousDeploymentPolicyAlreadyExists struct {
@@ -305,6 +516,27 @@ func (e *ContinuousDeploymentPolicyAlreadyExists) ErrorCode() string {
 func (e *ContinuousDeploymentPolicyAlreadyExists) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *ContinuousDeploymentPolicyAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContinuousDeploymentPolicyAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContinuousDeploymentPolicyAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ContinuousDeploymentPolicyAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *ContinuousDeploymentPolicyAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContinuousDeploymentPolicyAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContinuousDeploymentPolicyAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ContinuousDeploymentPolicyAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You cannot delete a continuous deployment policy that is associated with a
 // primary distribution.
@@ -332,6 +564,27 @@ func (e *ContinuousDeploymentPolicyInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ContinuousDeploymentPolicyInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *ContinuousDeploymentPolicyInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContinuousDeploymentPolicyInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContinuousDeploymentPolicyInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ContinuousDeploymentPolicyInUse_Message, *v.Message)
+	}
+}
+func (v *ContinuousDeploymentPolicyInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContinuousDeploymentPolicyInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContinuousDeploymentPolicyInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ContinuousDeploymentPolicyInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The caller reference you attempted to create the distribution with is
 // associated with another distribution.
@@ -359,6 +612,27 @@ func (e *DistributionAlreadyExists) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DistributionAlreadyExists) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *DistributionAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DistributionAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *DistributionAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DistributionAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified CloudFront distribution is not disabled. You must disable the
 // distribution before you can delete it.
@@ -386,6 +660,27 @@ func (e *DistributionNotDisabled) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *DistributionNotDisabled) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *DistributionNotDisabled) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DistributionNotDisabled)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DistributionNotDisabled) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DistributionNotDisabled_Message, *v.Message)
+	}
+}
+func (v *DistributionNotDisabled) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DistributionNotDisabled, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DistributionNotDisabled_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DistributionNotDisabled_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The entity already exists. You must provide a unique entity.
 type EntityAlreadyExists struct {
@@ -412,6 +707,27 @@ func (e *EntityAlreadyExists) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *EntityAlreadyExists) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *EntityAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntityAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.EntityAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *EntityAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntityAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntityAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.EntityAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The entity limit has been exceeded.
 type EntityLimitExceeded struct {
@@ -438,6 +754,27 @@ func (e *EntityLimitExceeded) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *EntityLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *EntityLimitExceeded) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityLimitExceeded)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntityLimitExceeded) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.EntityLimitExceeded_Message, *v.Message)
+	}
+}
+func (v *EntityLimitExceeded) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntityLimitExceeded, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntityLimitExceeded_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.EntityLimitExceeded_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The entity was not found.
 type EntityNotFound struct {
@@ -464,6 +801,27 @@ func (e *EntityNotFound) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *EntityNotFound) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *EntityNotFound) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntityNotFound)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntityNotFound) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.EntityNotFound_Message, *v.Message)
+	}
+}
+func (v *EntityNotFound) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntityNotFound, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntityNotFound_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.EntityNotFound_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The entity size limit was exceeded.
 type EntitySizeLimitExceeded struct {
@@ -490,6 +848,27 @@ func (e *EntitySizeLimitExceeded) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *EntitySizeLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *EntitySizeLimitExceeded) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EntitySizeLimitExceeded)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EntitySizeLimitExceeded) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.EntitySizeLimitExceeded_Message, *v.Message)
+	}
+}
+func (v *EntitySizeLimitExceeded) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EntitySizeLimitExceeded, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EntitySizeLimitExceeded_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.EntitySizeLimitExceeded_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified configuration for field-level encryption already exists.
 type FieldLevelEncryptionConfigAlreadyExists struct {
@@ -518,6 +897,27 @@ func (e *FieldLevelEncryptionConfigAlreadyExists) ErrorCode() string {
 func (e *FieldLevelEncryptionConfigAlreadyExists) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *FieldLevelEncryptionConfigAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryptionConfigAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryptionConfigAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.FieldLevelEncryptionConfigAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *FieldLevelEncryptionConfigAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryptionConfigAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryptionConfigAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionConfigAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified configuration for field-level encryption is in use.
 type FieldLevelEncryptionConfigInUse struct {
@@ -544,6 +944,27 @@ func (e *FieldLevelEncryptionConfigInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *FieldLevelEncryptionConfigInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *FieldLevelEncryptionConfigInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryptionConfigInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryptionConfigInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.FieldLevelEncryptionConfigInUse_Message, *v.Message)
+	}
+}
+func (v *FieldLevelEncryptionConfigInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryptionConfigInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryptionConfigInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionConfigInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified profile for field-level encryption already exists.
 type FieldLevelEncryptionProfileAlreadyExists struct {
@@ -572,6 +993,27 @@ func (e *FieldLevelEncryptionProfileAlreadyExists) ErrorCode() string {
 func (e *FieldLevelEncryptionProfileAlreadyExists) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *FieldLevelEncryptionProfileAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryptionProfileAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryptionProfileAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.FieldLevelEncryptionProfileAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *FieldLevelEncryptionProfileAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryptionProfileAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryptionProfileAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionProfileAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified profile for field-level encryption is in use.
 type FieldLevelEncryptionProfileInUse struct {
@@ -598,6 +1040,27 @@ func (e *FieldLevelEncryptionProfileInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *FieldLevelEncryptionProfileInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *FieldLevelEncryptionProfileInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryptionProfileInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryptionProfileInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.FieldLevelEncryptionProfileInUse_Message, *v.Message)
+	}
+}
+func (v *FieldLevelEncryptionProfileInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryptionProfileInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryptionProfileInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionProfileInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The maximum size of a profile for field-level encryption was exceeded.
 type FieldLevelEncryptionProfileSizeExceeded struct {
@@ -625,6 +1088,27 @@ func (e *FieldLevelEncryptionProfileSizeExceeded) ErrorCode() string {
 }
 func (e *FieldLevelEncryptionProfileSizeExceeded) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
+}
+func (v *FieldLevelEncryptionProfileSizeExceeded) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldLevelEncryptionProfileSizeExceeded)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldLevelEncryptionProfileSizeExceeded) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.FieldLevelEncryptionProfileSizeExceeded_Message, *v.Message)
+	}
+}
+func (v *FieldLevelEncryptionProfileSizeExceeded) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldLevelEncryptionProfileSizeExceeded, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldLevelEncryptionProfileSizeExceeded_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FieldLevelEncryptionProfileSizeExceeded_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // A function with the same name already exists in this Amazon Web Services
@@ -654,6 +1138,27 @@ func (e *FunctionAlreadyExists) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *FunctionAlreadyExists) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *FunctionAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FunctionAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.FunctionAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *FunctionAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FunctionAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FunctionAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FunctionAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Cannot delete the function because it's attached to one or more cache behaviors.
 type FunctionInUse struct {
@@ -680,6 +1185,27 @@ func (e *FunctionInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *FunctionInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *FunctionInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FunctionInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.FunctionInUse_Message, *v.Message)
+	}
+}
+func (v *FunctionInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FunctionInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FunctionInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FunctionInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The function is too large. For more information, see [Quotas] (formerly known as
 // limits) in the Amazon CloudFront Developer Guide.
@@ -709,6 +1235,27 @@ func (e *FunctionSizeLimitExceeded) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *FunctionSizeLimitExceeded) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *FunctionSizeLimitExceeded) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FunctionSizeLimitExceeded)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FunctionSizeLimitExceeded) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.FunctionSizeLimitExceeded_Message, *v.Message)
+	}
+}
+func (v *FunctionSizeLimitExceeded) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FunctionSizeLimitExceeded, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FunctionSizeLimitExceeded_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FunctionSizeLimitExceeded_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Deletion is not allowed for this entity.
 type IllegalDelete struct {
@@ -735,6 +1282,27 @@ func (e *IllegalDelete) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *IllegalDelete) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *IllegalDelete) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IllegalDelete)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IllegalDelete) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.IllegalDelete_Message, *v.Message)
+	}
+}
+func (v *IllegalDelete) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IllegalDelete, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IllegalDelete_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.IllegalDelete_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified configuration for field-level encryption can't be associated with
 // the specified cache behavior.
@@ -764,6 +1332,27 @@ func (e *IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior) ErrorCod
 func (e *IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior_Message, *v.Message)
+	}
+}
+func (v *IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.IllegalFieldLevelEncryptionConfigAssociationWithCacheBehavior_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // An origin cannot contain both an origin access control (OAC) and an origin
 // access identity (OAI).
@@ -791,6 +1380,27 @@ func (e *IllegalOriginAccessConfiguration) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *IllegalOriginAccessConfiguration) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *IllegalOriginAccessConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IllegalOriginAccessConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IllegalOriginAccessConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.IllegalOriginAccessConfiguration_Message, *v.Message)
+	}
+}
+func (v *IllegalOriginAccessConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IllegalOriginAccessConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IllegalOriginAccessConfiguration_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.IllegalOriginAccessConfiguration_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The update contains modifications that are not allowed.
 type IllegalUpdate struct {
@@ -817,6 +1427,27 @@ func (e *IllegalUpdate) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *IllegalUpdate) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *IllegalUpdate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IllegalUpdate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IllegalUpdate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.IllegalUpdate_Message, *v.Message)
+	}
+}
+func (v *IllegalUpdate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IllegalUpdate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IllegalUpdate_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.IllegalUpdate_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The value of Quantity and the size of Items don't match.
 type InconsistentQuantities struct {
@@ -843,6 +1474,27 @@ func (e *InconsistentQuantities) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InconsistentQuantities) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InconsistentQuantities) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InconsistentQuantities)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InconsistentQuantities) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InconsistentQuantities_Message, *v.Message)
+	}
+}
+func (v *InconsistentQuantities) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InconsistentQuantities, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InconsistentQuantities_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InconsistentQuantities_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // An argument is invalid.
 type InvalidArgument struct {
@@ -869,6 +1521,27 @@ func (e *InvalidArgument) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidArgument) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidArgument) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidArgument)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidArgument) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidArgument_Message, *v.Message)
+	}
+}
+func (v *InvalidArgument) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidArgument, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidArgument_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidArgument_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified CloudFront resource can't be associated.
 type InvalidAssociation struct {
@@ -895,6 +1568,27 @@ func (e *InvalidAssociation) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidAssociation) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidAssociation_Message, *v.Message)
+	}
+}
+func (v *InvalidAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidAssociation_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidAssociation_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The default root object file name is too big or contains an invalid character.
 type InvalidDefaultRootObject struct {
@@ -921,6 +1615,27 @@ func (e *InvalidDefaultRootObject) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidDefaultRootObject) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidDefaultRootObject) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidDefaultRootObject)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidDefaultRootObject) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidDefaultRootObject_Message, *v.Message)
+	}
+}
+func (v *InvalidDefaultRootObject) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidDefaultRootObject, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidDefaultRootObject_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidDefaultRootObject_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // An origin access control is associated with an origin whose domain name is not
 // supported.
@@ -950,6 +1665,27 @@ func (e *InvalidDomainNameForOriginAccessControl) ErrorCode() string {
 func (e *InvalidDomainNameForOriginAccessControl) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *InvalidDomainNameForOriginAccessControl) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidDomainNameForOriginAccessControl)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidDomainNameForOriginAccessControl) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidDomainNameForOriginAccessControl_Message, *v.Message)
+	}
+}
+func (v *InvalidDomainNameForOriginAccessControl) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidDomainNameForOriginAccessControl, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidDomainNameForOriginAccessControl_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidDomainNameForOriginAccessControl_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // An invalid error code was specified.
 type InvalidErrorCode struct {
@@ -976,6 +1712,27 @@ func (e *InvalidErrorCode) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidErrorCode) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidErrorCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidErrorCode)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidErrorCode) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidErrorCode_Message, *v.Message)
+	}
+}
+func (v *InvalidErrorCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidErrorCode, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidErrorCode_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidErrorCode_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Your request contains forward cookies option which doesn't match with the
 // expectation for the whitelisted list of cookie names. Either list of cookie
@@ -1005,6 +1762,27 @@ func (e *InvalidForwardCookies) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidForwardCookies) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidForwardCookies) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidForwardCookies)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidForwardCookies) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidForwardCookies_Message, *v.Message)
+	}
+}
+func (v *InvalidForwardCookies) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidForwardCookies, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidForwardCookies_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidForwardCookies_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A CloudFront function association is invalid.
 type InvalidFunctionAssociation struct {
@@ -1031,6 +1809,27 @@ func (e *InvalidFunctionAssociation) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidFunctionAssociation) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidFunctionAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidFunctionAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidFunctionAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidFunctionAssociation_Message, *v.Message)
+	}
+}
+func (v *InvalidFunctionAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidFunctionAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidFunctionAssociation_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidFunctionAssociation_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified geo restriction parameter is not valid.
 type InvalidGeoRestrictionParameter struct {
@@ -1057,6 +1856,27 @@ func (e *InvalidGeoRestrictionParameter) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidGeoRestrictionParameter) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidGeoRestrictionParameter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidGeoRestrictionParameter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidGeoRestrictionParameter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidGeoRestrictionParameter_Message, *v.Message)
+	}
+}
+func (v *InvalidGeoRestrictionParameter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidGeoRestrictionParameter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidGeoRestrictionParameter_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidGeoRestrictionParameter_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The headers specified are not valid for an Amazon S3 origin.
 type InvalidHeadersForS3Origin struct {
@@ -1083,6 +1903,27 @@ func (e *InvalidHeadersForS3Origin) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidHeadersForS3Origin) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidHeadersForS3Origin) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidHeadersForS3Origin)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidHeadersForS3Origin) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidHeadersForS3Origin_Message, *v.Message)
+	}
+}
+func (v *InvalidHeadersForS3Origin) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidHeadersForS3Origin, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidHeadersForS3Origin_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidHeadersForS3Origin_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The If-Match version is missing or not valid.
 type InvalidIfMatchVersion struct {
@@ -1109,6 +1950,27 @@ func (e *InvalidIfMatchVersion) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidIfMatchVersion) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidIfMatchVersion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidIfMatchVersion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidIfMatchVersion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidIfMatchVersion_Message, *v.Message)
+	}
+}
+func (v *InvalidIfMatchVersion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidIfMatchVersion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidIfMatchVersion_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidIfMatchVersion_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified Lambda@Edge function association is invalid.
 type InvalidLambdaFunctionAssociation struct {
@@ -1135,6 +1997,27 @@ func (e *InvalidLambdaFunctionAssociation) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidLambdaFunctionAssociation) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidLambdaFunctionAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidLambdaFunctionAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidLambdaFunctionAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidLambdaFunctionAssociation_Message, *v.Message)
+	}
+}
+func (v *InvalidLambdaFunctionAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidLambdaFunctionAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidLambdaFunctionAssociation_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidLambdaFunctionAssociation_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The location code specified is not valid.
 type InvalidLocationCode struct {
@@ -1161,6 +2044,27 @@ func (e *InvalidLocationCode) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidLocationCode) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidLocationCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidLocationCode)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidLocationCode) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidLocationCode_Message, *v.Message)
+	}
+}
+func (v *InvalidLocationCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidLocationCode, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidLocationCode_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidLocationCode_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The minimum protocol version specified is not valid.
 type InvalidMinimumProtocolVersion struct {
@@ -1187,6 +2091,27 @@ func (e *InvalidMinimumProtocolVersion) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidMinimumProtocolVersion) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidMinimumProtocolVersion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidMinimumProtocolVersion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidMinimumProtocolVersion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidMinimumProtocolVersion_Message, *v.Message)
+	}
+}
+func (v *InvalidMinimumProtocolVersion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidMinimumProtocolVersion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidMinimumProtocolVersion_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidMinimumProtocolVersion_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The Amazon S3 origin server specified does not refer to a valid Amazon S3
 // bucket.
@@ -1214,6 +2139,27 @@ func (e *InvalidOrigin) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidOrigin) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidOrigin) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidOrigin)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidOrigin) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidOrigin_Message, *v.Message)
+	}
+}
+func (v *InvalidOrigin) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidOrigin, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidOrigin_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidOrigin_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The origin access control is not valid.
 type InvalidOriginAccessControl struct {
@@ -1240,6 +2186,27 @@ func (e *InvalidOriginAccessControl) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidOriginAccessControl) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidOriginAccessControl) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidOriginAccessControl)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidOriginAccessControl) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidOriginAccessControl_Message, *v.Message)
+	}
+}
+func (v *InvalidOriginAccessControl) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidOriginAccessControl, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidOriginAccessControl_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidOriginAccessControl_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The origin access identity is not valid or doesn't exist.
 type InvalidOriginAccessIdentity struct {
@@ -1266,6 +2233,27 @@ func (e *InvalidOriginAccessIdentity) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidOriginAccessIdentity) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidOriginAccessIdentity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidOriginAccessIdentity)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidOriginAccessIdentity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidOriginAccessIdentity_Message, *v.Message)
+	}
+}
+func (v *InvalidOriginAccessIdentity) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidOriginAccessIdentity, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidOriginAccessIdentity_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidOriginAccessIdentity_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The keep alive timeout specified for the origin is not valid.
 type InvalidOriginKeepaliveTimeout struct {
@@ -1292,6 +2280,27 @@ func (e *InvalidOriginKeepaliveTimeout) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidOriginKeepaliveTimeout) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidOriginKeepaliveTimeout) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidOriginKeepaliveTimeout)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidOriginKeepaliveTimeout) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidOriginKeepaliveTimeout_Message, *v.Message)
+	}
+}
+func (v *InvalidOriginKeepaliveTimeout) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidOriginKeepaliveTimeout, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidOriginKeepaliveTimeout_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidOriginKeepaliveTimeout_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The read timeout specified for the origin is not valid.
 type InvalidOriginReadTimeout struct {
@@ -1318,6 +2327,27 @@ func (e *InvalidOriginReadTimeout) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidOriginReadTimeout) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidOriginReadTimeout) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidOriginReadTimeout)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidOriginReadTimeout) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidOriginReadTimeout_Message, *v.Message)
+	}
+}
+func (v *InvalidOriginReadTimeout) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidOriginReadTimeout, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidOriginReadTimeout_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidOriginReadTimeout_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You cannot specify SSLv3 as the minimum protocol version if you only want to
 // support only clients that support Server Name Indication (SNI).
@@ -1345,6 +2375,27 @@ func (e *InvalidProtocolSettings) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidProtocolSettings) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidProtocolSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidProtocolSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidProtocolSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidProtocolSettings_Message, *v.Message)
+	}
+}
+func (v *InvalidProtocolSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidProtocolSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidProtocolSettings_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidProtocolSettings_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The query string parameters specified are not valid.
 type InvalidQueryStringParameters struct {
@@ -1371,6 +2422,27 @@ func (e *InvalidQueryStringParameters) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidQueryStringParameters) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidQueryStringParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidQueryStringParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidQueryStringParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidQueryStringParameters_Message, *v.Message)
+	}
+}
+func (v *InvalidQueryStringParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidQueryStringParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidQueryStringParameters_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidQueryStringParameters_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The relative path is too big, is not URL-encoded, or does not begin with a
 // slash (/).
@@ -1398,6 +2470,27 @@ func (e *InvalidRelativePath) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidRelativePath) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidRelativePath) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidRelativePath)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidRelativePath) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidRelativePath_Message, *v.Message)
+	}
+}
+func (v *InvalidRelativePath) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidRelativePath, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidRelativePath_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidRelativePath_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // This operation requires the HTTPS protocol. Ensure that you specify the HTTPS
 // protocol in your request, or omit the RequiredProtocols element from your
@@ -1426,6 +2519,27 @@ func (e *InvalidRequiredProtocol) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidRequiredProtocol) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidRequiredProtocol) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidRequiredProtocol)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidRequiredProtocol) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidRequiredProtocol_Message, *v.Message)
+	}
+}
+func (v *InvalidRequiredProtocol) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidRequiredProtocol, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidRequiredProtocol_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidRequiredProtocol_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A response code is not valid.
 type InvalidResponseCode struct {
@@ -1452,6 +2566,27 @@ func (e *InvalidResponseCode) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidResponseCode) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidResponseCode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidResponseCode)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidResponseCode) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidResponseCode_Message, *v.Message)
+	}
+}
+func (v *InvalidResponseCode) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidResponseCode, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidResponseCode_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidResponseCode_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The tagging specified is not valid.
 type InvalidTagging struct {
@@ -1478,6 +2613,27 @@ func (e *InvalidTagging) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidTagging) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidTagging) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidTagging)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidTagging) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidTagging_Message, *v.Message)
+	}
+}
+func (v *InvalidTagging) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidTagging, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidTagging_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidTagging_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The TTL order specified is not valid.
 type InvalidTTLOrder struct {
@@ -1504,6 +2660,27 @@ func (e *InvalidTTLOrder) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidTTLOrder) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidTTLOrder) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidTTLOrder)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidTTLOrder) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidTTLOrder_Message, *v.Message)
+	}
+}
+func (v *InvalidTTLOrder) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidTTLOrder, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidTTLOrder_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidTTLOrder_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A viewer certificate specified is not valid.
 type InvalidViewerCertificate struct {
@@ -1530,6 +2707,27 @@ func (e *InvalidViewerCertificate) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidViewerCertificate) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidViewerCertificate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidViewerCertificate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidViewerCertificate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidViewerCertificate_Message, *v.Message)
+	}
+}
+func (v *InvalidViewerCertificate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidViewerCertificate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidViewerCertificate_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidViewerCertificate_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A web ACL ID specified is not valid. To specify a web ACL created using the
 // latest version of WAF, use the ACL ARN, for example
@@ -1560,6 +2758,27 @@ func (e *InvalidWebACLId) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidWebACLId) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidWebACLId) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidWebACLId)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidWebACLId) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidWebACLId_Message, *v.Message)
+	}
+}
+func (v *InvalidWebACLId) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidWebACLId, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidWebACLId_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidWebACLId_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A key group with this name already exists. You must provide a unique name. To
 // modify an existing key group, use UpdateKeyGroup .
@@ -1587,6 +2806,27 @@ func (e *KeyGroupAlreadyExists) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *KeyGroupAlreadyExists) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *KeyGroupAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KeyGroupAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KeyGroupAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.KeyGroupAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *KeyGroupAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KeyGroupAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KeyGroupAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.KeyGroupAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // This operation requires a body. Ensure that the body is present and the
 // Content-Type header is set.
@@ -1614,6 +2854,27 @@ func (e *MissingBody) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *MissingBody) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *MissingBody) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MissingBody)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MissingBody) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.MissingBody_Message, *v.Message)
+	}
+}
+func (v *MissingBody) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MissingBody, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MissingBody_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.MissingBody_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A monitoring subscription already exists for the specified distribution.
 type MonitoringSubscriptionAlreadyExists struct {
@@ -1642,6 +2903,27 @@ func (e *MonitoringSubscriptionAlreadyExists) ErrorCode() string {
 func (e *MonitoringSubscriptionAlreadyExists) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *MonitoringSubscriptionAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MonitoringSubscriptionAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MonitoringSubscriptionAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.MonitoringSubscriptionAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *MonitoringSubscriptionAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MonitoringSubscriptionAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MonitoringSubscriptionAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.MonitoringSubscriptionAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The cache policy does not exist.
 type NoSuchCachePolicy struct {
@@ -1668,6 +2950,27 @@ func (e *NoSuchCachePolicy) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchCachePolicy) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchCachePolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchCachePolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchCachePolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchCachePolicy_Message, *v.Message)
+	}
+}
+func (v *NoSuchCachePolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchCachePolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchCachePolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchCachePolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified origin access identity does not exist.
 type NoSuchCloudFrontOriginAccessIdentity struct {
@@ -1696,6 +2999,27 @@ func (e *NoSuchCloudFrontOriginAccessIdentity) ErrorCode() string {
 func (e *NoSuchCloudFrontOriginAccessIdentity) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *NoSuchCloudFrontOriginAccessIdentity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchCloudFrontOriginAccessIdentity)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchCloudFrontOriginAccessIdentity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchCloudFrontOriginAccessIdentity_Message, *v.Message)
+	}
+}
+func (v *NoSuchCloudFrontOriginAccessIdentity) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchCloudFrontOriginAccessIdentity, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchCloudFrontOriginAccessIdentity_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchCloudFrontOriginAccessIdentity_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The continuous deployment policy doesn't exist.
 type NoSuchContinuousDeploymentPolicy struct {
@@ -1722,6 +3046,27 @@ func (e *NoSuchContinuousDeploymentPolicy) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchContinuousDeploymentPolicy) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchContinuousDeploymentPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchContinuousDeploymentPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchContinuousDeploymentPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchContinuousDeploymentPolicy_Message, *v.Message)
+	}
+}
+func (v *NoSuchContinuousDeploymentPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchContinuousDeploymentPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchContinuousDeploymentPolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchContinuousDeploymentPolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified distribution does not exist.
 type NoSuchDistribution struct {
@@ -1748,6 +3093,27 @@ func (e *NoSuchDistribution) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchDistribution) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchDistribution) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchDistribution)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchDistribution) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchDistribution_Message, *v.Message)
+	}
+}
+func (v *NoSuchDistribution) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchDistribution, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchDistribution_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchDistribution_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified configuration for field-level encryption doesn't exist.
 type NoSuchFieldLevelEncryptionConfig struct {
@@ -1774,6 +3140,27 @@ func (e *NoSuchFieldLevelEncryptionConfig) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchFieldLevelEncryptionConfig) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchFieldLevelEncryptionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchFieldLevelEncryptionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchFieldLevelEncryptionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchFieldLevelEncryptionConfig_Message, *v.Message)
+	}
+}
+func (v *NoSuchFieldLevelEncryptionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchFieldLevelEncryptionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchFieldLevelEncryptionConfig_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchFieldLevelEncryptionConfig_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified profile for field-level encryption doesn't exist.
 type NoSuchFieldLevelEncryptionProfile struct {
@@ -1800,6 +3187,27 @@ func (e *NoSuchFieldLevelEncryptionProfile) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchFieldLevelEncryptionProfile) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchFieldLevelEncryptionProfile) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchFieldLevelEncryptionProfile)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchFieldLevelEncryptionProfile) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchFieldLevelEncryptionProfile_Message, *v.Message)
+	}
+}
+func (v *NoSuchFieldLevelEncryptionProfile) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchFieldLevelEncryptionProfile, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchFieldLevelEncryptionProfile_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchFieldLevelEncryptionProfile_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The function does not exist.
 type NoSuchFunctionExists struct {
@@ -1826,6 +3234,27 @@ func (e *NoSuchFunctionExists) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchFunctionExists) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchFunctionExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchFunctionExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchFunctionExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchFunctionExists_Message, *v.Message)
+	}
+}
+func (v *NoSuchFunctionExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchFunctionExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchFunctionExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchFunctionExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified invalidation does not exist.
 type NoSuchInvalidation struct {
@@ -1852,6 +3281,27 @@ func (e *NoSuchInvalidation) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchInvalidation) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchInvalidation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchInvalidation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchInvalidation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchInvalidation_Message, *v.Message)
+	}
+}
+func (v *NoSuchInvalidation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchInvalidation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchInvalidation_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchInvalidation_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A monitoring subscription does not exist for the specified distribution.
 type NoSuchMonitoringSubscription struct {
@@ -1878,6 +3328,27 @@ func (e *NoSuchMonitoringSubscription) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchMonitoringSubscription) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchMonitoringSubscription) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchMonitoringSubscription)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchMonitoringSubscription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchMonitoringSubscription_Message, *v.Message)
+	}
+}
+func (v *NoSuchMonitoringSubscription) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchMonitoringSubscription, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchMonitoringSubscription_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchMonitoringSubscription_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // No origin exists with the specified Origin Id .
 type NoSuchOrigin struct {
@@ -1904,6 +3375,27 @@ func (e *NoSuchOrigin) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchOrigin) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchOrigin) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchOrigin)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchOrigin) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchOrigin_Message, *v.Message)
+	}
+}
+func (v *NoSuchOrigin) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchOrigin, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchOrigin_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchOrigin_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The origin access control does not exist.
 type NoSuchOriginAccessControl struct {
@@ -1930,6 +3422,27 @@ func (e *NoSuchOriginAccessControl) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchOriginAccessControl) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchOriginAccessControl) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchOriginAccessControl)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchOriginAccessControl) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchOriginAccessControl_Message, *v.Message)
+	}
+}
+func (v *NoSuchOriginAccessControl) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchOriginAccessControl, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchOriginAccessControl_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchOriginAccessControl_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The origin request policy does not exist.
 type NoSuchOriginRequestPolicy struct {
@@ -1956,6 +3469,27 @@ func (e *NoSuchOriginRequestPolicy) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchOriginRequestPolicy) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchOriginRequestPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchOriginRequestPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchOriginRequestPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchOriginRequestPolicy_Message, *v.Message)
+	}
+}
+func (v *NoSuchOriginRequestPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchOriginRequestPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchOriginRequestPolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchOriginRequestPolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified public key doesn't exist.
 type NoSuchPublicKey struct {
@@ -1982,6 +3516,27 @@ func (e *NoSuchPublicKey) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchPublicKey) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchPublicKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchPublicKey)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchPublicKey) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchPublicKey_Message, *v.Message)
+	}
+}
+func (v *NoSuchPublicKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchPublicKey, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchPublicKey_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchPublicKey_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The real-time log configuration does not exist.
 type NoSuchRealtimeLogConfig struct {
@@ -2008,6 +3563,27 @@ func (e *NoSuchRealtimeLogConfig) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchRealtimeLogConfig) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchRealtimeLogConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchRealtimeLogConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchRealtimeLogConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchRealtimeLogConfig_Message, *v.Message)
+	}
+}
+func (v *NoSuchRealtimeLogConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchRealtimeLogConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchRealtimeLogConfig_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchRealtimeLogConfig_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A resource that was specified is not valid.
 type NoSuchResource struct {
@@ -2034,6 +3610,27 @@ func (e *NoSuchResource) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchResource) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchResource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchResource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchResource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchResource_Message, *v.Message)
+	}
+}
+func (v *NoSuchResource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchResource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchResource_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchResource_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The response headers policy does not exist.
 type NoSuchResponseHeadersPolicy struct {
@@ -2060,6 +3657,27 @@ func (e *NoSuchResponseHeadersPolicy) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchResponseHeadersPolicy) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchResponseHeadersPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchResponseHeadersPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchResponseHeadersPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchResponseHeadersPolicy_Message, *v.Message)
+	}
+}
+func (v *NoSuchResponseHeadersPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchResponseHeadersPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchResponseHeadersPolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchResponseHeadersPolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified streaming distribution does not exist.
 type NoSuchStreamingDistribution struct {
@@ -2086,6 +3704,27 @@ func (e *NoSuchStreamingDistribution) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NoSuchStreamingDistribution) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NoSuchStreamingDistribution) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchStreamingDistribution)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchStreamingDistribution) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchStreamingDistribution_Message, *v.Message)
+	}
+}
+func (v *NoSuchStreamingDistribution) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchStreamingDistribution, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchStreamingDistribution_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchStreamingDistribution_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // An origin access control with the specified parameters already exists.
 type OriginAccessControlAlreadyExists struct {
@@ -2112,6 +3751,27 @@ func (e *OriginAccessControlAlreadyExists) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *OriginAccessControlAlreadyExists) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *OriginAccessControlAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginAccessControlAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginAccessControlAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.OriginAccessControlAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *OriginAccessControlAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginAccessControlAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginAccessControlAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.OriginAccessControlAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Cannot delete the origin access control because it's in use by one or more
 // distributions.
@@ -2139,6 +3799,27 @@ func (e *OriginAccessControlInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *OriginAccessControlInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *OriginAccessControlInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginAccessControlInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginAccessControlInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.OriginAccessControlInUse_Message, *v.Message)
+	}
+}
+func (v *OriginAccessControlInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginAccessControlInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginAccessControlInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.OriginAccessControlInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // An origin request policy with this name already exists. You must provide a
 // unique name. To modify an existing origin request policy, use
@@ -2167,6 +3848,27 @@ func (e *OriginRequestPolicyAlreadyExists) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *OriginRequestPolicyAlreadyExists) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *OriginRequestPolicyAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginRequestPolicyAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginRequestPolicyAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.OriginRequestPolicyAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *OriginRequestPolicyAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginRequestPolicyAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginRequestPolicyAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.OriginRequestPolicyAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Cannot delete the origin request policy because it is attached to one or more
 // cache behaviors.
@@ -2194,6 +3896,27 @@ func (e *OriginRequestPolicyInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *OriginRequestPolicyInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *OriginRequestPolicyInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OriginRequestPolicyInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OriginRequestPolicyInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.OriginRequestPolicyInUse_Message, *v.Message)
+	}
+}
+func (v *OriginRequestPolicyInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OriginRequestPolicyInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OriginRequestPolicyInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.OriginRequestPolicyInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The precondition in one or more of the request fields evaluated to false .
 type PreconditionFailed struct {
@@ -2220,6 +3943,27 @@ func (e *PreconditionFailed) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *PreconditionFailed) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *PreconditionFailed) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PreconditionFailed)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PreconditionFailed) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.PreconditionFailed_Message, *v.Message)
+	}
+}
+func (v *PreconditionFailed) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PreconditionFailed, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PreconditionFailed_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.PreconditionFailed_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified public key already exists.
 type PublicKeyAlreadyExists struct {
@@ -2246,6 +3990,27 @@ func (e *PublicKeyAlreadyExists) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *PublicKeyAlreadyExists) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *PublicKeyAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicKeyAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicKeyAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.PublicKeyAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *PublicKeyAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicKeyAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublicKeyAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.PublicKeyAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified public key is in use.
 type PublicKeyInUse struct {
@@ -2272,6 +4037,27 @@ func (e *PublicKeyInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *PublicKeyInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *PublicKeyInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublicKeyInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublicKeyInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.PublicKeyInUse_Message, *v.Message)
+	}
+}
+func (v *PublicKeyInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublicKeyInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublicKeyInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.PublicKeyInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // No profile specified for the field-level encryption query argument.
 type QueryArgProfileEmpty struct {
@@ -2298,6 +4084,27 @@ func (e *QueryArgProfileEmpty) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *QueryArgProfileEmpty) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *QueryArgProfileEmpty) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QueryArgProfileEmpty)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QueryArgProfileEmpty) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.QueryArgProfileEmpty_Message, *v.Message)
+	}
+}
+func (v *QueryArgProfileEmpty) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QueryArgProfileEmpty, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QueryArgProfileEmpty_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.QueryArgProfileEmpty_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A real-time log configuration with this name already exists. You must provide a
 // unique name. To modify an existing real-time log configuration, use
@@ -2326,6 +4133,27 @@ func (e *RealtimeLogConfigAlreadyExists) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *RealtimeLogConfigAlreadyExists) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *RealtimeLogConfigAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RealtimeLogConfigAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RealtimeLogConfigAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.RealtimeLogConfigAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *RealtimeLogConfigAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RealtimeLogConfigAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RealtimeLogConfigAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.RealtimeLogConfigAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Cannot delete the real-time log configuration because it is attached to one or
 // more cache behaviors.
@@ -2353,6 +4181,27 @@ func (e *RealtimeLogConfigInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *RealtimeLogConfigInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *RealtimeLogConfigInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RealtimeLogConfigInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RealtimeLogConfigInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.RealtimeLogConfigInUse_Message, *v.Message)
+	}
+}
+func (v *RealtimeLogConfigInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RealtimeLogConfigInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RealtimeLogConfigInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.RealtimeLogConfigInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified real-time log configuration belongs to a different Amazon Web
 // Services account.
@@ -2380,6 +4229,27 @@ func (e *RealtimeLogConfigOwnerMismatch) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *RealtimeLogConfigOwnerMismatch) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *RealtimeLogConfigOwnerMismatch) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RealtimeLogConfigOwnerMismatch)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RealtimeLogConfigOwnerMismatch) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.RealtimeLogConfigOwnerMismatch_Message, *v.Message)
+	}
+}
+func (v *RealtimeLogConfigOwnerMismatch) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RealtimeLogConfigOwnerMismatch, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RealtimeLogConfigOwnerMismatch_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.RealtimeLogConfigOwnerMismatch_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Cannot delete this resource because it is in use.
 type ResourceInUse struct {
@@ -2406,6 +4276,27 @@ func (e *ResourceInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ResourceInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *ResourceInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ResourceInUse_Message, *v.Message)
+	}
+}
+func (v *ResourceInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ResourceInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified CloudFront resource hasn't been disabled yet.
 type ResourceNotDisabled struct {
@@ -2432,6 +4323,27 @@ func (e *ResourceNotDisabled) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ResourceNotDisabled) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *ResourceNotDisabled) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceNotDisabled)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceNotDisabled) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ResourceNotDisabled_Message, *v.Message)
+	}
+}
+func (v *ResourceNotDisabled) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceNotDisabled, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceNotDisabled_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ResourceNotDisabled_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A response headers policy with this name already exists. You must provide a
 // unique name. To modify an existing response headers policy, use
@@ -2462,6 +4374,27 @@ func (e *ResponseHeadersPolicyAlreadyExists) ErrorCode() string {
 func (e *ResponseHeadersPolicyAlreadyExists) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *ResponseHeadersPolicyAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ResponseHeadersPolicyAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *ResponseHeadersPolicyAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ResponseHeadersPolicyAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Cannot delete the response headers policy because it is attached to one or more
 // cache behaviors in a CloudFront distribution.
@@ -2489,6 +4422,27 @@ func (e *ResponseHeadersPolicyInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *ResponseHeadersPolicyInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *ResponseHeadersPolicyInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResponseHeadersPolicyInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResponseHeadersPolicyInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ResponseHeadersPolicyInUse_Message, *v.Message)
+	}
+}
+func (v *ResponseHeadersPolicyInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResponseHeadersPolicyInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResponseHeadersPolicyInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ResponseHeadersPolicyInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // A continuous deployment policy for this staging distribution already exists.
 type StagingDistributionInUse struct {
@@ -2515,6 +4469,27 @@ func (e *StagingDistributionInUse) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *StagingDistributionInUse) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *StagingDistributionInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StagingDistributionInUse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StagingDistributionInUse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.StagingDistributionInUse_Message, *v.Message)
+	}
+}
+func (v *StagingDistributionInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StagingDistributionInUse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StagingDistributionInUse_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.StagingDistributionInUse_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The caller reference you attempted to create the streaming distribution with is
 // associated with another distribution
@@ -2544,6 +4519,27 @@ func (e *StreamingDistributionAlreadyExists) ErrorCode() string {
 func (e *StreamingDistributionAlreadyExists) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *StreamingDistributionAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamingDistributionAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamingDistributionAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.StreamingDistributionAlreadyExists_Message, *v.Message)
+	}
+}
+func (v *StreamingDistributionAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamingDistributionAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamingDistributionAlreadyExists_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.StreamingDistributionAlreadyExists_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified CloudFront distribution is not disabled. You must disable the
 // distribution before you can delete it.
@@ -2571,6 +4567,27 @@ func (e *StreamingDistributionNotDisabled) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *StreamingDistributionNotDisabled) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *StreamingDistributionNotDisabled) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StreamingDistributionNotDisabled)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StreamingDistributionNotDisabled) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.StreamingDistributionNotDisabled_Message, *v.Message)
+	}
+}
+func (v *StreamingDistributionNotDisabled) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StreamingDistributionNotDisabled, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StreamingDistributionNotDisabled_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.StreamingDistributionNotDisabled_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The CloudFront function failed.
 type TestFunctionFailed struct {
@@ -2597,6 +4614,27 @@ func (e *TestFunctionFailed) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TestFunctionFailed) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+func (v *TestFunctionFailed) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestFunctionFailed)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestFunctionFailed) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TestFunctionFailed_Message, *v.Message)
+	}
+}
+func (v *TestFunctionFailed) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestFunctionFailed, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestFunctionFailed_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TestFunctionFailed_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The length of the Content-Security-Policy header value in the response headers
 // policy exceeds the maximum.
@@ -2629,6 +4667,27 @@ func (e *TooLongCSPInResponseHeadersPolicy) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooLongCSPInResponseHeadersPolicy) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooLongCSPInResponseHeadersPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooLongCSPInResponseHeadersPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooLongCSPInResponseHeadersPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooLongCSPInResponseHeadersPolicy_Message, *v.Message)
+	}
+}
+func (v *TooLongCSPInResponseHeadersPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooLongCSPInResponseHeadersPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooLongCSPInResponseHeadersPolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooLongCSPInResponseHeadersPolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You cannot create more cache behaviors for the distribution.
 type TooManyCacheBehaviors struct {
@@ -2655,6 +4714,27 @@ func (e *TooManyCacheBehaviors) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyCacheBehaviors) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyCacheBehaviors) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyCacheBehaviors)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyCacheBehaviors) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyCacheBehaviors_Message, *v.Message)
+	}
+}
+func (v *TooManyCacheBehaviors) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyCacheBehaviors, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyCacheBehaviors_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyCacheBehaviors_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You have reached the maximum number of cache policies for this Amazon Web
 // Services account. For more information, see [Quotas](formerly known as limits) in the
@@ -2685,6 +4765,27 @@ func (e *TooManyCachePolicies) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyCachePolicies) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyCachePolicies) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyCachePolicies)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyCachePolicies) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyCachePolicies_Message, *v.Message)
+	}
+}
+func (v *TooManyCachePolicies) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyCachePolicies, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyCachePolicies_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyCachePolicies_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You cannot create anymore custom SSL/TLS certificates.
 type TooManyCertificates struct {
@@ -2711,6 +4812,27 @@ func (e *TooManyCertificates) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyCertificates) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyCertificates) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyCertificates)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyCertificates) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyCertificates_Message, *v.Message)
+	}
+}
+func (v *TooManyCertificates) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyCertificates, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyCertificates_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyCertificates_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Processing your request would cause you to exceed the maximum number of origin
 // access identities allowed.
@@ -2739,6 +4861,27 @@ func (e *TooManyCloudFrontOriginAccessIdentities) ErrorCode() string {
 }
 func (e *TooManyCloudFrontOriginAccessIdentities) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
+}
+func (v *TooManyCloudFrontOriginAccessIdentities) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyCloudFrontOriginAccessIdentities)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyCloudFrontOriginAccessIdentities) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyCloudFrontOriginAccessIdentities_Message, *v.Message)
+	}
+}
+func (v *TooManyCloudFrontOriginAccessIdentities) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyCloudFrontOriginAccessIdentities, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyCloudFrontOriginAccessIdentities_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyCloudFrontOriginAccessIdentities_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // You have reached the maximum number of continuous deployment policies for this
@@ -2769,6 +4912,27 @@ func (e *TooManyContinuousDeploymentPolicies) ErrorCode() string {
 func (e *TooManyContinuousDeploymentPolicies) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyContinuousDeploymentPolicies) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyContinuousDeploymentPolicies)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyContinuousDeploymentPolicies) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyContinuousDeploymentPolicies_Message, *v.Message)
+	}
+}
+func (v *TooManyContinuousDeploymentPolicies) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyContinuousDeploymentPolicies, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyContinuousDeploymentPolicies_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyContinuousDeploymentPolicies_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Your request contains more cookie names in the whitelist than are allowed per
 // cache behavior.
@@ -2796,6 +4960,27 @@ func (e *TooManyCookieNamesInWhiteList) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyCookieNamesInWhiteList) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyCookieNamesInWhiteList) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyCookieNamesInWhiteList)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyCookieNamesInWhiteList) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyCookieNamesInWhiteList_Message, *v.Message)
+	}
+}
+func (v *TooManyCookieNamesInWhiteList) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyCookieNamesInWhiteList, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyCookieNamesInWhiteList_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyCookieNamesInWhiteList_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The number of cookies in the cache policy exceeds the maximum. For more
 // information, see [Quotas](formerly known as limits) in the Amazon CloudFront Developer
@@ -2826,6 +5011,27 @@ func (e *TooManyCookiesInCachePolicy) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyCookiesInCachePolicy) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyCookiesInCachePolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyCookiesInCachePolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyCookiesInCachePolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyCookiesInCachePolicy_Message, *v.Message)
+	}
+}
+func (v *TooManyCookiesInCachePolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyCookiesInCachePolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyCookiesInCachePolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyCookiesInCachePolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The number of cookies in the origin request policy exceeds the maximum. For
 // more information, see [Quotas](formerly known as limits) in the Amazon CloudFront
@@ -2857,6 +5063,27 @@ func (e *TooManyCookiesInOriginRequestPolicy) ErrorCode() string {
 }
 func (e *TooManyCookiesInOriginRequestPolicy) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
+}
+func (v *TooManyCookiesInOriginRequestPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyCookiesInOriginRequestPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyCookiesInOriginRequestPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyCookiesInOriginRequestPolicy_Message, *v.Message)
+	}
+}
+func (v *TooManyCookiesInOriginRequestPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyCookiesInOriginRequestPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyCookiesInOriginRequestPolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyCookiesInOriginRequestPolicy_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // The number of custom headers in the response headers policy exceeds the maximum.
@@ -2891,6 +5118,27 @@ func (e *TooManyCustomHeadersInResponseHeadersPolicy) ErrorCode() string {
 func (e *TooManyCustomHeadersInResponseHeadersPolicy) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyCustomHeadersInResponseHeadersPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyCustomHeadersInResponseHeadersPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyCustomHeadersInResponseHeadersPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyCustomHeadersInResponseHeadersPolicy_Message, *v.Message)
+	}
+}
+func (v *TooManyCustomHeadersInResponseHeadersPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyCustomHeadersInResponseHeadersPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyCustomHeadersInResponseHeadersPolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyCustomHeadersInResponseHeadersPolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Your request contains more CNAMEs than are allowed per distribution.
 type TooManyDistributionCNAMEs struct {
@@ -2917,6 +5165,27 @@ func (e *TooManyDistributionCNAMEs) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyDistributionCNAMEs) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyDistributionCNAMEs) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyDistributionCNAMEs)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyDistributionCNAMEs) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyDistributionCNAMEs_Message, *v.Message)
+	}
+}
+func (v *TooManyDistributionCNAMEs) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyDistributionCNAMEs, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyDistributionCNAMEs_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyDistributionCNAMEs_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Processing your request would cause you to exceed the maximum number of
 // distributions allowed.
@@ -2944,6 +5213,27 @@ func (e *TooManyDistributions) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyDistributions) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyDistributions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyDistributions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyDistributions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyDistributions_Message, *v.Message)
+	}
+}
+func (v *TooManyDistributions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyDistributions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyDistributions_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyDistributions_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The maximum number of distributions have been associated with the specified
 // cache policy. For more information, see [Quotas](formerly known as limits) in the
@@ -2976,6 +5266,27 @@ func (e *TooManyDistributionsAssociatedToCachePolicy) ErrorCode() string {
 func (e *TooManyDistributionsAssociatedToCachePolicy) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyDistributionsAssociatedToCachePolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyDistributionsAssociatedToCachePolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyDistributionsAssociatedToCachePolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyDistributionsAssociatedToCachePolicy_Message, *v.Message)
+	}
+}
+func (v *TooManyDistributionsAssociatedToCachePolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyDistributionsAssociatedToCachePolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyDistributionsAssociatedToCachePolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyDistributionsAssociatedToCachePolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The maximum number of distributions have been associated with the specified
 // configuration for field-level encryption.
@@ -3004,6 +5315,27 @@ func (e *TooManyDistributionsAssociatedToFieldLevelEncryptionConfig) ErrorCode()
 }
 func (e *TooManyDistributionsAssociatedToFieldLevelEncryptionConfig) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
+}
+func (v *TooManyDistributionsAssociatedToFieldLevelEncryptionConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyDistributionsAssociatedToFieldLevelEncryptionConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyDistributionsAssociatedToFieldLevelEncryptionConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyDistributionsAssociatedToFieldLevelEncryptionConfig_Message, *v.Message)
+	}
+}
+func (v *TooManyDistributionsAssociatedToFieldLevelEncryptionConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyDistributionsAssociatedToFieldLevelEncryptionConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyDistributionsAssociatedToFieldLevelEncryptionConfig_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyDistributionsAssociatedToFieldLevelEncryptionConfig_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // The number of distributions that reference this key group is more than the
@@ -3036,6 +5368,27 @@ func (e *TooManyDistributionsAssociatedToKeyGroup) ErrorCode() string {
 }
 func (e *TooManyDistributionsAssociatedToKeyGroup) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
+}
+func (v *TooManyDistributionsAssociatedToKeyGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyDistributionsAssociatedToKeyGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyDistributionsAssociatedToKeyGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyDistributionsAssociatedToKeyGroup_Message, *v.Message)
+	}
+}
+func (v *TooManyDistributionsAssociatedToKeyGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyDistributionsAssociatedToKeyGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyDistributionsAssociatedToKeyGroup_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyDistributionsAssociatedToKeyGroup_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // The maximum number of distributions have been associated with the specified
@@ -3071,6 +5424,27 @@ func (e *TooManyDistributionsAssociatedToOriginAccessControl) ErrorCode() string
 func (e *TooManyDistributionsAssociatedToOriginAccessControl) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyDistributionsAssociatedToOriginAccessControl) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyDistributionsAssociatedToOriginAccessControl)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyDistributionsAssociatedToOriginAccessControl) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyDistributionsAssociatedToOriginAccessControl_Message, *v.Message)
+	}
+}
+func (v *TooManyDistributionsAssociatedToOriginAccessControl) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyDistributionsAssociatedToOriginAccessControl, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyDistributionsAssociatedToOriginAccessControl_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyDistributionsAssociatedToOriginAccessControl_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The maximum number of distributions have been associated with the specified
 // origin request policy. For more information, see [Quotas](formerly known as limits) in
@@ -3102,6 +5476,27 @@ func (e *TooManyDistributionsAssociatedToOriginRequestPolicy) ErrorCode() string
 }
 func (e *TooManyDistributionsAssociatedToOriginRequestPolicy) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
+}
+func (v *TooManyDistributionsAssociatedToOriginRequestPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyDistributionsAssociatedToOriginRequestPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyDistributionsAssociatedToOriginRequestPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyDistributionsAssociatedToOriginRequestPolicy_Message, *v.Message)
+	}
+}
+func (v *TooManyDistributionsAssociatedToOriginRequestPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyDistributionsAssociatedToOriginRequestPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyDistributionsAssociatedToOriginRequestPolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyDistributionsAssociatedToOriginRequestPolicy_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // The maximum number of distributions have been associated with the specified
@@ -3137,6 +5532,27 @@ func (e *TooManyDistributionsAssociatedToResponseHeadersPolicy) ErrorCode() stri
 func (e *TooManyDistributionsAssociatedToResponseHeadersPolicy) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyDistributionsAssociatedToResponseHeadersPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyDistributionsAssociatedToResponseHeadersPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyDistributionsAssociatedToResponseHeadersPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyDistributionsAssociatedToResponseHeadersPolicy_Message, *v.Message)
+	}
+}
+func (v *TooManyDistributionsAssociatedToResponseHeadersPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyDistributionsAssociatedToResponseHeadersPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyDistributionsAssociatedToResponseHeadersPolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyDistributionsAssociatedToResponseHeadersPolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You have reached the maximum number of distributions that are associated with a
 // CloudFront function. For more information, see [Quotas](formerly known as limits) in
@@ -3169,6 +5585,27 @@ func (e *TooManyDistributionsWithFunctionAssociations) ErrorCode() string {
 func (e *TooManyDistributionsWithFunctionAssociations) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyDistributionsWithFunctionAssociations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyDistributionsWithFunctionAssociations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyDistributionsWithFunctionAssociations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyDistributionsWithFunctionAssociations_Message, *v.Message)
+	}
+}
+func (v *TooManyDistributionsWithFunctionAssociations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyDistributionsWithFunctionAssociations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyDistributionsWithFunctionAssociations_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyDistributionsWithFunctionAssociations_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Processing your request would cause the maximum number of distributions with
 // Lambda@Edge function associations per owner to be exceeded.
@@ -3197,6 +5634,27 @@ func (e *TooManyDistributionsWithLambdaAssociations) ErrorCode() string {
 }
 func (e *TooManyDistributionsWithLambdaAssociations) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
+}
+func (v *TooManyDistributionsWithLambdaAssociations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyDistributionsWithLambdaAssociations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyDistributionsWithLambdaAssociations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyDistributionsWithLambdaAssociations_Message, *v.Message)
+	}
+}
+func (v *TooManyDistributionsWithLambdaAssociations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyDistributionsWithLambdaAssociations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyDistributionsWithLambdaAssociations_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyDistributionsWithLambdaAssociations_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // The maximum number of distributions have been associated with the specified
@@ -3227,6 +5685,27 @@ func (e *TooManyDistributionsWithSingleFunctionARN) ErrorCode() string {
 func (e *TooManyDistributionsWithSingleFunctionARN) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyDistributionsWithSingleFunctionARN) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyDistributionsWithSingleFunctionARN)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyDistributionsWithSingleFunctionARN) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyDistributionsWithSingleFunctionARN_Message, *v.Message)
+	}
+}
+func (v *TooManyDistributionsWithSingleFunctionARN) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyDistributionsWithSingleFunctionARN, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyDistributionsWithSingleFunctionARN_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyDistributionsWithSingleFunctionARN_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The maximum number of configurations for field-level encryption have been
 // created.
@@ -3255,6 +5734,27 @@ func (e *TooManyFieldLevelEncryptionConfigs) ErrorCode() string {
 }
 func (e *TooManyFieldLevelEncryptionConfigs) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
+}
+func (v *TooManyFieldLevelEncryptionConfigs) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyFieldLevelEncryptionConfigs)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyFieldLevelEncryptionConfigs) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyFieldLevelEncryptionConfigs_Message, *v.Message)
+	}
+}
+func (v *TooManyFieldLevelEncryptionConfigs) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyFieldLevelEncryptionConfigs, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyFieldLevelEncryptionConfigs_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyFieldLevelEncryptionConfigs_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // The maximum number of content type profiles for field-level encryption have
@@ -3285,6 +5785,27 @@ func (e *TooManyFieldLevelEncryptionContentTypeProfiles) ErrorCode() string {
 func (e *TooManyFieldLevelEncryptionContentTypeProfiles) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyFieldLevelEncryptionContentTypeProfiles) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyFieldLevelEncryptionContentTypeProfiles)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyFieldLevelEncryptionContentTypeProfiles) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyFieldLevelEncryptionContentTypeProfiles_Message, *v.Message)
+	}
+}
+func (v *TooManyFieldLevelEncryptionContentTypeProfiles) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyFieldLevelEncryptionContentTypeProfiles, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyFieldLevelEncryptionContentTypeProfiles_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyFieldLevelEncryptionContentTypeProfiles_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The maximum number of encryption entities for field-level encryption have been
 // created.
@@ -3313,6 +5834,27 @@ func (e *TooManyFieldLevelEncryptionEncryptionEntities) ErrorCode() string {
 }
 func (e *TooManyFieldLevelEncryptionEncryptionEntities) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
+}
+func (v *TooManyFieldLevelEncryptionEncryptionEntities) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyFieldLevelEncryptionEncryptionEntities)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyFieldLevelEncryptionEncryptionEntities) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyFieldLevelEncryptionEncryptionEntities_Message, *v.Message)
+	}
+}
+func (v *TooManyFieldLevelEncryptionEncryptionEntities) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyFieldLevelEncryptionEncryptionEntities, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyFieldLevelEncryptionEncryptionEntities_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyFieldLevelEncryptionEncryptionEntities_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // The maximum number of field patterns for field-level encryption have been
@@ -3343,6 +5885,27 @@ func (e *TooManyFieldLevelEncryptionFieldPatterns) ErrorCode() string {
 func (e *TooManyFieldLevelEncryptionFieldPatterns) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyFieldLevelEncryptionFieldPatterns) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyFieldLevelEncryptionFieldPatterns)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyFieldLevelEncryptionFieldPatterns) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyFieldLevelEncryptionFieldPatterns_Message, *v.Message)
+	}
+}
+func (v *TooManyFieldLevelEncryptionFieldPatterns) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyFieldLevelEncryptionFieldPatterns, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyFieldLevelEncryptionFieldPatterns_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyFieldLevelEncryptionFieldPatterns_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The maximum number of profiles for field-level encryption have been created.
 type TooManyFieldLevelEncryptionProfiles struct {
@@ -3370,6 +5933,27 @@ func (e *TooManyFieldLevelEncryptionProfiles) ErrorCode() string {
 }
 func (e *TooManyFieldLevelEncryptionProfiles) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
+}
+func (v *TooManyFieldLevelEncryptionProfiles) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyFieldLevelEncryptionProfiles)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyFieldLevelEncryptionProfiles) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyFieldLevelEncryptionProfiles_Message, *v.Message)
+	}
+}
+func (v *TooManyFieldLevelEncryptionProfiles) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyFieldLevelEncryptionProfiles, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyFieldLevelEncryptionProfiles_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyFieldLevelEncryptionProfiles_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // The maximum number of query arg profiles for field-level encryption have been
@@ -3399,6 +5983,27 @@ func (e *TooManyFieldLevelEncryptionQueryArgProfiles) ErrorCode() string {
 }
 func (e *TooManyFieldLevelEncryptionQueryArgProfiles) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
+}
+func (v *TooManyFieldLevelEncryptionQueryArgProfiles) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyFieldLevelEncryptionQueryArgProfiles)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyFieldLevelEncryptionQueryArgProfiles) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyFieldLevelEncryptionQueryArgProfiles_Message, *v.Message)
+	}
+}
+func (v *TooManyFieldLevelEncryptionQueryArgProfiles) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyFieldLevelEncryptionQueryArgProfiles, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyFieldLevelEncryptionQueryArgProfiles_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyFieldLevelEncryptionQueryArgProfiles_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // You have reached the maximum number of CloudFront function associations for
@@ -3430,6 +6035,27 @@ func (e *TooManyFunctionAssociations) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyFunctionAssociations) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyFunctionAssociations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyFunctionAssociations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyFunctionAssociations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyFunctionAssociations_Message, *v.Message)
+	}
+}
+func (v *TooManyFunctionAssociations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyFunctionAssociations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyFunctionAssociations_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyFunctionAssociations_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You have reached the maximum number of CloudFront functions for this Amazon Web
 // Services account. For more information, see [Quotas](formerly known as limits) in the
@@ -3460,6 +6086,27 @@ func (e *TooManyFunctions) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyFunctions) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyFunctions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyFunctions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyFunctions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyFunctions_Message, *v.Message)
+	}
+}
+func (v *TooManyFunctions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyFunctions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyFunctions_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyFunctions_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The number of headers in the cache policy exceeds the maximum. For more
 // information, see [Quotas](formerly known as limits) in the Amazon CloudFront Developer
@@ -3490,6 +6137,27 @@ func (e *TooManyHeadersInCachePolicy) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyHeadersInCachePolicy) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyHeadersInCachePolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyHeadersInCachePolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyHeadersInCachePolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyHeadersInCachePolicy_Message, *v.Message)
+	}
+}
+func (v *TooManyHeadersInCachePolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyHeadersInCachePolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyHeadersInCachePolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyHeadersInCachePolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Your request contains too many headers in forwarded values.
 type TooManyHeadersInForwardedValues struct {
@@ -3516,6 +6184,27 @@ func (e *TooManyHeadersInForwardedValues) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyHeadersInForwardedValues) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyHeadersInForwardedValues) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyHeadersInForwardedValues)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyHeadersInForwardedValues) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyHeadersInForwardedValues_Message, *v.Message)
+	}
+}
+func (v *TooManyHeadersInForwardedValues) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyHeadersInForwardedValues, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyHeadersInForwardedValues_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyHeadersInForwardedValues_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The number of headers in the origin request policy exceeds the maximum. For
 // more information, see [Quotas](formerly known as limits) in the Amazon CloudFront
@@ -3548,6 +6237,27 @@ func (e *TooManyHeadersInOriginRequestPolicy) ErrorCode() string {
 func (e *TooManyHeadersInOriginRequestPolicy) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyHeadersInOriginRequestPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyHeadersInOriginRequestPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyHeadersInOriginRequestPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyHeadersInOriginRequestPolicy_Message, *v.Message)
+	}
+}
+func (v *TooManyHeadersInOriginRequestPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyHeadersInOriginRequestPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyHeadersInOriginRequestPolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyHeadersInOriginRequestPolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You have exceeded the maximum number of allowable InProgress invalidation batch
 // requests, or invalidation objects.
@@ -3575,6 +6285,27 @@ func (e *TooManyInvalidationsInProgress) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyInvalidationsInProgress) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyInvalidationsInProgress) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyInvalidationsInProgress)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyInvalidationsInProgress) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyInvalidationsInProgress_Message, *v.Message)
+	}
+}
+func (v *TooManyInvalidationsInProgress) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyInvalidationsInProgress, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyInvalidationsInProgress_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyInvalidationsInProgress_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You have reached the maximum number of key groups for this Amazon Web Services
 // account. For more information, see [Quotas](formerly known as limits) in the Amazon
@@ -3605,6 +6336,27 @@ func (e *TooManyKeyGroups) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyKeyGroups) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyKeyGroups) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyKeyGroups)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyKeyGroups) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyKeyGroups_Message, *v.Message)
+	}
+}
+func (v *TooManyKeyGroups) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyKeyGroups, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyKeyGroups_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyKeyGroups_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The number of key groups referenced by this distribution is more than the
 // maximum allowed. For more information, see [Quotas](formerly known as limits) in the
@@ -3637,6 +6389,27 @@ func (e *TooManyKeyGroupsAssociatedToDistribution) ErrorCode() string {
 func (e *TooManyKeyGroupsAssociatedToDistribution) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyKeyGroupsAssociatedToDistribution) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyKeyGroupsAssociatedToDistribution)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyKeyGroupsAssociatedToDistribution) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyKeyGroupsAssociatedToDistribution_Message, *v.Message)
+	}
+}
+func (v *TooManyKeyGroupsAssociatedToDistribution) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyKeyGroupsAssociatedToDistribution, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyKeyGroupsAssociatedToDistribution_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyKeyGroupsAssociatedToDistribution_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Your request contains more Lambda@Edge function associations than are allowed
 // per distribution.
@@ -3664,6 +6437,27 @@ func (e *TooManyLambdaFunctionAssociations) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyLambdaFunctionAssociations) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyLambdaFunctionAssociations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyLambdaFunctionAssociations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyLambdaFunctionAssociations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyLambdaFunctionAssociations_Message, *v.Message)
+	}
+}
+func (v *TooManyLambdaFunctionAssociations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyLambdaFunctionAssociations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyLambdaFunctionAssociations_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyLambdaFunctionAssociations_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The number of origin access controls in your Amazon Web Services account
 // exceeds the maximum allowed.
@@ -3696,6 +6490,27 @@ func (e *TooManyOriginAccessControls) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyOriginAccessControls) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyOriginAccessControls) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyOriginAccessControls)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyOriginAccessControls) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyOriginAccessControls_Message, *v.Message)
+	}
+}
+func (v *TooManyOriginAccessControls) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyOriginAccessControls, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyOriginAccessControls_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyOriginAccessControls_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Your request contains too many origin custom headers.
 type TooManyOriginCustomHeaders struct {
@@ -3722,6 +6537,27 @@ func (e *TooManyOriginCustomHeaders) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyOriginCustomHeaders) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyOriginCustomHeaders) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyOriginCustomHeaders)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyOriginCustomHeaders) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyOriginCustomHeaders_Message, *v.Message)
+	}
+}
+func (v *TooManyOriginCustomHeaders) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyOriginCustomHeaders, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyOriginCustomHeaders_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyOriginCustomHeaders_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Processing your request would cause you to exceed the maximum number of origin
 // groups allowed.
@@ -3750,6 +6586,27 @@ func (e *TooManyOriginGroupsPerDistribution) ErrorCode() string {
 }
 func (e *TooManyOriginGroupsPerDistribution) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
+}
+func (v *TooManyOriginGroupsPerDistribution) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyOriginGroupsPerDistribution)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyOriginGroupsPerDistribution) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyOriginGroupsPerDistribution_Message, *v.Message)
+	}
+}
+func (v *TooManyOriginGroupsPerDistribution) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyOriginGroupsPerDistribution, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyOriginGroupsPerDistribution_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyOriginGroupsPerDistribution_Message, v.Message)
+		}
+		return nil
+	})
 }
 
 // You have reached the maximum number of origin request policies for this Amazon
@@ -3781,6 +6638,27 @@ func (e *TooManyOriginRequestPolicies) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyOriginRequestPolicies) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyOriginRequestPolicies) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyOriginRequestPolicies)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyOriginRequestPolicies) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyOriginRequestPolicies_Message, *v.Message)
+	}
+}
+func (v *TooManyOriginRequestPolicies) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyOriginRequestPolicies, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyOriginRequestPolicies_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyOriginRequestPolicies_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You cannot create more origins for the distribution.
 type TooManyOrigins struct {
@@ -3807,6 +6685,27 @@ func (e *TooManyOrigins) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyOrigins) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyOrigins) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyOrigins)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyOrigins) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyOrigins_Message, *v.Message)
+	}
+}
+func (v *TooManyOrigins) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyOrigins, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyOrigins_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyOrigins_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The maximum number of public keys for field-level encryption have been created.
 // To create a new public key, delete one of the existing keys.
@@ -3834,6 +6733,27 @@ func (e *TooManyPublicKeys) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyPublicKeys) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyPublicKeys) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyPublicKeys)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyPublicKeys) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyPublicKeys_Message, *v.Message)
+	}
+}
+func (v *TooManyPublicKeys) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyPublicKeys, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyPublicKeys_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyPublicKeys_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The number of public keys in this key group is more than the maximum allowed.
 // For more information, see [Quotas](formerly known as limits) in the Amazon CloudFront
@@ -3864,6 +6784,27 @@ func (e *TooManyPublicKeysInKeyGroup) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyPublicKeysInKeyGroup) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyPublicKeysInKeyGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyPublicKeysInKeyGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyPublicKeysInKeyGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyPublicKeysInKeyGroup_Message, *v.Message)
+	}
+}
+func (v *TooManyPublicKeysInKeyGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyPublicKeysInKeyGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyPublicKeysInKeyGroup_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyPublicKeysInKeyGroup_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Your request contains too many query string parameters.
 type TooManyQueryStringParameters struct {
@@ -3890,6 +6831,27 @@ func (e *TooManyQueryStringParameters) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyQueryStringParameters) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyQueryStringParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyQueryStringParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyQueryStringParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyQueryStringParameters_Message, *v.Message)
+	}
+}
+func (v *TooManyQueryStringParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyQueryStringParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyQueryStringParameters_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyQueryStringParameters_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The number of query strings in the cache policy exceeds the maximum. For more
 // information, see [Quotas](formerly known as limits) in the Amazon CloudFront Developer
@@ -3920,6 +6882,27 @@ func (e *TooManyQueryStringsInCachePolicy) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyQueryStringsInCachePolicy) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyQueryStringsInCachePolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyQueryStringsInCachePolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyQueryStringsInCachePolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyQueryStringsInCachePolicy_Message, *v.Message)
+	}
+}
+func (v *TooManyQueryStringsInCachePolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyQueryStringsInCachePolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyQueryStringsInCachePolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyQueryStringsInCachePolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The number of query strings in the origin request policy exceeds the maximum.
 // For more information, see [Quotas](formerly known as limits) in the Amazon CloudFront
@@ -3952,6 +6935,27 @@ func (e *TooManyQueryStringsInOriginRequestPolicy) ErrorCode() string {
 func (e *TooManyQueryStringsInOriginRequestPolicy) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyQueryStringsInOriginRequestPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyQueryStringsInOriginRequestPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyQueryStringsInOriginRequestPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyQueryStringsInOriginRequestPolicy_Message, *v.Message)
+	}
+}
+func (v *TooManyQueryStringsInOriginRequestPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyQueryStringsInOriginRequestPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyQueryStringsInOriginRequestPolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyQueryStringsInOriginRequestPolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You have reached the maximum number of real-time log configurations for this
 // Amazon Web Services account. For more information, see [Quotas](formerly known as
@@ -3982,6 +6986,27 @@ func (e *TooManyRealtimeLogConfigs) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyRealtimeLogConfigs) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyRealtimeLogConfigs) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyRealtimeLogConfigs)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyRealtimeLogConfigs) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyRealtimeLogConfigs_Message, *v.Message)
+	}
+}
+func (v *TooManyRealtimeLogConfigs) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyRealtimeLogConfigs, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyRealtimeLogConfigs_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyRealtimeLogConfigs_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The number of headers in RemoveHeadersConfig in the response headers policy
 // exceeds the maximum.
@@ -4016,6 +7041,27 @@ func (e *TooManyRemoveHeadersInResponseHeadersPolicy) ErrorCode() string {
 func (e *TooManyRemoveHeadersInResponseHeadersPolicy) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyRemoveHeadersInResponseHeadersPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyRemoveHeadersInResponseHeadersPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyRemoveHeadersInResponseHeadersPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyRemoveHeadersInResponseHeadersPolicy_Message, *v.Message)
+	}
+}
+func (v *TooManyRemoveHeadersInResponseHeadersPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyRemoveHeadersInResponseHeadersPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyRemoveHeadersInResponseHeadersPolicy_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyRemoveHeadersInResponseHeadersPolicy_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // You have reached the maximum number of response headers policies for this
 // Amazon Web Services account.
@@ -4048,6 +7094,27 @@ func (e *TooManyResponseHeadersPolicies) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyResponseHeadersPolicies) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyResponseHeadersPolicies) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyResponseHeadersPolicies)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyResponseHeadersPolicies) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyResponseHeadersPolicies_Message, *v.Message)
+	}
+}
+func (v *TooManyResponseHeadersPolicies) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyResponseHeadersPolicies, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyResponseHeadersPolicies_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyResponseHeadersPolicies_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Your request contains more CNAMEs than are allowed per distribution.
 type TooManyStreamingDistributionCNAMEs struct {
@@ -4076,6 +7143,27 @@ func (e *TooManyStreamingDistributionCNAMEs) ErrorCode() string {
 func (e *TooManyStreamingDistributionCNAMEs) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *TooManyStreamingDistributionCNAMEs) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyStreamingDistributionCNAMEs)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyStreamingDistributionCNAMEs) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyStreamingDistributionCNAMEs_Message, *v.Message)
+	}
+}
+func (v *TooManyStreamingDistributionCNAMEs) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyStreamingDistributionCNAMEs, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyStreamingDistributionCNAMEs_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyStreamingDistributionCNAMEs_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Processing your request would cause you to exceed the maximum number of
 // streaming distributions allowed.
@@ -4103,6 +7191,27 @@ func (e *TooManyStreamingDistributions) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyStreamingDistributions) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyStreamingDistributions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyStreamingDistributions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyStreamingDistributions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyStreamingDistributions_Message, *v.Message)
+	}
+}
+func (v *TooManyStreamingDistributions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyStreamingDistributions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyStreamingDistributions_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyStreamingDistributions_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Your request contains more trusted signers than are allowed per distribution.
 type TooManyTrustedSigners struct {
@@ -4129,6 +7238,27 @@ func (e *TooManyTrustedSigners) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyTrustedSigners) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyTrustedSigners) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyTrustedSigners)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyTrustedSigners) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyTrustedSigners_Message, *v.Message)
+	}
+}
+func (v *TooManyTrustedSigners) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyTrustedSigners, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyTrustedSigners_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyTrustedSigners_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The specified key group does not exist.
 type TrustedKeyGroupDoesNotExist struct {
@@ -4155,6 +7285,27 @@ func (e *TrustedKeyGroupDoesNotExist) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TrustedKeyGroupDoesNotExist) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TrustedKeyGroupDoesNotExist) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrustedKeyGroupDoesNotExist)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrustedKeyGroupDoesNotExist) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TrustedKeyGroupDoesNotExist_Message, *v.Message)
+	}
+}
+func (v *TrustedKeyGroupDoesNotExist) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrustedKeyGroupDoesNotExist, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrustedKeyGroupDoesNotExist_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TrustedKeyGroupDoesNotExist_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // One or more of your trusted signers don't exist.
 type TrustedSignerDoesNotExist struct {
@@ -4181,6 +7332,27 @@ func (e *TrustedSignerDoesNotExist) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TrustedSignerDoesNotExist) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TrustedSignerDoesNotExist) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrustedSignerDoesNotExist)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrustedSignerDoesNotExist) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TrustedSignerDoesNotExist_Message, *v.Message)
+	}
+}
+func (v *TrustedSignerDoesNotExist) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrustedSignerDoesNotExist, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrustedSignerDoesNotExist_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TrustedSignerDoesNotExist_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // This operation is not supported in this Amazon Web Services Region.
 type UnsupportedOperation struct {
@@ -4207,3 +7379,24 @@ func (e *UnsupportedOperation) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *UnsupportedOperation) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *UnsupportedOperation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UnsupportedOperation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UnsupportedOperation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.UnsupportedOperation_Message, *v.Message)
+	}
+}
+func (v *UnsupportedOperation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UnsupportedOperation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UnsupportedOperation_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.UnsupportedOperation_Message, v.Message)
+		}
+		return nil
+	})
+}

@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -56,6 +58,21 @@ type ListTrafficPoliciesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListTrafficPoliciesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListTrafficPoliciesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListTrafficPoliciesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListTrafficPoliciesRequest_MaxItems, *v.MaxItems)
+	}
+	if v.TrafficPolicyIdMarker != nil {
+		s.WriteString(schemas.ListTrafficPoliciesRequest_TrafficPolicyIdMarker, *v.TrafficPolicyIdMarker)
+	}
+}
+
 // A complex type that contains the response information for the request.
 type ListTrafficPoliciesOutput struct {
 
@@ -91,13 +108,46 @@ type ListTrafficPoliciesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListTrafficPoliciesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListTrafficPoliciesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListTrafficPoliciesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteBool(schemas.ListTrafficPoliciesResponse_IsTruncated, v.IsTruncated)
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListTrafficPoliciesResponse_MaxItems, *v.MaxItems)
+	}
+	if v.TrafficPolicyIdMarker != nil {
+		s.WriteString(schemas.ListTrafficPoliciesResponse_TrafficPolicyIdMarker, *v.TrafficPolicyIdMarker)
+	}
+	if v.TrafficPolicySummaries != nil {
+		serializeTrafficPolicySummaries(s, schemas.ListTrafficPoliciesResponse_TrafficPolicySummaries, v.TrafficPolicySummaries)
+	}
+}
+func (v *ListTrafficPoliciesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListTrafficPoliciesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListTrafficPoliciesResponse_IsTruncated:
+			return d.ReadBool(schemas.ListTrafficPoliciesResponse_IsTruncated, &v.IsTruncated)
+		case schemas.ListTrafficPoliciesResponse_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.ListTrafficPoliciesResponse_MaxItems, v.MaxItems)
+		case schemas.ListTrafficPoliciesResponse_TrafficPolicyIdMarker:
+			v.TrafficPolicyIdMarker = new(string)
+			return d.ReadString(schemas.ListTrafficPoliciesResponse_TrafficPolicyIdMarker, v.TrafficPolicyIdMarker)
+		case schemas.ListTrafficPoliciesResponse_TrafficPolicySummaries:
+			return deserializeTrafficPolicySummaries(d, schemas.ListTrafficPoliciesResponse_TrafficPolicySummaries, &v.TrafficPolicySummaries)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListTrafficPoliciesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListTrafficPolicies{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListTrafficPolicies, schemas.ListTrafficPoliciesRequest, schemas.ListTrafficPoliciesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListTrafficPolicies{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListTrafficPolicies, schemas.ListTrafficPoliciesRequest, schemas.ListTrafficPoliciesResponse), output: &ListTrafficPoliciesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

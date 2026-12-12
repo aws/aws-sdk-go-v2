@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -56,6 +58,24 @@ type ListDistributionsByWebACLIdInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByWebACLIdInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByWebACLIdRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByWebACLIdInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionsByWebACLIdRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionsByWebACLIdRequest_MaxItems, *v.MaxItems)
+	}
+	if v.WebACLId != nil {
+		s.WriteString(schemas.ListDistributionsByWebACLIdRequest_WebACLId, *v.WebACLId)
+	}
+}
+
 // The response to a request to list the distributions that are associated with a
 // specified WAF web ACL.
 type ListDistributionsByWebACLIdOutput struct {
@@ -69,13 +89,34 @@ type ListDistributionsByWebACLIdOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByWebACLIdOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByWebACLIdResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByWebACLIdOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionList != nil {
+		s.WriteStruct(schemas.ListDistributionsByWebACLIdResult_DistributionList)
+		v.DistributionList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListDistributionsByWebACLIdOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionsByWebACLIdResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionsByWebACLIdResult_DistributionList:
+			v.DistributionList = &types.DistributionList{}
+			return v.DistributionList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionsByWebACLIdMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributionsByWebACLId{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByWebACLId, schemas.ListDistributionsByWebACLIdRequest, schemas.ListDistributionsByWebACLIdResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributionsByWebACLId{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByWebACLId, schemas.ListDistributionsByWebACLIdRequest, schemas.ListDistributionsByWebACLIdResult), output: &ListDistributionsByWebACLIdOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

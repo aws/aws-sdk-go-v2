@@ -7,7 +7,9 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
@@ -128,6 +130,46 @@ type CreateBucketInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateBucketInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateBucketRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateBucketInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ACL != "" {
+		s.WriteString(schemas.CreateBucketRequest_ACL, string(v.ACL))
+	}
+	if v.Bucket != nil {
+		s.WriteString(schemas.CreateBucketRequest_Bucket, *v.Bucket)
+	}
+	if v.CreateBucketConfiguration != nil {
+		s.WriteStruct(schemas.CreateBucketRequest_CreateBucketConfiguration)
+		v.CreateBucketConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.GrantFullControl != nil {
+		s.WriteString(schemas.CreateBucketRequest_GrantFullControl, *v.GrantFullControl)
+	}
+	if v.GrantRead != nil {
+		s.WriteString(schemas.CreateBucketRequest_GrantRead, *v.GrantRead)
+	}
+	if v.GrantReadACP != nil {
+		s.WriteString(schemas.CreateBucketRequest_GrantReadACP, *v.GrantReadACP)
+	}
+	if v.GrantWrite != nil {
+		s.WriteString(schemas.CreateBucketRequest_GrantWrite, *v.GrantWrite)
+	}
+	if v.GrantWriteACP != nil {
+		s.WriteString(schemas.CreateBucketRequest_GrantWriteACP, *v.GrantWriteACP)
+	}
+	if v.ObjectLockEnabledForBucket != false {
+		s.WriteBool(schemas.CreateBucketRequest_ObjectLockEnabledForBucket, v.ObjectLockEnabledForBucket)
+	}
+	if v.OutpostId != nil {
+		s.WriteString(schemas.CreateBucketRequest_OutpostId, *v.OutpostId)
+	}
+}
 func (in *CreateBucketInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.Bucket = in.Bucket
@@ -160,13 +202,38 @@ type CreateBucketOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateBucketOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateBucketResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateBucketOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BucketArn != nil {
+		s.WriteString(schemas.CreateBucketResult_BucketArn, *v.BucketArn)
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateBucketResult_Location, *v.Location)
+	}
+}
+func (v *CreateBucketOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateBucketResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateBucketResult_BucketArn:
+			v.BucketArn = new(string)
+			return d.ReadString(schemas.CreateBucketResult_BucketArn, v.BucketArn)
+		case schemas.CreateBucketResult_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateBucketResult_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateBucketMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateBucket{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateBucket, schemas.CreateBucketRequest, schemas.CreateBucketResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateBucket{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateBucket, schemas.CreateBucketRequest, schemas.CreateBucketResult), output: &CreateBucketOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

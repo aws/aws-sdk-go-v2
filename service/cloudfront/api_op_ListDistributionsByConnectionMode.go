@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -43,6 +45,24 @@ type ListDistributionsByConnectionModeInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByConnectionModeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByConnectionModeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByConnectionModeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionMode != "" {
+		s.WriteString(schemas.ListDistributionsByConnectionModeRequest_ConnectionMode, string(v.ConnectionMode))
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionsByConnectionModeRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionsByConnectionModeRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListDistributionsByConnectionModeOutput struct {
 
 	// A distribution list.
@@ -54,13 +74,34 @@ type ListDistributionsByConnectionModeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByConnectionModeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByConnectionModeResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByConnectionModeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionList != nil {
+		s.WriteStruct(schemas.ListDistributionsByConnectionModeResult_DistributionList)
+		v.DistributionList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListDistributionsByConnectionModeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionsByConnectionModeResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionsByConnectionModeResult_DistributionList:
+			v.DistributionList = &types.DistributionList{}
+			return v.DistributionList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionsByConnectionModeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributionsByConnectionMode{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByConnectionMode, schemas.ListDistributionsByConnectionModeRequest, schemas.ListDistributionsByConnectionModeResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributionsByConnectionMode{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByConnectionMode, schemas.ListDistributionsByConnectionModeRequest, schemas.ListDistributionsByConnectionModeResult), output: &ListDistributionsByConnectionModeOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

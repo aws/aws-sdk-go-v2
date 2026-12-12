@@ -4,6 +4,8 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -35,6 +37,15 @@ type GetCheckerIpRangesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetCheckerIpRangesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCheckerIpRangesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCheckerIpRangesInput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+
 // A complex type that contains the CheckerIpRanges element.
 type GetCheckerIpRangesOutput struct {
 
@@ -50,13 +61,31 @@ type GetCheckerIpRangesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetCheckerIpRangesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetCheckerIpRangesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetCheckerIpRangesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CheckerIpRanges != nil {
+		serializeCheckerIpRanges(s, schemas.GetCheckerIpRangesResponse_CheckerIpRanges, v.CheckerIpRanges)
+	}
+}
+func (v *GetCheckerIpRangesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetCheckerIpRangesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetCheckerIpRangesResponse_CheckerIpRanges:
+			return deserializeCheckerIpRanges(d, schemas.GetCheckerIpRangesResponse_CheckerIpRanges, &v.CheckerIpRanges)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetCheckerIpRangesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetCheckerIpRanges{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCheckerIpRanges, schemas.GetCheckerIpRangesRequest, schemas.GetCheckerIpRangesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetCheckerIpRanges{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetCheckerIpRanges, schemas.GetCheckerIpRangesRequest, schemas.GetCheckerIpRangesResponse), output: &GetCheckerIpRangesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

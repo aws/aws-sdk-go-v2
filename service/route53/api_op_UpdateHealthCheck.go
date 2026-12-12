@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -336,6 +338,71 @@ type UpdateHealthCheckInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateHealthCheckInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateHealthCheckRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateHealthCheckInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AlarmIdentifier != nil {
+		s.WriteStruct(schemas.UpdateHealthCheckRequest_AlarmIdentifier)
+		v.AlarmIdentifier.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ChildHealthChecks != nil {
+		serializeChildHealthCheckList(s, schemas.UpdateHealthCheckRequest_ChildHealthChecks, v.ChildHealthChecks)
+	}
+	if v.Disabled != nil {
+		s.WriteBool(schemas.UpdateHealthCheckRequest_Disabled, *v.Disabled)
+	}
+	if v.EnableSNI != nil {
+		s.WriteBool(schemas.UpdateHealthCheckRequest_EnableSNI, *v.EnableSNI)
+	}
+	if v.FailureThreshold != nil {
+		s.WriteInt32(schemas.UpdateHealthCheckRequest_FailureThreshold, *v.FailureThreshold)
+	}
+	if v.FullyQualifiedDomainName != nil {
+		s.WriteString(schemas.UpdateHealthCheckRequest_FullyQualifiedDomainName, *v.FullyQualifiedDomainName)
+	}
+	if v.HealthCheckId != nil {
+		s.WriteString(schemas.UpdateHealthCheckRequest_HealthCheckId, *v.HealthCheckId)
+	}
+	if v.HealthCheckSourceId != nil {
+		s.WriteString(schemas.UpdateHealthCheckRequest_HealthCheckSourceId, *v.HealthCheckSourceId)
+	}
+	if v.HealthCheckVersion != nil {
+		s.WriteInt64(schemas.UpdateHealthCheckRequest_HealthCheckVersion, *v.HealthCheckVersion)
+	}
+	if v.HealthThreshold != nil {
+		s.WriteInt32(schemas.UpdateHealthCheckRequest_HealthThreshold, *v.HealthThreshold)
+	}
+	if v.IPAddress != nil {
+		s.WriteString(schemas.UpdateHealthCheckRequest_IPAddress, *v.IPAddress)
+	}
+	if v.InsufficientDataHealthStatus != "" {
+		s.WriteString(schemas.UpdateHealthCheckRequest_InsufficientDataHealthStatus, string(v.InsufficientDataHealthStatus))
+	}
+	if v.Inverted != nil {
+		s.WriteBool(schemas.UpdateHealthCheckRequest_Inverted, *v.Inverted)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.UpdateHealthCheckRequest_Port, *v.Port)
+	}
+	if v.Regions != nil {
+		serializeHealthCheckRegionList(s, schemas.UpdateHealthCheckRequest_Regions, v.Regions)
+	}
+	if v.ResetElements != nil {
+		serializeResettableElementNameList(s, schemas.UpdateHealthCheckRequest_ResetElements, v.ResetElements)
+	}
+	if v.ResourcePath != nil {
+		s.WriteString(schemas.UpdateHealthCheckRequest_ResourcePath, *v.ResourcePath)
+	}
+	if v.SearchString != nil {
+		s.WriteString(schemas.UpdateHealthCheckRequest_SearchString, *v.SearchString)
+	}
+}
+
 // A complex type that contains the response to the UpdateHealthCheck request.
 type UpdateHealthCheckOutput struct {
 
@@ -350,13 +417,34 @@ type UpdateHealthCheckOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateHealthCheckOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateHealthCheckResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateHealthCheckOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheck != nil {
+		s.WriteStruct(schemas.UpdateHealthCheckResponse_HealthCheck)
+		v.HealthCheck.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateHealthCheckOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateHealthCheckResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateHealthCheckResponse_HealthCheck:
+			v.HealthCheck = &types.HealthCheck{}
+			return v.HealthCheck.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateHealthCheckMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateHealthCheck{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateHealthCheck, schemas.UpdateHealthCheckRequest, schemas.UpdateHealthCheckResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateHealthCheck{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateHealthCheck, schemas.UpdateHealthCheckRequest, schemas.UpdateHealthCheckResponse), output: &UpdateHealthCheckOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

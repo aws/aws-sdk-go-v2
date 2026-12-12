@@ -5,7 +5,9 @@ package route53
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -50,6 +52,24 @@ type ListHealthChecksBySourceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListHealthChecksBySourceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListHealthChecksBySourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListHealthChecksBySourceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheckSourceId != nil {
+		s.WriteString(schemas.ListHealthChecksBySourceRequest_HealthCheckSourceId, *v.HealthCheckSourceId)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListHealthChecksBySourceRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListHealthChecksBySourceRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 // Contains the health checks and pagination information that
 // ListHealthChecksBySource returns.
 type ListHealthChecksBySourceOutput struct {
@@ -88,13 +108,52 @@ type ListHealthChecksBySourceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListHealthChecksBySourceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListHealthChecksBySourceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListHealthChecksBySourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthChecks != nil {
+		serializeHealthChecks(s, schemas.ListHealthChecksBySourceResponse_HealthChecks, v.HealthChecks)
+	}
+	s.WriteBool(schemas.ListHealthChecksBySourceResponse_IsTruncated, v.IsTruncated)
+	if v.Marker != nil {
+		s.WriteString(schemas.ListHealthChecksBySourceResponse_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListHealthChecksBySourceResponse_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ListHealthChecksBySourceResponse_NextMarker, *v.NextMarker)
+	}
+}
+func (v *ListHealthChecksBySourceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListHealthChecksBySourceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListHealthChecksBySourceResponse_HealthChecks:
+			return deserializeHealthChecks(d, schemas.ListHealthChecksBySourceResponse_HealthChecks, &v.HealthChecks)
+		case schemas.ListHealthChecksBySourceResponse_IsTruncated:
+			return d.ReadBool(schemas.ListHealthChecksBySourceResponse_IsTruncated, &v.IsTruncated)
+		case schemas.ListHealthChecksBySourceResponse_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.ListHealthChecksBySourceResponse_Marker, v.Marker)
+		case schemas.ListHealthChecksBySourceResponse_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.ListHealthChecksBySourceResponse_MaxItems, v.MaxItems)
+		case schemas.ListHealthChecksBySourceResponse_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ListHealthChecksBySourceResponse_NextMarker, v.NextMarker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListHealthChecksBySourceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListHealthChecksBySource{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListHealthChecksBySource, schemas.ListHealthChecksBySourceRequest, schemas.ListHealthChecksBySourceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListHealthChecksBySource{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListHealthChecksBySource, schemas.ListHealthChecksBySourceRequest, schemas.ListHealthChecksBySourceResponse), output: &ListHealthChecksBySourceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

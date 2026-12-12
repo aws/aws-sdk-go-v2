@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -71,6 +72,23 @@ type ListAccessPointsForObjectLambdaInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListAccessPointsForObjectLambdaInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListAccessPointsForObjectLambdaRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListAccessPointsForObjectLambdaInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.ListAccessPointsForObjectLambdaRequest_AccountId, *v.AccountId)
+	}
+	if v.MaxResults != 0 {
+		s.WriteInt32(schemas.ListAccessPointsForObjectLambdaRequest_MaxResults, v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListAccessPointsForObjectLambdaRequest_NextToken, *v.NextToken)
+	}
+}
 func (in *ListAccessPointsForObjectLambdaInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -93,13 +111,37 @@ type ListAccessPointsForObjectLambdaOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListAccessPointsForObjectLambdaOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListAccessPointsForObjectLambdaResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListAccessPointsForObjectLambdaOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListAccessPointsForObjectLambdaResult_NextToken, *v.NextToken)
+	}
+	if v.ObjectLambdaAccessPointList != nil {
+		serializeObjectLambdaAccessPointList(s, schemas.ListAccessPointsForObjectLambdaResult_ObjectLambdaAccessPointList, v.ObjectLambdaAccessPointList)
+	}
+}
+func (v *ListAccessPointsForObjectLambdaOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListAccessPointsForObjectLambdaResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListAccessPointsForObjectLambdaResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListAccessPointsForObjectLambdaResult_NextToken, v.NextToken)
+		case schemas.ListAccessPointsForObjectLambdaResult_ObjectLambdaAccessPointList:
+			return deserializeObjectLambdaAccessPointList(d, schemas.ListAccessPointsForObjectLambdaResult_ObjectLambdaAccessPointList, &v.ObjectLambdaAccessPointList)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListAccessPointsForObjectLambdaMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListAccessPointsForObjectLambda{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListAccessPointsForObjectLambda, schemas.ListAccessPointsForObjectLambdaRequest, schemas.ListAccessPointsForObjectLambdaResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListAccessPointsForObjectLambda{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListAccessPointsForObjectLambda, schemas.ListAccessPointsForObjectLambdaRequest, schemas.ListAccessPointsForObjectLambdaResult), output: &ListAccessPointsForObjectLambdaOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

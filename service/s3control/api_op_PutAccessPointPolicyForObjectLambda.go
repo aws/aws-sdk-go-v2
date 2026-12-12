@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -64,6 +65,23 @@ type PutAccessPointPolicyForObjectLambdaInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutAccessPointPolicyForObjectLambdaInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutAccessPointPolicyForObjectLambdaRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutAccessPointPolicyForObjectLambdaInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.PutAccessPointPolicyForObjectLambdaRequest_AccountId, *v.AccountId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PutAccessPointPolicyForObjectLambdaRequest_Name, *v.Name)
+	}
+	if v.Policy != nil {
+		s.WriteString(schemas.PutAccessPointPolicyForObjectLambdaRequest_Policy, *v.Policy)
+	}
+}
 func (in *PutAccessPointPolicyForObjectLambdaInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -77,13 +95,26 @@ type PutAccessPointPolicyForObjectLambdaOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutAccessPointPolicyForObjectLambdaOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutAccessPointPolicyForObjectLambdaOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *PutAccessPointPolicyForObjectLambdaOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPutAccessPointPolicyForObjectLambdaMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpPutAccessPointPolicyForObjectLambda{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutAccessPointPolicyForObjectLambda, schemas.PutAccessPointPolicyForObjectLambdaRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpPutAccessPointPolicyForObjectLambda{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutAccessPointPolicyForObjectLambda, schemas.PutAccessPointPolicyForObjectLambdaRequest, nil), output: &PutAccessPointPolicyForObjectLambdaOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

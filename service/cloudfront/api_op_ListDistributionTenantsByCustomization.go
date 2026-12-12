@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -46,6 +48,27 @@ type ListDistributionTenantsByCustomizationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionTenantsByCustomizationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionTenantsByCustomizationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionTenantsByCustomizationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateArn != nil {
+		s.WriteString(schemas.ListDistributionTenantsByCustomizationRequest_CertificateArn, *v.CertificateArn)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionTenantsByCustomizationRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionTenantsByCustomizationRequest_MaxItems, *v.MaxItems)
+	}
+	if v.WebACLArn != nil {
+		s.WriteString(schemas.ListDistributionTenantsByCustomizationRequest_WebACLArn, *v.WebACLArn)
+	}
+}
+
 type ListDistributionTenantsByCustomizationOutput struct {
 
 	// A list of distribution tenants with the specified customization.
@@ -62,13 +85,37 @@ type ListDistributionTenantsByCustomizationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionTenantsByCustomizationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionTenantsByCustomizationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionTenantsByCustomizationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionTenantList != nil {
+		serializeDistributionTenantList(s, schemas.ListDistributionTenantsByCustomizationResult_DistributionTenantList, v.DistributionTenantList)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ListDistributionTenantsByCustomizationResult_NextMarker, *v.NextMarker)
+	}
+}
+func (v *ListDistributionTenantsByCustomizationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionTenantsByCustomizationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionTenantsByCustomizationResult_DistributionTenantList:
+			return deserializeDistributionTenantList(d, schemas.ListDistributionTenantsByCustomizationResult_DistributionTenantList, &v.DistributionTenantList)
+		case schemas.ListDistributionTenantsByCustomizationResult_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ListDistributionTenantsByCustomizationResult_NextMarker, v.NextMarker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionTenantsByCustomizationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributionTenantsByCustomization{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionTenantsByCustomization, schemas.ListDistributionTenantsByCustomizationRequest, schemas.ListDistributionTenantsByCustomizationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributionTenantsByCustomization{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionTenantsByCustomization, schemas.ListDistributionTenantsByCustomizationRequest, schemas.ListDistributionTenantsByCustomizationResult), output: &ListDistributionTenantsByCustomizationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

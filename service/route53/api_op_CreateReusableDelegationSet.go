@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -88,6 +90,21 @@ type CreateReusableDelegationSetInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateReusableDelegationSetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateReusableDelegationSetRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateReusableDelegationSetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.CreateReusableDelegationSetRequest_CallerReference, *v.CallerReference)
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.CreateReusableDelegationSetRequest_HostedZoneId, *v.HostedZoneId)
+	}
+}
+
 type CreateReusableDelegationSetOutput struct {
 
 	// A complex type that contains name server information.
@@ -106,13 +123,40 @@ type CreateReusableDelegationSetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateReusableDelegationSetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateReusableDelegationSetResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateReusableDelegationSetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DelegationSet != nil {
+		s.WriteStruct(schemas.CreateReusableDelegationSetResponse_DelegationSet)
+		v.DelegationSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateReusableDelegationSetResponse_Location, *v.Location)
+	}
+}
+func (v *CreateReusableDelegationSetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateReusableDelegationSetResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateReusableDelegationSetResponse_DelegationSet:
+			v.DelegationSet = &types.DelegationSet{}
+			return v.DelegationSet.Deserialize(d)
+		case schemas.CreateReusableDelegationSetResponse_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateReusableDelegationSetResponse_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateReusableDelegationSetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateReusableDelegationSet{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateReusableDelegationSet, schemas.CreateReusableDelegationSetRequest, schemas.CreateReusableDelegationSetResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateReusableDelegationSet{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateReusableDelegationSet, schemas.CreateReusableDelegationSetRequest, schemas.CreateReusableDelegationSetResponse), output: &CreateReusableDelegationSetOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

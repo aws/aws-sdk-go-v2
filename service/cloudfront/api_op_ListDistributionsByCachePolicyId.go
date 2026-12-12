@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -50,6 +52,24 @@ type ListDistributionsByCachePolicyIdInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByCachePolicyIdInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByCachePolicyIdRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByCachePolicyIdInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CachePolicyId != nil {
+		s.WriteString(schemas.ListDistributionsByCachePolicyIdRequest_CachePolicyId, *v.CachePolicyId)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionsByCachePolicyIdRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionsByCachePolicyIdRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListDistributionsByCachePolicyIdOutput struct {
 
 	// A list of distribution IDs.
@@ -61,13 +81,34 @@ type ListDistributionsByCachePolicyIdOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByCachePolicyIdOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByCachePolicyIdResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByCachePolicyIdOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionIdList != nil {
+		s.WriteStruct(schemas.ListDistributionsByCachePolicyIdResult_DistributionIdList)
+		v.DistributionIdList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListDistributionsByCachePolicyIdOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionsByCachePolicyIdResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionsByCachePolicyIdResult_DistributionIdList:
+			v.DistributionIdList = &types.DistributionIdList{}
+			return v.DistributionIdList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionsByCachePolicyIdMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributionsByCachePolicyId{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByCachePolicyId, schemas.ListDistributionsByCachePolicyIdRequest, schemas.ListDistributionsByCachePolicyIdResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributionsByCachePolicyId{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByCachePolicyId, schemas.ListDistributionsByCachePolicyIdRequest, schemas.ListDistributionsByCachePolicyIdResult), output: &ListDistributionsByCachePolicyIdOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

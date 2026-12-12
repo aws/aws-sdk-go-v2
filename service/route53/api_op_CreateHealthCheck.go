@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -100,6 +102,23 @@ type CreateHealthCheckInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateHealthCheckInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateHealthCheckRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateHealthCheckInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.CreateHealthCheckRequest_CallerReference, *v.CallerReference)
+	}
+	if v.HealthCheckConfig != nil {
+		s.WriteStruct(schemas.CreateHealthCheckRequest_HealthCheckConfig)
+		v.HealthCheckConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 // A complex type containing the response information for the new health check.
 type CreateHealthCheckOutput struct {
 
@@ -119,13 +138,40 @@ type CreateHealthCheckOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateHealthCheckOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateHealthCheckResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateHealthCheckOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheck != nil {
+		s.WriteStruct(schemas.CreateHealthCheckResponse_HealthCheck)
+		v.HealthCheck.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateHealthCheckResponse_Location, *v.Location)
+	}
+}
+func (v *CreateHealthCheckOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateHealthCheckResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateHealthCheckResponse_HealthCheck:
+			v.HealthCheck = &types.HealthCheck{}
+			return v.HealthCheck.Deserialize(d)
+		case schemas.CreateHealthCheckResponse_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateHealthCheckResponse_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateHealthCheckMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateHealthCheck{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateHealthCheck, schemas.CreateHealthCheckRequest, schemas.CreateHealthCheckResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateHealthCheck{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateHealthCheck, schemas.CreateHealthCheckRequest, schemas.CreateHealthCheckResponse), output: &CreateHealthCheckOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

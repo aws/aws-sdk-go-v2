@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -141,6 +142,44 @@ type CreateAccessPointInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAccessPointInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAccessPointRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAccessPointInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.CreateAccessPointRequest_AccountId, *v.AccountId)
+	}
+	if v.Bucket != nil {
+		s.WriteString(schemas.CreateAccessPointRequest_Bucket, *v.Bucket)
+	}
+	if v.BucketAccountId != nil {
+		s.WriteString(schemas.CreateAccessPointRequest_BucketAccountId, *v.BucketAccountId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateAccessPointRequest_Name, *v.Name)
+	}
+	if v.PublicAccessBlockConfiguration != nil {
+		s.WriteStruct(schemas.CreateAccessPointRequest_PublicAccessBlockConfiguration)
+		v.PublicAccessBlockConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Scope != nil {
+		s.WriteStruct(schemas.CreateAccessPointRequest_Scope)
+		v.Scope.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateAccessPointRequest_Tags, v.Tags)
+	}
+	if v.VpcConfiguration != nil {
+		s.WriteStruct(schemas.CreateAccessPointRequest_VpcConfiguration)
+		v.VpcConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
 func (in *CreateAccessPointInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -165,13 +204,38 @@ type CreateAccessPointOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAccessPointOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAccessPointResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAccessPointOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessPointArn != nil {
+		s.WriteString(schemas.CreateAccessPointResult_AccessPointArn, *v.AccessPointArn)
+	}
+	if v.Alias != nil {
+		s.WriteString(schemas.CreateAccessPointResult_Alias, *v.Alias)
+	}
+}
+func (v *CreateAccessPointOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateAccessPointResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateAccessPointResult_AccessPointArn:
+			v.AccessPointArn = new(string)
+			return d.ReadString(schemas.CreateAccessPointResult_AccessPointArn, v.AccessPointArn)
+		case schemas.CreateAccessPointResult_Alias:
+			v.Alias = new(string)
+			return d.ReadString(schemas.CreateAccessPointResult_Alias, v.Alias)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateAccessPointMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateAccessPoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAccessPoint, schemas.CreateAccessPointRequest, schemas.CreateAccessPointResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateAccessPoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAccessPoint, schemas.CreateAccessPointRequest, schemas.CreateAccessPointResult), output: &CreateAccessPointOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

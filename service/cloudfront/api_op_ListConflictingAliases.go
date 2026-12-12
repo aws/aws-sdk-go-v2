@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -83,6 +85,27 @@ type ListConflictingAliasesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListConflictingAliasesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListConflictingAliasesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListConflictingAliasesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Alias != nil {
+		s.WriteString(schemas.ListConflictingAliasesRequest_Alias, *v.Alias)
+	}
+	if v.DistributionId != nil {
+		s.WriteString(schemas.ListConflictingAliasesRequest_DistributionId, *v.DistributionId)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListConflictingAliasesRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListConflictingAliasesRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListConflictingAliasesOutput struct {
 
 	// A list of conflicting aliases.
@@ -94,13 +117,34 @@ type ListConflictingAliasesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListConflictingAliasesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListConflictingAliasesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListConflictingAliasesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConflictingAliasesList != nil {
+		s.WriteStruct(schemas.ListConflictingAliasesResult_ConflictingAliasesList)
+		v.ConflictingAliasesList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListConflictingAliasesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListConflictingAliasesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListConflictingAliasesResult_ConflictingAliasesList:
+			v.ConflictingAliasesList = &types.ConflictingAliasesList{}
+			return v.ConflictingAliasesList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListConflictingAliasesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListConflictingAliases{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListConflictingAliases, schemas.ListConflictingAliasesRequest, schemas.ListConflictingAliasesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListConflictingAliases{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListConflictingAliases, schemas.ListConflictingAliasesRequest, schemas.ListConflictingAliasesResult), output: &ListConflictingAliasesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

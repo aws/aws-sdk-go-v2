@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -107,6 +108,26 @@ type PutBucketPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutBucketPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutBucketPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutBucketPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.PutBucketPolicyRequest_AccountId, *v.AccountId)
+	}
+	if v.Bucket != nil {
+		s.WriteString(schemas.PutBucketPolicyRequest_Bucket, *v.Bucket)
+	}
+	if v.ConfirmRemoveSelfBucketAccess != false {
+		s.WriteBool(schemas.PutBucketPolicyRequest_ConfirmRemoveSelfBucketAccess, v.ConfirmRemoveSelfBucketAccess)
+	}
+	if v.Policy != nil {
+		s.WriteString(schemas.PutBucketPolicyRequest_Policy, *v.Policy)
+	}
+}
 func (in *PutBucketPolicyInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -121,13 +142,26 @@ type PutBucketPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutBucketPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutBucketPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *PutBucketPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPutBucketPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpPutBucketPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutBucketPolicy, schemas.PutBucketPolicyRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpPutBucketPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutBucketPolicy, schemas.PutBucketPolicyRequest, nil), output: &PutBucketPolicyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

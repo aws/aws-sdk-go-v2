@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -90,6 +91,20 @@ type GetBucketTaggingInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetBucketTaggingInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetBucketTaggingRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetBucketTaggingInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetBucketTaggingRequest_AccountId, *v.AccountId)
+	}
+	if v.Bucket != nil {
+		s.WriteString(schemas.GetBucketTaggingRequest_Bucket, *v.Bucket)
+	}
+}
 func (in *GetBucketTaggingInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -110,13 +125,31 @@ type GetBucketTaggingOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetBucketTaggingOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetBucketTaggingResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetBucketTaggingOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TagSet != nil {
+		serializeS3TagSet(s, schemas.GetBucketTaggingResult_TagSet, v.TagSet)
+	}
+}
+func (v *GetBucketTaggingOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetBucketTaggingResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetBucketTaggingResult_TagSet:
+			return deserializeS3TagSet(d, schemas.GetBucketTaggingResult_TagSet, &v.TagSet)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetBucketTaggingMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetBucketTagging{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetBucketTagging, schemas.GetBucketTaggingRequest, schemas.GetBucketTaggingResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetBucketTagging{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetBucketTagging, schemas.GetBucketTaggingRequest, schemas.GetBucketTaggingResult), output: &GetBucketTaggingOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

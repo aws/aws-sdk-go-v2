@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -39,6 +41,26 @@ type ListDistributionTenantsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionTenantsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionTenantsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionTenantsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociationFilter != nil {
+		s.WriteStruct(schemas.ListDistributionTenantsRequest_AssociationFilter)
+		v.AssociationFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionTenantsRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionTenantsRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListDistributionTenantsOutput struct {
 
 	// The list of distribution tenants that you retrieved.
@@ -55,13 +77,37 @@ type ListDistributionTenantsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionTenantsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionTenantsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionTenantsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionTenantList != nil {
+		serializeDistributionTenantList(s, schemas.ListDistributionTenantsResult_DistributionTenantList, v.DistributionTenantList)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ListDistributionTenantsResult_NextMarker, *v.NextMarker)
+	}
+}
+func (v *ListDistributionTenantsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionTenantsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionTenantsResult_DistributionTenantList:
+			return deserializeDistributionTenantList(d, schemas.ListDistributionTenantsResult_DistributionTenantList, &v.DistributionTenantList)
+		case schemas.ListDistributionTenantsResult_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ListDistributionTenantsResult_NextMarker, v.NextMarker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionTenantsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributionTenants{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionTenants, schemas.ListDistributionTenantsRequest, schemas.ListDistributionTenantsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributionTenants{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionTenants, schemas.ListDistributionTenantsRequest, schemas.ListDistributionTenantsResult), output: &ListDistributionTenantsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -70,6 +71,20 @@ type DescribeMultiRegionAccessPointOperationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeMultiRegionAccessPointOperationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeMultiRegionAccessPointOperationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeMultiRegionAccessPointOperationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.DescribeMultiRegionAccessPointOperationRequest_AccountId, *v.AccountId)
+	}
+	if v.RequestTokenARN != nil {
+		s.WriteString(schemas.DescribeMultiRegionAccessPointOperationRequest_RequestTokenARN, *v.RequestTokenARN)
+	}
+}
 func (in *DescribeMultiRegionAccessPointOperationInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -87,13 +102,34 @@ type DescribeMultiRegionAccessPointOperationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeMultiRegionAccessPointOperationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeMultiRegionAccessPointOperationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeMultiRegionAccessPointOperationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AsyncOperation != nil {
+		s.WriteStruct(schemas.DescribeMultiRegionAccessPointOperationResult_AsyncOperation)
+		v.AsyncOperation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DescribeMultiRegionAccessPointOperationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeMultiRegionAccessPointOperationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeMultiRegionAccessPointOperationResult_AsyncOperation:
+			v.AsyncOperation = &types.AsyncOperation{}
+			return v.AsyncOperation.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeMultiRegionAccessPointOperationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDescribeMultiRegionAccessPointOperation{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeMultiRegionAccessPointOperation, schemas.DescribeMultiRegionAccessPointOperationRequest, schemas.DescribeMultiRegionAccessPointOperationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDescribeMultiRegionAccessPointOperation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeMultiRegionAccessPointOperation, schemas.DescribeMultiRegionAccessPointOperationRequest, schemas.DescribeMultiRegionAccessPointOperationResult), output: &DescribeMultiRegionAccessPointOperationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

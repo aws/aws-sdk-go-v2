@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -42,6 +44,21 @@ type ActivateKeySigningKeyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ActivateKeySigningKeyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ActivateKeySigningKeyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ActivateKeySigningKeyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.ActivateKeySigningKeyRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ActivateKeySigningKeyRequest_Name, *v.Name)
+	}
+}
+
 type ActivateKeySigningKeyOutput struct {
 
 	// A complex type that describes change information about changes made to your
@@ -56,13 +73,34 @@ type ActivateKeySigningKeyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ActivateKeySigningKeyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ActivateKeySigningKeyResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ActivateKeySigningKeyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeInfo != nil {
+		s.WriteStruct(schemas.ActivateKeySigningKeyResponse_ChangeInfo)
+		v.ChangeInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ActivateKeySigningKeyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ActivateKeySigningKeyResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ActivateKeySigningKeyResponse_ChangeInfo:
+			v.ChangeInfo = &types.ChangeInfo{}
+			return v.ChangeInfo.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationActivateKeySigningKeyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpActivateKeySigningKey{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ActivateKeySigningKey, schemas.ActivateKeySigningKeyRequest, schemas.ActivateKeySigningKeyResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpActivateKeySigningKey{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ActivateKeySigningKey, schemas.ActivateKeySigningKeyRequest, schemas.ActivateKeySigningKeyResponse), output: &ActivateKeySigningKeyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

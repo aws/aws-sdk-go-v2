@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -74,6 +76,26 @@ type AssociateVPCWithHostedZoneInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateVPCWithHostedZoneInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateVPCWithHostedZoneRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateVPCWithHostedZoneInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.AssociateVPCWithHostedZoneRequest_Comment, *v.Comment)
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.AssociateVPCWithHostedZoneRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.VPC != nil {
+		s.WriteStruct(schemas.AssociateVPCWithHostedZoneRequest_VPC)
+		v.VPC.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 // A complex type that contains the response information for the
 // AssociateVPCWithHostedZone request.
 type AssociateVPCWithHostedZoneOutput struct {
@@ -89,13 +111,34 @@ type AssociateVPCWithHostedZoneOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateVPCWithHostedZoneOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateVPCWithHostedZoneResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateVPCWithHostedZoneOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeInfo != nil {
+		s.WriteStruct(schemas.AssociateVPCWithHostedZoneResponse_ChangeInfo)
+		v.ChangeInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AssociateVPCWithHostedZoneOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssociateVPCWithHostedZoneResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssociateVPCWithHostedZoneResponse_ChangeInfo:
+			v.ChangeInfo = &types.ChangeInfo{}
+			return v.ChangeInfo.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAssociateVPCWithHostedZoneMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpAssociateVPCWithHostedZone{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateVPCWithHostedZone, schemas.AssociateVPCWithHostedZoneRequest, schemas.AssociateVPCWithHostedZoneResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpAssociateVPCWithHostedZone{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateVPCWithHostedZone, schemas.AssociateVPCWithHostedZoneRequest, schemas.AssociateVPCWithHostedZoneResponse), output: &AssociateVPCWithHostedZoneOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

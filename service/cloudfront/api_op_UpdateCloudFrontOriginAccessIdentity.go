@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -44,6 +46,26 @@ type UpdateCloudFrontOriginAccessIdentityInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateCloudFrontOriginAccessIdentityInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateCloudFrontOriginAccessIdentityRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateCloudFrontOriginAccessIdentityInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudFrontOriginAccessIdentityConfig != nil {
+		s.WriteStruct(schemas.UpdateCloudFrontOriginAccessIdentityRequest_CloudFrontOriginAccessIdentityConfig)
+		v.CloudFrontOriginAccessIdentityConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateCloudFrontOriginAccessIdentityRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.UpdateCloudFrontOriginAccessIdentityRequest_IfMatch, *v.IfMatch)
+	}
+}
+
 // The returned result of the corresponding request.
 type UpdateCloudFrontOriginAccessIdentityOutput struct {
 
@@ -59,13 +81,40 @@ type UpdateCloudFrontOriginAccessIdentityOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateCloudFrontOriginAccessIdentityOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateCloudFrontOriginAccessIdentityResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateCloudFrontOriginAccessIdentityOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudFrontOriginAccessIdentity != nil {
+		s.WriteStruct(schemas.UpdateCloudFrontOriginAccessIdentityResult_CloudFrontOriginAccessIdentity)
+		v.CloudFrontOriginAccessIdentity.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.UpdateCloudFrontOriginAccessIdentityResult_ETag, *v.ETag)
+	}
+}
+func (v *UpdateCloudFrontOriginAccessIdentityOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateCloudFrontOriginAccessIdentityResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateCloudFrontOriginAccessIdentityResult_CloudFrontOriginAccessIdentity:
+			v.CloudFrontOriginAccessIdentity = &types.CloudFrontOriginAccessIdentity{}
+			return v.CloudFrontOriginAccessIdentity.Deserialize(d)
+		case schemas.UpdateCloudFrontOriginAccessIdentityResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.UpdateCloudFrontOriginAccessIdentityResult_ETag, v.ETag)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateCloudFrontOriginAccessIdentityMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateCloudFrontOriginAccessIdentity{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateCloudFrontOriginAccessIdentity, schemas.UpdateCloudFrontOriginAccessIdentityRequest, schemas.UpdateCloudFrontOriginAccessIdentityResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateCloudFrontOriginAccessIdentity{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateCloudFrontOriginAccessIdentity, schemas.UpdateCloudFrontOriginAccessIdentityRequest, schemas.UpdateCloudFrontOriginAccessIdentityResult), output: &UpdateCloudFrontOriginAccessIdentityOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

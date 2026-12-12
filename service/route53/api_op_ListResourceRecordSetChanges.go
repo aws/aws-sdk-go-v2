@@ -5,7 +5,9 @@ package route53
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -108,6 +110,39 @@ type ListResourceRecordSetChangesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListResourceRecordSetChangesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListResourceRecordSetChangesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListResourceRecordSetChangesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.ListResourceRecordSetChangesRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListResourceRecordSetChangesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListResourceRecordSetChangesRequest_NextToken, *v.NextToken)
+	}
+	if v.RecordName != nil {
+		s.WriteString(schemas.ListResourceRecordSetChangesRequest_RecordName, *v.RecordName)
+	}
+	if v.RecordType != "" {
+		s.WriteString(schemas.ListResourceRecordSetChangesRequest_RecordType, string(v.RecordType))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.ListResourceRecordSetChangesRequest_SortOrder, string(v.SortOrder))
+	}
+	if v.SubmittedAfter != nil {
+		s.WriteString(schemas.ListResourceRecordSetChangesRequest_SubmittedAfter, *v.SubmittedAfter)
+	}
+	if v.SubmittedBefore != nil {
+		s.WriteString(schemas.ListResourceRecordSetChangesRequest_SubmittedBefore, *v.SubmittedBefore)
+	}
+}
+
 type ListResourceRecordSetChangesOutput struct {
 
 	// The changes on this page of results. The list is empty if there are no changes
@@ -127,13 +162,37 @@ type ListResourceRecordSetChangesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListResourceRecordSetChangesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListResourceRecordSetChangesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListResourceRecordSetChangesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListResourceRecordSetChangesResponse_NextToken, *v.NextToken)
+	}
+	if v.ResourceRecordSetChanges != nil {
+		serializeResourceRecordSetChanges(s, schemas.ListResourceRecordSetChangesResponse_ResourceRecordSetChanges, v.ResourceRecordSetChanges)
+	}
+}
+func (v *ListResourceRecordSetChangesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListResourceRecordSetChangesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListResourceRecordSetChangesResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListResourceRecordSetChangesResponse_NextToken, v.NextToken)
+		case schemas.ListResourceRecordSetChangesResponse_ResourceRecordSetChanges:
+			return deserializeResourceRecordSetChanges(d, schemas.ListResourceRecordSetChangesResponse_ResourceRecordSetChanges, &v.ResourceRecordSetChanges)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListResourceRecordSetChangesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListResourceRecordSetChanges{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListResourceRecordSetChanges, schemas.ListResourceRecordSetChangesRequest, schemas.ListResourceRecordSetChangesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListResourceRecordSetChanges{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListResourceRecordSetChanges, schemas.ListResourceRecordSetChangesRequest, schemas.ListResourceRecordSetChangesResponse), output: &ListResourceRecordSetChangesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -99,6 +100,20 @@ type GetBucketLifecycleConfigurationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetBucketLifecycleConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetBucketLifecycleConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetBucketLifecycleConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetBucketLifecycleConfigurationRequest_AccountId, *v.AccountId)
+	}
+	if v.Bucket != nil {
+		s.WriteString(schemas.GetBucketLifecycleConfigurationRequest_Bucket, *v.Bucket)
+	}
+}
 func (in *GetBucketLifecycleConfigurationInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -117,13 +132,31 @@ type GetBucketLifecycleConfigurationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetBucketLifecycleConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetBucketLifecycleConfigurationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetBucketLifecycleConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Rules != nil {
+		serializeLifecycleRules(s, schemas.GetBucketLifecycleConfigurationResult_Rules, v.Rules)
+	}
+}
+func (v *GetBucketLifecycleConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetBucketLifecycleConfigurationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetBucketLifecycleConfigurationResult_Rules:
+			return deserializeLifecycleRules(d, schemas.GetBucketLifecycleConfigurationResult_Rules, &v.Rules)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetBucketLifecycleConfigurationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetBucketLifecycleConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetBucketLifecycleConfiguration, schemas.GetBucketLifecycleConfigurationRequest, schemas.GetBucketLifecycleConfigurationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetBucketLifecycleConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetBucketLifecycleConfiguration, schemas.GetBucketLifecycleConfigurationRequest, schemas.GetBucketLifecycleConfigurationResult), output: &GetBucketLifecycleConfigurationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

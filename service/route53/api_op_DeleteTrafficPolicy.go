@@ -4,6 +4,8 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -53,6 +55,21 @@ type DeleteTrafficPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteTrafficPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteTrafficPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteTrafficPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.DeleteTrafficPolicyRequest_Id, *v.Id)
+	}
+	if v.Version != nil {
+		s.WriteInt32(schemas.DeleteTrafficPolicyRequest_Version, *v.Version)
+	}
+}
+
 // An empty element.
 type DeleteTrafficPolicyOutput struct {
 	// Metadata pertaining to the operation's result.
@@ -61,13 +78,26 @@ type DeleteTrafficPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteTrafficPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteTrafficPolicyResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteTrafficPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteTrafficPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteTrafficPolicyResponse, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteTrafficPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteTrafficPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteTrafficPolicy, schemas.DeleteTrafficPolicyRequest, schemas.DeleteTrafficPolicyResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteTrafficPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteTrafficPolicy, schemas.DeleteTrafficPolicyRequest, schemas.DeleteTrafficPolicyResponse), output: &DeleteTrafficPolicyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

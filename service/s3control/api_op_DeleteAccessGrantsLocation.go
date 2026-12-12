@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -57,6 +58,20 @@ type DeleteAccessGrantsLocationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteAccessGrantsLocationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteAccessGrantsLocationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteAccessGrantsLocationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessGrantsLocationId != nil {
+		s.WriteString(schemas.DeleteAccessGrantsLocationRequest_AccessGrantsLocationId, *v.AccessGrantsLocationId)
+	}
+	if v.AccountId != nil {
+		s.WriteString(schemas.DeleteAccessGrantsLocationRequest_AccountId, *v.AccountId)
+	}
+}
 func (in *DeleteAccessGrantsLocationInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -70,13 +85,26 @@ type DeleteAccessGrantsLocationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteAccessGrantsLocationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteAccessGrantsLocationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteAccessGrantsLocationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteAccessGrantsLocationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteAccessGrantsLocation{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteAccessGrantsLocation, schemas.DeleteAccessGrantsLocationRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteAccessGrantsLocation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteAccessGrantsLocation, schemas.DeleteAccessGrantsLocationRequest, nil), output: &DeleteAccessGrantsLocationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

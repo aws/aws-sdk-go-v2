@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -60,6 +61,25 @@ type PutAccessPointConfigurationForObjectLambdaInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutAccessPointConfigurationForObjectLambdaInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutAccessPointConfigurationForObjectLambdaRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutAccessPointConfigurationForObjectLambdaInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.PutAccessPointConfigurationForObjectLambdaRequest_AccountId, *v.AccountId)
+	}
+	if v.Configuration != nil {
+		s.WriteStruct(schemas.PutAccessPointConfigurationForObjectLambdaRequest_Configuration)
+		v.Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PutAccessPointConfigurationForObjectLambdaRequest_Name, *v.Name)
+	}
+}
 func (in *PutAccessPointConfigurationForObjectLambdaInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -73,13 +93,26 @@ type PutAccessPointConfigurationForObjectLambdaOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutAccessPointConfigurationForObjectLambdaOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutAccessPointConfigurationForObjectLambdaOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *PutAccessPointConfigurationForObjectLambdaOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPutAccessPointConfigurationForObjectLambdaMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpPutAccessPointConfigurationForObjectLambda{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutAccessPointConfigurationForObjectLambda, schemas.PutAccessPointConfigurationForObjectLambdaRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpPutAccessPointConfigurationForObjectLambda{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutAccessPointConfigurationForObjectLambda, schemas.PutAccessPointConfigurationForObjectLambdaRequest, nil), output: &PutAccessPointConfigurationForObjectLambdaOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

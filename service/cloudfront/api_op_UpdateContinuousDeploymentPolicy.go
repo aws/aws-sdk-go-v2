@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -60,6 +62,26 @@ type UpdateContinuousDeploymentPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateContinuousDeploymentPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateContinuousDeploymentPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateContinuousDeploymentPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContinuousDeploymentPolicyConfig != nil {
+		s.WriteStruct(schemas.UpdateContinuousDeploymentPolicyRequest_ContinuousDeploymentPolicyConfig)
+		v.ContinuousDeploymentPolicyConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateContinuousDeploymentPolicyRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.UpdateContinuousDeploymentPolicyRequest_IfMatch, *v.IfMatch)
+	}
+}
+
 type UpdateContinuousDeploymentPolicyOutput struct {
 
 	// A continuous deployment policy.
@@ -75,13 +97,40 @@ type UpdateContinuousDeploymentPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateContinuousDeploymentPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateContinuousDeploymentPolicyResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateContinuousDeploymentPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContinuousDeploymentPolicy != nil {
+		s.WriteStruct(schemas.UpdateContinuousDeploymentPolicyResult_ContinuousDeploymentPolicy)
+		v.ContinuousDeploymentPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.UpdateContinuousDeploymentPolicyResult_ETag, *v.ETag)
+	}
+}
+func (v *UpdateContinuousDeploymentPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateContinuousDeploymentPolicyResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateContinuousDeploymentPolicyResult_ContinuousDeploymentPolicy:
+			v.ContinuousDeploymentPolicy = &types.ContinuousDeploymentPolicy{}
+			return v.ContinuousDeploymentPolicy.Deserialize(d)
+		case schemas.UpdateContinuousDeploymentPolicyResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.UpdateContinuousDeploymentPolicyResult_ETag, v.ETag)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateContinuousDeploymentPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateContinuousDeploymentPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateContinuousDeploymentPolicy, schemas.UpdateContinuousDeploymentPolicyRequest, schemas.UpdateContinuousDeploymentPolicyResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateContinuousDeploymentPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateContinuousDeploymentPolicy, schemas.UpdateContinuousDeploymentPolicyRequest, schemas.UpdateContinuousDeploymentPolicyResult), output: &UpdateContinuousDeploymentPolicyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

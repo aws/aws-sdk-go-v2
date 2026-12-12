@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -36,6 +38,18 @@ type GetConnectionGroupByRoutingEndpointInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetConnectionGroupByRoutingEndpointInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetConnectionGroupByRoutingEndpointRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetConnectionGroupByRoutingEndpointInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RoutingEndpoint != nil {
+		s.WriteString(schemas.GetConnectionGroupByRoutingEndpointRequest_RoutingEndpoint, *v.RoutingEndpoint)
+	}
+}
+
 type GetConnectionGroupByRoutingEndpointOutput struct {
 
 	// The connection group for your distribution tenants. When you first create a
@@ -54,13 +68,40 @@ type GetConnectionGroupByRoutingEndpointOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetConnectionGroupByRoutingEndpointOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetConnectionGroupByRoutingEndpointResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetConnectionGroupByRoutingEndpointOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionGroup != nil {
+		s.WriteStruct(schemas.GetConnectionGroupByRoutingEndpointResult_ConnectionGroup)
+		v.ConnectionGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.GetConnectionGroupByRoutingEndpointResult_ETag, *v.ETag)
+	}
+}
+func (v *GetConnectionGroupByRoutingEndpointOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetConnectionGroupByRoutingEndpointResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetConnectionGroupByRoutingEndpointResult_ConnectionGroup:
+			v.ConnectionGroup = &types.ConnectionGroup{}
+			return v.ConnectionGroup.Deserialize(d)
+		case schemas.GetConnectionGroupByRoutingEndpointResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetConnectionGroupByRoutingEndpointResult_ETag, v.ETag)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetConnectionGroupByRoutingEndpointMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetConnectionGroupByRoutingEndpoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetConnectionGroupByRoutingEndpoint, schemas.GetConnectionGroupByRoutingEndpointRequest, schemas.GetConnectionGroupByRoutingEndpointResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetConnectionGroupByRoutingEndpoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetConnectionGroupByRoutingEndpoint, schemas.GetConnectionGroupByRoutingEndpointRequest, schemas.GetConnectionGroupByRoutingEndpointResult), output: &GetConnectionGroupByRoutingEndpointOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -46,6 +48,27 @@ type UpdateTrustStoreInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateTrustStoreInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateTrustStoreRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateTrustStoreInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaCertificatesBundleSource != nil {
+		serializeCaCertificatesBundleSource(s, schemas.UpdateTrustStoreRequest_CaCertificatesBundleSource, v.CaCertificatesBundleSource)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateTrustStoreRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.UpdateTrustStoreRequest_IfMatch, *v.IfMatch)
+	}
+	if v.UseClientCertificateOCSPEndpoint != nil {
+		s.WriteBool(schemas.UpdateTrustStoreRequest_UseClientCertificateOCSPEndpoint, *v.UseClientCertificateOCSPEndpoint)
+	}
+}
+
 type UpdateTrustStoreOutput struct {
 
 	// The version identifier for the current version of the trust store.
@@ -60,13 +83,40 @@ type UpdateTrustStoreOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateTrustStoreOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateTrustStoreResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateTrustStoreOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.UpdateTrustStoreResult_ETag, *v.ETag)
+	}
+	if v.TrustStore != nil {
+		s.WriteStruct(schemas.UpdateTrustStoreResult_TrustStore)
+		v.TrustStore.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateTrustStoreOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateTrustStoreResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateTrustStoreResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.UpdateTrustStoreResult_ETag, v.ETag)
+		case schemas.UpdateTrustStoreResult_TrustStore:
+			v.TrustStore = &types.TrustStore{}
+			return v.TrustStore.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateTrustStoreMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateTrustStore{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateTrustStore, schemas.UpdateTrustStoreRequest, schemas.UpdateTrustStoreResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateTrustStore{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateTrustStore, schemas.UpdateTrustStoreRequest, schemas.UpdateTrustStoreResult), output: &UpdateTrustStoreOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

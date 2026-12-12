@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -54,6 +56,21 @@ type GetHostedZoneLimitInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetHostedZoneLimitInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetHostedZoneLimitRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetHostedZoneLimitInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.GetHostedZoneLimitRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.GetHostedZoneLimitRequest_Type, string(v.Type))
+	}
+}
+
 // A complex type that contains the requested limit.
 type GetHostedZoneLimitOutput struct {
 
@@ -78,13 +95,37 @@ type GetHostedZoneLimitOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetHostedZoneLimitOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetHostedZoneLimitResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetHostedZoneLimitOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteInt64(schemas.GetHostedZoneLimitResponse_Count, v.Count)
+	if v.Limit != nil {
+		s.WriteStruct(schemas.GetHostedZoneLimitResponse_Limit)
+		v.Limit.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetHostedZoneLimitOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetHostedZoneLimitResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetHostedZoneLimitResponse_Count:
+			return d.ReadInt64(schemas.GetHostedZoneLimitResponse_Count, &v.Count)
+		case schemas.GetHostedZoneLimitResponse_Limit:
+			v.Limit = &types.HostedZoneLimit{}
+			return v.Limit.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetHostedZoneLimitMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetHostedZoneLimit{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetHostedZoneLimit, schemas.GetHostedZoneLimitRequest, schemas.GetHostedZoneLimitResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetHostedZoneLimit{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetHostedZoneLimit, schemas.GetHostedZoneLimitRequest, schemas.GetHostedZoneLimitResponse), output: &GetHostedZoneLimitOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

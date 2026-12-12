@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -46,6 +47,17 @@ type DeleteAccessGrantsInstanceResourcePolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteAccessGrantsInstanceResourcePolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteAccessGrantsInstanceResourcePolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteAccessGrantsInstanceResourcePolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.DeleteAccessGrantsInstanceResourcePolicyRequest_AccountId, *v.AccountId)
+	}
+}
 func (in *DeleteAccessGrantsInstanceResourcePolicyInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -59,13 +71,26 @@ type DeleteAccessGrantsInstanceResourcePolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteAccessGrantsInstanceResourcePolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteAccessGrantsInstanceResourcePolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteAccessGrantsInstanceResourcePolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteAccessGrantsInstanceResourcePolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteAccessGrantsInstanceResourcePolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteAccessGrantsInstanceResourcePolicy, schemas.DeleteAccessGrantsInstanceResourcePolicyRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteAccessGrantsInstanceResourcePolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteAccessGrantsInstanceResourcePolicy, schemas.DeleteAccessGrantsInstanceResourcePolicyRequest, nil), output: &DeleteAccessGrantsInstanceResourcePolicyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
