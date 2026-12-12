@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -35,6 +37,18 @@ type GetManagedCertificateDetailsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetManagedCertificateDetailsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetManagedCertificateDetailsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetManagedCertificateDetailsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.GetManagedCertificateDetailsRequest_Identifier, *v.Identifier)
+	}
+}
+
 type GetManagedCertificateDetailsOutput struct {
 
 	// Contains details about the CloudFront managed ACM certificate.
@@ -46,13 +60,34 @@ type GetManagedCertificateDetailsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetManagedCertificateDetailsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetManagedCertificateDetailsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetManagedCertificateDetailsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ManagedCertificateDetails != nil {
+		s.WriteStruct(schemas.GetManagedCertificateDetailsResult_ManagedCertificateDetails)
+		v.ManagedCertificateDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetManagedCertificateDetailsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetManagedCertificateDetailsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetManagedCertificateDetailsResult_ManagedCertificateDetails:
+			v.ManagedCertificateDetails = &types.ManagedCertificateDetails{}
+			return v.ManagedCertificateDetails.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetManagedCertificateDetailsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetManagedCertificateDetails{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetManagedCertificateDetails, schemas.GetManagedCertificateDetailsRequest, schemas.GetManagedCertificateDetailsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetManagedCertificateDetails{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetManagedCertificateDetails, schemas.GetManagedCertificateDetailsRequest, schemas.GetManagedCertificateDetailsResult), output: &GetManagedCertificateDetailsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -39,6 +41,20 @@ type CreateStreamingDistributionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateStreamingDistributionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateStreamingDistributionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateStreamingDistributionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StreamingDistributionConfig != nil {
+		s.WriteStruct(schemas.CreateStreamingDistributionRequest_StreamingDistributionConfig)
+		v.StreamingDistributionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 // The returned result of the corresponding request.
 type CreateStreamingDistributionOutput struct {
 
@@ -57,13 +73,46 @@ type CreateStreamingDistributionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateStreamingDistributionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateStreamingDistributionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateStreamingDistributionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.CreateStreamingDistributionResult_ETag, *v.ETag)
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateStreamingDistributionResult_Location, *v.Location)
+	}
+	if v.StreamingDistribution != nil {
+		s.WriteStruct(schemas.CreateStreamingDistributionResult_StreamingDistribution)
+		v.StreamingDistribution.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateStreamingDistributionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateStreamingDistributionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateStreamingDistributionResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.CreateStreamingDistributionResult_ETag, v.ETag)
+		case schemas.CreateStreamingDistributionResult_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateStreamingDistributionResult_Location, v.Location)
+		case schemas.CreateStreamingDistributionResult_StreamingDistribution:
+			v.StreamingDistribution = &types.StreamingDistribution{}
+			return v.StreamingDistribution.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateStreamingDistributionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateStreamingDistribution{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateStreamingDistribution, schemas.CreateStreamingDistributionRequest, schemas.CreateStreamingDistributionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateStreamingDistribution{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateStreamingDistribution, schemas.CreateStreamingDistributionRequest, schemas.CreateStreamingDistributionResult), output: &CreateStreamingDistributionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

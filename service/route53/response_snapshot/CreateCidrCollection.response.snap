@@ -1,0 +1,5 @@
+200
+Content-Type: application/xml
+Location: __Location__
+
+<CreateCidrCollectionResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><Collection><Arn>__Arn__</Arn><Id>__Id__</Id><Name>__Name__</Name><Version>1</Version></Collection></CreateCidrCollectionResponse>

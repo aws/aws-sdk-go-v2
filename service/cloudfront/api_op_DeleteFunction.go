@@ -4,6 +4,8 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -46,6 +48,21 @@ type DeleteFunctionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteFunctionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteFunctionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteFunctionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IfMatch != nil {
+		s.WriteString(schemas.DeleteFunctionRequest_IfMatch, *v.IfMatch)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DeleteFunctionRequest_Name, *v.Name)
+	}
+}
+
 type DeleteFunctionOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -53,13 +70,26 @@ type DeleteFunctionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteFunctionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteFunctionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteFunctionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteFunctionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteFunction, schemas.DeleteFunctionRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteFunction, schemas.DeleteFunctionRequest, nil), output: &DeleteFunctionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -73,6 +74,25 @@ type PutMultiRegionAccessPointPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutMultiRegionAccessPointPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutMultiRegionAccessPointPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutMultiRegionAccessPointPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.PutMultiRegionAccessPointPolicyRequest_AccountId, *v.AccountId)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.PutMultiRegionAccessPointPolicyRequest_ClientToken, *v.ClientToken)
+	}
+	if v.Details != nil {
+		s.WriteStruct(schemas.PutMultiRegionAccessPointPolicyRequest_Details)
+		v.Details.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
 func (in *PutMultiRegionAccessPointPolicyInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -93,13 +113,32 @@ type PutMultiRegionAccessPointPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PutMultiRegionAccessPointPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PutMultiRegionAccessPointPolicyResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PutMultiRegionAccessPointPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RequestTokenARN != nil {
+		s.WriteString(schemas.PutMultiRegionAccessPointPolicyResult_RequestTokenARN, *v.RequestTokenARN)
+	}
+}
+func (v *PutMultiRegionAccessPointPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PutMultiRegionAccessPointPolicyResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PutMultiRegionAccessPointPolicyResult_RequestTokenARN:
+			v.RequestTokenARN = new(string)
+			return d.ReadString(schemas.PutMultiRegionAccessPointPolicyResult_RequestTokenARN, v.RequestTokenARN)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPutMultiRegionAccessPointPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpPutMultiRegionAccessPointPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutMultiRegionAccessPointPolicy, schemas.PutMultiRegionAccessPointPolicyRequest, schemas.PutMultiRegionAccessPointPolicyResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpPutMultiRegionAccessPointPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PutMultiRegionAccessPointPolicy, schemas.PutMultiRegionAccessPointPolicyRequest, schemas.PutMultiRegionAccessPointPolicyResult), output: &PutMultiRegionAccessPointPolicyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

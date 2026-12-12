@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -62,6 +63,20 @@ type DeleteJobTaggingInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteJobTaggingInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteJobTaggingRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteJobTaggingInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.DeleteJobTaggingRequest_AccountId, *v.AccountId)
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.DeleteJobTaggingRequest_JobId, *v.JobId)
+	}
+}
 func (in *DeleteJobTaggingInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -75,13 +90,26 @@ type DeleteJobTaggingOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteJobTaggingOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteJobTaggingResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteJobTaggingOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteJobTaggingOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteJobTaggingResult, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteJobTaggingMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteJobTagging{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteJobTagging, schemas.DeleteJobTaggingRequest, schemas.DeleteJobTaggingResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteJobTagging{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteJobTagging, schemas.DeleteJobTaggingRequest, schemas.DeleteJobTaggingResult), output: &DeleteJobTaggingOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

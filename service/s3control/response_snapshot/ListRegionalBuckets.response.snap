@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListRegionalBucketsResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><NextToken>__NextToken__</NextToken><RegionalBucketList><RegionalBucket><Bucket>__Bucket__</Bucket><BucketArn>__BucketArn__</BucketArn><CreationDate>2000-01-01T00:00:00Z</CreationDate><OutpostId>__OutpostId__</OutpostId><PublicAccessBlockEnabled>true</PublicAccessBlockEnabled></RegionalBucket><RegionalBucket><Bucket>__Bucket__</Bucket><BucketArn>__BucketArn__</BucketArn><CreationDate>2000-01-01T00:00:00Z</CreationDate><OutpostId>__OutpostId__</OutpostId><PublicAccessBlockEnabled>true</PublicAccessBlockEnabled></RegionalBucket></RegionalBucketList></ListRegionalBucketsResult>

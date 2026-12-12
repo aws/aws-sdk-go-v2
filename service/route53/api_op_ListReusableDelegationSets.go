@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -49,6 +51,21 @@ type ListReusableDelegationSetsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListReusableDelegationSetsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListReusableDelegationSetsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListReusableDelegationSetsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListReusableDelegationSetsRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListReusableDelegationSetsRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 // A complex type that contains information about the reusable delegation sets
 // that are associated with the current Amazon Web Services account.
 type ListReusableDelegationSetsOutput struct {
@@ -90,13 +107,52 @@ type ListReusableDelegationSetsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListReusableDelegationSetsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListReusableDelegationSetsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListReusableDelegationSetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DelegationSets != nil {
+		serializeDelegationSets(s, schemas.ListReusableDelegationSetsResponse_DelegationSets, v.DelegationSets)
+	}
+	s.WriteBool(schemas.ListReusableDelegationSetsResponse_IsTruncated, v.IsTruncated)
+	if v.Marker != nil {
+		s.WriteString(schemas.ListReusableDelegationSetsResponse_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListReusableDelegationSetsResponse_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ListReusableDelegationSetsResponse_NextMarker, *v.NextMarker)
+	}
+}
+func (v *ListReusableDelegationSetsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListReusableDelegationSetsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListReusableDelegationSetsResponse_DelegationSets:
+			return deserializeDelegationSets(d, schemas.ListReusableDelegationSetsResponse_DelegationSets, &v.DelegationSets)
+		case schemas.ListReusableDelegationSetsResponse_IsTruncated:
+			return d.ReadBool(schemas.ListReusableDelegationSetsResponse_IsTruncated, &v.IsTruncated)
+		case schemas.ListReusableDelegationSetsResponse_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.ListReusableDelegationSetsResponse_Marker, v.Marker)
+		case schemas.ListReusableDelegationSetsResponse_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.ListReusableDelegationSetsResponse_MaxItems, v.MaxItems)
+		case schemas.ListReusableDelegationSetsResponse_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ListReusableDelegationSetsResponse_NextMarker, v.NextMarker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListReusableDelegationSetsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListReusableDelegationSets{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListReusableDelegationSets, schemas.ListReusableDelegationSetsRequest, schemas.ListReusableDelegationSetsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListReusableDelegationSets{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListReusableDelegationSets, schemas.ListReusableDelegationSetsRequest, schemas.ListReusableDelegationSetsResponse), output: &ListReusableDelegationSetsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

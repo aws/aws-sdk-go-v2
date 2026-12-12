@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -41,6 +43,21 @@ type GetFunctionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetFunctionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetFunctionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetFunctionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.GetFunctionRequest_Name, *v.Name)
+	}
+	if v.Stage != "" {
+		s.WriteString(schemas.GetFunctionRequest_Stage, string(v.Stage))
+	}
+}
+
 type GetFunctionOutput struct {
 
 	// The content type (media type) of the response.
@@ -58,13 +75,43 @@ type GetFunctionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetFunctionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetFunctionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetFunctionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContentType != nil {
+		s.WriteString(schemas.GetFunctionResult_ContentType, *v.ContentType)
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.GetFunctionResult_ETag, *v.ETag)
+	}
+	if v.FunctionCode != nil {
+		s.WriteBlob(schemas.GetFunctionResult_FunctionCode, v.FunctionCode)
+	}
+}
+func (v *GetFunctionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetFunctionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetFunctionResult_ContentType:
+			v.ContentType = new(string)
+			return d.ReadString(schemas.GetFunctionResult_ContentType, v.ContentType)
+		case schemas.GetFunctionResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetFunctionResult_ETag, v.ETag)
+		case schemas.GetFunctionResult_FunctionCode:
+			return d.ReadBlob(schemas.GetFunctionResult_FunctionCode, &v.FunctionCode)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetFunctionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetFunction, schemas.GetFunctionRequest, schemas.GetFunctionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetFunction, schemas.GetFunctionRequest, schemas.GetFunctionResult), output: &GetFunctionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

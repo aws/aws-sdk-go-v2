@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -42,6 +44,18 @@ type GetTrafficPolicyInstanceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTrafficPolicyInstanceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTrafficPolicyInstanceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTrafficPolicyInstanceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetTrafficPolicyInstanceRequest_Id, *v.Id)
+	}
+}
+
 // A complex type that contains information about the resource record sets that
 // Amazon Route 53 created based on a specified traffic policy.
 type GetTrafficPolicyInstanceOutput struct {
@@ -57,13 +71,34 @@ type GetTrafficPolicyInstanceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTrafficPolicyInstanceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTrafficPolicyInstanceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTrafficPolicyInstanceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TrafficPolicyInstance != nil {
+		s.WriteStruct(schemas.GetTrafficPolicyInstanceResponse_TrafficPolicyInstance)
+		v.TrafficPolicyInstance.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetTrafficPolicyInstanceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetTrafficPolicyInstanceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetTrafficPolicyInstanceResponse_TrafficPolicyInstance:
+			v.TrafficPolicyInstance = &types.TrafficPolicyInstance{}
+			return v.TrafficPolicyInstance.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetTrafficPolicyInstanceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetTrafficPolicyInstance{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTrafficPolicyInstance, schemas.GetTrafficPolicyInstanceRequest, schemas.GetTrafficPolicyInstanceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetTrafficPolicyInstance{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTrafficPolicyInstance, schemas.GetTrafficPolicyInstanceRequest, schemas.GetTrafficPolicyInstanceResponse), output: &GetTrafficPolicyInstanceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

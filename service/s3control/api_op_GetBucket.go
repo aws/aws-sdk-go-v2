@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -90,6 +91,20 @@ type GetBucketInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetBucketInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetBucketRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetBucketInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetBucketRequest_AccountId, *v.AccountId)
+	}
+	if v.Bucket != nil {
+		s.WriteString(schemas.GetBucketRequest_Bucket, *v.Bucket)
+	}
+}
 func (in *GetBucketInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -114,13 +129,43 @@ type GetBucketOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetBucketOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetBucketResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetBucketOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bucket != nil {
+		s.WriteString(schemas.GetBucketResult_Bucket, *v.Bucket)
+	}
+	if v.CreationDate != nil {
+		s.WriteTime(schemas.GetBucketResult_CreationDate, *v.CreationDate)
+	}
+	if v.PublicAccessBlockEnabled != false {
+		s.WriteBool(schemas.GetBucketResult_PublicAccessBlockEnabled, v.PublicAccessBlockEnabled)
+	}
+}
+func (v *GetBucketOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetBucketResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetBucketResult_Bucket:
+			v.Bucket = new(string)
+			return d.ReadString(schemas.GetBucketResult_Bucket, v.Bucket)
+		case schemas.GetBucketResult_CreationDate:
+			v.CreationDate = new(time.Time)
+			return d.ReadTime(schemas.GetBucketResult_CreationDate, v.CreationDate)
+		case schemas.GetBucketResult_PublicAccessBlockEnabled:
+			return d.ReadBool(schemas.GetBucketResult_PublicAccessBlockEnabled, &v.PublicAccessBlockEnabled)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetBucketMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetBucket{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetBucket, schemas.GetBucketRequest, schemas.GetBucketResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetBucket{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetBucket, schemas.GetBucketRequest, schemas.GetBucketResult), output: &GetBucketOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

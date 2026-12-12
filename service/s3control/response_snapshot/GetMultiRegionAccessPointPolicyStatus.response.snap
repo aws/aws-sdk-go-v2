@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetMultiRegionAccessPointPolicyStatusResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><Established><IsPublic>true</IsPublic></Established></GetMultiRegionAccessPointPolicyStatusResult>

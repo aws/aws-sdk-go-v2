@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -50,6 +52,21 @@ type ListOriginAccessControlsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListOriginAccessControlsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListOriginAccessControlsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListOriginAccessControlsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListOriginAccessControlsRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListOriginAccessControlsRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListOriginAccessControlsOutput struct {
 
 	// A list of origin access controls.
@@ -61,13 +78,34 @@ type ListOriginAccessControlsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListOriginAccessControlsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListOriginAccessControlsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListOriginAccessControlsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OriginAccessControlList != nil {
+		s.WriteStruct(schemas.ListOriginAccessControlsResult_OriginAccessControlList)
+		v.OriginAccessControlList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListOriginAccessControlsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListOriginAccessControlsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListOriginAccessControlsResult_OriginAccessControlList:
+			v.OriginAccessControlList = &types.OriginAccessControlList{}
+			return v.OriginAccessControlList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListOriginAccessControlsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListOriginAccessControls{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListOriginAccessControls, schemas.ListOriginAccessControlsRequest, schemas.ListOriginAccessControlsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListOriginAccessControls{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListOriginAccessControls, schemas.ListOriginAccessControlsRequest, schemas.ListOriginAccessControlsResult), output: &ListOriginAccessControlsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -1,0 +1,7 @@
+200
+X-Amz-Access-Point-Alias: true
+X-Amz-Bucket-Arn: __BucketArn__
+X-Amz-Bucket-Location-Name: __BucketLocationName__
+X-Amz-Bucket-Location-Type: AvailabilityZone
+X-Amz-Bucket-Region: __BucketRegion__
+

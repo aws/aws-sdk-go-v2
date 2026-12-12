@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -58,6 +59,17 @@ type DeletePublicAccessBlockInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeletePublicAccessBlockInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeletePublicAccessBlockRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeletePublicAccessBlockInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.DeletePublicAccessBlockRequest_AccountId, *v.AccountId)
+	}
+}
 func (in *DeletePublicAccessBlockInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -71,13 +83,26 @@ type DeletePublicAccessBlockOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeletePublicAccessBlockOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeletePublicAccessBlockOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeletePublicAccessBlockOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeletePublicAccessBlockMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeletePublicAccessBlock{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeletePublicAccessBlock, schemas.DeletePublicAccessBlockRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeletePublicAccessBlock{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeletePublicAccessBlock, schemas.DeletePublicAccessBlockRequest, nil), output: &DeletePublicAccessBlockOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

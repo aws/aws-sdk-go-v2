@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListStorageLensConfigurationResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><NextToken>__NextToken__</NextToken><StorageLensConfiguration><HomeRegion>__HomeRegion__</HomeRegion><Id>__Id__</Id><IsEnabled>true</IsEnabled><StorageLensArn>__StorageLensArn__</StorageLensArn></StorageLensConfiguration><StorageLensConfiguration><HomeRegion>__HomeRegion__</HomeRegion><Id>__Id__</Id><IsEnabled>true</IsEnabled><StorageLensArn>__StorageLensArn__</StorageLensArn></StorageLensConfiguration></ListStorageLensConfigurationResult>

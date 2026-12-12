@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -73,6 +75,21 @@ type CreateResourceRecordSetProtectionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateResourceRecordSetProtectionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateResourceRecordSetProtectionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateResourceRecordSetProtectionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.CreateResourceRecordSetProtectionsRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.Protections != nil {
+		serializeResourceRecordSetProtectionConfigBatch(s, schemas.CreateResourceRecordSetProtectionsRequest_Protections, v.Protections)
+	}
+}
+
 type CreateResourceRecordSetProtectionsOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -80,13 +97,26 @@ type CreateResourceRecordSetProtectionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateResourceRecordSetProtectionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateResourceRecordSetProtectionsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateResourceRecordSetProtectionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *CreateResourceRecordSetProtectionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateResourceRecordSetProtectionsResponse, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateResourceRecordSetProtectionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateResourceRecordSetProtections{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateResourceRecordSetProtections, schemas.CreateResourceRecordSetProtectionsRequest, schemas.CreateResourceRecordSetProtectionsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateResourceRecordSetProtections{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateResourceRecordSetProtections, schemas.CreateResourceRecordSetProtectionsRequest, schemas.CreateResourceRecordSetProtectionsResponse), output: &CreateResourceRecordSetProtectionsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -35,6 +37,18 @@ type GetDistributionTenantInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDistributionTenantInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDistributionTenantRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDistributionTenantInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.GetDistributionTenantRequest_Identifier, *v.Identifier)
+	}
+}
+
 type GetDistributionTenantOutput struct {
 
 	// The distribution tenant that you retrieved.
@@ -49,13 +63,40 @@ type GetDistributionTenantOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDistributionTenantOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDistributionTenantResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDistributionTenantOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionTenant != nil {
+		s.WriteStruct(schemas.GetDistributionTenantResult_DistributionTenant)
+		v.DistributionTenant.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.GetDistributionTenantResult_ETag, *v.ETag)
+	}
+}
+func (v *GetDistributionTenantOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetDistributionTenantResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetDistributionTenantResult_DistributionTenant:
+			v.DistributionTenant = &types.DistributionTenant{}
+			return v.DistributionTenant.Deserialize(d)
+		case schemas.GetDistributionTenantResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetDistributionTenantResult_ETag, v.ETag)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetDistributionTenantMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetDistributionTenant{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDistributionTenant, schemas.GetDistributionTenantRequest, schemas.GetDistributionTenantResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetDistributionTenant{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDistributionTenant, schemas.GetDistributionTenantRequest, schemas.GetDistributionTenantResult), output: &GetDistributionTenantOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

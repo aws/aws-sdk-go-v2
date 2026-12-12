@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -37,6 +39,21 @@ type DescribeConnectionFunctionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeConnectionFunctionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeConnectionFunctionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeConnectionFunctionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.DescribeConnectionFunctionRequest_Identifier, *v.Identifier)
+	}
+	if v.Stage != "" {
+		s.WriteString(schemas.DescribeConnectionFunctionRequest_Stage, string(v.Stage))
+	}
+}
+
 type DescribeConnectionFunctionOutput struct {
 
 	// The connection function's summary.
@@ -51,13 +68,40 @@ type DescribeConnectionFunctionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeConnectionFunctionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeConnectionFunctionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeConnectionFunctionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionFunctionSummary != nil {
+		s.WriteStruct(schemas.DescribeConnectionFunctionResult_ConnectionFunctionSummary)
+		v.ConnectionFunctionSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.DescribeConnectionFunctionResult_ETag, *v.ETag)
+	}
+}
+func (v *DescribeConnectionFunctionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeConnectionFunctionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeConnectionFunctionResult_ConnectionFunctionSummary:
+			v.ConnectionFunctionSummary = &types.ConnectionFunctionSummary{}
+			return v.ConnectionFunctionSummary.Deserialize(d)
+		case schemas.DescribeConnectionFunctionResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.DescribeConnectionFunctionResult_ETag, v.ETag)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeConnectionFunctionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDescribeConnectionFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeConnectionFunction, schemas.DescribeConnectionFunctionRequest, schemas.DescribeConnectionFunctionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDescribeConnectionFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeConnectionFunction, schemas.DescribeConnectionFunctionRequest, schemas.DescribeConnectionFunctionResult), output: &DescribeConnectionFunctionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

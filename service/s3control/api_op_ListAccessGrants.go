@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -135,6 +136,38 @@ type ListAccessGrantsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListAccessGrantsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListAccessGrantsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListAccessGrantsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.ListAccessGrantsRequest_AccountId, *v.AccountId)
+	}
+	if v.ApplicationArn != nil {
+		s.WriteString(schemas.ListAccessGrantsRequest_ApplicationArn, *v.ApplicationArn)
+	}
+	if v.GrantScope != nil {
+		s.WriteString(schemas.ListAccessGrantsRequest_GrantScope, *v.GrantScope)
+	}
+	if v.GranteeIdentifier != nil {
+		s.WriteString(schemas.ListAccessGrantsRequest_GranteeIdentifier, *v.GranteeIdentifier)
+	}
+	if v.GranteeType != "" {
+		s.WriteString(schemas.ListAccessGrantsRequest_GranteeType, string(v.GranteeType))
+	}
+	if v.MaxResults != 0 {
+		s.WriteInt32(schemas.ListAccessGrantsRequest_MaxResults, v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListAccessGrantsRequest_NextToken, *v.NextToken)
+	}
+	if v.Permission != "" {
+		s.WriteString(schemas.ListAccessGrantsRequest_Permission, string(v.Permission))
+	}
+}
 func (in *ListAccessGrantsInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -157,13 +190,37 @@ type ListAccessGrantsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListAccessGrantsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListAccessGrantsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListAccessGrantsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessGrantsList != nil {
+		serializeAccessGrantsList(s, schemas.ListAccessGrantsResult_AccessGrantsList, v.AccessGrantsList)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListAccessGrantsResult_NextToken, *v.NextToken)
+	}
+}
+func (v *ListAccessGrantsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListAccessGrantsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListAccessGrantsResult_AccessGrantsList:
+			return deserializeAccessGrantsList(d, schemas.ListAccessGrantsResult_AccessGrantsList, &v.AccessGrantsList)
+		case schemas.ListAccessGrantsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListAccessGrantsResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListAccessGrantsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListAccessGrants{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListAccessGrants, schemas.ListAccessGrantsRequest, schemas.ListAccessGrantsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListAccessGrants{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListAccessGrants, schemas.ListAccessGrantsRequest, schemas.ListAccessGrantsResult), output: &ListAccessGrantsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

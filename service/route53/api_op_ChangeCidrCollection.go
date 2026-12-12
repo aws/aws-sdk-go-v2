@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -74,6 +76,24 @@ type ChangeCidrCollectionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChangeCidrCollectionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeCidrCollectionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeCidrCollectionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Changes != nil {
+		serializeCidrCollectionChanges(s, schemas.ChangeCidrCollectionRequest_Changes, v.Changes)
+	}
+	if v.CollectionVersion != nil {
+		s.WriteInt64(schemas.ChangeCidrCollectionRequest_CollectionVersion, *v.CollectionVersion)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ChangeCidrCollectionRequest_Id, *v.Id)
+	}
+}
+
 type ChangeCidrCollectionOutput struct {
 
 	// The ID that is returned by ChangeCidrCollection . You can use it as input to
@@ -88,13 +108,32 @@ type ChangeCidrCollectionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChangeCidrCollectionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeCidrCollectionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeCidrCollectionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.ChangeCidrCollectionResponse_Id, *v.Id)
+	}
+}
+func (v *ChangeCidrCollectionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeCidrCollectionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ChangeCidrCollectionResponse_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ChangeCidrCollectionResponse_Id, v.Id)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationChangeCidrCollectionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpChangeCidrCollection{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ChangeCidrCollection, schemas.ChangeCidrCollectionRequest, schemas.ChangeCidrCollectionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpChangeCidrCollection{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ChangeCidrCollection, schemas.ChangeCidrCollectionRequest, schemas.ChangeCidrCollectionResponse), output: &ChangeCidrCollectionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

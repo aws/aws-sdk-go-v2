@@ -1,0 +1,10 @@
+200
+Content-Type: application/xml
+X-Amz-Expiration: __Expiration__
+X-Amz-Request-Charged: requester
+X-Amz-Server-Side-Encryption: AES256
+X-Amz-Server-Side-Encryption-Aws-Kms-Key-Id: __SSEKMSKeyId__
+X-Amz-Server-Side-Encryption-Bucket-Key-Enabled: true
+X-Amz-Version-Id: __VersionId__
+
+<CompleteMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Bucket>__Bucket__</Bucket><ChecksumCRC32>__ChecksumCRC32__</ChecksumCRC32><ChecksumCRC32C>__ChecksumCRC32C__</ChecksumCRC32C><ChecksumCRC64NVME>__ChecksumCRC64NVME__</ChecksumCRC64NVME><ChecksumMD5>__ChecksumMD5__</ChecksumMD5><ChecksumSHA1>__ChecksumSHA1__</ChecksumSHA1><ChecksumSHA256>__ChecksumSHA256__</ChecksumSHA256><ChecksumSHA512>__ChecksumSHA512__</ChecksumSHA512><ChecksumType>COMPOSITE</ChecksumType><ChecksumXXHASH128>__ChecksumXXHASH128__</ChecksumXXHASH128><ChecksumXXHASH3>__ChecksumXXHASH3__</ChecksumXXHASH3><ChecksumXXHASH64>__ChecksumXXHASH64__</ChecksumXXHASH64><ETag>__ETag__</ETag><Key>__Key__</Key><Location>__Location__</Location></CompleteMultipartUploadResult>

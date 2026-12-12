@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -43,6 +45,24 @@ type ListConnectionFunctionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListConnectionFunctionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListConnectionFunctionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListConnectionFunctionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListConnectionFunctionsRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListConnectionFunctionsRequest_MaxItems, *v.MaxItems)
+	}
+	if v.Stage != "" {
+		s.WriteString(schemas.ListConnectionFunctionsRequest_Stage, string(v.Stage))
+	}
+}
+
 type ListConnectionFunctionsOutput struct {
 
 	// A list of connection functions.
@@ -58,13 +78,37 @@ type ListConnectionFunctionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListConnectionFunctionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListConnectionFunctionsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListConnectionFunctionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionFunctions != nil {
+		serializeConnectionFunctionSummaryList(s, schemas.ListConnectionFunctionsResult_ConnectionFunctions, v.ConnectionFunctions)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ListConnectionFunctionsResult_NextMarker, *v.NextMarker)
+	}
+}
+func (v *ListConnectionFunctionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListConnectionFunctionsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListConnectionFunctionsResult_ConnectionFunctions:
+			return deserializeConnectionFunctionSummaryList(d, schemas.ListConnectionFunctionsResult_ConnectionFunctions, &v.ConnectionFunctions)
+		case schemas.ListConnectionFunctionsResult_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ListConnectionFunctionsResult_NextMarker, v.NextMarker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListConnectionFunctionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListConnectionFunctions{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListConnectionFunctions, schemas.ListConnectionFunctionsRequest, schemas.ListConnectionFunctionsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListConnectionFunctions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListConnectionFunctions, schemas.ListConnectionFunctionsRequest, schemas.ListConnectionFunctionsResult), output: &ListConnectionFunctionsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

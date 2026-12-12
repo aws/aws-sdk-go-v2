@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -34,6 +36,18 @@ type GetFieldLevelEncryptionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetFieldLevelEncryptionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetFieldLevelEncryptionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetFieldLevelEncryptionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetFieldLevelEncryptionRequest_Id, *v.Id)
+	}
+}
+
 type GetFieldLevelEncryptionOutput struct {
 
 	// The current version of the field level encryption configuration. For example:
@@ -49,13 +63,40 @@ type GetFieldLevelEncryptionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetFieldLevelEncryptionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetFieldLevelEncryptionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetFieldLevelEncryptionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.GetFieldLevelEncryptionResult_ETag, *v.ETag)
+	}
+	if v.FieldLevelEncryption != nil {
+		s.WriteStruct(schemas.GetFieldLevelEncryptionResult_FieldLevelEncryption)
+		v.FieldLevelEncryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetFieldLevelEncryptionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetFieldLevelEncryptionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetFieldLevelEncryptionResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetFieldLevelEncryptionResult_ETag, v.ETag)
+		case schemas.GetFieldLevelEncryptionResult_FieldLevelEncryption:
+			v.FieldLevelEncryption = &types.FieldLevelEncryption{}
+			return v.FieldLevelEncryption.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetFieldLevelEncryptionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetFieldLevelEncryption{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetFieldLevelEncryption, schemas.GetFieldLevelEncryptionRequest, schemas.GetFieldLevelEncryptionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetFieldLevelEncryption{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetFieldLevelEncryption, schemas.GetFieldLevelEncryptionRequest, schemas.GetFieldLevelEncryptionResult), output: &GetFieldLevelEncryptionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

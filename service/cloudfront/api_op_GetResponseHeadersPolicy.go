@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -46,6 +48,18 @@ type GetResponseHeadersPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetResponseHeadersPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetResponseHeadersPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetResponseHeadersPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetResponseHeadersPolicyRequest_Id, *v.Id)
+	}
+}
+
 type GetResponseHeadersPolicyOutput struct {
 
 	// The version identifier for the current version of the response headers policy.
@@ -60,13 +74,40 @@ type GetResponseHeadersPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetResponseHeadersPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetResponseHeadersPolicyResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetResponseHeadersPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.GetResponseHeadersPolicyResult_ETag, *v.ETag)
+	}
+	if v.ResponseHeadersPolicy != nil {
+		s.WriteStruct(schemas.GetResponseHeadersPolicyResult_ResponseHeadersPolicy)
+		v.ResponseHeadersPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetResponseHeadersPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetResponseHeadersPolicyResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetResponseHeadersPolicyResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetResponseHeadersPolicyResult_ETag, v.ETag)
+		case schemas.GetResponseHeadersPolicyResult_ResponseHeadersPolicy:
+			v.ResponseHeadersPolicy = &types.ResponseHeadersPolicy{}
+			return v.ResponseHeadersPolicy.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetResponseHeadersPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetResponseHeadersPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetResponseHeadersPolicy, schemas.GetResponseHeadersPolicyRequest, schemas.GetResponseHeadersPolicyResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetResponseHeadersPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetResponseHeadersPolicy, schemas.GetResponseHeadersPolicyRequest, schemas.GetResponseHeadersPolicyResult), output: &GetResponseHeadersPolicyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

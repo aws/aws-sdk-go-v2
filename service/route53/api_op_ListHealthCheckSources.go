@@ -5,7 +5,9 @@ package route53
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -45,6 +47,21 @@ type ListHealthCheckSourcesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListHealthCheckSourcesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListHealthCheckSourcesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListHealthCheckSourcesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListHealthCheckSourcesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListHealthCheckSourcesRequest_NextToken, *v.NextToken)
+	}
+}
+
 // Contains the health check sources and pagination information that
 // ListHealthCheckSources returns.
 type ListHealthCheckSourcesOutput struct {
@@ -65,13 +82,37 @@ type ListHealthCheckSourcesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListHealthCheckSourcesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListHealthCheckSourcesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListHealthCheckSourcesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheckSources != nil {
+		serializeHealthCheckSources(s, schemas.ListHealthCheckSourcesResponse_HealthCheckSources, v.HealthCheckSources)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListHealthCheckSourcesResponse_NextToken, *v.NextToken)
+	}
+}
+func (v *ListHealthCheckSourcesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListHealthCheckSourcesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListHealthCheckSourcesResponse_HealthCheckSources:
+			return deserializeHealthCheckSources(d, schemas.ListHealthCheckSourcesResponse_HealthCheckSources, &v.HealthCheckSources)
+		case schemas.ListHealthCheckSourcesResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListHealthCheckSourcesResponse_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListHealthCheckSourcesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListHealthCheckSources{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListHealthCheckSources, schemas.ListHealthCheckSourcesRequest, schemas.ListHealthCheckSourcesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListHealthCheckSources{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListHealthCheckSources, schemas.ListHealthCheckSourcesRequest, schemas.ListHealthCheckSourcesResponse), output: &ListHealthCheckSourcesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

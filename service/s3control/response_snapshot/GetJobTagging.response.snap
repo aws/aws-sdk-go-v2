@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetJobTaggingResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><Tags><member><Key>__Key__</Key><Value>__Value__</Value></member><member><Key>__Key__</Key><Value>__Value__</Value></member></Tags></GetJobTaggingResult>

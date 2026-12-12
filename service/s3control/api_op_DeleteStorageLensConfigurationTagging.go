@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -55,6 +56,20 @@ type DeleteStorageLensConfigurationTaggingInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteStorageLensConfigurationTaggingInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteStorageLensConfigurationTaggingRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteStorageLensConfigurationTaggingInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.DeleteStorageLensConfigurationTaggingRequest_AccountId, *v.AccountId)
+	}
+	if v.ConfigId != nil {
+		s.WriteString(schemas.DeleteStorageLensConfigurationTaggingRequest_ConfigId, *v.ConfigId)
+	}
+}
 func (in *DeleteStorageLensConfigurationTaggingInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -68,13 +83,26 @@ type DeleteStorageLensConfigurationTaggingOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteStorageLensConfigurationTaggingOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteStorageLensConfigurationTaggingResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteStorageLensConfigurationTaggingOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteStorageLensConfigurationTaggingOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteStorageLensConfigurationTaggingResult, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteStorageLensConfigurationTaggingMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteStorageLensConfigurationTagging{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteStorageLensConfigurationTagging, schemas.DeleteStorageLensConfigurationTaggingRequest, schemas.DeleteStorageLensConfigurationTaggingResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteStorageLensConfigurationTagging{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteStorageLensConfigurationTagging, schemas.DeleteStorageLensConfigurationTaggingRequest, schemas.DeleteStorageLensConfigurationTaggingResult), output: &DeleteStorageLensConfigurationTaggingOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

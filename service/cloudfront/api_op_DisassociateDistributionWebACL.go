@@ -4,6 +4,8 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -37,6 +39,21 @@ type DisassociateDistributionWebACLInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisassociateDistributionWebACLInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisassociateDistributionWebACLRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisassociateDistributionWebACLInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.DisassociateDistributionWebACLRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.DisassociateDistributionWebACLRequest_IfMatch, *v.IfMatch)
+	}
+}
+
 type DisassociateDistributionWebACLOutput struct {
 
 	// The current version of the distribution.
@@ -51,13 +68,38 @@ type DisassociateDistributionWebACLOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisassociateDistributionWebACLOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisassociateDistributionWebACLResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisassociateDistributionWebACLOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.DisassociateDistributionWebACLResult_ETag, *v.ETag)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.DisassociateDistributionWebACLResult_Id, *v.Id)
+	}
+}
+func (v *DisassociateDistributionWebACLOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DisassociateDistributionWebACLResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DisassociateDistributionWebACLResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.DisassociateDistributionWebACLResult_ETag, v.ETag)
+		case schemas.DisassociateDistributionWebACLResult_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.DisassociateDistributionWebACLResult_Id, v.Id)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDisassociateDistributionWebACLMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDisassociateDistributionWebACL{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisassociateDistributionWebACL, schemas.DisassociateDistributionWebACLRequest, schemas.DisassociateDistributionWebACLResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDisassociateDistributionWebACL{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisassociateDistributionWebACL, schemas.DisassociateDistributionWebACLRequest, schemas.DisassociateDistributionWebACLResult), output: &DisassociateDistributionWebACLOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

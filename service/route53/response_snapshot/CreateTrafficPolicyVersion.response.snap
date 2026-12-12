@@ -1,0 +1,5 @@
+200
+Content-Type: application/xml
+Location: __Location__
+
+<CreateTrafficPolicyVersionResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><TrafficPolicy><Comment>__Comment__</Comment><Document>__Document__</Document><Id>__Id__</Id><Name>__Name__</Name><Type>SOA</Type><Version>1</Version></TrafficPolicy></CreateTrafficPolicyVersionResponse>

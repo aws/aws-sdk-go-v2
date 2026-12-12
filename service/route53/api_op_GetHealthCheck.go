@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -37,6 +39,18 @@ type GetHealthCheckInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetHealthCheckInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetHealthCheckRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetHealthCheckInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheckId != nil {
+		s.WriteString(schemas.GetHealthCheckRequest_HealthCheckId, *v.HealthCheckId)
+	}
+}
+
 // A complex type that contains the response to a GetHealthCheck request.
 type GetHealthCheckOutput struct {
 
@@ -52,13 +66,34 @@ type GetHealthCheckOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetHealthCheckOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetHealthCheckResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetHealthCheckOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheck != nil {
+		s.WriteStruct(schemas.GetHealthCheckResponse_HealthCheck)
+		v.HealthCheck.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetHealthCheckOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetHealthCheckResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetHealthCheckResponse_HealthCheck:
+			v.HealthCheck = &types.HealthCheck{}
+			return v.HealthCheck.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetHealthCheckMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetHealthCheck{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetHealthCheck, schemas.GetHealthCheckRequest, schemas.GetHealthCheckResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetHealthCheck{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetHealthCheck, schemas.GetHealthCheckRequest, schemas.GetHealthCheckResponse), output: &GetHealthCheckOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

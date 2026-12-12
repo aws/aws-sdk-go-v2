@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<Retention xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><EventHold>ON</EventHold><EventHoldDuration><Days>1</Days><Years>1</Years></EventHoldDuration><Mode>GOVERNANCE</Mode><RetainUntilDate>2000-01-01T00:00:00Z</RetainUntilDate></Retention>

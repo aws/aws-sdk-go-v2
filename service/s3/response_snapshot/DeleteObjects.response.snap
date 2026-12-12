@@ -1,0 +1,5 @@
+200
+Content-Type: application/xml
+X-Amz-Request-Charged: requester
+
+<DeleteResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Deleted><DeleteMarker>true</DeleteMarker><DeleteMarkerVersionId>__DeleteMarkerVersionId__</DeleteMarkerVersionId><Key>__Key__</Key><VersionId>__VersionId__</VersionId></Deleted><Deleted><DeleteMarker>true</DeleteMarker><DeleteMarkerVersionId>__DeleteMarkerVersionId__</DeleteMarkerVersionId><Key>__Key__</Key><VersionId>__VersionId__</VersionId></Deleted><Error><Code>__Code__</Code><Key>__Key__</Key><Message>__Message__</Message><VersionId>__VersionId__</VersionId></Error><Error><Code>__Code__</Code><Key>__Key__</Key><Message>__Message__</Message><VersionId>__VersionId__</VersionId></Error></DeleteResult>

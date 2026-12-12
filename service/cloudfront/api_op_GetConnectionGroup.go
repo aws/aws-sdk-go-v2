@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -34,6 +36,18 @@ type GetConnectionGroupInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetConnectionGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetConnectionGroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetConnectionGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.GetConnectionGroupRequest_Identifier, *v.Identifier)
+	}
+}
+
 type GetConnectionGroupOutput struct {
 
 	// The connection group that you retrieved.
@@ -48,13 +62,40 @@ type GetConnectionGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetConnectionGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetConnectionGroupResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetConnectionGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionGroup != nil {
+		s.WriteStruct(schemas.GetConnectionGroupResult_ConnectionGroup)
+		v.ConnectionGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.GetConnectionGroupResult_ETag, *v.ETag)
+	}
+}
+func (v *GetConnectionGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetConnectionGroupResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetConnectionGroupResult_ConnectionGroup:
+			v.ConnectionGroup = &types.ConnectionGroup{}
+			return v.ConnectionGroup.Deserialize(d)
+		case schemas.GetConnectionGroupResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetConnectionGroupResult_ETag, v.ETag)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetConnectionGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetConnectionGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetConnectionGroup, schemas.GetConnectionGroupRequest, schemas.GetConnectionGroupResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetConnectionGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetConnectionGroup, schemas.GetConnectionGroupRequest, schemas.GetConnectionGroupResult), output: &GetConnectionGroupOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

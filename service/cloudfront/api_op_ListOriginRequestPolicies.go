@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -57,6 +59,24 @@ type ListOriginRequestPoliciesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListOriginRequestPoliciesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListOriginRequestPoliciesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListOriginRequestPoliciesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListOriginRequestPoliciesRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListOriginRequestPoliciesRequest_MaxItems, *v.MaxItems)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ListOriginRequestPoliciesRequest_Type, string(v.Type))
+	}
+}
+
 type ListOriginRequestPoliciesOutput struct {
 
 	// A list of origin request policies.
@@ -68,13 +88,34 @@ type ListOriginRequestPoliciesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListOriginRequestPoliciesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListOriginRequestPoliciesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListOriginRequestPoliciesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OriginRequestPolicyList != nil {
+		s.WriteStruct(schemas.ListOriginRequestPoliciesResult_OriginRequestPolicyList)
+		v.OriginRequestPolicyList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListOriginRequestPoliciesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListOriginRequestPoliciesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListOriginRequestPoliciesResult_OriginRequestPolicyList:
+			v.OriginRequestPolicyList = &types.OriginRequestPolicyList{}
+			return v.OriginRequestPolicyList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListOriginRequestPoliciesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListOriginRequestPolicies{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListOriginRequestPolicies, schemas.ListOriginRequestPoliciesRequest, schemas.ListOriginRequestPoliciesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListOriginRequestPolicies{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListOriginRequestPolicies, schemas.ListOriginRequestPoliciesRequest, schemas.ListOriginRequestPoliciesResult), output: &ListOriginRequestPoliciesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

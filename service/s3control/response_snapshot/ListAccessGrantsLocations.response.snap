@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListAccessGrantsLocationsResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><AccessGrantsLocationsList><AccessGrantsLocation><AccessGrantsLocationArn>__AccessGrantsLocationArn__</AccessGrantsLocationArn><AccessGrantsLocationId>__AccessGrantsLocationId__</AccessGrantsLocationId><CreatedAt>2000-01-01T00:00:00Z</CreatedAt><IAMRoleArn>__IAMRoleArn__</IAMRoleArn><LocationScope>__LocationScope__</LocationScope></AccessGrantsLocation><AccessGrantsLocation><AccessGrantsLocationArn>__AccessGrantsLocationArn__</AccessGrantsLocationArn><AccessGrantsLocationId>__AccessGrantsLocationId__</AccessGrantsLocationId><CreatedAt>2000-01-01T00:00:00Z</CreatedAt><IAMRoleArn>__IAMRoleArn__</IAMRoleArn><LocationScope>__LocationScope__</LocationScope></AccessGrantsLocation></AccessGrantsLocationsList><NextToken>__NextToken__</NextToken></ListAccessGrantsLocationsResult>

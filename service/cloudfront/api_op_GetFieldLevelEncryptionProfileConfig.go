@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -34,6 +36,18 @@ type GetFieldLevelEncryptionProfileConfigInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetFieldLevelEncryptionProfileConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetFieldLevelEncryptionProfileConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetFieldLevelEncryptionProfileConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetFieldLevelEncryptionProfileConfigRequest_Id, *v.Id)
+	}
+}
+
 type GetFieldLevelEncryptionProfileConfigOutput struct {
 
 	// The current version of the field-level encryption profile configuration result.
@@ -49,13 +63,40 @@ type GetFieldLevelEncryptionProfileConfigOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetFieldLevelEncryptionProfileConfigOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetFieldLevelEncryptionProfileConfigResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetFieldLevelEncryptionProfileConfigOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.GetFieldLevelEncryptionProfileConfigResult_ETag, *v.ETag)
+	}
+	if v.FieldLevelEncryptionProfileConfig != nil {
+		s.WriteStruct(schemas.GetFieldLevelEncryptionProfileConfigResult_FieldLevelEncryptionProfileConfig)
+		v.FieldLevelEncryptionProfileConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetFieldLevelEncryptionProfileConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetFieldLevelEncryptionProfileConfigResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetFieldLevelEncryptionProfileConfigResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetFieldLevelEncryptionProfileConfigResult_ETag, v.ETag)
+		case schemas.GetFieldLevelEncryptionProfileConfigResult_FieldLevelEncryptionProfileConfig:
+			v.FieldLevelEncryptionProfileConfig = &types.FieldLevelEncryptionProfileConfig{}
+			return v.FieldLevelEncryptionProfileConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetFieldLevelEncryptionProfileConfigMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetFieldLevelEncryptionProfileConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetFieldLevelEncryptionProfileConfig, schemas.GetFieldLevelEncryptionProfileConfigRequest, schemas.GetFieldLevelEncryptionProfileConfigResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetFieldLevelEncryptionProfileConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetFieldLevelEncryptionProfileConfig, schemas.GetFieldLevelEncryptionProfileConfigRequest, schemas.GetFieldLevelEncryptionProfileConfigResult), output: &GetFieldLevelEncryptionProfileConfigOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

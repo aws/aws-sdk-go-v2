@@ -5,7 +5,9 @@ package route53
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -68,6 +70,24 @@ type ListQueryLoggingConfigsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListQueryLoggingConfigsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListQueryLoggingConfigsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListQueryLoggingConfigsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.ListQueryLoggingConfigsRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListQueryLoggingConfigsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListQueryLoggingConfigsRequest_NextToken, *v.NextToken)
+	}
+}
+
 type ListQueryLoggingConfigsOutput struct {
 
 	// An array that contains one [QueryLoggingConfig] element for each configuration for DNS query
@@ -96,13 +116,37 @@ type ListQueryLoggingConfigsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListQueryLoggingConfigsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListQueryLoggingConfigsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListQueryLoggingConfigsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListQueryLoggingConfigsResponse_NextToken, *v.NextToken)
+	}
+	if v.QueryLoggingConfigs != nil {
+		serializeQueryLoggingConfigs(s, schemas.ListQueryLoggingConfigsResponse_QueryLoggingConfigs, v.QueryLoggingConfigs)
+	}
+}
+func (v *ListQueryLoggingConfigsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListQueryLoggingConfigsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListQueryLoggingConfigsResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListQueryLoggingConfigsResponse_NextToken, v.NextToken)
+		case schemas.ListQueryLoggingConfigsResponse_QueryLoggingConfigs:
+			return deserializeQueryLoggingConfigs(d, schemas.ListQueryLoggingConfigsResponse_QueryLoggingConfigs, &v.QueryLoggingConfigs)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListQueryLoggingConfigsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListQueryLoggingConfigs{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListQueryLoggingConfigs, schemas.ListQueryLoggingConfigsRequest, schemas.ListQueryLoggingConfigsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListQueryLoggingConfigs{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListQueryLoggingConfigs, schemas.ListQueryLoggingConfigsRequest, schemas.ListQueryLoggingConfigsResponse), output: &ListQueryLoggingConfigsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

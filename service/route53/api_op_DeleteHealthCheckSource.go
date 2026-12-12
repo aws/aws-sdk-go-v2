@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -49,6 +51,18 @@ type DeleteHealthCheckSourceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteHealthCheckSourceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteHealthCheckSourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteHealthCheckSourceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheckSourceId != nil {
+		s.WriteString(schemas.DeleteHealthCheckSourceRequest_HealthCheckSourceId, *v.HealthCheckSourceId)
+	}
+}
+
 // Contains the ID and status of the health check source that
 // DeleteHealthCheckSource deletes.
 type DeleteHealthCheckSourceOutput struct {
@@ -71,13 +85,42 @@ type DeleteHealthCheckSourceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteHealthCheckSourceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteHealthCheckSourceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteHealthCheckSourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheckSourceId != nil {
+		s.WriteString(schemas.DeleteHealthCheckSourceResponse_HealthCheckSourceId, *v.HealthCheckSourceId)
+	}
+	if v.HealthCheckSourceStatus != "" {
+		s.WriteString(schemas.DeleteHealthCheckSourceResponse_HealthCheckSourceStatus, string(v.HealthCheckSourceStatus))
+	}
+}
+func (v *DeleteHealthCheckSourceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteHealthCheckSourceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeleteHealthCheckSourceResponse_HealthCheckSourceId:
+			v.HealthCheckSourceId = new(string)
+			return d.ReadString(schemas.DeleteHealthCheckSourceResponse_HealthCheckSourceId, v.HealthCheckSourceId)
+		case schemas.DeleteHealthCheckSourceResponse_HealthCheckSourceStatus:
+			var ev string
+			if err := d.ReadString(schemas.DeleteHealthCheckSourceResponse_HealthCheckSourceStatus, &ev); err != nil {
+				return err
+			}
+			v.HealthCheckSourceStatus = types.HealthCheckSourceStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteHealthCheckSourceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteHealthCheckSource{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteHealthCheckSource, schemas.DeleteHealthCheckSourceRequest, schemas.DeleteHealthCheckSourceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteHealthCheckSource{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteHealthCheckSource, schemas.DeleteHealthCheckSourceRequest, schemas.DeleteHealthCheckSourceResponse), output: &DeleteHealthCheckSourceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

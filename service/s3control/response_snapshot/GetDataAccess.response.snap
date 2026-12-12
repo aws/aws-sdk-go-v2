@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetDataAccessResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><Credentials><AccessKeyId>__AccessKeyId__</AccessKeyId><Expiration>2000-01-01T00:00:00Z</Expiration><SecretAccessKey>__SecretAccessKey__</SecretAccessKey><SessionToken>__SessionToken__</SessionToken></Credentials><Grantee><GranteeIdentifier>__GranteeIdentifier__</GranteeIdentifier><GranteeType>DIRECTORY_USER</GranteeType></Grantee><MatchedGrantTarget>__MatchedGrantTarget__</MatchedGrantTarget><MatchedInstanceArn>__MatchedInstanceArn__</MatchedInstanceArn></GetDataAccessResult>

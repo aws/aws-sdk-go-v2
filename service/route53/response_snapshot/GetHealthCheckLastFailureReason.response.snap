@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetHealthCheckLastFailureReasonResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><HealthCheckObservations><HealthCheckObservation><IPAddress>__IPAddress__</IPAddress><Region>us-east-1</Region><StatusReport><CheckedTime>2000-01-01T00:00:00Z</CheckedTime><Status>__Status__</Status></StatusReport></HealthCheckObservation><HealthCheckObservation><IPAddress>__IPAddress__</IPAddress><Region>us-east-1</Region><StatusReport><CheckedTime>2000-01-01T00:00:00Z</CheckedTime><Status>__Status__</Status></StatusReport></HealthCheckObservation></HealthCheckObservations></GetHealthCheckLastFailureReasonResponse>

@@ -5,7 +5,9 @@ package route53
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -107,6 +109,36 @@ type ListHostedZoneChangeBatchesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListHostedZoneChangeBatchesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListHostedZoneChangeBatchesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListHostedZoneChangeBatchesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.ListHostedZoneChangeBatchesRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListHostedZoneChangeBatchesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListHostedZoneChangeBatchesRequest_NextToken, *v.NextToken)
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.ListHostedZoneChangeBatchesRequest_SortOrder, string(v.SortOrder))
+	}
+	if v.StartAfterChangeId != nil {
+		s.WriteString(schemas.ListHostedZoneChangeBatchesRequest_StartAfterChangeId, *v.StartAfterChangeId)
+	}
+	if v.SubmittedAfter != nil {
+		s.WriteString(schemas.ListHostedZoneChangeBatchesRequest_SubmittedAfter, *v.SubmittedAfter)
+	}
+	if v.SubmittedBefore != nil {
+		s.WriteString(schemas.ListHostedZoneChangeBatchesRequest_SubmittedBefore, *v.SubmittedBefore)
+	}
+}
+
 type ListHostedZoneChangeBatchesOutput struct {
 
 	// A summary of each change batch on this page of results. The list is empty if
@@ -127,13 +159,37 @@ type ListHostedZoneChangeBatchesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListHostedZoneChangeBatchesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListHostedZoneChangeBatchesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListHostedZoneChangeBatchesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeBatchSummaries != nil {
+		serializeChangeBatchSummaries(s, schemas.ListHostedZoneChangeBatchesResponse_ChangeBatchSummaries, v.ChangeBatchSummaries)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListHostedZoneChangeBatchesResponse_NextToken, *v.NextToken)
+	}
+}
+func (v *ListHostedZoneChangeBatchesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListHostedZoneChangeBatchesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListHostedZoneChangeBatchesResponse_ChangeBatchSummaries:
+			return deserializeChangeBatchSummaries(d, schemas.ListHostedZoneChangeBatchesResponse_ChangeBatchSummaries, &v.ChangeBatchSummaries)
+		case schemas.ListHostedZoneChangeBatchesResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListHostedZoneChangeBatchesResponse_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListHostedZoneChangeBatchesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListHostedZoneChangeBatches{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListHostedZoneChangeBatches, schemas.ListHostedZoneChangeBatchesRequest, schemas.ListHostedZoneChangeBatchesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListHostedZoneChangeBatches{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListHostedZoneChangeBatches, schemas.ListHostedZoneChangeBatchesRequest, schemas.ListHostedZoneChangeBatchesResponse), output: &ListHostedZoneChangeBatchesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

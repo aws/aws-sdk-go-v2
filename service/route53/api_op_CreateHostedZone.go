@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -167,6 +169,40 @@ type CreateHostedZoneInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateHostedZoneInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateHostedZoneRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateHostedZoneInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.CreateHostedZoneRequest_CallerReference, *v.CallerReference)
+	}
+	if v.ChangeGuardrails != nil {
+		serializeChangeGuardrails(s, schemas.CreateHostedZoneRequest_ChangeGuardrails, v.ChangeGuardrails)
+	}
+	if v.DelegationSetId != nil {
+		s.WriteString(schemas.CreateHostedZoneRequest_DelegationSetId, *v.DelegationSetId)
+	}
+	if v.EnablePublicDNSFallback != nil {
+		s.WriteBool(schemas.CreateHostedZoneRequest_EnablePublicDNSFallback, *v.EnablePublicDNSFallback)
+	}
+	if v.HostedZoneConfig != nil {
+		s.WriteStruct(schemas.CreateHostedZoneRequest_HostedZoneConfig)
+		v.HostedZoneConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateHostedZoneRequest_Name, *v.Name)
+	}
+	if v.VPC != nil {
+		s.WriteStruct(schemas.CreateHostedZoneRequest_VPC)
+		v.VPC.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 // A complex type containing the response information for the hosted zone.
 type CreateHostedZoneOutput struct {
 
@@ -200,13 +236,64 @@ type CreateHostedZoneOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateHostedZoneOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateHostedZoneResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateHostedZoneOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeInfo != nil {
+		s.WriteStruct(schemas.CreateHostedZoneResponse_ChangeInfo)
+		v.ChangeInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DelegationSet != nil {
+		s.WriteStruct(schemas.CreateHostedZoneResponse_DelegationSet)
+		v.DelegationSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HostedZone != nil {
+		s.WriteStruct(schemas.CreateHostedZoneResponse_HostedZone)
+		v.HostedZone.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateHostedZoneResponse_Location, *v.Location)
+	}
+	if v.VPC != nil {
+		s.WriteStruct(schemas.CreateHostedZoneResponse_VPC)
+		v.VPC.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateHostedZoneOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateHostedZoneResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateHostedZoneResponse_ChangeInfo:
+			v.ChangeInfo = &types.ChangeInfo{}
+			return v.ChangeInfo.Deserialize(d)
+		case schemas.CreateHostedZoneResponse_DelegationSet:
+			v.DelegationSet = &types.DelegationSet{}
+			return v.DelegationSet.Deserialize(d)
+		case schemas.CreateHostedZoneResponse_HostedZone:
+			v.HostedZone = &types.HostedZone{}
+			return v.HostedZone.Deserialize(d)
+		case schemas.CreateHostedZoneResponse_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateHostedZoneResponse_Location, v.Location)
+		case schemas.CreateHostedZoneResponse_VPC:
+			v.VPC = &types.VPC{}
+			return v.VPC.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateHostedZoneMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateHostedZone{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateHostedZone, schemas.CreateHostedZoneRequest, schemas.CreateHostedZoneResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateHostedZone{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateHostedZone, schemas.CreateHostedZoneRequest, schemas.CreateHostedZoneResponse), output: &CreateHostedZoneOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

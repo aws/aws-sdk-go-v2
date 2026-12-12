@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -43,6 +45,23 @@ type CreateInvalidationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateInvalidationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateInvalidationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateInvalidationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionId != nil {
+		s.WriteString(schemas.CreateInvalidationRequest_DistributionId, *v.DistributionId)
+	}
+	if v.InvalidationBatch != nil {
+		s.WriteStruct(schemas.CreateInvalidationRequest_InvalidationBatch)
+		v.InvalidationBatch.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 // The returned result of the corresponding request.
 type CreateInvalidationOutput struct {
 
@@ -59,13 +78,40 @@ type CreateInvalidationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateInvalidationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateInvalidationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateInvalidationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Invalidation != nil {
+		s.WriteStruct(schemas.CreateInvalidationResult_Invalidation)
+		v.Invalidation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateInvalidationResult_Location, *v.Location)
+	}
+}
+func (v *CreateInvalidationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateInvalidationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateInvalidationResult_Invalidation:
+			v.Invalidation = &types.Invalidation{}
+			return v.Invalidation.Deserialize(d)
+		case schemas.CreateInvalidationResult_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateInvalidationResult_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateInvalidationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateInvalidation{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateInvalidation, schemas.CreateInvalidationRequest, schemas.CreateInvalidationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateInvalidation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateInvalidation, schemas.CreateInvalidationRequest, schemas.CreateInvalidationResult), output: &CreateInvalidationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

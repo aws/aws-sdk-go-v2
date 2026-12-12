@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -76,6 +77,26 @@ type UpdateJobStatusInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateJobStatusInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateJobStatusRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateJobStatusInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.UpdateJobStatusRequest_AccountId, *v.AccountId)
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.UpdateJobStatusRequest_JobId, *v.JobId)
+	}
+	if v.RequestedJobStatus != "" {
+		s.WriteString(schemas.UpdateJobStatusRequest_RequestedJobStatus, string(v.RequestedJobStatus))
+	}
+	if v.StatusUpdateReason != nil {
+		s.WriteString(schemas.UpdateJobStatusRequest_StatusUpdateReason, *v.StatusUpdateReason)
+	}
+}
 func (in *UpdateJobStatusInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -99,13 +120,48 @@ type UpdateJobStatusOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateJobStatusOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateJobStatusResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateJobStatusOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.JobId != nil {
+		s.WriteString(schemas.UpdateJobStatusResult_JobId, *v.JobId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateJobStatusResult_Status, string(v.Status))
+	}
+	if v.StatusUpdateReason != nil {
+		s.WriteString(schemas.UpdateJobStatusResult_StatusUpdateReason, *v.StatusUpdateReason)
+	}
+}
+func (v *UpdateJobStatusOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateJobStatusResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateJobStatusResult_JobId:
+			v.JobId = new(string)
+			return d.ReadString(schemas.UpdateJobStatusResult_JobId, v.JobId)
+		case schemas.UpdateJobStatusResult_Status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateJobStatusResult_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.JobStatus(ev)
+			return nil
+		case schemas.UpdateJobStatusResult_StatusUpdateReason:
+			v.StatusUpdateReason = new(string)
+			return d.ReadString(schemas.UpdateJobStatusResult_StatusUpdateReason, v.StatusUpdateReason)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateJobStatusMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateJobStatus{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateJobStatus, schemas.UpdateJobStatusRequest, schemas.UpdateJobStatusResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateJobStatus{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateJobStatus, schemas.UpdateJobStatusRequest, schemas.UpdateJobStatusResult), output: &UpdateJobStatusOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

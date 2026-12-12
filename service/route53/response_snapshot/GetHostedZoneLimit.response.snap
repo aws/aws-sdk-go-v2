@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetHostedZoneLimitResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><Count>1</Count><Limit><Type>MAX_RRSETS_BY_ZONE</Type><Value>1</Value></Limit></GetHostedZoneLimitResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateAccessPointResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><AccessPointArn>__AccessPointArn__</AccessPointArn><Alias>__Alias__</Alias></CreateAccessPointResult>

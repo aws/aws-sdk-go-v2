@@ -1,0 +1,5 @@
+200
+Content-Type: application/xml
+Location: __Location__
+
+<CreateQueryLoggingConfigResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><QueryLoggingConfig><CloudWatchLogsLogGroupArn>__CloudWatchLogsLogGroupArn__</CloudWatchLogsLogGroupArn><HostedZoneId>__HostedZoneId__</HostedZoneId><Id>__Id__</Id></QueryLoggingConfig></CreateQueryLoggingConfigResponse>

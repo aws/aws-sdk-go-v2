@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -79,6 +81,30 @@ type CopyDistributionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CopyDistributionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CopyDistributionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CopyDistributionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.CopyDistributionRequest_CallerReference, *v.CallerReference)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.CopyDistributionRequest_Enabled, *v.Enabled)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.CopyDistributionRequest_IfMatch, *v.IfMatch)
+	}
+	if v.PrimaryDistributionId != nil {
+		s.WriteString(schemas.CopyDistributionRequest_PrimaryDistributionId, *v.PrimaryDistributionId)
+	}
+	if v.Staging != nil {
+		s.WriteBool(schemas.CopyDistributionRequest_Staging, *v.Staging)
+	}
+}
+
 type CopyDistributionOutput struct {
 
 	// A distribution tells CloudFront where you want content to be delivered from,
@@ -97,13 +123,46 @@ type CopyDistributionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CopyDistributionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CopyDistributionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CopyDistributionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Distribution != nil {
+		s.WriteStruct(schemas.CopyDistributionResult_Distribution)
+		v.Distribution.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.CopyDistributionResult_ETag, *v.ETag)
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CopyDistributionResult_Location, *v.Location)
+	}
+}
+func (v *CopyDistributionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CopyDistributionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CopyDistributionResult_Distribution:
+			v.Distribution = &types.Distribution{}
+			return v.Distribution.Deserialize(d)
+		case schemas.CopyDistributionResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.CopyDistributionResult_ETag, v.ETag)
+		case schemas.CopyDistributionResult_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CopyDistributionResult_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCopyDistributionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCopyDistribution{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CopyDistribution, schemas.CopyDistributionRequest, schemas.CopyDistributionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCopyDistribution{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CopyDistribution, schemas.CopyDistributionRequest, schemas.CopyDistributionResult), output: &CopyDistributionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

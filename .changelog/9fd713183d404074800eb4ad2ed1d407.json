@@ -1,0 +1,11 @@
+{
+    "id": "9fd71318-3d40-4074-800e-b4ad2ed1d407",
+    "type": "feature",
+    "description": "Enable schema-based (de)serialization for this service.",
+    "modules": [
+        "service/cloudfront",
+        "service/route53",
+        "service/s3",
+        "service/s3control"
+    ]
+}

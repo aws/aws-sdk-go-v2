@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -65,6 +67,27 @@ type ChangeTagsForResourceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChangeTagsForResourceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeTagsForResourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeTagsForResourceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AddTags != nil {
+		serializeTagList(s, schemas.ChangeTagsForResourceRequest_AddTags, v.AddTags)
+	}
+	if v.RemoveTagKeys != nil {
+		serializeTagKeyList(s, schemas.ChangeTagsForResourceRequest_RemoveTagKeys, v.RemoveTagKeys)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.ChangeTagsForResourceRequest_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.ChangeTagsForResourceRequest_ResourceType, string(v.ResourceType))
+	}
+}
+
 // Empty response for the request.
 type ChangeTagsForResourceOutput struct {
 	// Metadata pertaining to the operation's result.
@@ -73,13 +96,26 @@ type ChangeTagsForResourceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ChangeTagsForResourceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ChangeTagsForResourceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ChangeTagsForResourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *ChangeTagsForResourceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ChangeTagsForResourceResponse, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationChangeTagsForResourceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpChangeTagsForResource{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ChangeTagsForResource, schemas.ChangeTagsForResourceRequest, schemas.ChangeTagsForResourceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpChangeTagsForResource{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ChangeTagsForResource, schemas.ChangeTagsForResourceRequest, schemas.ChangeTagsForResourceResponse), output: &ChangeTagsForResourceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

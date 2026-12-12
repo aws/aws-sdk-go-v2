@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateAccessGrantsInstanceResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><AccessGrantsInstanceArn>__AccessGrantsInstanceArn__</AccessGrantsInstanceArn><AccessGrantsInstanceId>__AccessGrantsInstanceId__</AccessGrantsInstanceId><CreatedAt>2000-01-01T00:00:00Z</CreatedAt><IdentityCenterApplicationArn>__IdentityCenterApplicationArn__</IdentityCenterApplicationArn><IdentityCenterArn>__IdentityCenterArn__</IdentityCenterArn><IdentityCenterInstanceArn>__IdentityCenterInstanceArn__</IdentityCenterInstanceArn></CreateAccessGrantsInstanceResult>

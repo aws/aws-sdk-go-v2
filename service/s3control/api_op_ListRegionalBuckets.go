@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -63,6 +64,26 @@ type ListRegionalBucketsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListRegionalBucketsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListRegionalBucketsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListRegionalBucketsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.ListRegionalBucketsRequest_AccountId, *v.AccountId)
+	}
+	if v.MaxResults != 0 {
+		s.WriteInt32(schemas.ListRegionalBucketsRequest_MaxResults, v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListRegionalBucketsRequest_NextToken, *v.NextToken)
+	}
+	if v.OutpostId != nil {
+		s.WriteString(schemas.ListRegionalBucketsRequest_OutpostId, *v.OutpostId)
+	}
+}
 func (in *ListRegionalBucketsInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -86,13 +107,37 @@ type ListRegionalBucketsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListRegionalBucketsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListRegionalBucketsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListRegionalBucketsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListRegionalBucketsResult_NextToken, *v.NextToken)
+	}
+	if v.RegionalBucketList != nil {
+		serializeRegionalBucketList(s, schemas.ListRegionalBucketsResult_RegionalBucketList, v.RegionalBucketList)
+	}
+}
+func (v *ListRegionalBucketsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListRegionalBucketsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListRegionalBucketsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListRegionalBucketsResult_NextToken, v.NextToken)
+		case schemas.ListRegionalBucketsResult_RegionalBucketList:
+			return deserializeRegionalBucketList(d, schemas.ListRegionalBucketsResult_RegionalBucketList, &v.RegionalBucketList)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListRegionalBucketsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListRegionalBuckets{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListRegionalBuckets, schemas.ListRegionalBucketsRequest, schemas.ListRegionalBucketsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListRegionalBuckets{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListRegionalBuckets, schemas.ListRegionalBucketsRequest, schemas.ListRegionalBucketsResult), output: &ListRegionalBucketsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

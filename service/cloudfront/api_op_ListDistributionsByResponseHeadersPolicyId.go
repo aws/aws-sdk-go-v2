@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -51,6 +53,24 @@ type ListDistributionsByResponseHeadersPolicyIdInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByResponseHeadersPolicyIdInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByResponseHeadersPolicyIdRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByResponseHeadersPolicyIdInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionsByResponseHeadersPolicyIdRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionsByResponseHeadersPolicyIdRequest_MaxItems, *v.MaxItems)
+	}
+	if v.ResponseHeadersPolicyId != nil {
+		s.WriteString(schemas.ListDistributionsByResponseHeadersPolicyIdRequest_ResponseHeadersPolicyId, *v.ResponseHeadersPolicyId)
+	}
+}
+
 type ListDistributionsByResponseHeadersPolicyIdOutput struct {
 
 	// A list of distribution IDs.
@@ -62,13 +82,34 @@ type ListDistributionsByResponseHeadersPolicyIdOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByResponseHeadersPolicyIdOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByResponseHeadersPolicyIdResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByResponseHeadersPolicyIdOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionIdList != nil {
+		s.WriteStruct(schemas.ListDistributionsByResponseHeadersPolicyIdResult_DistributionIdList)
+		v.DistributionIdList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListDistributionsByResponseHeadersPolicyIdOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionsByResponseHeadersPolicyIdResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionsByResponseHeadersPolicyIdResult_DistributionIdList:
+			v.DistributionIdList = &types.DistributionIdList{}
+			return v.DistributionIdList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionsByResponseHeadersPolicyIdMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributionsByResponseHeadersPolicyId{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByResponseHeadersPolicyId, schemas.ListDistributionsByResponseHeadersPolicyIdRequest, schemas.ListDistributionsByResponseHeadersPolicyIdResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributionsByResponseHeadersPolicyId{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByResponseHeadersPolicyId, schemas.ListDistributionsByResponseHeadersPolicyIdRequest, schemas.ListDistributionsByResponseHeadersPolicyIdResult), output: &ListDistributionsByResponseHeadersPolicyIdOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

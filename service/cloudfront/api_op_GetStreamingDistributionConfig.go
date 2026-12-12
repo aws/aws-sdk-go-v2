@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -35,6 +37,18 @@ type GetStreamingDistributionConfigInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetStreamingDistributionConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetStreamingDistributionConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetStreamingDistributionConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetStreamingDistributionConfigRequest_Id, *v.Id)
+	}
+}
+
 // The returned result of the corresponding request.
 type GetStreamingDistributionConfigOutput struct {
 
@@ -50,13 +64,40 @@ type GetStreamingDistributionConfigOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetStreamingDistributionConfigOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetStreamingDistributionConfigResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetStreamingDistributionConfigOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.GetStreamingDistributionConfigResult_ETag, *v.ETag)
+	}
+	if v.StreamingDistributionConfig != nil {
+		s.WriteStruct(schemas.GetStreamingDistributionConfigResult_StreamingDistributionConfig)
+		v.StreamingDistributionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetStreamingDistributionConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetStreamingDistributionConfigResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetStreamingDistributionConfigResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetStreamingDistributionConfigResult_ETag, v.ETag)
+		case schemas.GetStreamingDistributionConfigResult_StreamingDistributionConfig:
+			v.StreamingDistributionConfig = &types.StreamingDistributionConfig{}
+			return v.StreamingDistributionConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetStreamingDistributionConfigMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetStreamingDistributionConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetStreamingDistributionConfig, schemas.GetStreamingDistributionConfigRequest, schemas.GetStreamingDistributionConfigResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetStreamingDistributionConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetStreamingDistributionConfig, schemas.GetStreamingDistributionConfigRequest, schemas.GetStreamingDistributionConfigResult), output: &GetStreamingDistributionConfigOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

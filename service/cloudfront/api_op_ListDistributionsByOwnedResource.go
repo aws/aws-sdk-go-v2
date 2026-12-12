@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -45,6 +47,24 @@ type ListDistributionsByOwnedResourceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByOwnedResourceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByOwnedResourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByOwnedResourceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionsByOwnedResourceRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionsByOwnedResourceRequest_MaxItems, *v.MaxItems)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.ListDistributionsByOwnedResourceRequest_ResourceArn, *v.ResourceArn)
+	}
+}
+
 type ListDistributionsByOwnedResourceOutput struct {
 
 	// The list of distributions that are using the shared resource.
@@ -56,13 +76,34 @@ type ListDistributionsByOwnedResourceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByOwnedResourceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByOwnedResourceResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByOwnedResourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionList != nil {
+		s.WriteStruct(schemas.ListDistributionsByOwnedResourceResult_DistributionList)
+		v.DistributionList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListDistributionsByOwnedResourceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionsByOwnedResourceResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionsByOwnedResourceResult_DistributionList:
+			v.DistributionList = &types.DistributionIdOwnerList{}
+			return v.DistributionList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionsByOwnedResourceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributionsByOwnedResource{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByOwnedResource, schemas.ListDistributionsByOwnedResourceRequest, schemas.ListDistributionsByOwnedResourceResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributionsByOwnedResource{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByOwnedResource, schemas.ListDistributionsByOwnedResourceRequest, schemas.ListDistributionsByOwnedResourceResult), output: &ListDistributionsByOwnedResourceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

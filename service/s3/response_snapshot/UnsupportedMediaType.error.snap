@@ -1,0 +1,4 @@
+415
+Content-Type: application/xml
+
+<Error><Code>UnsupportedMediaType</Code><Message>__Message__</Message></Error>

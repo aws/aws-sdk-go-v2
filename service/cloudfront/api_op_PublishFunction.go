@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -49,6 +51,21 @@ type PublishFunctionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PublishFunctionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublishFunctionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublishFunctionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IfMatch != nil {
+		s.WriteString(schemas.PublishFunctionRequest_IfMatch, *v.IfMatch)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PublishFunctionRequest_Name, *v.Name)
+	}
+}
+
 type PublishFunctionOutput struct {
 
 	// Contains configuration information and metadata about a CloudFront function.
@@ -60,13 +77,34 @@ type PublishFunctionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PublishFunctionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PublishFunctionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PublishFunctionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FunctionSummary != nil {
+		s.WriteStruct(schemas.PublishFunctionResult_FunctionSummary)
+		v.FunctionSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PublishFunctionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PublishFunctionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PublishFunctionResult_FunctionSummary:
+			v.FunctionSummary = &types.FunctionSummary{}
+			return v.FunctionSummary.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationPublishFunctionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpPublishFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PublishFunction, schemas.PublishFunctionRequest, schemas.PublishFunctionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpPublishFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.PublishFunction, schemas.PublishFunctionRequest, schemas.PublishFunctionResult), output: &PublishFunctionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

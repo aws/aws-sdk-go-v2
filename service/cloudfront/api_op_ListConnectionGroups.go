@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -39,6 +41,26 @@ type ListConnectionGroupsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListConnectionGroupsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListConnectionGroupsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListConnectionGroupsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociationFilter != nil {
+		s.WriteStruct(schemas.ListConnectionGroupsRequest_AssociationFilter)
+		v.AssociationFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListConnectionGroupsRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListConnectionGroupsRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListConnectionGroupsOutput struct {
 
 	// The list of connection groups that you retrieved.
@@ -55,13 +77,37 @@ type ListConnectionGroupsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListConnectionGroupsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListConnectionGroupsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListConnectionGroupsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionGroups != nil {
+		serializeConnectionGroupSummaryList(s, schemas.ListConnectionGroupsResult_ConnectionGroups, v.ConnectionGroups)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ListConnectionGroupsResult_NextMarker, *v.NextMarker)
+	}
+}
+func (v *ListConnectionGroupsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListConnectionGroupsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListConnectionGroupsResult_ConnectionGroups:
+			return deserializeConnectionGroupSummaryList(d, schemas.ListConnectionGroupsResult_ConnectionGroups, &v.ConnectionGroups)
+		case schemas.ListConnectionGroupsResult_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ListConnectionGroupsResult_NextMarker, v.NextMarker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListConnectionGroupsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListConnectionGroups{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListConnectionGroups, schemas.ListConnectionGroupsRequest, schemas.ListConnectionGroupsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListConnectionGroups{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListConnectionGroups, schemas.ListConnectionGroupsRequest, schemas.ListConnectionGroupsResult), output: &ListConnectionGroupsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

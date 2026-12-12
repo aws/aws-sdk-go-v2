@@ -5,7 +5,9 @@ package route53
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -63,6 +65,27 @@ type ListHostedZonesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListHostedZonesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListHostedZonesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListHostedZonesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DelegationSetId != nil {
+		s.WriteString(schemas.ListHostedZonesRequest_DelegationSetId, *v.DelegationSetId)
+	}
+	if v.HostedZoneType != "" {
+		s.WriteString(schemas.ListHostedZonesRequest_HostedZoneType, string(v.HostedZoneType))
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListHostedZonesRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListHostedZonesRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListHostedZonesOutput struct {
 
 	// A complex type that contains general information about the hosted zone.
@@ -104,13 +127,52 @@ type ListHostedZonesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListHostedZonesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListHostedZonesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListHostedZonesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZones != nil {
+		serializeHostedZones(s, schemas.ListHostedZonesResponse_HostedZones, v.HostedZones)
+	}
+	s.WriteBool(schemas.ListHostedZonesResponse_IsTruncated, v.IsTruncated)
+	if v.Marker != nil {
+		s.WriteString(schemas.ListHostedZonesResponse_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListHostedZonesResponse_MaxItems, *v.MaxItems)
+	}
+	if v.NextMarker != nil {
+		s.WriteString(schemas.ListHostedZonesResponse_NextMarker, *v.NextMarker)
+	}
+}
+func (v *ListHostedZonesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListHostedZonesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListHostedZonesResponse_HostedZones:
+			return deserializeHostedZones(d, schemas.ListHostedZonesResponse_HostedZones, &v.HostedZones)
+		case schemas.ListHostedZonesResponse_IsTruncated:
+			return d.ReadBool(schemas.ListHostedZonesResponse_IsTruncated, &v.IsTruncated)
+		case schemas.ListHostedZonesResponse_Marker:
+			v.Marker = new(string)
+			return d.ReadString(schemas.ListHostedZonesResponse_Marker, v.Marker)
+		case schemas.ListHostedZonesResponse_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.ListHostedZonesResponse_MaxItems, v.MaxItems)
+		case schemas.ListHostedZonesResponse_NextMarker:
+			v.NextMarker = new(string)
+			return d.ReadString(schemas.ListHostedZonesResponse_NextMarker, v.NextMarker)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListHostedZonesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListHostedZones{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListHostedZones, schemas.ListHostedZonesRequest, schemas.ListHostedZonesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListHostedZones{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListHostedZones, schemas.ListHostedZonesRequest, schemas.ListHostedZonesResponse), output: &ListHostedZonesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

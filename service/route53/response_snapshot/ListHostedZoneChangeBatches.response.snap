@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListHostedZoneChangeBatchesResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><ChangeBatchSummaries><ChangeBatchSummary><ChangeCount>1</ChangeCount><ChangeId>__ChangeId__</ChangeId><Comment>__Comment__</Comment><Operation>CreateHostedZone</Operation><RequestId>__RequestId__</RequestId><SubmittedAt>2000-01-01T00:00:00Z</SubmittedAt><SubmittedBy>__SubmittedBy__</SubmittedBy></ChangeBatchSummary><ChangeBatchSummary><ChangeCount>1</ChangeCount><ChangeId>__ChangeId__</ChangeId><Comment>__Comment__</Comment><Operation>CreateHostedZone</Operation><RequestId>__RequestId__</RequestId><SubmittedAt>2000-01-01T00:00:00Z</SubmittedAt><SubmittedBy>__SubmittedBy__</SubmittedBy></ChangeBatchSummary></ChangeBatchSummaries><NextToken>__NextToken__</NextToken></ListHostedZoneChangeBatchesResponse>

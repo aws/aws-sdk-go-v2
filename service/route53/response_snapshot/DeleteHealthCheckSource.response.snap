@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteHealthCheckSourceResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><HealthCheckSourceId>__HealthCheckSourceId__</HealthCheckSourceId><HealthCheckSourceStatus>CREATE_PENDING</HealthCheckSourceStatus></DeleteHealthCheckSourceResponse>
