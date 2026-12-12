@@ -34,6 +34,41 @@ func TestProgressListenerRegisterAndCopy(t *testing.T) {
 	expectIntEq(t, 0, len(cp.ObjectProgressListeners.ObjectTransferFailed))
 }
 
+func TestDirectoryProgressListenerOptionsCopy(t *testing.T) {
+	original, replacement := &mockDirectoryListener{}, &mockDirectoryListener{}
+	options := Options{}
+	options.DirectoryProgressListeners.Register(original)
+	copied := options.Copy()
+	for _, listener := range []any{
+		copied.DirectoryProgressListeners.ObjectsTransferStart[0],
+		copied.DirectoryProgressListeners.ObjectsTransferred[0],
+		copied.DirectoryProgressListeners.ObjectsTransferComplete[0],
+		copied.DirectoryProgressListeners.ObjectsTransferFailed[0],
+	} {
+		if listener != original {
+			t.Fatal("copy did not preserve the original listener")
+		}
+	}
+
+	copied.DirectoryProgressListeners.ObjectsTransferStart[0] = replacement
+	copied.DirectoryProgressListeners.ObjectsTransferred[0] = replacement
+	copied.DirectoryProgressListeners.ObjectsTransferComplete[0] = replacement
+	copied.DirectoryProgressListeners.ObjectsTransferFailed[0] = replacement
+	for _, c := range []struct {
+		name     string
+		listener any
+	}{
+		{"start", options.DirectoryProgressListeners.ObjectsTransferStart[0]},
+		{"transferred", options.DirectoryProgressListeners.ObjectsTransferred[0]},
+		{"complete", options.DirectoryProgressListeners.ObjectsTransferComplete[0]},
+		{"failed", options.DirectoryProgressListeners.ObjectsTransferFailed[0]},
+	} {
+		if c.listener != original {
+			t.Errorf("changing copied %s listener changed the original registry", c.name)
+		}
+	}
+}
+
 func expectIntEq(t *testing.T, expect, actual int) {
 	t.Helper()
 	if expect != actual {
