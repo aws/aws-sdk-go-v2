@@ -161,6 +161,144 @@ func TestBuildableClient_KeepsSecurityTokenOnSameHost(t *testing.T) {
 	}
 }
 
+// expectStrippedRedirectHeaders are request headers carrying credentials or key
+// material that must not be forwarded when a redirect changes host.
+var expectStrippedRedirectHeaders = []string{
+	"X-Amz-Security-Token",
+	"X-Amz-S3session-Token",
+	"X-Amz-Server-Side-Encryption-Customer-Algorithm",
+	"X-Amz-Server-Side-Encryption-Customer-Key",
+	"X-Amz-Server-Side-Encryption-Customer-Key-Md5",
+	"X-Amz-Copy-Source-Server-Side-Encryption-Customer-Algorithm",
+	"X-Amz-Copy-Source-Server-Side-Encryption-Customer-Key",
+	"X-Amz-Copy-Source-Server-Side-Encryption-Customer-Key-Md5",
+	"X-Amz-Sso_bearer_token",
+}
+
+func newSensitiveHeaderRequest(t *testing.T, url string) *http.Request {
+	t.Helper()
+	req, err := http.NewRequest("GET", url, nil)
+	if err != nil {
+		t.Fatalf("expect no error, got %v", err)
+	}
+	for _, h := range expectStrippedRedirectHeaders {
+		req.Header.Set(h, "secret-"+h)
+	}
+	req.Header.Set("Range", "bytes=0-9")
+	return req
+}
+
+func TestBuildableClient_RemovesSensitiveHeadersOnHostChange(t *testing.T) {
+	var reached bool
+	target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		reached = true
+		for _, h := range expectStrippedRedirectHeaders {
+			if v := r.Header.Get(h); v != "" {
+				t.Errorf("expect %s removed on redirect to different host, got %q", h, v)
+			}
+		}
+		if e, a := "bytes=0-9", r.Header.Get("Range"); e != a {
+			t.Errorf("expect non-sensitive header Range %q to be kept, got %q", e, a)
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer target.Close()
+
+	origin := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, target.URL, http.StatusTemporaryRedirect)
+	}))
+	defer origin.Close()
+
+	resp, err := NewBuildableClient().Do(newSensitiveHeaderRequest(t, origin.URL))
+	if err != nil {
+		t.Fatalf("expect no error, got %v", err)
+	}
+	defer resp.Body.Close()
+
+	if !reached {
+		t.Fatalf("expect redirect target to be reached")
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Errorf("expect 200 code, got %d", resp.StatusCode)
+	}
+}
+
+// The HTTP client re-copies headers from the original request on every hop,
+// so a same-host redirect following a cross-host redirect must not restore
+// headers stripped on the cross-host hop.
+func TestBuildableClient_RemovesSensitiveHeadersAfterHostChangeOnSubsequentSameHostRedirect(t *testing.T) {
+	const finalPath = "/final"
+	var reached bool
+	var targetURL string
+	target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != finalPath {
+			http.Redirect(w, r, targetURL+finalPath, http.StatusTemporaryRedirect)
+			return
+		}
+		reached = true
+		for _, h := range expectStrippedRedirectHeaders {
+			if v := r.Header.Get(h); v != "" {
+				t.Errorf("expect %s to stay removed after host change, got %q", h, v)
+			}
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	targetURL = target.URL
+	defer target.Close()
+
+	origin := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, targetURL+"/first", http.StatusTemporaryRedirect)
+	}))
+	defer origin.Close()
+
+	resp, err := NewBuildableClient().Do(newSensitiveHeaderRequest(t, origin.URL))
+	if err != nil {
+		t.Fatalf("expect no error, got %v", err)
+	}
+	defer resp.Body.Close()
+
+	if !reached {
+		t.Fatalf("expect final redirect target to be reached")
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Errorf("expect 200 code, got %d", resp.StatusCode)
+	}
+}
+
+func TestBuildableClient_KeepsSensitiveHeadersOnSameHost(t *testing.T) {
+	const redirectedPath = "/redirected"
+	var reached bool
+	var serverURL string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != redirectedPath {
+			http.Redirect(w, r, serverURL+redirectedPath, http.StatusTemporaryRedirect)
+			return
+		}
+		reached = true
+		for _, h := range expectStrippedRedirectHeaders {
+			if e, a := "secret-"+h, r.Header.Get(h); e != a {
+				t.Errorf("expect %s %q kept on same-host redirect, got %q", h, e, a)
+			}
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	serverURL = server.URL
+	defer server.Close()
+
+	resp, err := NewBuildableClient().Do(newSensitiveHeaderRequest(t, server.URL))
+	if err != nil {
+		t.Fatalf("expect no error, got %v", err)
+	}
+	defer resp.Body.Close()
+
+	if !reached {
+		t.Fatalf("expect redirect target to be reached")
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Errorf("expect 200 code, got %d", resp.StatusCode)
+	}
+}
+
 func TestDefaultTLSCurvePreferences(t *testing.T) {
 	cases := map[string]struct {
 		FIPSEnabled bool
