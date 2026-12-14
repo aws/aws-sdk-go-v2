@@ -23547,6 +23547,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p> The configuration for the model package. </p>"
                     }
+                },
+                "DetailedObservabilityConfig": {
+                    "target": "com.amazonaws.sagemaker#DetailedObservabilityConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>"
+                    }
                 }
             },
             "traits": {
@@ -25112,6 +25118,45 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p> Specifies a dataset source for a channel. </p>"
+            }
+        },
+        "com.amazonaws.sagemaker#DcgmMetricLevel": {
+            "type": "enum",
+            "members": {
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                },
+                "BASIC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "BASIC"
+                    }
+                },
+                "ADVANCED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ADVANCED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#DcgmMetrics": {
+            "type": "structure",
+            "members": {
+                "MetricLevel": {
+                    "target": "com.amazonaws.sagemaker#DcgmMetricLevel",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The level of NVIDIA GPU metrics to collect. Valid values:</p> <ul> <li> <p> <code>DISABLED</code>: Don't collect NVIDIA GPU metrics.</p> </li> <li> <p> <code>BASIC</code>: Collect the basic set of NVIDIA GPU metrics.</p> </li> <li> <p> <code>ADVANCED</code>: Collect the basic set and additional NVIDIA GPU metrics.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration for NVIDIA GPU metrics, which SageMaker collects with NVIDIA Data Center GPU Manager (DCGM).</p>"
             }
         },
         "com.amazonaws.sagemaker#DebugHookConfig": {
@@ -38290,6 +38335,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p> The Amazon Resource Name (ARN) of the output model package containing model weights or checkpoints. </p>"
                     }
+                },
+                "DetailedObservabilityConfig": {
+                    "target": "com.amazonaws.sagemaker#DetailedObservabilityConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The detailed metrics configuration of the training job.</p>"
+                    }
                 }
             },
             "traits": {
@@ -39522,6 +39573,38 @@
                         "smithy.api#enumValue": "Failed"
                     }
                 }
+            }
+        },
+        "com.amazonaws.sagemaker#DetailedObservabilityConfig": {
+            "type": "structure",
+            "members": {
+                "DcgmMetrics": {
+                    "target": "com.amazonaws.sagemaker#DcgmMetrics",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for NVIDIA GPU metrics, which SageMaker collects with NVIDIA Data Center GPU Manager (DCGM). The training job must use an instance type with NVIDIA GPUs.</p>"
+                    }
+                },
+                "HostMetrics": {
+                    "target": "com.amazonaws.sagemaker#HostMetrics",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for host metrics, such as CPU, memory, and disk I/O. Available on any instance type.</p>"
+                    }
+                },
+                "NcclMetrics": {
+                    "target": "com.amazonaws.sagemaker#NcclMetrics",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for NVIDIA Collective Communications Library (NCCL) metrics. The training job must use an instance type with NVIDIA GPUs.</p>"
+                    }
+                },
+                "NetworkMetrics": {
+                    "target": "com.amazonaws.sagemaker#NetworkMetrics",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for Elastic Fabric Adapter (EFA) network metrics. The training job must use an instance type that supports EFA.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration for detailed metrics that SageMaker collects from the instances of a training job and publishes to Amazon CloudWatch in your account. Use these metrics to find slow or failing GPUs, communication bottlenecks, and network problems in distributed training. Each metric group is optional, and SageMaker collects only the metric groups that you specify. Higher metric levels publish more metrics.</p> <p>These are OpenTelemetry metrics, not classic CloudWatch metrics. They have no namespace or dimensions, and you query them with PromQL.</p> <p>To publish the metrics, the training job's execution role must have the <code>cloudwatch:PutMetricData</code> permission, the same permission that the training job's standard metrics use. If CloudWatch rejects the metrics, for example because the role lacks this permission, SageMaker drops the metrics, and the training job continues.</p> <p>For the Regions where detailed metrics are available, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html#training-detailed-observability-regions\">Supported AWS Regions</a>. Detailed metrics aren't supported for serverless training jobs, Amazon Nova training jobs, or training jobs that use a built-in algorithm or an AWS Marketplace algorithm. They also aren't supported for training jobs that another job or platform creates, such as hyperparameter tuning jobs.</p> <p>If a training job uses more than one instance type, at least one of them must meet a metric group's instance type requirement. Only the instances that meet it collect that metric group.</p> <p>For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html\">Amazon SageMaker AI detailed observability for training jobs</a>.</p>"
             }
         },
         "com.amazonaws.sagemaker#Device": {
@@ -46597,6 +46680,45 @@
         },
         "com.amazonaws.sagemaker#Horovod": {
             "type": "boolean"
+        },
+        "com.amazonaws.sagemaker#HostMetricLevel": {
+            "type": "enum",
+            "members": {
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                },
+                "BASIC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "BASIC"
+                    }
+                },
+                "ADVANCED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ADVANCED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#HostMetrics": {
+            "type": "structure",
+            "members": {
+                "MetricLevel": {
+                    "target": "com.amazonaws.sagemaker#HostMetricLevel",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The level of host metrics to collect. Valid values:</p> <ul> <li> <p> <code>DISABLED</code>: Don't collect host metrics.</p> </li> <li> <p> <code>BASIC</code>: Collect CPU, memory, and disk I/O metrics.</p> </li> <li> <p> <code>ADVANCED</code>: Collect the basic set and additional host metrics.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration for host metrics, such as CPU, memory, and disk I/O.</p>"
+            }
         },
         "com.amazonaws.sagemaker#HubAccessConfig": {
             "type": "structure",
@@ -54550,7 +54672,7 @@
                     "target": "com.amazonaws.sagemaker#LeaderboardCandidateDimensionKey",
                     "traits": {
                         "smithy.api#clientOptional": {},
-                        "smithy.api#documentation": "The dimension key.",
+                        "smithy.api#documentation": "<p>The dimension key.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -54558,13 +54680,13 @@
                     "target": "com.amazonaws.sagemaker#LeaderboardCandidateDimensionValue",
                     "traits": {
                         "smithy.api#clientOptional": {},
-                        "smithy.api#documentation": "The dimension value. The required format depends on the key.",
+                        "smithy.api#documentation": "<p>The dimension value. The required format depends on the key.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "A key-value pair that, together with the other fields of the customer model configuration,\ndefines a leaderboard candidate."
+                "smithy.api#documentation": "<p>A key-value pair that, together with the other fields of the customer model configuration, defines a leaderboard candidate.</p>"
             }
         },
         "com.amazonaws.sagemaker#LeaderboardCandidateDimensionKey": {
@@ -54793,7 +54915,7 @@
                 "DatasetArn": {
                     "target": "com.amazonaws.sagemaker#LeaderboardDatasetArn",
                     "traits": {
-                        "smithy.api#documentation": "The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the\ndataset. Optional."
+                        "smithy.api#documentation": "<p>The dataset that the candidate was evaluated on. Optional. Specify the ARN of a SageMaker hub content <code>DataSet</code>, or the Amazon S3 URI of the dataset.</p>"
                     }
                 },
                 "EvalCriteriaArn": {
@@ -54813,7 +54935,7 @@
                 "Dimensions": {
                     "target": "com.amazonaws.sagemaker#LeaderboardCandidateDimensionList",
                     "traits": {
-                        "smithy.api#documentation": "Additional key-value pairs that define the candidate, such as the retrieval-augmented generation\n(RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the\ncandidate's identity: two candidates that differ only in their dimensions are distinct candidates.\nEach key can appear at most once."
+                        "smithy.api#documentation": "<p>Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.</p>"
                     }
                 }
             },
@@ -55208,30 +55330,30 @@
                 "Arn": {
                     "target": "com.amazonaws.sagemaker#LeaderboardArn",
                     "traits": {
-                        "smithy.api#documentation": "The ARN of the leaderboard."
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>"
                     }
                 },
                 "Name": {
                     "target": "com.amazonaws.sagemaker#LeaderboardName",
                     "traits": {
-                        "smithy.api#documentation": "The name of the leaderboard."
+                        "smithy.api#documentation": "<p>The name of the leaderboard.</p>"
                     }
                 },
                 "CreationTime": {
                     "target": "com.amazonaws.sagemaker#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "When the leaderboard was created."
+                        "smithy.api#documentation": "<p>The time when the leaderboard was created.</p>"
                     }
                 },
                 "LastModifiedTime": {
                     "target": "com.amazonaws.sagemaker#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "When the leaderboard was last modified."
+                        "smithy.api#documentation": "<p>The time when the leaderboard was last modified.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "A leaderboard in a ListLeaderboards response."
+                "smithy.api#documentation": "<p>A leaderboard in a <code>ListLeaderboards</code> response.</p>"
             }
         },
         "com.amazonaws.sagemaker#LeaderboardSummaryList": {
@@ -60838,7 +60960,7 @@
                 "target": "com.amazonaws.sagemaker#ListLeaderboardsResponse"
             },
             "traits": {
-                "smithy.api#documentation": "Lists the leaderboards in the caller's account and Region.",
+                "smithy.api#documentation": "<p>Lists the leaderboards in your account in the current Region.</p>",
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
@@ -71794,6 +71916,39 @@
                 "smithy.api#pattern": "^[a-zA-Z0-9\\-]+$"
             }
         },
+        "com.amazonaws.sagemaker#NcclMetricLevel": {
+            "type": "enum",
+            "members": {
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                },
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#NcclMetrics": {
+            "type": "structure",
+            "members": {
+                "MetricLevel": {
+                    "target": "com.amazonaws.sagemaker#NcclMetricLevel",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>Whether to collect NCCL metrics. Valid values:</p> <ul> <li> <p> <code>DISABLED</code>: Don't collect NCCL metrics.</p> </li> <li> <p> <code>ENABLED</code>: Collect NCCL metrics.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration for NVIDIA Collective Communications Library (NCCL) metrics, such as the duration and bus bandwidth of NCCL operations.</p> <p>For NCCL metrics, the training container must have NCCL 2.28 or later and glibc 2.34 or later. The training code must not set <code>NCCL_PROFILER_PLUGIN</code>. SageMaker can't check these requirements before the training job starts. If the container doesn't meet them, the training job runs without NCCL metrics.</p> <p>SageMaker rejects the configuration if the job's <code>Environment</code> sets any of the following variables, because only one NCCL profiler plugin can be active per process:</p> <ul> <li> <p> <code>NCCL_PROFILER_PLUGIN</code> </p> </li> <li> <p> <code>NCCL_INSPECTOR_ENABLE</code> </p> </li> <li> <p> <code>NCCL_INSPECTOR_PROM_DUMP</code> </p> </li> <li> <p> <code>NCCL_INSPECTOR_DUMP_THREAD_INTERVAL_MICROSECONDS</code> </p> </li> <li> <p> <code>NCCL_INSPECTOR_DUMP_DIR</code> </p> </li> </ul>"
+            }
+        },
         "com.amazonaws.sagemaker#NeoVpcConfig": {
             "type": "structure",
             "members": {
@@ -71923,6 +72078,39 @@
         },
         "com.amazonaws.sagemaker#NetworkInterfaceId": {
             "type": "string"
+        },
+        "com.amazonaws.sagemaker#NetworkMetricLevel": {
+            "type": "enum",
+            "members": {
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                },
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#NetworkMetrics": {
+            "type": "structure",
+            "members": {
+                "MetricLevel": {
+                    "target": "com.amazonaws.sagemaker#NetworkMetricLevel",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>Whether to collect EFA network metrics. Valid values:</p> <ul> <li> <p> <code>DISABLED</code>: Don't collect EFA network metrics.</p> </li> <li> <p> <code>ENABLED</code>: Collect EFA network metrics.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration for Elastic Fabric Adapter (EFA) network metrics.</p>"
+            }
         },
         "com.amazonaws.sagemaker#NextToken": {
             "type": "string",
@@ -80453,7 +80641,7 @@
                 "StatusMessage": {
                     "target": "com.amazonaws.sagemaker#ProjectStatusMessage",
                     "traits": {
-                        "smithy.api#documentation": "Why creating the project failed. Set only when creation fails."
+                        "smithy.api#documentation": "<p>The reason that the project failed to be created. SageMaker returns this only when project creation fails.</p>"
                     }
                 }
             },

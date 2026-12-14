@@ -1115,6 +1115,12 @@
                         "smithy.api#required": {}
                     }
                 },
+                "testRunId": {
+                    "target": "com.amazonaws.resiliencehubv2#TestRunId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>"
+                    }
+                },
                 "clientToken": {
                     "target": "com.amazonaws.resiliencehubv2#ClientToken",
                     "traits": {
@@ -1641,7 +1647,11 @@
                                     "aws:ResourceTag/${TagKey}"
                                 ]
                             },
-                            "test-template": {}
+                            "test-template": {
+                                "conditionKeys": [
+                                    "aws:ResourceTag/${TagKey}"
+                                ]
+                            }
                         }
                     }
                 },
@@ -1692,6 +1702,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The parameter values for the test.</p>"
                     }
+                },
+                "testTemplateVersion": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateVersionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.</p>"
+                    }
                 }
             },
             "traits": {
@@ -1705,6 +1721,238 @@
                     "target": "com.amazonaws.resiliencehubv2#Test",
                     "traits": {
                         "smithy.api#documentation": "<p>The created test.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#CreateTestTemplate": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.resiliencehubv2#CreateTestTemplateRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.resiliencehubv2#CreateTestTemplateResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.resiliencehubv2#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ServiceQuotaExceededException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to create a custom test template",
+                    "resources": {
+                        "required": {
+                            "test-template": {
+                                "conditionKeys": [
+                                    "aws:RequestTag/${TagKey}",
+                                    "aws:TagKeys"
+                                ]
+                            }
+                        }
+                    },
+                    "createsResources": [
+                        "test-template"
+                    ]
+                },
+                "smithy.api#documentation": "<p>The <code>CreateTestTemplate</code> operation creates a custom test template in AWS Resilience Hub. A custom test template defines the fault actions to run, the order to run them in, the test boundary, and the evaluation criteria. You can then create tests for your services from the template. The new template starts at version 1.</p> <p>You don't specify a test duration. The maximum duration of a test run is the duration of the longest chain of actions in the template, up to 720 minutes. Each account has a quota of 100 test templates. If you exceed this quota, the operation fails with a <code>ServiceQuotaExceededException</code>.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/v2/create-test-template"
+                }
+            }
+        },
+        "com.amazonaws.resiliencehubv2#CreateTestTemplateRequest": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "com.amazonaws.resiliencehubv2#EntityName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the test template. The name must meet the following requirements:</p> <ul> <li> <p>Contains 2-60 letters, numbers, hyphens, or underscores, and starts with a letter or number.</p> </li> <li> <p>Doesn't start with <code>aws</code>, in any combination of uppercase and lowercase letters.</p> </li> <li> <p>Is unique among the test templates in your account and Region.</p> </li> </ul> <p>You can't change the name after you create the template.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.resiliencehubv2#EntityDescription",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the test template. You must provide a description, and it can't be blank.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "testBoundary": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateTestBoundary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The scope of the disruption that the test template simulates. You can't change the test boundary after you create the template.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "evaluationCriteria": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateEvaluationCriteria",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How AWS Resilience Hub evaluates the runs of tests that you create from this template.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "actions": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateActionInputsList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The fault actions that the test template runs. A template can have up to 10 actions, including wait actions.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "tags": {
+                    "target": "com.amazonaws.resiliencehubv2#TagMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags to add to the test template.</p>"
+                    }
+                },
+                "sharingEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization. The default is false.</p>"
+                    }
+                },
+                "clientToken": {
+                    "target": "com.amazonaws.resiliencehubv2#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error, and returns the test template that the first request created.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#CreateTestTemplateResponse": {
+            "type": "structure",
+            "members": {
+                "testTemplate": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplate",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The test template that was created.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#CreateTestTemplateVersion": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.resiliencehubv2#CreateTestTemplateVersionRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.resiliencehubv2#CreateTestTemplateVersionResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.resiliencehubv2#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to create a new version of a test template",
+                    "resources": {
+                        "required": {
+                            "test-template": {
+                                "conditionKeys": [
+                                    "aws:ResourceTag/${TagKey}"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Creates a new version of a custom test template. You must specify at least one of <code>evaluationCriteria</code>, <code>actions</code>, or <code>versionDescription</code>. Every request creates a new version, even if it matches the previous version. The new version becomes the latest version of the template, and fields that you don't specify keep their values from the previous latest version.</p> <p>Tests that you pinned to an earlier version keep using that version until you update them. You can't create versions of recommended test templates.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/v2/create-test-template-version"
+                }
+            }
+        },
+        "com.amazonaws.resiliencehubv2#CreateTestTemplateVersionRequest": {
+            "type": "structure",
+            "members": {
+                "testTemplateArn": {
+                    "target": "com.amazonaws.resiliencehubv2#ServiceOwnedArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the test template to create a version of.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "evaluationCriteria": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateEvaluationCriteria",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How AWS Resilience Hub evaluates the runs of tests that use this version.</p>"
+                    }
+                },
+                "actions": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateActionInputsList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The fault actions for the new version. When specified, this list replaces all of the actions of the previous version.</p>"
+                    }
+                },
+                "versionDescription": {
+                    "target": "com.amazonaws.resiliencehubv2#EntityDescription",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the changes in this version.</p>"
+                    }
+                },
+                "clientToken": {
+                    "target": "com.amazonaws.resiliencehubv2#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#CreateTestTemplateVersionResponse": {
+            "type": "structure",
+            "members": {
+                "testTemplate": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplate",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The test template at the new version.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -2650,6 +2898,85 @@
         "com.amazonaws.resiliencehubv2#DeleteTestSourcesResponse": {
             "type": "structure",
             "members": {},
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#DeleteTestTemplate": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.resiliencehubv2#DeleteTestTemplateRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.resiliencehubv2#DeleteTestTemplateResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.resiliencehubv2#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to delete a test template",
+                    "resources": {
+                        "required": {
+                            "test-template": {
+                                "conditionKeys": [
+                                    "aws:ResourceTag/${TagKey}"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Deletes a custom test template and all of its versions. You can't delete recommended test templates.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/v2/delete-test-template"
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#DeleteTestTemplateRequest": {
+            "type": "structure",
+            "members": {
+                "testTemplateArn": {
+                    "target": "com.amazonaws.resiliencehubv2#ServiceOwnedArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the test template to delete.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#DeleteTestTemplateResponse": {
+            "type": "structure",
+            "members": {
+                "testTemplateArn": {
+                    "target": "com.amazonaws.resiliencehubv2#ServiceOwnedArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the deleted test template.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
             "traits": {
                 "smithy.api#output": {}
             }
@@ -5027,6 +5354,13 @@
                         "smithy.api#documentation": "<p>The ARN of the test template to retrieve.</p>",
                         "smithy.api#httpQuery": "testTemplateArn",
                         "smithy.api#required": {}
+                    }
+                },
+                "testTemplateVersion": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateVersionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>",
+                        "smithy.api#httpQuery": "testTemplateVersion"
                     }
                 }
             },
@@ -8442,6 +8776,110 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.resiliencehubv2#ListTestTemplateVersions": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.resiliencehubv2#ListTestTemplateVersionsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.resiliencehubv2#ListTestTemplateVersionsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.resiliencehubv2#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to list the versions of a test template",
+                    "resources": {
+                        "required": {
+                            "test-template": {
+                                "conditionKeys": [
+                                    "aws:ResourceTag/${TagKey}"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Lists the versions of a test template. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/v2/list-test-template-versions"
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "nextToken",
+                    "outputToken": "nextToken",
+                    "pageSize": "maxResults",
+                    "items": "testTemplateVersions"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ListTestTemplateVersionsRequest": {
+            "type": "structure",
+            "members": {
+                "testTemplateArn": {
+                    "target": "com.amazonaws.resiliencehubv2#ServiceOwnedArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the test template to list versions for.</p>",
+                        "smithy.api#httpQuery": "testTemplateArn",
+                        "smithy.api#required": {}
+                    }
+                },
+                "maxResults": {
+                    "target": "com.amazonaws.resiliencehubv2#MaxResults",
+                    "traits": {
+                        "smithy.api#default": 100,
+                        "smithy.api#documentation": "<p>The maximum number of results to return in a single call. The default is 100.</p>",
+                        "smithy.api#httpQuery": "maxResults"
+                    }
+                },
+                "nextToken": {
+                    "target": "com.amazonaws.resiliencehubv2#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results.</p>",
+                        "smithy.api#httpQuery": "nextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ListTestTemplateVersionsResponse": {
+            "type": "structure",
+            "members": {
+                "testTemplateVersions": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateVersionSummaryList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The versions of the test template.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "nextToken": {
+                    "target": "com.amazonaws.resiliencehubv2#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.resiliencehubv2#ListTestTemplates": {
             "type": "operation",
             "input": {
@@ -8485,6 +8923,13 @@
         "com.amazonaws.resiliencehubv2#ListTestTemplatesRequest": {
             "type": "structure",
             "members": {
+                "source": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateSource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>",
+                        "smithy.api#httpQuery": "source"
+                    }
+                },
                 "maxResults": {
                     "target": "com.amazonaws.resiliencehubv2#MaxResults",
                     "traits": {
@@ -8929,6 +9374,12 @@
                     "target": "com.amazonaws.resiliencehubv2#CreateTest"
                 },
                 {
+                    "target": "com.amazonaws.resiliencehubv2#CreateTestTemplate"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#CreateTestTemplateVersion"
+                },
+                {
                     "target": "com.amazonaws.resiliencehubv2#CreateUserJourney"
                 },
                 {
@@ -8957,6 +9408,9 @@
                 },
                 {
                     "target": "com.amazonaws.resiliencehubv2#DeleteTestSources"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#DeleteTestTemplate"
                 },
                 {
                     "target": "com.amazonaws.resiliencehubv2#DeleteUserJourney"
@@ -9079,6 +9533,9 @@
                     "target": "com.amazonaws.resiliencehubv2#ListTestTemplates"
                 },
                 {
+                    "target": "com.amazonaws.resiliencehubv2#ListTestTemplateVersions"
+                },
+                {
                     "target": "com.amazonaws.resiliencehubv2#ListUserJourneys"
                 },
                 {
@@ -9128,6 +9585,9 @@
                 },
                 {
                     "target": "com.amazonaws.resiliencehubv2#UpdateTest"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#UpdateTestTemplate"
                 },
                 {
                     "target": "com.amazonaws.resiliencehubv2#UpdateUserJourney"
@@ -14645,6 +15105,12 @@
                         "smithy.api#required": {}
                     }
                 },
+                "testTemplateVersion": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateVersionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>"
+                    }
+                },
                 "serviceArn": {
                     "target": "com.amazonaws.resiliencehubv2#Arn",
                     "traits": {
@@ -14687,6 +15153,24 @@
                     "target": "com.amazonaws.resiliencehubv2#TestParameters",
                     "traits": {
                         "smithy.api#documentation": "<p>The parameter values configured for the test.</p>"
+                    }
+                },
+                "evaluationCriteria": {
+                    "target": "com.amazonaws.resiliencehubv2#TestEvaluationCriteria",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How AWS Resilience Hub evaluates the runs of the test, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>"
+                    }
+                },
+                "testBoundary": {
+                    "target": "com.amazonaws.resiliencehubv2#TestBoundary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The test boundary of the test template that the test was created from. Present for tests created from custom test templates only.</p>"
+                    }
+                },
+                "maxDurationInMinutes": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum duration of a test run, in minutes, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>"
                     }
                 },
                 "totalTestRuns": {
@@ -14737,6 +15221,24 @@
                         "smithy.api#documentation": "<p>The resource type that the action targets.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "actionName": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateActionName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the action within the test template. Present for custom test templates only.</p>"
+                    }
+                },
+                "parameters": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateActionParameters",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The parameters of the FIS action. Present for custom test templates only.</p>"
+                    }
+                },
+                "startAfter": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateActionStartAfterList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The names of the actions in the same test template that must finish before this action starts.</p>"
+                    }
                 }
             },
             "traits": {
@@ -14747,6 +15249,52 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.resiliencehubv2#TestAction"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestBoundary": {
+            "type": "enum",
+            "members": {
+                "MULTI_REGION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MULTI_REGION"
+                    }
+                },
+                "AVAILABILITY_ZONE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AVAILABILITY_ZONE"
+                    }
+                },
+                "REGION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REGION"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The scope of the disruption that a test simulates. Same values as <code>TestTemplateTestBoundary</code>.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestEvaluationCriteria": {
+            "type": "enum",
+            "members": {
+                "RTO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RTO"
+                    }
+                },
+                "SUSTAINED_HEALTH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SUSTAINED_HEALTH"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>How AWS Resilience Hub evaluates the runs of a test. Same values as <code>TestTemplateEvaluationCriteria</code>.</p>"
             }
         },
         "com.amazonaws.resiliencehubv2#TestId": {
@@ -14833,6 +15381,12 @@
                         "smithy.api#documentation": "<p>The parameter values used for the test run.</p>"
                     }
                 },
+                "maxDurationInMinutes": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum duration of the test run, in minutes, when the run started. Present for test runs of tests created from custom test templates only.</p>"
+                    }
+                },
                 "errorMessage": {
                     "target": "smithy.api#String",
                     "traits": {
@@ -14868,6 +15422,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The ARN of the test template snapshotted from the test when the run was started.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "testTemplateVersion": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateVersionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>"
                     }
                 },
                 "reportConfiguration": {
@@ -15734,6 +16294,12 @@
                         "smithy.api#required": {}
                     }
                 },
+                "testTemplateVersion": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateVersionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>"
+                    }
+                },
                 "serviceArn": {
                     "target": "com.amazonaws.resiliencehubv2#Arn",
                     "traits": {
@@ -15895,6 +16461,12 @@
                         "smithy.api#required": {}
                     }
                 },
+                "testTemplateVersion": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateVersionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>"
+                    }
+                },
                 "serviceArn": {
                     "target": "com.amazonaws.resiliencehubv2#Arn",
                     "traits": {
@@ -15951,10 +16523,28 @@
                         "smithy.api#required": {}
                     }
                 },
+                "testBoundary": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateTestBoundary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The scope of the disruption that the test template simulates.</p>"
+                    }
+                },
+                "evaluationCriteria": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateEvaluationCriteria",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How AWS Resilience Hub evaluates the runs of tests that you create from this test template.</p>"
+                    }
+                },
                 "description": {
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>A description of the test template.</p>"
+                    }
+                },
+                "versionDescription": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the changes in this version. Absent when the version has no description.</p>"
                     }
                 },
                 "parameters": {
@@ -15968,10 +16558,187 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The fault actions the test template runs.</p>"
                     }
+                },
+                "maxDurationInMinutes": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum duration of a test run, in minutes, calculated from the longest chain of actions in the test template. Present for custom test templates only.</p>"
+                    }
+                },
+                "version": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateVersionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the test template. Recommended test templates have a single version, 1.</p>"
+                    }
+                },
+                "createdAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the test template was created.</p>"
+                    }
+                },
+                "updatedAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the description or organization sharing of the test template was last updated.</p>"
+                    }
+                },
+                "versionCreatedAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that this version was created. Absent for version 1. For version 1, see <code>createdAt</code>.</p>"
+                    }
+                },
+                "tags": {
+                    "target": "com.amazonaws.resiliencehubv2#TagMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags on the test template. Recommended test templates don't have tags.</p>"
+                    }
+                },
+                "sharingEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>"
+                    }
+                },
+                "organizationId": {
+                    "target": "com.amazonaws.resiliencehubv2#OrganizationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>A pre-configured, AWS recommended test that defines which resilience capability to validate, the fault actions it runs, and the parameters it accepts.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateActionId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^\\S{1,255}$"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateActionInput": {
+            "type": "structure",
+            "members": {
+                "actionName": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateActionName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A name for the action that is unique within the test template. The name can have up to 64 characters and can't contain whitespace. Other actions use this name in <code>startAfter</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "actionId": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateActionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the AWS Fault Injection Service (FIS) action to run, for example <code>aws:ec2:stop-instances</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "parameters": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateActionParameters",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The parameters of the FIS action, as key-value pairs.</p>"
+                    }
+                },
+                "startAfter": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateActionStartAfterList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The names of the actions in the same test template that must finish before this action starts. You can specify up to 9 unique action names, and the actions can't form a loop. If you don't specify any, the action starts when the test run starts.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Defines a fault action in a custom test template.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateActionInputsList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.resiliencehubv2#TestTemplateActionInput"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateActionName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^\\S{1,255}$"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateActionParamKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^\\S{1,255}$"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateActionParamValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateActionParameters": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.resiliencehubv2#TestTemplateActionParamKey"
+            },
+            "value": {
+                "target": "com.amazonaws.resiliencehubv2#TestTemplateActionParamValue"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "max": 60
+                }
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateActionStartAfterList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.resiliencehubv2#TestTemplateActionName"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "max": 9
+                }
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateEvaluationCriteria": {
+            "type": "enum",
+            "members": {
+                "RTO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RTO"
+                    }
+                },
+                "SUSTAINED_HEALTH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SUSTAINED_HEALTH"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>How AWS Resilience Hub evaluates the runs of tests that you create from a test template. The value is one of the following:</p> <ul> <li> <p>RTO — the service must recover within its recovery time objective (RTO).</p> </li> <li> <p>SUSTAINED_HEALTH — the service must stay healthy for the whole test run.</p> </li> </ul>"
             }
         },
         "com.amazonaws.resiliencehubv2#TestTemplateParameter": {
@@ -16027,6 +16794,32 @@
                 "target": "com.amazonaws.resiliencehubv2#TestTemplateParameter"
             }
         },
+        "com.amazonaws.resiliencehubv2#TestTemplateSource": {
+            "type": "enum",
+            "members": {
+                "AWS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS"
+                    }
+                },
+                "SELF": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SELF"
+                    }
+                },
+                "CROSS_ACCOUNT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CROSS_ACCOUNT"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Where a test template comes from, relative to you. The value is one of the following:</p> <ul> <li> <p>AWS — a recommended test template owned by AWS.</p> </li> <li> <p>SELF — a custom test template in your account, including one that you share with your organization.</p> </li> <li> <p>CROSS_ACCOUNT — a custom test template that another account in your organization shares with you.</p> </li> </ul>"
+            }
+        },
         "com.amazonaws.resiliencehubv2#TestTemplateSummary": {
             "type": "structure",
             "members": {
@@ -16050,6 +16843,42 @@
                         "smithy.api#documentation": "<p>A description of the test template.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "testBoundary": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateTestBoundary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The scope of the disruption that the test template simulates.</p>"
+                    }
+                },
+                "latestVersion": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateVersionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The latest version of the test template.</p>"
+                    }
+                },
+                "source": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateSource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Where the test template comes from, relative to you.</p>"
+                    }
+                },
+                "createdAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the test template was created.</p>"
+                    }
+                },
+                "sharingEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>"
+                    }
+                },
+                "organizationId": {
+                    "target": "com.amazonaws.resiliencehubv2#OrganizationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>"
+                    }
                 }
             },
             "traits": {
@@ -16060,6 +16889,90 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.resiliencehubv2#TestTemplateSummary"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateTestBoundary": {
+            "type": "enum",
+            "members": {
+                "MULTI_REGION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MULTI_REGION"
+                    }
+                },
+                "AVAILABILITY_ZONE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AVAILABILITY_ZONE"
+                    }
+                },
+                "REGION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REGION"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The scope of the disruption that a test template simulates. The value is one of the following:</p> <ul> <li> <p>AVAILABILITY_ZONE — the actions affect a single Availability Zone. Every action must be able to target a single Availability Zone.</p> </li> <li> <p>REGION — the actions affect a single AWS Region.</p> </li> <li> <p>MULTI_REGION — the actions affect more than one AWS Region.</p> </li> </ul>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateVersionId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#pattern": "^[1-9][0-9]{0,9}$"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateVersionSummary": {
+            "type": "structure",
+            "members": {
+                "testTemplateArn": {
+                    "target": "com.amazonaws.resiliencehubv2#ServiceOwnedArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the test template.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "name": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the test template.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "description": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the test template.</p>"
+                    }
+                },
+                "versionDescription": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the changes in this version. Absent when the version has no description.</p>"
+                    }
+                },
+                "versionCreatedAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that this version was created. Absent for version 1. For version 1, see the <code>createdAt</code> of the test template.</p>"
+                    }
+                },
+                "version": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateVersionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version number.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains summary information about a version of a test template.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestTemplateVersionSummaryList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.resiliencehubv2#TestTemplateVersionSummary"
             }
         },
         "com.amazonaws.resiliencehubv2#TestingRecommendation": {
@@ -17081,6 +17994,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The updated parameter values for the test.</p>"
                     }
+                },
+                "testTemplateVersion": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplateVersionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.</p> <p>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message <code>Version N can't be used for this test</code>, followed by the reason.</p>"
+                    }
                 }
             },
             "traits": {
@@ -17094,6 +18013,96 @@
                     "target": "com.amazonaws.resiliencehubv2#Test",
                     "traits": {
                         "smithy.api#documentation": "<p>The updated test.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#UpdateTestTemplate": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.resiliencehubv2#UpdateTestTemplateRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.resiliencehubv2#UpdateTestTemplateResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.resiliencehubv2#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to update the description and sharing of a test template",
+                    "resources": {
+                        "required": {
+                            "test-template": {
+                                "conditionKeys": [
+                                    "aws:ResourceTag/${TagKey}"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Updates the description and organization sharing of a custom test template. These settings apply to the template as a whole and don't create a new version. To change the actions or evaluation criteria, use <code>CreateTestTemplateVersion</code>.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/v2/update-test-template"
+                }
+            }
+        },
+        "com.amazonaws.resiliencehubv2#UpdateTestTemplateRequest": {
+            "type": "structure",
+            "members": {
+                "testTemplateArn": {
+                    "target": "com.amazonaws.resiliencehubv2#ServiceOwnedArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the test template to update.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.resiliencehubv2#EntityDescription",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The new description of the test template.</p>"
+                    }
+                },
+                "sharingEnabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#UpdateTestTemplateResponse": {
+            "type": "structure",
+            "members": {
+                "testTemplate": {
+                    "target": "com.amazonaws.resiliencehubv2#TestTemplate",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The updated test template.</p>",
                         "smithy.api#required": {}
                     }
                 }

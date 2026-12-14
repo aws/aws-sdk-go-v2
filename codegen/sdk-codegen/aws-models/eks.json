@@ -13904,7 +13904,7 @@
                 "type": {
                     "target": "com.amazonaws.eks#UpdateType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type of the update.</p>"
+                        "smithy.api#documentation": "<p>The type of the update.</p>\n         <p>A <code>PlatformVersionUpdate</code> is an update that Amazon EKS applies to the platform\n            version of your cluster. Amazon EKS starts these updates; you don't request them. The\n            update parameters contain the Kubernetes version of the cluster (<code>Version</code>), the\n            new platform version (<code>PlatformVersion</code>), and the platform version before the\n            update (<code>PreviousPlatformVersion</code>).</p>"
                     }
                 },
                 "params": {
@@ -14877,7 +14877,7 @@
                 "type": {
                     "target": "com.amazonaws.eks#UpdateParamType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The keys associated with an update request.</p>"
+                        "smithy.api#documentation": "<p>The keys associated with an update request.</p>\n         <p>For a <code>PlatformVersionUpdate</code>, <code>PreviousPlatformVersion</code> is the\n            platform version of the cluster before the update.</p>"
                     }
                 },
                 "value": {
@@ -15253,6 +15253,12 @@
                     "traits": {
                         "smithy.api#enumValue": "SigningStatus"
                     }
+                },
+                "PREVIOUS_PLATFORM_VERSION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PreviousPlatformVersion"
+                    }
                 }
             }
         },
@@ -15570,6 +15576,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "CertificateAuthorityUpdate"
+                    }
+                },
+                "PLATFORM_VERSION_UPDATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PlatformVersionUpdate"
                     }
                 }
             }

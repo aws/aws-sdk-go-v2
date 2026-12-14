@@ -9097,6 +9097,18 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The universally unique identifier (UUID) for the workflow task.</p>"
                     }
+                },
+                "networkingMode": {
+                    "target": "com.amazonaws.omics#NetworkingMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Configuration for task networking behavior.</p>"
+                    }
+                },
+                "configuration": {
+                    "target": "com.amazonaws.omics#ConfigurationDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Configuration details for the task. Present only for tasks of runs that use VPC networking.</p>"
+                    }
                 }
             },
             "traits": {

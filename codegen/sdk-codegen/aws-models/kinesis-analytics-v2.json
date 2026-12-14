@@ -2885,7 +2885,7 @@
                 "SnapshotCreationTimestamp": {
                     "target": "com.amazonaws.kinesisanalyticsv2#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "<p>The creation timestamp of the application snapshot to delete. You can retrieve this value \n      using \n      or .</p>",
+                        "smithy.api#documentation": "<p>The creation timestamp of the application snapshot to delete. You can retrieve this value \n      using <a>DescribeApplicationSnapshot</a>\n      or <a>ListApplicationSnapshots</a>.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -3272,7 +3272,7 @@
                 "SnapshotName": {
                     "target": "com.amazonaws.kinesisanalyticsv2#SnapshotName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The identifier of an application snapshot. You can retrieve this value using \n      .</p>",
+                        "smithy.api#documentation": "<p>The identifier of an application snapshot. You can retrieve this value using \n      <a>ListApplicationSnapshots</a>.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -6979,7 +6979,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p> Describes a SQL-based Kinesis Data Analytics application's output configuration,\n      in which you identify an in-application stream and a destination where you want the\n      in-application stream data to be written. The destination can be a Kinesis data stream or a\n      Kinesis Data Firehose delivery stream. </p>\n         <p></p>"
+                "smithy.api#documentation": "<p> Describes a SQL-based Kinesis Data Analytics application's output configuration,\n      in which you identify an in-application stream and a destination where you want the\n      in-application stream data to be written. The destination can be a Kinesis data stream or a\n      Kinesis Data Firehose delivery stream. </p>\n         <p/>"
             }
         },
         "com.amazonaws.kinesisanalyticsv2#OutputDescription": {

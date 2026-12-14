@@ -11287,6 +11287,12 @@
                     "method": "GET",
                     "uri": "/2013-04-01/hostedzonesbyvpc",
                     "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "HostedZoneSummaries",
+                    "pageSize": "MaxItems"
                 }
             }
         },

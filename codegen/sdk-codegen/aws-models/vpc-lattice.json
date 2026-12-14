@@ -1793,6 +1793,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.</p>"
                     }
+                },
+                "maxRequestDurationSeconds": {
+                    "target": "com.amazonaws.vpclattice#MaxRequestDurationSeconds",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>"
+                    }
                 }
             }
         },
@@ -1845,6 +1851,12 @@
                     "target": "com.amazonaws.vpclattice#IdleTimeoutSeconds",
                     "traits": {
                         "smithy.api#documentation": "<p>The amount of time, in seconds, that a connection can remain idle before VPC Lattice closes it.</p>"
+                    }
+                },
+                "maxRequestDurationSeconds": {
+                    "target": "com.amazonaws.vpclattice#MaxRequestDurationSeconds",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>"
                     }
                 },
                 "dnsEntry": {
@@ -4899,6 +4911,12 @@
                         "smithy.api#documentation": "<p>The amount of time, in seconds, that a connection can remain idle before VPC Lattice closes it.</p>"
                     }
                 },
+                "maxRequestDurationSeconds": {
+                    "target": "com.amazonaws.vpclattice#MaxRequestDurationSeconds",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>"
+                    }
+                },
                 "failureCode": {
                     "target": "com.amazonaws.vpclattice#FailureCode",
                     "traits": {
@@ -6968,6 +6986,15 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Describes the codes to use when checking for a successful response from a target for health checks.</p>"
+            }
+        },
+        "com.amazonaws.vpclattice#MaxRequestDurationSeconds": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 60,
+                    "max": 1800
+                }
             }
         },
         "com.amazonaws.vpclattice#MaxResults": {
@@ -11437,6 +11464,9 @@
                     "target": "com.amazonaws.vpclattice#AccessDeniedException"
                 },
                 {
+                    "target": "com.amazonaws.vpclattice#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.vpclattice#InternalServerException"
                 },
                 {
@@ -12110,6 +12140,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.</p>"
                     }
+                },
+                "maxRequestDurationSeconds": {
+                    "target": "com.amazonaws.vpclattice#MaxRequestDurationSeconds",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>"
+                    }
                 }
             }
         },
@@ -12156,6 +12192,12 @@
                     "target": "com.amazonaws.vpclattice#IdleTimeoutSeconds",
                     "traits": {
                         "smithy.api#documentation": "<p>The amount of time, in seconds, that a connection can remain idle before VPC Lattice closes it.</p>"
+                    }
+                },
+                "maxRequestDurationSeconds": {
+                    "target": "com.amazonaws.vpclattice#MaxRequestDurationSeconds",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>"
                     }
                 }
             }
