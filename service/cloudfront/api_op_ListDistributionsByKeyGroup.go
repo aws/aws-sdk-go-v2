@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -50,6 +52,24 @@ type ListDistributionsByKeyGroupInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByKeyGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByKeyGroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByKeyGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyGroupId != nil {
+		s.WriteString(schemas.ListDistributionsByKeyGroupRequest_KeyGroupId, *v.KeyGroupId)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionsByKeyGroupRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionsByKeyGroupRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListDistributionsByKeyGroupOutput struct {
 
 	// A list of distribution IDs.
@@ -61,13 +81,34 @@ type ListDistributionsByKeyGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByKeyGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByKeyGroupResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByKeyGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionIdList != nil {
+		s.WriteStruct(schemas.ListDistributionsByKeyGroupResult_DistributionIdList)
+		v.DistributionIdList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListDistributionsByKeyGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionsByKeyGroupResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionsByKeyGroupResult_DistributionIdList:
+			v.DistributionIdList = &types.DistributionIdList{}
+			return v.DistributionIdList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionsByKeyGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributionsByKeyGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByKeyGroup, schemas.ListDistributionsByKeyGroupRequest, schemas.ListDistributionsByKeyGroupResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributionsByKeyGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByKeyGroup, schemas.ListDistributionsByKeyGroupRequest, schemas.ListDistributionsByKeyGroupResult), output: &ListDistributionsByKeyGroupOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

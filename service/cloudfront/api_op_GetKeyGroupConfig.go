@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -41,6 +43,18 @@ type GetKeyGroupConfigInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetKeyGroupConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetKeyGroupConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetKeyGroupConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetKeyGroupConfigRequest_Id, *v.Id)
+	}
+}
+
 type GetKeyGroupConfigOutput struct {
 
 	// The identifier for this version of the key group.
@@ -55,13 +69,40 @@ type GetKeyGroupConfigOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetKeyGroupConfigOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetKeyGroupConfigResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetKeyGroupConfigOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.GetKeyGroupConfigResult_ETag, *v.ETag)
+	}
+	if v.KeyGroupConfig != nil {
+		s.WriteStruct(schemas.GetKeyGroupConfigResult_KeyGroupConfig)
+		v.KeyGroupConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetKeyGroupConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetKeyGroupConfigResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetKeyGroupConfigResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetKeyGroupConfigResult_ETag, v.ETag)
+		case schemas.GetKeyGroupConfigResult_KeyGroupConfig:
+			v.KeyGroupConfig = &types.KeyGroupConfig{}
+			return v.KeyGroupConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetKeyGroupConfigMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetKeyGroupConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetKeyGroupConfig, schemas.GetKeyGroupConfigRequest, schemas.GetKeyGroupConfigResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetKeyGroupConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetKeyGroupConfig, schemas.GetKeyGroupConfigRequest, schemas.GetKeyGroupConfigResult), output: &GetKeyGroupConfigOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

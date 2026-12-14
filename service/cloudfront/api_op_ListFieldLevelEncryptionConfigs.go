@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -41,6 +43,21 @@ type ListFieldLevelEncryptionConfigsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListFieldLevelEncryptionConfigsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListFieldLevelEncryptionConfigsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListFieldLevelEncryptionConfigsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListFieldLevelEncryptionConfigsRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListFieldLevelEncryptionConfigsRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListFieldLevelEncryptionConfigsOutput struct {
 
 	// Returns a list of all field-level encryption configurations that have been
@@ -53,13 +70,34 @@ type ListFieldLevelEncryptionConfigsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListFieldLevelEncryptionConfigsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListFieldLevelEncryptionConfigsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListFieldLevelEncryptionConfigsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldLevelEncryptionList != nil {
+		s.WriteStruct(schemas.ListFieldLevelEncryptionConfigsResult_FieldLevelEncryptionList)
+		v.FieldLevelEncryptionList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListFieldLevelEncryptionConfigsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListFieldLevelEncryptionConfigsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListFieldLevelEncryptionConfigsResult_FieldLevelEncryptionList:
+			v.FieldLevelEncryptionList = &types.FieldLevelEncryptionList{}
+			return v.FieldLevelEncryptionList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListFieldLevelEncryptionConfigsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListFieldLevelEncryptionConfigs{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListFieldLevelEncryptionConfigs, schemas.ListFieldLevelEncryptionConfigsRequest, schemas.ListFieldLevelEncryptionConfigsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListFieldLevelEncryptionConfigs{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListFieldLevelEncryptionConfigs, schemas.ListFieldLevelEncryptionConfigsRequest, schemas.ListFieldLevelEncryptionConfigsResult), output: &ListFieldLevelEncryptionConfigsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

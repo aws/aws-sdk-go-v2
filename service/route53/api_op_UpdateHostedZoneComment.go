@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -39,6 +41,21 @@ type UpdateHostedZoneCommentInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateHostedZoneCommentInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateHostedZoneCommentRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateHostedZoneCommentInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.UpdateHostedZoneCommentRequest_Comment, *v.Comment)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateHostedZoneCommentRequest_Id, *v.Id)
+	}
+}
+
 // A complex type that contains the response to the UpdateHostedZoneComment
 // request.
 type UpdateHostedZoneCommentOutput struct {
@@ -55,13 +72,34 @@ type UpdateHostedZoneCommentOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateHostedZoneCommentOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateHostedZoneCommentResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateHostedZoneCommentOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZone != nil {
+		s.WriteStruct(schemas.UpdateHostedZoneCommentResponse_HostedZone)
+		v.HostedZone.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateHostedZoneCommentOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateHostedZoneCommentResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateHostedZoneCommentResponse_HostedZone:
+			v.HostedZone = &types.HostedZone{}
+			return v.HostedZone.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateHostedZoneCommentMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateHostedZoneComment{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateHostedZoneComment, schemas.UpdateHostedZoneCommentRequest, schemas.UpdateHostedZoneCommentResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateHostedZoneComment{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateHostedZoneComment, schemas.UpdateHostedZoneCommentRequest, schemas.UpdateHostedZoneCommentResponse), output: &UpdateHostedZoneCommentOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

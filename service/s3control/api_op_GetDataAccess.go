@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -136,6 +137,38 @@ type GetDataAccessInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDataAccessInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDataAccessRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDataAccessInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetDataAccessRequest_AccountId, *v.AccountId)
+	}
+	if v.AuditContext != nil {
+		s.WriteString(schemas.GetDataAccessRequest_AuditContext, *v.AuditContext)
+	}
+	if v.DurationSeconds != nil {
+		s.WriteInt32(schemas.GetDataAccessRequest_DurationSeconds, *v.DurationSeconds)
+	}
+	if v.InstanceScope != "" {
+		s.WriteString(schemas.GetDataAccessRequest_InstanceScope, string(v.InstanceScope))
+	}
+	if v.Permission != "" {
+		s.WriteString(schemas.GetDataAccessRequest_Permission, string(v.Permission))
+	}
+	if v.Privilege != "" {
+		s.WriteString(schemas.GetDataAccessRequest_Privilege, string(v.Privilege))
+	}
+	if v.Target != nil {
+		s.WriteString(schemas.GetDataAccessRequest_Target, *v.Target)
+	}
+	if v.TargetType != "" {
+		s.WriteString(schemas.GetDataAccessRequest_TargetType, string(v.TargetType))
+	}
+}
 func (in *GetDataAccessInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -169,13 +202,54 @@ type GetDataAccessOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDataAccessOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDataAccessResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDataAccessOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Credentials != nil {
+		s.WriteStruct(schemas.GetDataAccessResult_Credentials)
+		v.Credentials.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Grantee != nil {
+		s.WriteStruct(schemas.GetDataAccessResult_Grantee)
+		v.Grantee.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MatchedGrantTarget != nil {
+		s.WriteString(schemas.GetDataAccessResult_MatchedGrantTarget, *v.MatchedGrantTarget)
+	}
+	if v.MatchedInstanceArn != nil {
+		s.WriteString(schemas.GetDataAccessResult_MatchedInstanceArn, *v.MatchedInstanceArn)
+	}
+}
+func (v *GetDataAccessOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetDataAccessResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetDataAccessResult_Credentials:
+			v.Credentials = &types.Credentials{}
+			return v.Credentials.Deserialize(d)
+		case schemas.GetDataAccessResult_Grantee:
+			v.Grantee = &types.Grantee{}
+			return v.Grantee.Deserialize(d)
+		case schemas.GetDataAccessResult_MatchedGrantTarget:
+			v.MatchedGrantTarget = new(string)
+			return d.ReadString(schemas.GetDataAccessResult_MatchedGrantTarget, v.MatchedGrantTarget)
+		case schemas.GetDataAccessResult_MatchedInstanceArn:
+			v.MatchedInstanceArn = new(string)
+			return d.ReadString(schemas.GetDataAccessResult_MatchedInstanceArn, v.MatchedInstanceArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetDataAccessMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetDataAccess{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDataAccess, schemas.GetDataAccessRequest, schemas.GetDataAccessResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetDataAccess{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDataAccess, schemas.GetDataAccessRequest, schemas.GetDataAccessResult), output: &GetDataAccessOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

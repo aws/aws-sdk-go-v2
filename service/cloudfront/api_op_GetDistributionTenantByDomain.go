@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -34,6 +36,18 @@ type GetDistributionTenantByDomainInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDistributionTenantByDomainInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDistributionTenantByDomainRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDistributionTenantByDomainInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domain != nil {
+		s.WriteString(schemas.GetDistributionTenantByDomainRequest_Domain, *v.Domain)
+	}
+}
+
 type GetDistributionTenantByDomainOutput struct {
 
 	// The distribution tenant.
@@ -48,13 +62,40 @@ type GetDistributionTenantByDomainOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetDistributionTenantByDomainOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetDistributionTenantByDomainResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetDistributionTenantByDomainOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionTenant != nil {
+		s.WriteStruct(schemas.GetDistributionTenantByDomainResult_DistributionTenant)
+		v.DistributionTenant.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.GetDistributionTenantByDomainResult_ETag, *v.ETag)
+	}
+}
+func (v *GetDistributionTenantByDomainOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetDistributionTenantByDomainResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetDistributionTenantByDomainResult_DistributionTenant:
+			v.DistributionTenant = &types.DistributionTenant{}
+			return v.DistributionTenant.Deserialize(d)
+		case schemas.GetDistributionTenantByDomainResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetDistributionTenantByDomainResult_ETag, v.ETag)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetDistributionTenantByDomainMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetDistributionTenantByDomain{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDistributionTenantByDomain, schemas.GetDistributionTenantByDomainRequest, schemas.GetDistributionTenantByDomainResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetDistributionTenantByDomain{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetDistributionTenantByDomain, schemas.GetDistributionTenantByDomainRequest, schemas.GetDistributionTenantByDomainResult), output: &GetDistributionTenantByDomainOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

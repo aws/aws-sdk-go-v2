@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -79,6 +81,30 @@ type UpdateHostedZoneFeaturesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateHostedZoneFeaturesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateHostedZoneFeaturesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateHostedZoneFeaturesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeGuardrails != nil {
+		serializeChangeGuardrails(s, schemas.UpdateHostedZoneFeaturesRequest_ChangeGuardrails, v.ChangeGuardrails)
+	}
+	if v.DryRun != false {
+		s.WriteBool(schemas.UpdateHostedZoneFeaturesRequest_DryRun, v.DryRun)
+	}
+	if v.EnableAcceleratedRecovery != nil {
+		s.WriteBool(schemas.UpdateHostedZoneFeaturesRequest_EnableAcceleratedRecovery, *v.EnableAcceleratedRecovery)
+	}
+	if v.EnablePublicDNSFallback != nil {
+		s.WriteBool(schemas.UpdateHostedZoneFeaturesRequest_EnablePublicDNSFallback, *v.EnablePublicDNSFallback)
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.UpdateHostedZoneFeaturesRequest_HostedZoneId, *v.HostedZoneId)
+	}
+}
+
 type UpdateHostedZoneFeaturesOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -86,13 +112,26 @@ type UpdateHostedZoneFeaturesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateHostedZoneFeaturesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateHostedZoneFeaturesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateHostedZoneFeaturesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *UpdateHostedZoneFeaturesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateHostedZoneFeaturesResponse, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateHostedZoneFeaturesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateHostedZoneFeatures{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateHostedZoneFeatures, schemas.UpdateHostedZoneFeaturesRequest, schemas.UpdateHostedZoneFeaturesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateHostedZoneFeatures{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateHostedZoneFeatures, schemas.UpdateHostedZoneFeaturesRequest, schemas.UpdateHostedZoneFeaturesResponse), output: &UpdateHostedZoneFeaturesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

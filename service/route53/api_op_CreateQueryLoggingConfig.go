@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -165,6 +167,21 @@ type CreateQueryLoggingConfigInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateQueryLoggingConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateQueryLoggingConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateQueryLoggingConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudWatchLogsLogGroupArn != nil {
+		s.WriteString(schemas.CreateQueryLoggingConfigRequest_CloudWatchLogsLogGroupArn, *v.CloudWatchLogsLogGroupArn)
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.CreateQueryLoggingConfigRequest_HostedZoneId, *v.HostedZoneId)
+	}
+}
+
 type CreateQueryLoggingConfigOutput struct {
 
 	// The unique URL representing the new query logging configuration.
@@ -185,13 +202,40 @@ type CreateQueryLoggingConfigOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateQueryLoggingConfigOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateQueryLoggingConfigResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateQueryLoggingConfigOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Location != nil {
+		s.WriteString(schemas.CreateQueryLoggingConfigResponse_Location, *v.Location)
+	}
+	if v.QueryLoggingConfig != nil {
+		s.WriteStruct(schemas.CreateQueryLoggingConfigResponse_QueryLoggingConfig)
+		v.QueryLoggingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateQueryLoggingConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateQueryLoggingConfigResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateQueryLoggingConfigResponse_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateQueryLoggingConfigResponse_Location, v.Location)
+		case schemas.CreateQueryLoggingConfigResponse_QueryLoggingConfig:
+			v.QueryLoggingConfig = &types.QueryLoggingConfig{}
+			return v.QueryLoggingConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateQueryLoggingConfigMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateQueryLoggingConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateQueryLoggingConfig, schemas.CreateQueryLoggingConfigRequest, schemas.CreateQueryLoggingConfigResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateQueryLoggingConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateQueryLoggingConfig, schemas.CreateQueryLoggingConfigRequest, schemas.CreateQueryLoggingConfigResponse), output: &CreateQueryLoggingConfigOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

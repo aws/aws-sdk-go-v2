@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -106,6 +107,20 @@ type GetBucketReplicationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetBucketReplicationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetBucketReplicationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetBucketReplicationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetBucketReplicationRequest_AccountId, *v.AccountId)
+	}
+	if v.Bucket != nil {
+		s.WriteString(schemas.GetBucketReplicationRequest_Bucket, *v.Bucket)
+	}
+}
 func (in *GetBucketReplicationInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -126,13 +141,34 @@ type GetBucketReplicationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetBucketReplicationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetBucketReplicationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetBucketReplicationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReplicationConfiguration != nil {
+		s.WriteStruct(schemas.GetBucketReplicationResult_ReplicationConfiguration)
+		v.ReplicationConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetBucketReplicationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetBucketReplicationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetBucketReplicationResult_ReplicationConfiguration:
+			v.ReplicationConfiguration = &types.ReplicationConfiguration{}
+			return v.ReplicationConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetBucketReplicationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetBucketReplication{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetBucketReplication, schemas.GetBucketReplicationRequest, schemas.GetBucketReplicationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetBucketReplication{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetBucketReplication, schemas.GetBucketReplicationRequest, schemas.GetBucketReplicationResult), output: &GetBucketReplicationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

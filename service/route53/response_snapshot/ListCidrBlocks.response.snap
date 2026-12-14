@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListCidrBlocksResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><CidrBlocks><member><CidrBlock>__CidrBlock__</CidrBlock><LocationName>__LocationName__</LocationName></member><member><CidrBlock>__CidrBlock__</CidrBlock><LocationName>__LocationName__</LocationName></member></CidrBlocks><NextToken>__NextToken__</NextToken></ListCidrBlocksResponse>

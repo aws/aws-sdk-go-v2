@@ -1,0 +1,4 @@
+404
+Content-Type: application/xml
+
+<Error><Code>NoSuchKey</Code><Message>__Message__</Message></Error>

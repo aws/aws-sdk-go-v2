@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -42,6 +44,18 @@ type GetHostedZoneInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetHostedZoneInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetHostedZoneRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetHostedZoneInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetHostedZoneRequest_Id, *v.Id)
+	}
+}
+
 // A complex type that contain the response to a GetHostedZone request.
 type GetHostedZoneOutput struct {
 
@@ -65,13 +79,47 @@ type GetHostedZoneOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetHostedZoneOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetHostedZoneResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetHostedZoneOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DelegationSet != nil {
+		s.WriteStruct(schemas.GetHostedZoneResponse_DelegationSet)
+		v.DelegationSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HostedZone != nil {
+		s.WriteStruct(schemas.GetHostedZoneResponse_HostedZone)
+		v.HostedZone.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VPCs != nil {
+		serializeVPCs(s, schemas.GetHostedZoneResponse_VPCs, v.VPCs)
+	}
+}
+func (v *GetHostedZoneOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetHostedZoneResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetHostedZoneResponse_DelegationSet:
+			v.DelegationSet = &types.DelegationSet{}
+			return v.DelegationSet.Deserialize(d)
+		case schemas.GetHostedZoneResponse_HostedZone:
+			v.HostedZone = &types.HostedZone{}
+			return v.HostedZone.Deserialize(d)
+		case schemas.GetHostedZoneResponse_VPCs:
+			return deserializeVPCs(d, schemas.GetHostedZoneResponse_VPCs, &v.VPCs)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetHostedZoneMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetHostedZone{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetHostedZone, schemas.GetHostedZoneRequest, schemas.GetHostedZoneResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetHostedZone{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetHostedZone, schemas.GetHostedZoneRequest, schemas.GetHostedZoneResponse), output: &GetHostedZoneOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

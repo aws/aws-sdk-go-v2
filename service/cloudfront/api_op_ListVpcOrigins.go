@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -35,6 +37,21 @@ type ListVpcOriginsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListVpcOriginsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListVpcOriginsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListVpcOriginsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListVpcOriginsRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListVpcOriginsRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 type ListVpcOriginsOutput struct {
 
 	// List of VPC origins.
@@ -46,13 +63,34 @@ type ListVpcOriginsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListVpcOriginsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListVpcOriginsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListVpcOriginsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.VpcOriginList != nil {
+		s.WriteStruct(schemas.ListVpcOriginsResult_VpcOriginList)
+		v.VpcOriginList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListVpcOriginsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListVpcOriginsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListVpcOriginsResult_VpcOriginList:
+			v.VpcOriginList = &types.VpcOriginList{}
+			return v.VpcOriginList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListVpcOriginsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListVpcOrigins{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListVpcOrigins, schemas.ListVpcOriginsRequest, schemas.ListVpcOriginsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListVpcOrigins{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListVpcOrigins, schemas.ListVpcOriginsRequest, schemas.ListVpcOriginsResult), output: &ListVpcOriginsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

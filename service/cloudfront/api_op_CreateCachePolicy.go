@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -62,6 +64,20 @@ type CreateCachePolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateCachePolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateCachePolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateCachePolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CachePolicyConfig != nil {
+		s.WriteStruct(schemas.CreateCachePolicyRequest_CachePolicyConfig)
+		v.CachePolicyConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type CreateCachePolicyOutput struct {
 
 	// A cache policy.
@@ -79,13 +95,46 @@ type CreateCachePolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateCachePolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateCachePolicyResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateCachePolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CachePolicy != nil {
+		s.WriteStruct(schemas.CreateCachePolicyResult_CachePolicy)
+		v.CachePolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.CreateCachePolicyResult_ETag, *v.ETag)
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateCachePolicyResult_Location, *v.Location)
+	}
+}
+func (v *CreateCachePolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateCachePolicyResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateCachePolicyResult_CachePolicy:
+			v.CachePolicy = &types.CachePolicy{}
+			return v.CachePolicy.Deserialize(d)
+		case schemas.CreateCachePolicyResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.CreateCachePolicyResult_ETag, v.ETag)
+		case schemas.CreateCachePolicyResult_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateCachePolicyResult_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateCachePolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateCachePolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateCachePolicy, schemas.CreateCachePolicyRequest, schemas.CreateCachePolicyResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateCachePolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateCachePolicy, schemas.CreateCachePolicyRequest, schemas.CreateCachePolicyResult), output: &CreateCachePolicyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

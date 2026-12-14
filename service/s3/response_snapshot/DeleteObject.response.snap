@@ -1,0 +1,5 @@
+200
+X-Amz-Delete-Marker: true
+X-Amz-Request-Charged: requester
+X-Amz-Version-Id: __VersionId__
+

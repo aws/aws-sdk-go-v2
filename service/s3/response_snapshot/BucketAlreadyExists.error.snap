@@ -1,0 +1,4 @@
+409
+Content-Type: application/xml
+
+<Error><Code>BucketAlreadyExists</Code><Message>__Message__</Message></Error>

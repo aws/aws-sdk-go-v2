@@ -4,6 +4,8 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -49,6 +51,18 @@ type DeleteHealthCheckInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteHealthCheckInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteHealthCheckRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteHealthCheckInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheckId != nil {
+		s.WriteString(schemas.DeleteHealthCheckRequest_HealthCheckId, *v.HealthCheckId)
+	}
+}
+
 // An empty element.
 type DeleteHealthCheckOutput struct {
 	// Metadata pertaining to the operation's result.
@@ -57,13 +71,26 @@ type DeleteHealthCheckOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteHealthCheckOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteHealthCheckResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteHealthCheckOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteHealthCheckOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteHealthCheckResponse, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteHealthCheckMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteHealthCheck{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteHealthCheck, schemas.DeleteHealthCheckRequest, schemas.DeleteHealthCheckResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteHealthCheck{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteHealthCheck, schemas.DeleteHealthCheckRequest, schemas.DeleteHealthCheckResponse), output: &DeleteHealthCheckOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

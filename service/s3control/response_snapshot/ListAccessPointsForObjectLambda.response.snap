@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListAccessPointsForObjectLambdaResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><NextToken>__NextToken__</NextToken><ObjectLambdaAccessPointList><ObjectLambdaAccessPoint><Alias><Status>PROVISIONING</Status><Value>__Value__</Value></Alias><Name>__Name__</Name><ObjectLambdaAccessPointArn>__ObjectLambdaAccessPointArn__</ObjectLambdaAccessPointArn></ObjectLambdaAccessPoint><ObjectLambdaAccessPoint><Alias><Status>PROVISIONING</Status><Value>__Value__</Value></Alias><Name>__Name__</Name><ObjectLambdaAccessPointArn>__ObjectLambdaAccessPointArn__</ObjectLambdaAccessPointArn></ObjectLambdaAccessPoint></ObjectLambdaAccessPointList></ListAccessPointsForObjectLambdaResult>

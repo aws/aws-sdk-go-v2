@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -51,6 +53,21 @@ type DeleteResourceRecordSetProtectionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteResourceRecordSetProtectionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteResourceRecordSetProtectionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteResourceRecordSetProtectionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.DeleteResourceRecordSetProtectionsRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.Protections != nil {
+		serializeResourceRecordSetProtectionKeyBatch(s, schemas.DeleteResourceRecordSetProtectionsRequest_Protections, v.Protections)
+	}
+}
+
 type DeleteResourceRecordSetProtectionsOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -58,13 +75,26 @@ type DeleteResourceRecordSetProtectionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteResourceRecordSetProtectionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteResourceRecordSetProtectionsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteResourceRecordSetProtectionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteResourceRecordSetProtectionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteResourceRecordSetProtectionsResponse, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteResourceRecordSetProtectionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteResourceRecordSetProtections{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteResourceRecordSetProtections, schemas.DeleteResourceRecordSetProtectionsRequest, schemas.DeleteResourceRecordSetProtectionsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteResourceRecordSetProtections{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteResourceRecordSetProtections, schemas.DeleteResourceRecordSetProtectionsRequest, schemas.DeleteResourceRecordSetProtectionsResponse), output: &DeleteResourceRecordSetProtectionsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

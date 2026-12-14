@@ -1,0 +1,8 @@
+200
+Content-Type: application/xml
+X-Amz-Server-Side-Encryption: AES256
+X-Amz-Server-Side-Encryption-Aws-Kms-Key-Id: __SSEKMSKeyId__
+X-Amz-Server-Side-Encryption-Bucket-Key-Enabled: true
+X-Amz-Server-Side-Encryption-Context: __SSEKMSEncryptionContext__
+
+<CreateSessionResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Credentials><AccessKeyId>__AccessKeyId__</AccessKeyId><Expiration>2000-01-01T00:00:00Z</Expiration><SecretAccessKey>__SecretAccessKey__</SecretAccessKey><SessionToken>__SessionToken__</SessionToken></Credentials></CreateSessionResult>

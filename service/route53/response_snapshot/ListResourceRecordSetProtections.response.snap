@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListResourceRecordSetProtectionsResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><NextToken>__NextToken__</NextToken><ResourceRecordSetProtections><ResourceRecordSetProtection><Comment>__Comment__</Comment><RecordName>__RecordName__</RecordName><RecordType>SOA</RecordType></ResourceRecordSetProtection><ResourceRecordSetProtection><Comment>__Comment__</Comment><RecordName>__RecordName__</RecordName><RecordType>SOA</RecordType></ResourceRecordSetProtection></ResourceRecordSetProtections></ListResourceRecordSetProtectionsResponse>

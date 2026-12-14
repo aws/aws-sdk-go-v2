@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -46,6 +48,20 @@ type CreateKeyGroupInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateKeyGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateKeyGroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateKeyGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyGroupConfig != nil {
+		s.WriteStruct(schemas.CreateKeyGroupRequest_KeyGroupConfig)
+		v.KeyGroupConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type CreateKeyGroupOutput struct {
 
 	// The identifier for this version of the key group.
@@ -63,13 +79,46 @@ type CreateKeyGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateKeyGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateKeyGroupResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateKeyGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.CreateKeyGroupResult_ETag, *v.ETag)
+	}
+	if v.KeyGroup != nil {
+		s.WriteStruct(schemas.CreateKeyGroupResult_KeyGroup)
+		v.KeyGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateKeyGroupResult_Location, *v.Location)
+	}
+}
+func (v *CreateKeyGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateKeyGroupResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateKeyGroupResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.CreateKeyGroupResult_ETag, v.ETag)
+		case schemas.CreateKeyGroupResult_KeyGroup:
+			v.KeyGroup = &types.KeyGroup{}
+			return v.KeyGroup.Deserialize(d)
+		case schemas.CreateKeyGroupResult_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateKeyGroupResult_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateKeyGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateKeyGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateKeyGroup, schemas.CreateKeyGroupRequest, schemas.CreateKeyGroupResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateKeyGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateKeyGroup, schemas.CreateKeyGroupRequest, schemas.CreateKeyGroupResult), output: &CreateKeyGroupOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -1,0 +1,5 @@
+200
+Content-Type: application/xml
+Location: __Location__
+
+<CreateBucketResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><BucketArn>__BucketArn__</BucketArn></CreateBucketResult>

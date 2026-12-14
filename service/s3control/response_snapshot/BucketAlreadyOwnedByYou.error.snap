@@ -1,0 +1,3 @@
+400
+
+<ErrorResponse><Error><Code>BucketAlreadyOwnedByYou</Code></Error></ErrorResponse>

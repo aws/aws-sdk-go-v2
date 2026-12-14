@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -42,6 +44,21 @@ type DescribeFunctionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeFunctionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeFunctionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeFunctionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.DescribeFunctionRequest_Name, *v.Name)
+	}
+	if v.Stage != "" {
+		s.WriteString(schemas.DescribeFunctionRequest_Stage, string(v.Stage))
+	}
+}
+
 type DescribeFunctionOutput struct {
 
 	// The version identifier for the current version of the CloudFront function.
@@ -56,13 +73,40 @@ type DescribeFunctionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeFunctionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeFunctionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeFunctionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.DescribeFunctionResult_ETag, *v.ETag)
+	}
+	if v.FunctionSummary != nil {
+		s.WriteStruct(schemas.DescribeFunctionResult_FunctionSummary)
+		v.FunctionSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DescribeFunctionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeFunctionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeFunctionResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.DescribeFunctionResult_ETag, v.ETag)
+		case schemas.DescribeFunctionResult_FunctionSummary:
+			v.FunctionSummary = &types.FunctionSummary{}
+			return v.FunctionSummary.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeFunctionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDescribeFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeFunction, schemas.DescribeFunctionRequest, schemas.DescribeFunctionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDescribeFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeFunction, schemas.DescribeFunctionRequest, schemas.DescribeFunctionResult), output: &DescribeFunctionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

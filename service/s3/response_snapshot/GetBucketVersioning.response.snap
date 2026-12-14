@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<VersioningConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><MfaDelete>Enabled</MfaDelete><Status>Enabled</Status></VersioningConfiguration>
