@@ -2,6 +2,7 @@ package ini
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
@@ -84,5 +85,16 @@ func TestValidDataFiles(t *testing.T) {
 		})
 	if err != nil {
 		t.Fatalf("Error while walking the file tree rooted at root, %d", err)
+	}
+}
+
+func TestOpenFileDirectory(t *testing.T) {
+	_, err := OpenFile(t.TempDir())
+	if err == nil {
+		t.Fatal("expect error opening a directory, got nil")
+	}
+	var v *UnableToReadFile
+	if !errors.As(err, &v) {
+		t.Errorf("expect *UnableToReadFile error, got %T: %v", err, err)
 	}
 }
