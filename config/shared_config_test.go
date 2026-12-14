@@ -1050,6 +1050,21 @@ func TestLoadSharedConfig(t *testing.T) {
 			LoadFn: loadSharedConfigIgnoreNotExist,
 		},
 		{
+			LoadOptionFn: WithSharedConfigProfile("default"),
+			Files: []string{
+				filepath.Join("testdata"),
+			},
+			LoadFn: loadSharedConfigIgnoreNotExist,
+		},
+		{
+			LoadOptionFn: WithSharedConfigProfile("default"),
+			Files: []string{
+				filepath.Join("testdata"),
+			},
+			LoadFn: loadSharedConfig,
+			Err:    "failed to get shared config profile",
+		},
+		{
 			LoadOptionFn: WithSharedConfigProfile("assume_role_invalid_source_profile"),
 			Files: []string{
 				testConfigOtherFilename, testConfigFilename,
