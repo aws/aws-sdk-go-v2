@@ -12,7 +12,7 @@ import software.amazon.smithy.codegen.core.SymbolProvider;
 
 /**
  * Generates the per-service UnknownEventMessageError type for services that had event streams before the
- * useLegacySerde migration. This preserves backwards compatibility for those services without generating the type
+ * schema serde migration. This preserves backwards compatibility for those services without generating the type
  * for any new services that add event streams in the future.
  */
 public class LegacyUnknownEventMessageError implements GoIntegration {
@@ -43,10 +43,6 @@ public class LegacyUnknownEventMessageError implements GoIntegration {
             SymbolProvider symbolProvider,
             GoDelegator goDelegator
     ) {
-        if (settings.useLegacySerde()) {
-            return;
-        }
-
         var serviceNamespace = settings.getService().getNamespace();
         if (!LEGACY_SERVICES.contains(serviceNamespace)) {
             return;
