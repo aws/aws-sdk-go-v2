@@ -1,7 +1,8 @@
 {
     "id": "6807a08c-2661-42bf-83b9-5e6dfb039b7e",
     "type": "feature",
-    "description": "Automatically invalidate and refresh credentials rejected by the service. A credential identity resolver is notified when a request signed with its credentials fails with an expired or invalid token error, so the cached credentials are dropped and refreshed on the next request.",
+    "collapse": true,
+    "description": "Add new cred caching refresh/invalidate behavior for in scope credential providers",
     "modules": [
         ".",
         "config",
