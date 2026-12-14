@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -47,6 +49,27 @@ type TestConnectionFunctionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TestConnectionFunctionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestConnectionFunctionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestConnectionFunctionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionObject != nil {
+		s.WriteBlob(schemas.TestConnectionFunctionRequest_ConnectionObject, v.ConnectionObject)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.TestConnectionFunctionRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.TestConnectionFunctionRequest_IfMatch, *v.IfMatch)
+	}
+	if v.Stage != "" {
+		s.WriteString(schemas.TestConnectionFunctionRequest_Stage, string(v.Stage))
+	}
+}
+
 type TestConnectionFunctionOutput struct {
 
 	// The connection function test result.
@@ -58,13 +81,34 @@ type TestConnectionFunctionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TestConnectionFunctionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestConnectionFunctionResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestConnectionFunctionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionFunctionTestResult != nil {
+		s.WriteStruct(schemas.TestConnectionFunctionResult_ConnectionFunctionTestResult)
+		v.ConnectionFunctionTestResult.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TestConnectionFunctionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestConnectionFunctionResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestConnectionFunctionResult_ConnectionFunctionTestResult:
+			v.ConnectionFunctionTestResult = &types.ConnectionFunctionTestResult{}
+			return v.ConnectionFunctionTestResult.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationTestConnectionFunctionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpTestConnectionFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.TestConnectionFunction, schemas.TestConnectionFunctionRequest, schemas.TestConnectionFunctionResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpTestConnectionFunction{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.TestConnectionFunction, schemas.TestConnectionFunctionRequest, schemas.TestConnectionFunctionResult), output: &TestConnectionFunctionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

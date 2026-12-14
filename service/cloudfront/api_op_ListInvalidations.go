@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -48,6 +50,24 @@ type ListInvalidationsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListInvalidationsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListInvalidationsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListInvalidationsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionId != nil {
+		s.WriteString(schemas.ListInvalidationsRequest_DistributionId, *v.DistributionId)
+	}
+	if v.Marker != nil {
+		s.WriteString(schemas.ListInvalidationsRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListInvalidationsRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 // The returned result of the corresponding request.
 type ListInvalidationsOutput struct {
 
@@ -60,13 +80,34 @@ type ListInvalidationsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListInvalidationsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListInvalidationsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListInvalidationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InvalidationList != nil {
+		s.WriteStruct(schemas.ListInvalidationsResult_InvalidationList)
+		v.InvalidationList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListInvalidationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListInvalidationsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListInvalidationsResult_InvalidationList:
+			v.InvalidationList = &types.InvalidationList{}
+			return v.InvalidationList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListInvalidationsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListInvalidations{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListInvalidations, schemas.ListInvalidationsRequest, schemas.ListInvalidationsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListInvalidations{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListInvalidations, schemas.ListInvalidationsRequest, schemas.ListInvalidationsResult), output: &ListInvalidationsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -40,6 +42,21 @@ type DeleteVpcOriginInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteVpcOriginInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteVpcOriginRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteVpcOriginInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.DeleteVpcOriginRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.DeleteVpcOriginRequest_IfMatch, *v.IfMatch)
+	}
+}
+
 type DeleteVpcOriginOutput struct {
 
 	// The VPC origin ETag.
@@ -54,13 +71,40 @@ type DeleteVpcOriginOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteVpcOriginOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteVpcOriginResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteVpcOriginOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.DeleteVpcOriginResult_ETag, *v.ETag)
+	}
+	if v.VpcOrigin != nil {
+		s.WriteStruct(schemas.DeleteVpcOriginResult_VpcOrigin)
+		v.VpcOrigin.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DeleteVpcOriginOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteVpcOriginResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeleteVpcOriginResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.DeleteVpcOriginResult_ETag, v.ETag)
+		case schemas.DeleteVpcOriginResult_VpcOrigin:
+			v.VpcOrigin = &types.VpcOrigin{}
+			return v.VpcOrigin.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteVpcOriginMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteVpcOrigin{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteVpcOrigin, schemas.DeleteVpcOriginRequest, schemas.DeleteVpcOriginResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteVpcOrigin{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteVpcOrigin, schemas.DeleteVpcOriginRequest, schemas.DeleteVpcOriginResult), output: &DeleteVpcOriginOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

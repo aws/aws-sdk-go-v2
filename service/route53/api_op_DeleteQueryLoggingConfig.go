@@ -4,6 +4,8 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -39,6 +41,18 @@ type DeleteQueryLoggingConfigInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteQueryLoggingConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteQueryLoggingConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteQueryLoggingConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.DeleteQueryLoggingConfigRequest_Id, *v.Id)
+	}
+}
+
 type DeleteQueryLoggingConfigOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -46,13 +60,26 @@ type DeleteQueryLoggingConfigOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteQueryLoggingConfigOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteQueryLoggingConfigResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteQueryLoggingConfigOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteQueryLoggingConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteQueryLoggingConfigResponse, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteQueryLoggingConfigMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteQueryLoggingConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteQueryLoggingConfig, schemas.DeleteQueryLoggingConfigRequest, schemas.DeleteQueryLoggingConfigResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteQueryLoggingConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteQueryLoggingConfig, schemas.DeleteQueryLoggingConfigRequest, schemas.DeleteQueryLoggingConfigResponse), output: &DeleteQueryLoggingConfigOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

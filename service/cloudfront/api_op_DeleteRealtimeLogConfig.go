@@ -4,6 +4,8 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -44,6 +46,21 @@ type DeleteRealtimeLogConfigInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteRealtimeLogConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteRealtimeLogConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteRealtimeLogConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ARN != nil {
+		s.WriteString(schemas.DeleteRealtimeLogConfigRequest_ARN, *v.ARN)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DeleteRealtimeLogConfigRequest_Name, *v.Name)
+	}
+}
+
 type DeleteRealtimeLogConfigOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -51,13 +68,26 @@ type DeleteRealtimeLogConfigOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteRealtimeLogConfigOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteRealtimeLogConfigOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteRealtimeLogConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteRealtimeLogConfigMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteRealtimeLogConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteRealtimeLogConfig, schemas.DeleteRealtimeLogConfigRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteRealtimeLogConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteRealtimeLogConfig, schemas.DeleteRealtimeLogConfigRequest, nil), output: &DeleteRealtimeLogConfigOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

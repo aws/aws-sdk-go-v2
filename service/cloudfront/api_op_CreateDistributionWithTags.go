@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -43,6 +45,20 @@ type CreateDistributionWithTagsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateDistributionWithTagsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDistributionWithTagsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDistributionWithTagsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionConfigWithTags != nil {
+		s.WriteStruct(schemas.CreateDistributionWithTagsRequest_DistributionConfigWithTags)
+		v.DistributionConfigWithTags.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 // The returned result of the corresponding request.
 type CreateDistributionWithTagsOutput struct {
 
@@ -61,13 +77,46 @@ type CreateDistributionWithTagsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateDistributionWithTagsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateDistributionWithTagsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateDistributionWithTagsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Distribution != nil {
+		s.WriteStruct(schemas.CreateDistributionWithTagsResult_Distribution)
+		v.Distribution.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.CreateDistributionWithTagsResult_ETag, *v.ETag)
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateDistributionWithTagsResult_Location, *v.Location)
+	}
+}
+func (v *CreateDistributionWithTagsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateDistributionWithTagsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateDistributionWithTagsResult_Distribution:
+			v.Distribution = &types.Distribution{}
+			return v.Distribution.Deserialize(d)
+		case schemas.CreateDistributionWithTagsResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.CreateDistributionWithTagsResult_ETag, v.ETag)
+		case schemas.CreateDistributionWithTagsResult_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateDistributionWithTagsResult_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateDistributionWithTagsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateDistributionWithTags{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDistributionWithTags, schemas.CreateDistributionWithTagsRequest, schemas.CreateDistributionWithTagsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateDistributionWithTags{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateDistributionWithTags, schemas.CreateDistributionWithTagsRequest, schemas.CreateDistributionWithTagsResult), output: &CreateDistributionWithTagsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

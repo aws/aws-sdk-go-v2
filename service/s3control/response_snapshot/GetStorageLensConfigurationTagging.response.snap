@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetStorageLensConfigurationTaggingResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><Tags><Tag><Key>__Key__</Key><Value>__Value__</Value></Tag><Tag><Key>__Key__</Key><Value>__Value__</Value></Tag></Tags></GetStorageLensConfigurationTaggingResult>

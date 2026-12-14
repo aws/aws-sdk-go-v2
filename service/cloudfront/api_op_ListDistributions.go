@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -41,6 +43,21 @@ type ListDistributionsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionsRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionsRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 // The returned result of the corresponding request.
 type ListDistributionsOutput struct {
 
@@ -53,13 +70,34 @@ type ListDistributionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionList != nil {
+		s.WriteStruct(schemas.ListDistributionsResult_DistributionList)
+		v.DistributionList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListDistributionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionsResult_DistributionList:
+			v.DistributionList = &types.DistributionList{}
+			return v.DistributionList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributions{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributions, schemas.ListDistributionsRequest, schemas.ListDistributionsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributions, schemas.ListDistributionsRequest, schemas.ListDistributionsResult), output: &ListDistributionsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

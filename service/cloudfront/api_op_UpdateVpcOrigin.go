@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -44,6 +46,26 @@ type UpdateVpcOriginInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateVpcOriginInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateVpcOriginRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateVpcOriginInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateVpcOriginRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.UpdateVpcOriginRequest_IfMatch, *v.IfMatch)
+	}
+	if v.VpcOriginEndpointConfig != nil {
+		s.WriteStruct(schemas.UpdateVpcOriginRequest_VpcOriginEndpointConfig)
+		v.VpcOriginEndpointConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type UpdateVpcOriginOutput struct {
 
 	// The VPC origin ETag.
@@ -58,13 +80,40 @@ type UpdateVpcOriginOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateVpcOriginOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateVpcOriginResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateVpcOriginOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.UpdateVpcOriginResult_ETag, *v.ETag)
+	}
+	if v.VpcOrigin != nil {
+		s.WriteStruct(schemas.UpdateVpcOriginResult_VpcOrigin)
+		v.VpcOrigin.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateVpcOriginOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateVpcOriginResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateVpcOriginResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.UpdateVpcOriginResult_ETag, v.ETag)
+		case schemas.UpdateVpcOriginResult_VpcOrigin:
+			v.VpcOrigin = &types.VpcOrigin{}
+			return v.VpcOrigin.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateVpcOriginMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateVpcOrigin{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateVpcOrigin, schemas.UpdateVpcOriginRequest, schemas.UpdateVpcOriginResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateVpcOrigin{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateVpcOrigin, schemas.UpdateVpcOriginRequest, schemas.UpdateVpcOriginResult), output: &UpdateVpcOriginOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -37,6 +37,7 @@ GetPart
 		ResponseErrorWrapper
 		S3MetadataRetriever
 		OperationDeserializer
+		S3:ErrorCodeFromStatus
 		RecordResponseTiming
 		AWSChecksum:ValidateOutputPayloadChecksum
 		RequestResponseLogger

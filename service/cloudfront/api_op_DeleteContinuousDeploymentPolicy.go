@@ -4,6 +4,8 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -41,6 +43,21 @@ type DeleteContinuousDeploymentPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteContinuousDeploymentPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteContinuousDeploymentPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteContinuousDeploymentPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.DeleteContinuousDeploymentPolicyRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.DeleteContinuousDeploymentPolicyRequest_IfMatch, *v.IfMatch)
+	}
+}
+
 type DeleteContinuousDeploymentPolicyOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -48,13 +65,26 @@ type DeleteContinuousDeploymentPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteContinuousDeploymentPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteContinuousDeploymentPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteContinuousDeploymentPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteContinuousDeploymentPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteContinuousDeploymentPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteContinuousDeploymentPolicy, schemas.DeleteContinuousDeploymentPolicyRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteContinuousDeploymentPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteContinuousDeploymentPolicy, schemas.DeleteContinuousDeploymentPolicyRequest, nil), output: &DeleteContinuousDeploymentPolicyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

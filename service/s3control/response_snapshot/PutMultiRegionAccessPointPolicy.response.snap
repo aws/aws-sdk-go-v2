@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<PutMultiRegionAccessPointPolicyResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><RequestTokenARN>__RequestTokenARN__</RequestTokenARN></PutMultiRegionAccessPointPolicyResult>

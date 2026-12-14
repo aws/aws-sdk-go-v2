@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -48,6 +50,18 @@ type GetOriginRequestPolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetOriginRequestPolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOriginRequestPolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOriginRequestPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetOriginRequestPolicyRequest_Id, *v.Id)
+	}
+}
+
 type GetOriginRequestPolicyOutput struct {
 
 	// The current version of the origin request policy.
@@ -62,13 +76,40 @@ type GetOriginRequestPolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetOriginRequestPolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOriginRequestPolicyResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOriginRequestPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.GetOriginRequestPolicyResult_ETag, *v.ETag)
+	}
+	if v.OriginRequestPolicy != nil {
+		s.WriteStruct(schemas.GetOriginRequestPolicyResult_OriginRequestPolicy)
+		v.OriginRequestPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetOriginRequestPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetOriginRequestPolicyResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetOriginRequestPolicyResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetOriginRequestPolicyResult_ETag, v.ETag)
+		case schemas.GetOriginRequestPolicyResult_OriginRequestPolicy:
+			v.OriginRequestPolicy = &types.OriginRequestPolicy{}
+			return v.OriginRequestPolicy.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetOriginRequestPolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetOriginRequestPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetOriginRequestPolicy, schemas.GetOriginRequestPolicyRequest, schemas.GetOriginRequestPolicyResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetOriginRequestPolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetOriginRequestPolicy, schemas.GetOriginRequestPolicyRequest, schemas.GetOriginRequestPolicyResult), output: &GetOriginRequestPolicyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -65,6 +67,24 @@ type UpdateDistributionWithStagingConfigInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateDistributionWithStagingConfigInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateDistributionWithStagingConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateDistributionWithStagingConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateDistributionWithStagingConfigRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.UpdateDistributionWithStagingConfigRequest_IfMatch, *v.IfMatch)
+	}
+	if v.StagingDistributionId != nil {
+		s.WriteString(schemas.UpdateDistributionWithStagingConfigRequest_StagingDistributionId, *v.StagingDistributionId)
+	}
+}
+
 type UpdateDistributionWithStagingConfigOutput struct {
 
 	// A distribution tells CloudFront where you want content to be delivered from,
@@ -80,13 +100,40 @@ type UpdateDistributionWithStagingConfigOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateDistributionWithStagingConfigOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateDistributionWithStagingConfigResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateDistributionWithStagingConfigOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Distribution != nil {
+		s.WriteStruct(schemas.UpdateDistributionWithStagingConfigResult_Distribution)
+		v.Distribution.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.UpdateDistributionWithStagingConfigResult_ETag, *v.ETag)
+	}
+}
+func (v *UpdateDistributionWithStagingConfigOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateDistributionWithStagingConfigResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateDistributionWithStagingConfigResult_Distribution:
+			v.Distribution = &types.Distribution{}
+			return v.Distribution.Deserialize(d)
+		case schemas.UpdateDistributionWithStagingConfigResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.UpdateDistributionWithStagingConfigResult_ETag, v.ETag)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateDistributionWithStagingConfigMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateDistributionWithStagingConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateDistributionWithStagingConfig, schemas.UpdateDistributionWithStagingConfigRequest, schemas.UpdateDistributionWithStagingConfigResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateDistributionWithStagingConfig{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateDistributionWithStagingConfig, schemas.UpdateDistributionWithStagingConfigRequest, schemas.UpdateDistributionWithStagingConfigResult), output: &UpdateDistributionWithStagingConfigOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -62,6 +64,26 @@ type UpdateDomainAssociationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateDomainAssociationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateDomainAssociationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateDomainAssociationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domain != nil {
+		s.WriteString(schemas.UpdateDomainAssociationRequest_Domain, *v.Domain)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.UpdateDomainAssociationRequest_IfMatch, *v.IfMatch)
+	}
+	if v.TargetResource != nil {
+		s.WriteStruct(schemas.UpdateDomainAssociationRequest_TargetResource)
+		v.TargetResource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type UpdateDomainAssociationOutput struct {
 
 	// The domain that you're moving.
@@ -80,13 +102,44 @@ type UpdateDomainAssociationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateDomainAssociationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateDomainAssociationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateDomainAssociationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domain != nil {
+		s.WriteString(schemas.UpdateDomainAssociationResult_Domain, *v.Domain)
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.UpdateDomainAssociationResult_ETag, *v.ETag)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.UpdateDomainAssociationResult_ResourceId, *v.ResourceId)
+	}
+}
+func (v *UpdateDomainAssociationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateDomainAssociationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateDomainAssociationResult_Domain:
+			v.Domain = new(string)
+			return d.ReadString(schemas.UpdateDomainAssociationResult_Domain, v.Domain)
+		case schemas.UpdateDomainAssociationResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.UpdateDomainAssociationResult_ETag, v.ETag)
+		case schemas.UpdateDomainAssociationResult_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.UpdateDomainAssociationResult_ResourceId, v.ResourceId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateDomainAssociationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateDomainAssociation{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateDomainAssociation, schemas.UpdateDomainAssociationRequest, schemas.UpdateDomainAssociationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateDomainAssociation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateDomainAssociation, schemas.UpdateDomainAssociationRequest, schemas.UpdateDomainAssociationResult), output: &UpdateDomainAssociationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

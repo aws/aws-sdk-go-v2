@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -56,6 +58,24 @@ type CreateTrafficPolicyVersionInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTrafficPolicyVersionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTrafficPolicyVersionRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTrafficPolicyVersionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.CreateTrafficPolicyVersionRequest_Comment, *v.Comment)
+	}
+	if v.Document != nil {
+		s.WriteString(schemas.CreateTrafficPolicyVersionRequest_Document, *v.Document)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CreateTrafficPolicyVersionRequest_Id, *v.Id)
+	}
+}
+
 // A complex type that contains the response information for the
 // CreateTrafficPolicyVersion request.
 type CreateTrafficPolicyVersionOutput struct {
@@ -76,13 +96,40 @@ type CreateTrafficPolicyVersionOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateTrafficPolicyVersionOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateTrafficPolicyVersionResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateTrafficPolicyVersionOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Location != nil {
+		s.WriteString(schemas.CreateTrafficPolicyVersionResponse_Location, *v.Location)
+	}
+	if v.TrafficPolicy != nil {
+		s.WriteStruct(schemas.CreateTrafficPolicyVersionResponse_TrafficPolicy)
+		v.TrafficPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateTrafficPolicyVersionOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateTrafficPolicyVersionResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateTrafficPolicyVersionResponse_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateTrafficPolicyVersionResponse_Location, v.Location)
+		case schemas.CreateTrafficPolicyVersionResponse_TrafficPolicy:
+			v.TrafficPolicy = &types.TrafficPolicy{}
+			return v.TrafficPolicy.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateTrafficPolicyVersionMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateTrafficPolicyVersion{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTrafficPolicyVersion, schemas.CreateTrafficPolicyVersionRequest, schemas.CreateTrafficPolicyVersionResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateTrafficPolicyVersion{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateTrafficPolicyVersion, schemas.CreateTrafficPolicyVersionRequest, schemas.CreateTrafficPolicyVersionResponse), output: &CreateTrafficPolicyVersionOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

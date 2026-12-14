@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -34,6 +36,18 @@ type GetTrustStoreInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTrustStoreInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTrustStoreRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTrustStoreInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Identifier != nil {
+		s.WriteString(schemas.GetTrustStoreRequest_Identifier, *v.Identifier)
+	}
+}
+
 type GetTrustStoreOutput struct {
 
 	// The version identifier for the current version of the trust store.
@@ -48,13 +62,40 @@ type GetTrustStoreOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetTrustStoreOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetTrustStoreResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetTrustStoreOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.GetTrustStoreResult_ETag, *v.ETag)
+	}
+	if v.TrustStore != nil {
+		s.WriteStruct(schemas.GetTrustStoreResult_TrustStore)
+		v.TrustStore.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetTrustStoreOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetTrustStoreResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetTrustStoreResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.GetTrustStoreResult_ETag, v.ETag)
+		case schemas.GetTrustStoreResult_TrustStore:
+			v.TrustStore = &types.TrustStore{}
+			return v.TrustStore.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetTrustStoreMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetTrustStore{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTrustStore, schemas.GetTrustStoreRequest, schemas.GetTrustStoreResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetTrustStore{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetTrustStore, schemas.GetTrustStoreRequest, schemas.GetTrustStoreResult), output: &GetTrustStoreOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

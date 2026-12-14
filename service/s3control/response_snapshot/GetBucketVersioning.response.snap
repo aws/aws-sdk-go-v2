@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetBucketVersioningResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><MfaDelete>Enabled</MfaDelete><Status>Enabled</Status></GetBucketVersioningResult>

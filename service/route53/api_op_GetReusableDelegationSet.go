@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -37,6 +39,18 @@ type GetReusableDelegationSetInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetReusableDelegationSetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetReusableDelegationSetRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetReusableDelegationSetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.GetReusableDelegationSetRequest_Id, *v.Id)
+	}
+}
+
 // A complex type that contains the response to the GetReusableDelegationSet
 // request.
 type GetReusableDelegationSetOutput struct {
@@ -52,13 +66,34 @@ type GetReusableDelegationSetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetReusableDelegationSetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetReusableDelegationSetResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetReusableDelegationSetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DelegationSet != nil {
+		s.WriteStruct(schemas.GetReusableDelegationSetResponse_DelegationSet)
+		v.DelegationSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetReusableDelegationSetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetReusableDelegationSetResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetReusableDelegationSetResponse_DelegationSet:
+			v.DelegationSet = &types.DelegationSet{}
+			return v.DelegationSet.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetReusableDelegationSetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetReusableDelegationSet{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetReusableDelegationSet, schemas.GetReusableDelegationSetRequest, schemas.GetReusableDelegationSetResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetReusableDelegationSet{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetReusableDelegationSet, schemas.GetReusableDelegationSetRequest, schemas.GetReusableDelegationSetResponse), output: &GetReusableDelegationSetOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

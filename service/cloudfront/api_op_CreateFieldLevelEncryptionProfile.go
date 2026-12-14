@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -34,6 +36,20 @@ type CreateFieldLevelEncryptionProfileInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateFieldLevelEncryptionProfileInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateFieldLevelEncryptionProfileRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateFieldLevelEncryptionProfileInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldLevelEncryptionProfileConfig != nil {
+		s.WriteStruct(schemas.CreateFieldLevelEncryptionProfileRequest_FieldLevelEncryptionProfileConfig)
+		v.FieldLevelEncryptionProfileConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type CreateFieldLevelEncryptionProfileOutput struct {
 
 	// The current version of the field level encryption profile. For example:
@@ -52,13 +68,46 @@ type CreateFieldLevelEncryptionProfileOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateFieldLevelEncryptionProfileOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateFieldLevelEncryptionProfileResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateFieldLevelEncryptionProfileOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.CreateFieldLevelEncryptionProfileResult_ETag, *v.ETag)
+	}
+	if v.FieldLevelEncryptionProfile != nil {
+		s.WriteStruct(schemas.CreateFieldLevelEncryptionProfileResult_FieldLevelEncryptionProfile)
+		v.FieldLevelEncryptionProfile.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateFieldLevelEncryptionProfileResult_Location, *v.Location)
+	}
+}
+func (v *CreateFieldLevelEncryptionProfileOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateFieldLevelEncryptionProfileResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateFieldLevelEncryptionProfileResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.CreateFieldLevelEncryptionProfileResult_ETag, v.ETag)
+		case schemas.CreateFieldLevelEncryptionProfileResult_FieldLevelEncryptionProfile:
+			v.FieldLevelEncryptionProfile = &types.FieldLevelEncryptionProfile{}
+			return v.FieldLevelEncryptionProfile.Deserialize(d)
+		case schemas.CreateFieldLevelEncryptionProfileResult_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateFieldLevelEncryptionProfileResult_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateFieldLevelEncryptionProfileMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateFieldLevelEncryptionProfile{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateFieldLevelEncryptionProfile, schemas.CreateFieldLevelEncryptionProfileRequest, schemas.CreateFieldLevelEncryptionProfileResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateFieldLevelEncryptionProfile{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateFieldLevelEncryptionProfile, schemas.CreateFieldLevelEncryptionProfileRequest, schemas.CreateFieldLevelEncryptionProfileResult), output: &CreateFieldLevelEncryptionProfileOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

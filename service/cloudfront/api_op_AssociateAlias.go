@@ -4,6 +4,8 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -59,6 +61,21 @@ type AssociateAliasInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateAliasInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssociateAliasRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateAliasInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Alias != nil {
+		s.WriteString(schemas.AssociateAliasRequest_Alias, *v.Alias)
+	}
+	if v.TargetDistributionId != nil {
+		s.WriteString(schemas.AssociateAliasRequest_TargetDistributionId, *v.TargetDistributionId)
+	}
+}
+
 type AssociateAliasOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -66,13 +83,26 @@ type AssociateAliasOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AssociateAliasOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssociateAliasOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *AssociateAliasOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAssociateAliasMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpAssociateAlias{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateAlias, schemas.AssociateAliasRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpAssociateAlias{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AssociateAlias, schemas.AssociateAliasRequest, nil), output: &AssociateAliasOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

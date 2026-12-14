@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -94,6 +96,27 @@ type ListHostedZonesByVPCInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListHostedZonesByVPCInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListHostedZonesByVPCRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListHostedZonesByVPCInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListHostedZonesByVPCRequest_MaxItems, *v.MaxItems)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListHostedZonesByVPCRequest_NextToken, *v.NextToken)
+	}
+	if v.VPCId != nil {
+		s.WriteString(schemas.ListHostedZonesByVPCRequest_VPCId, *v.VPCId)
+	}
+	if v.VPCRegion != "" {
+		s.WriteString(schemas.ListHostedZonesByVPCRequest_VPCRegion, string(v.VPCRegion))
+	}
+}
+
 type ListHostedZonesByVPCOutput struct {
 
 	// A list that contains one HostedZoneSummary element for each hosted zone that
@@ -120,13 +143,43 @@ type ListHostedZonesByVPCOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListHostedZonesByVPCOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListHostedZonesByVPCResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListHostedZonesByVPCOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneSummaries != nil {
+		serializeHostedZoneSummaries(s, schemas.ListHostedZonesByVPCResponse_HostedZoneSummaries, v.HostedZoneSummaries)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListHostedZonesByVPCResponse_MaxItems, *v.MaxItems)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListHostedZonesByVPCResponse_NextToken, *v.NextToken)
+	}
+}
+func (v *ListHostedZonesByVPCOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListHostedZonesByVPCResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListHostedZonesByVPCResponse_HostedZoneSummaries:
+			return deserializeHostedZoneSummaries(d, schemas.ListHostedZonesByVPCResponse_HostedZoneSummaries, &v.HostedZoneSummaries)
+		case schemas.ListHostedZonesByVPCResponse_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.ListHostedZonesByVPCResponse_MaxItems, v.MaxItems)
+		case schemas.ListHostedZonesByVPCResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListHostedZonesByVPCResponse_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListHostedZonesByVPCMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListHostedZonesByVPC{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListHostedZonesByVPC, schemas.ListHostedZonesByVPCRequest, schemas.ListHostedZonesByVPCResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListHostedZonesByVPC{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListHostedZonesByVPC, schemas.ListHostedZonesByVPCRequest, schemas.ListHostedZonesByVPCResponse), output: &ListHostedZonesByVPCOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

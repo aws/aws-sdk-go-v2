@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetAccessPointForObjectLambdaResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><Alias><Status>PROVISIONING</Status><Value>__Value__</Value></Alias><CreationDate>2000-01-01T00:00:00Z</CreationDate><Name>__Name__</Name><PublicAccessBlockConfiguration><BlockPublicAcls>true</BlockPublicAcls><BlockPublicPolicy>true</BlockPublicPolicy><IgnorePublicAcls>true</IgnorePublicAcls><RestrictPublicBuckets>true</RestrictPublicBuckets></PublicAccessBlockConfiguration></GetAccessPointForObjectLambdaResult>

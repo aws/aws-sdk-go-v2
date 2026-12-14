@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -81,6 +83,26 @@ type DisassociateVPCFromHostedZoneInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisassociateVPCFromHostedZoneInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisassociateVPCFromHostedZoneRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisassociateVPCFromHostedZoneInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.DisassociateVPCFromHostedZoneRequest_Comment, *v.Comment)
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.DisassociateVPCFromHostedZoneRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.VPC != nil {
+		s.WriteStruct(schemas.DisassociateVPCFromHostedZoneRequest_VPC)
+		v.VPC.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 // A complex type that contains the response information for the disassociate
 // request.
 type DisassociateVPCFromHostedZoneOutput struct {
@@ -97,13 +119,34 @@ type DisassociateVPCFromHostedZoneOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DisassociateVPCFromHostedZoneOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DisassociateVPCFromHostedZoneResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DisassociateVPCFromHostedZoneOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeInfo != nil {
+		s.WriteStruct(schemas.DisassociateVPCFromHostedZoneResponse_ChangeInfo)
+		v.ChangeInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DisassociateVPCFromHostedZoneOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DisassociateVPCFromHostedZoneResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DisassociateVPCFromHostedZoneResponse_ChangeInfo:
+			v.ChangeInfo = &types.ChangeInfo{}
+			return v.ChangeInfo.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDisassociateVPCFromHostedZoneMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDisassociateVPCFromHostedZone{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisassociateVPCFromHostedZone, schemas.DisassociateVPCFromHostedZoneRequest, schemas.DisassociateVPCFromHostedZoneResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDisassociateVPCFromHostedZone{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DisassociateVPCFromHostedZone, schemas.DisassociateVPCFromHostedZoneRequest, schemas.DisassociateVPCFromHostedZoneResponse), output: &DisassociateVPCFromHostedZoneOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

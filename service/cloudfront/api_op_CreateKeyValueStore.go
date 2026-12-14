@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -48,6 +50,31 @@ type CreateKeyValueStoreInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateKeyValueStoreInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateKeyValueStoreRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateKeyValueStoreInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comment != nil {
+		s.WriteString(schemas.CreateKeyValueStoreRequest_Comment, *v.Comment)
+	}
+	if v.ImportSource != nil {
+		s.WriteStruct(schemas.CreateKeyValueStoreRequest_ImportSource)
+		v.ImportSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateKeyValueStoreRequest_Name, *v.Name)
+	}
+	if v.Tags != nil {
+		s.WriteStruct(schemas.CreateKeyValueStoreRequest_Tags)
+		v.Tags.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type CreateKeyValueStoreOutput struct {
 
 	// The ETag in the resulting key value store.
@@ -65,13 +92,46 @@ type CreateKeyValueStoreOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateKeyValueStoreOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateKeyValueStoreResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateKeyValueStoreOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.CreateKeyValueStoreResult_ETag, *v.ETag)
+	}
+	if v.KeyValueStore != nil {
+		s.WriteStruct(schemas.CreateKeyValueStoreResult_KeyValueStore)
+		v.KeyValueStore.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateKeyValueStoreResult_Location, *v.Location)
+	}
+}
+func (v *CreateKeyValueStoreOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateKeyValueStoreResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateKeyValueStoreResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.CreateKeyValueStoreResult_ETag, v.ETag)
+		case schemas.CreateKeyValueStoreResult_KeyValueStore:
+			v.KeyValueStore = &types.KeyValueStore{}
+			return v.KeyValueStore.Deserialize(d)
+		case schemas.CreateKeyValueStoreResult_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateKeyValueStoreResult_Location, v.Location)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateKeyValueStoreMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateKeyValueStore{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateKeyValueStore, schemas.CreateKeyValueStoreRequest, schemas.CreateKeyValueStoreResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateKeyValueStore{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateKeyValueStore, schemas.CreateKeyValueStoreRequest, schemas.CreateKeyValueStoreResult), output: &CreateKeyValueStoreOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

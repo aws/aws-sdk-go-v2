@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -41,6 +43,21 @@ type VerifyDnsConfigurationInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VerifyDnsConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VerifyDnsConfigurationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VerifyDnsConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Domain != nil {
+		s.WriteString(schemas.VerifyDnsConfigurationRequest_Domain, *v.Domain)
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.VerifyDnsConfigurationRequest_Identifier, *v.Identifier)
+	}
+}
+
 type VerifyDnsConfigurationOutput struct {
 
 	// The list of domain names, their statuses, and a description of each status.
@@ -52,13 +69,31 @@ type VerifyDnsConfigurationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *VerifyDnsConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VerifyDnsConfigurationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VerifyDnsConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DnsConfigurationList != nil {
+		serializeDnsConfigurationList(s, schemas.VerifyDnsConfigurationResult_DnsConfigurationList, v.DnsConfigurationList)
+	}
+}
+func (v *VerifyDnsConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VerifyDnsConfigurationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VerifyDnsConfigurationResult_DnsConfigurationList:
+			return deserializeDnsConfigurationList(d, schemas.VerifyDnsConfigurationResult_DnsConfigurationList, &v.DnsConfigurationList)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationVerifyDnsConfigurationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpVerifyDnsConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.VerifyDnsConfiguration, schemas.VerifyDnsConfigurationRequest, schemas.VerifyDnsConfigurationResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpVerifyDnsConfiguration{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.VerifyDnsConfiguration, schemas.VerifyDnsConfigurationRequest, schemas.VerifyDnsConfigurationResult), output: &VerifyDnsConfigurationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
