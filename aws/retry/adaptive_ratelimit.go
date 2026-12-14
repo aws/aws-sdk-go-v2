@@ -26,6 +26,11 @@ type adaptiveRateLimit struct {
 	lastThrottleTime time.Time
 	timeWindow       float64
 
+	// start is when the rate limiter was created. The measured rate reads the
+	// time as start advanced by the time elapsed since then, which Go measures
+	// with the monotonic clock, so a step of the system clock does not move it.
+	start time.Time
+
 	tokenBucket *adaptiveTokenBucket
 
 	mu sync.Mutex
@@ -42,6 +47,7 @@ func newAdaptiveRateLimit() *adaptiveRateLimit {
 
 		lastTxRateBucket: math.Floor(timeFloat64Seconds(now)),
 		lastThrottleTime: now,
+		start:            now,
 
 		tokenBucket: newAdaptiveTokenBucket(0),
 	}
@@ -121,7 +127,7 @@ func (a *adaptiveRateLimit) tokenBucketUpdateRate(newRPS float64) {
 }
 
 func (a *adaptiveRateLimit) updateMeasuredRate() {
-	now := sdk.NowTime()
+	now := a.start.Add(sdk.NowTime().Sub(a.start))
 	timeBucket := math.Floor(timeFloat64Seconds(now)*2.) / 2.
 	a.requestCount++
 
