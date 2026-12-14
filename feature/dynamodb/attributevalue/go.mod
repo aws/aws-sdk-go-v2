@@ -8,7 +8,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/dynamodbstreams v1.49.1
 )
 
-require github.com/aws/smithy-go v1.30.0
+require github.com/aws/smithy-go v1.30.1
 
 replace github.com/aws/aws-sdk-go-v2 => ../../../
 
