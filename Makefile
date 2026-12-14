@@ -15,7 +15,7 @@ SERDEBENCHMARK_TAGS=-tags "serdebenchmark"
 
 SMITHY_GO_SRC ?= $(abspath $(shell pwd)/..)/smithy-go
 
-SDK_MIN_GO_VERSION ?= 1.24
+SDK_MIN_GO_VERSION ?= 1.25
 
 EACHMODULE_FAILFAST ?= true
 EACHMODULE_FAILFAST_FLAG=-fail-fast=${EACHMODULE_FAILFAST}
