@@ -14,12 +14,10 @@ import (
 // VISA PVV and IBM3624. For more information, see [Verify PIN data]in the Amazon Web Services
 // Payment Cryptography User Guide.
 //
-// This operation verifies PIN data for user payment card. A card holder PIN data
-// is never transmitted in clear to or from Amazon Web Services Payment
-// Cryptography. This operation uses PIN Verification Key (PVK) for PIN or PIN
-// Offset generation and then encrypts it using PIN Encryption Key (PEK) to create
-// an EncryptedPinBlock for transmission from Amazon Web Services Payment
-// Cryptography.
+// A card holder PIN data is never transmitted in clear to or from Amazon Web
+// Services Payment Cryptography. This operation uses a PIN Verification Key (PVK)
+// for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the
+// incoming EncryptedPinBlock .
 //
 // For information about valid keys for this operation, see [Understanding key attributes] and [Key types for specific data operations] in the Amazon
 // Web Services Payment Cryptography User Guide.
@@ -95,7 +93,16 @@ type VerifyPinDataInput struct {
 	// Parameter information of a WrappedKeyBlock for encryption key exchange.
 	EncryptionWrappedKey *types.WrappedKey
 
-	// The length of PIN being verified.
+	// The length of PIN being verified. This value can be from 4 to 12 digits. If you
+	// do not specify this parameter, the entire PIN length that is protected by the
+	// offset value is validated.
+	//
+	// If you want to validate only a part of the PIN, use the PinDataLength
+	// parameter. For example, if PinDataLength is set to 4 but the actual PIN is 6
+	// digits, only the rightmost 4 digits are validated and 2 digits are not checked.
+	// You might do this intentionally if the cardholder PIN is 6 digits but the
+	// incoming PIN is only 4 digits, such as when the incoming network or merchant
+	// only supports a 4-digit PIN.
 	PinDataLength *int32
 
 	// The Primary Account Number (PAN), a unique identifier for a payment credit or

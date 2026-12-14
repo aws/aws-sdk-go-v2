@@ -215,6 +215,9 @@ type DescribeTrainingJobOutput struct {
 	// training job.
 	DebugRuleEvaluationStatuses []types.DebugRuleEvaluationStatus
 
+	// The detailed metrics configuration of the training job.
+	DetailedObservabilityConfig *types.DetailedObservabilityConfig
+
 	// To encrypt all communications between ML compute instances in distributed
 	// training, choose True . Encryption provides greater security for distributed
 	// training, but training might take longer. How long it takes depends on the
@@ -423,6 +426,11 @@ func (v *DescribeTrainingJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DebugRuleEvaluationStatuses != nil {
 		serializeDebugRuleEvaluationStatuses(s, schemas.DescribeTrainingJobResponse_DebugRuleEvaluationStatuses, v.DebugRuleEvaluationStatuses)
 	}
+	if v.DetailedObservabilityConfig != nil {
+		s.WriteStruct(schemas.DescribeTrainingJobResponse_DetailedObservabilityConfig)
+		v.DetailedObservabilityConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.EnableInterContainerTrafficEncryption != nil {
 		s.WriteBool(schemas.DescribeTrainingJobResponse_EnableInterContainerTrafficEncryption, *v.EnableInterContainerTrafficEncryption)
 	}
@@ -609,6 +617,9 @@ func (v *DescribeTrainingJobOutput) Deserialize(d smithy.ShapeDeserializer) erro
 			return deserializeDebugRuleConfigurations(d, schemas.DescribeTrainingJobResponse_DebugRuleConfigurations, &v.DebugRuleConfigurations)
 		case schemas.DescribeTrainingJobResponse_DebugRuleEvaluationStatuses:
 			return deserializeDebugRuleEvaluationStatuses(d, schemas.DescribeTrainingJobResponse_DebugRuleEvaluationStatuses, &v.DebugRuleEvaluationStatuses)
+		case schemas.DescribeTrainingJobResponse_DetailedObservabilityConfig:
+			v.DetailedObservabilityConfig = &types.DetailedObservabilityConfig{}
+			return v.DetailedObservabilityConfig.Deserialize(d)
 		case schemas.DescribeTrainingJobResponse_EnableInterContainerTrafficEncryption:
 			v.EnableInterContainerTrafficEncryption = new(bool)
 			return d.ReadBool(schemas.DescribeTrainingJobResponse_EnableInterContainerTrafficEncryption, v.EnableInterContainerTrafficEncryption)

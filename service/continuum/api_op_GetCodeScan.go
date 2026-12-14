@@ -32,12 +32,12 @@ func (c *Client) GetCodeScan(ctx context.Context, params *GetCodeScanInput, optF
 
 type GetCodeScanInput struct {
 
-	// Environment that owns the scan.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// Scan to retrieve.
+	// The identifier of the scan Run.
 	//
 	// This member is required.
 	ScanRunId *string
@@ -62,7 +62,7 @@ func (v *GetCodeScanInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type GetCodeScanOutput struct {
 
-	// Complete customer-visible scan data.
+	// The scan.
 	//
 	// This member is required.
 	Scan *types.CodeScanData

@@ -4,6 +4,7 @@ package route53
 
 import (
 	"context"
+	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
 	smithy "github.com/aws/smithy-go"
@@ -215,3 +216,101 @@ func (c *Client) addOperationListHostedZonesByVPCMiddlewares(stack *middleware.S
 	}
 	return nil
 }
+
+// ListHostedZonesByVPCPaginatorOptions is the paginator options for
+// ListHostedZonesByVPC
+type ListHostedZonesByVPCPaginatorOptions struct {
+	// (Optional) The maximum number of hosted zones that you want Amazon Route 53 to
+	// return. If the specified VPC is associated with more than MaxItems hosted
+	// zones, the response includes a NextToken element. NextToken contains an
+	// encrypted token that identifies the first hosted zone that Route 53 will return
+	// if you submit another request.
+	Limit int32
+
+	// Set to true if pagination should stop if the service returns a pagination token
+	// that matches the most recent token provided to the service.
+	StopOnDuplicateToken bool
+}
+
+// ListHostedZonesByVPCPaginator is a paginator for ListHostedZonesByVPC
+type ListHostedZonesByVPCPaginator struct {
+	options   ListHostedZonesByVPCPaginatorOptions
+	client    ListHostedZonesByVPCAPIClient
+	params    *ListHostedZonesByVPCInput
+	nextToken *string
+	firstPage bool
+}
+
+// NewListHostedZonesByVPCPaginator returns a new ListHostedZonesByVPCPaginator
+func NewListHostedZonesByVPCPaginator(client ListHostedZonesByVPCAPIClient, params *ListHostedZonesByVPCInput, optFns ...func(*ListHostedZonesByVPCPaginatorOptions)) *ListHostedZonesByVPCPaginator {
+	if params == nil {
+		params = &ListHostedZonesByVPCInput{}
+	}
+
+	options := ListHostedZonesByVPCPaginatorOptions{}
+	if params.MaxItems != nil {
+		options.Limit = *params.MaxItems
+	}
+
+	for _, fn := range optFns {
+		fn(&options)
+	}
+
+	return &ListHostedZonesByVPCPaginator{
+		options:   options,
+		client:    client,
+		params:    params,
+		firstPage: true,
+		nextToken: params.NextToken,
+	}
+}
+
+// HasMorePages returns a boolean indicating whether more pages are available
+func (p *ListHostedZonesByVPCPaginator) HasMorePages() bool {
+	return p.firstPage || (p.nextToken != nil && len(*p.nextToken) != 0)
+}
+
+// NextPage retrieves the next ListHostedZonesByVPC page.
+func (p *ListHostedZonesByVPCPaginator) NextPage(ctx context.Context, optFns ...func(*Options)) (*ListHostedZonesByVPCOutput, error) {
+	if !p.HasMorePages() {
+		return nil, fmt.Errorf("no more pages available")
+	}
+
+	params := *p.params
+	params.NextToken = p.nextToken
+
+	var limit *int32
+	if p.options.Limit > 0 {
+		limit = &p.options.Limit
+	}
+	params.MaxItems = limit
+
+	optFns = append([]func(*Options){
+		addIsPaginatorUserAgent,
+	}, optFns...)
+	result, err := p.client.ListHostedZonesByVPC(ctx, &params, optFns...)
+	if err != nil {
+		return nil, err
+	}
+	p.firstPage = false
+
+	prevToken := p.nextToken
+	p.nextToken = result.NextToken
+
+	if p.options.StopOnDuplicateToken &&
+		prevToken != nil &&
+		p.nextToken != nil &&
+		*prevToken == *p.nextToken {
+		p.nextToken = nil
+	}
+
+	return result, nil
+}
+
+// ListHostedZonesByVPCAPIClient is a client that implements the
+// ListHostedZonesByVPC operation.
+type ListHostedZonesByVPCAPIClient interface {
+	ListHostedZonesByVPC(context.Context, *ListHostedZonesByVPCInput, ...func(*Options)) (*ListHostedZonesByVPCOutput, error)
+}
+
+var _ ListHostedZonesByVPCAPIClient = (*Client)(nil)

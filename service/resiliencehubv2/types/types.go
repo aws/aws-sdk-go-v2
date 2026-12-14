@@ -8251,8 +8251,18 @@ type Test struct {
 	// The fault actions the test runs.
 	Actions []TestAction
 
+	// How AWS Resilience Hub evaluates the runs of the test, from the template
+	// version that the test is pinned to. Present for tests created from custom test
+	// templates only.
+	EvaluationCriteria TestEvaluationCriteria
+
 	// The logging configuration for the test.
 	LoggingConfiguration *LoggingConfiguration
+
+	// The maximum duration of a test run, in minutes, from the template version that
+	// the test is pinned to. Present for tests created from custom test templates
+	// only.
+	MaxDurationInMinutes *int32
 
 	// The parameter values configured for the test.
 	Parameters map[string][]string
@@ -8262,6 +8272,14 @@ type Test struct {
 
 	// The stop conditions for the test.
 	StopConditions []StopCondition
+
+	// The test boundary of the test template that the test was created from. Present
+	// for tests created from custom test templates only.
+	TestBoundary TestBoundary
+
+	// The version of the test template that the test is pinned to. This value is 1
+	// for recommended test templates.
+	TestTemplateVersion *string
 
 	noSmithyDocumentSerde
 }
@@ -8279,10 +8297,16 @@ func (v *Test) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.Test_creationTime, *v.CreationTime)
 	}
+	if v.EvaluationCriteria != "" {
+		s.WriteString(schemas.Test_evaluationCriteria, string(v.EvaluationCriteria))
+	}
 	if v.LoggingConfiguration != nil {
 		s.WriteStruct(schemas.Test_loggingConfiguration)
 		v.LoggingConfiguration.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.MaxDurationInMinutes != nil {
+		s.WriteInt32(schemas.Test_maxDurationInMinutes, *v.MaxDurationInMinutes)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.Test_name, *v.Name)
@@ -8302,11 +8326,17 @@ func (v *Test) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SuccessfulTestRuns != nil {
 		s.WriteInt32(schemas.Test_successfulTestRuns, *v.SuccessfulTestRuns)
 	}
+	if v.TestBoundary != "" {
+		s.WriteString(schemas.Test_testBoundary, string(v.TestBoundary))
+	}
 	if v.TestId != nil {
 		s.WriteString(schemas.Test_testId, *v.TestId)
 	}
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.Test_testTemplateArn, *v.TestTemplateArn)
+	}
+	if v.TestTemplateVersion != nil {
+		s.WriteString(schemas.Test_testTemplateVersion, *v.TestTemplateVersion)
 	}
 	if v.TotalTestRuns != nil {
 		s.WriteInt32(schemas.Test_totalTestRuns, *v.TotalTestRuns)
@@ -8320,9 +8350,19 @@ func (v *Test) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Test_creationTime:
 			v.CreationTime = new(time.Time)
 			return d.ReadTime(schemas.Test_creationTime, v.CreationTime)
+		case schemas.Test_evaluationCriteria:
+			var ev string
+			if err := d.ReadString(schemas.Test_evaluationCriteria, &ev); err != nil {
+				return err
+			}
+			v.EvaluationCriteria = TestEvaluationCriteria(ev)
+			return nil
 		case schemas.Test_loggingConfiguration:
 			v.LoggingConfiguration = &LoggingConfiguration{}
 			return v.LoggingConfiguration.Deserialize(d)
+		case schemas.Test_maxDurationInMinutes:
+			v.MaxDurationInMinutes = new(int32)
+			return d.ReadInt32(schemas.Test_maxDurationInMinutes, v.MaxDurationInMinutes)
 		case schemas.Test_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.Test_name, v.Name)
@@ -8339,12 +8379,22 @@ func (v *Test) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Test_successfulTestRuns:
 			v.SuccessfulTestRuns = new(int32)
 			return d.ReadInt32(schemas.Test_successfulTestRuns, v.SuccessfulTestRuns)
+		case schemas.Test_testBoundary:
+			var ev string
+			if err := d.ReadString(schemas.Test_testBoundary, &ev); err != nil {
+				return err
+			}
+			v.TestBoundary = TestBoundary(ev)
+			return nil
 		case schemas.Test_testId:
 			v.TestId = new(string)
 			return d.ReadString(schemas.Test_testId, v.TestId)
 		case schemas.Test_testTemplateArn:
 			v.TestTemplateArn = new(string)
 			return d.ReadString(schemas.Test_testTemplateArn, v.TestTemplateArn)
+		case schemas.Test_testTemplateVersion:
+			v.TestTemplateVersion = new(string)
+			return d.ReadString(schemas.Test_testTemplateVersion, v.TestTemplateVersion)
 		case schemas.Test_totalTestRuns:
 			v.TotalTestRuns = new(int32)
 			return d.ReadInt32(schemas.Test_totalTestRuns, v.TotalTestRuns)
@@ -8367,8 +8417,19 @@ type TestAction struct {
 	// This member is required.
 	ResourceType *string
 
+	// The name of the action within the test template. Present for custom test
+	// templates only.
+	ActionName *string
+
 	// A description of the fault action.
 	Description *string
+
+	// The parameters of the FIS action. Present for custom test templates only.
+	Parameters map[string]string
+
+	// The names of the actions in the same test template that must finish before this
+	// action starts.
+	StartAfter []string
 
 	noSmithyDocumentSerde
 }
@@ -8383,11 +8444,20 @@ func (v *TestAction) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ActionId != nil {
 		s.WriteString(schemas.TestAction_actionId, *v.ActionId)
 	}
+	if v.ActionName != nil {
+		s.WriteString(schemas.TestAction_actionName, *v.ActionName)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.TestAction_description, *v.Description)
 	}
+	if v.Parameters != nil {
+		serializeTestTemplateActionParameters(s, schemas.TestAction_parameters, v.Parameters)
+	}
 	if v.ResourceType != nil {
 		s.WriteString(schemas.TestAction_resourceType, *v.ResourceType)
+	}
+	if v.StartAfter != nil {
+		serializeTestTemplateActionStartAfterList(s, schemas.TestAction_startAfter, v.StartAfter)
 	}
 }
 func (v *TestAction) Deserialize(d smithy.ShapeDeserializer) error {
@@ -8396,12 +8466,19 @@ func (v *TestAction) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestAction_actionId:
 			v.ActionId = new(string)
 			return d.ReadString(schemas.TestAction_actionId, v.ActionId)
+		case schemas.TestAction_actionName:
+			v.ActionName = new(string)
+			return d.ReadString(schemas.TestAction_actionName, v.ActionName)
 		case schemas.TestAction_description:
 			v.Description = new(string)
 			return d.ReadString(schemas.TestAction_description, v.Description)
+		case schemas.TestAction_parameters:
+			return deserializeTestTemplateActionParameters(d, schemas.TestAction_parameters, &v.Parameters)
 		case schemas.TestAction_resourceType:
 			v.ResourceType = new(string)
 			return d.ReadString(schemas.TestAction_resourceType, v.ResourceType)
+		case schemas.TestAction_startAfter:
+			return deserializeTestTemplateActionStartAfterList(d, schemas.TestAction_startAfter, &v.StartAfter)
 		}
 		return nil
 	})
@@ -8496,6 +8573,10 @@ type TestRun struct {
 	// The logging configuration snapshotted from the test when the run was started.
 	LoggingConfiguration *LoggingConfiguration
 
+	// The maximum duration of the test run, in minutes, when the run started. Present
+	// for test runs of tests created from custom test templates only.
+	MaxDurationInMinutes *int32
+
 	// The parameter values used for the test run.
 	Parameters map[string][]string
 
@@ -8532,6 +8613,10 @@ type TestRun struct {
 
 	// The stop conditions snapshotted from the test when the run was started.
 	StopConditions []StopCondition
+
+	// The version of the test template that the test run used. This value is 1 for
+	// recommended test templates.
+	TestTemplateVersion *string
 
 	noSmithyDocumentSerde
 }
@@ -8572,6 +8657,9 @@ func (v *TestRun) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.TestRun_loggingConfiguration)
 		v.LoggingConfiguration.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.MaxDurationInMinutes != nil {
+		s.WriteInt32(schemas.TestRun_maxDurationInMinutes, *v.MaxDurationInMinutes)
 	}
 	if v.Parameters != nil {
 		serializeTestParameters(s, schemas.TestRun_parameters, v.Parameters)
@@ -8632,6 +8720,9 @@ func (v *TestRun) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.TestRun_testTemplateArn, *v.TestTemplateArn)
 	}
+	if v.TestTemplateVersion != nil {
+		s.WriteString(schemas.TestRun_testTemplateVersion, *v.TestTemplateVersion)
+	}
 }
 func (v *TestRun) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TestRun, func(s *smithy.Schema) error {
@@ -8663,6 +8754,9 @@ func (v *TestRun) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestRun_loggingConfiguration:
 			v.LoggingConfiguration = &LoggingConfiguration{}
 			return v.LoggingConfiguration.Deserialize(d)
+		case schemas.TestRun_maxDurationInMinutes:
+			v.MaxDurationInMinutes = new(int32)
+			return d.ReadInt32(schemas.TestRun_maxDurationInMinutes, v.MaxDurationInMinutes)
 		case schemas.TestRun_parameters:
 			return deserializeTestParameters(d, schemas.TestRun_parameters, &v.Parameters)
 		case schemas.TestRun_permissionModel:
@@ -8719,6 +8813,9 @@ func (v *TestRun) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestRun_testTemplateArn:
 			v.TestTemplateArn = new(string)
 			return d.ReadString(schemas.TestRun_testTemplateArn, v.TestTemplateArn)
+		case schemas.TestRun_testTemplateVersion:
+			v.TestTemplateVersion = new(string)
+			return d.ReadString(schemas.TestRun_testTemplateVersion, v.TestTemplateVersion)
 		}
 		return nil
 	})
@@ -9630,6 +9727,10 @@ type TestRunSummary struct {
 	// The ARN of the service the test run belongs to.
 	ServiceArn *string
 
+	// The version of the test template that the test run used. This value is 1 for
+	// recommended test templates.
+	TestTemplateVersion *string
+
 	noSmithyDocumentSerde
 }
 
@@ -9666,6 +9767,9 @@ func (v *TestRunSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.TestRunSummary_testTemplateArn, *v.TestTemplateArn)
+	}
+	if v.TestTemplateVersion != nil {
+		s.WriteString(schemas.TestRunSummary_testTemplateVersion, *v.TestTemplateVersion)
 	}
 }
 func (v *TestRunSummary) Deserialize(d smithy.ShapeDeserializer) error {
@@ -9710,6 +9814,9 @@ func (v *TestRunSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestRunSummary_testTemplateArn:
 			v.TestTemplateArn = new(string)
 			return d.ReadString(schemas.TestRunSummary_testTemplateArn, v.TestTemplateArn)
+		case schemas.TestRunSummary_testTemplateVersion:
+			v.TestTemplateVersion = new(string)
+			return d.ReadString(schemas.TestRunSummary_testTemplateVersion, v.TestTemplateVersion)
 		}
 		return nil
 	})
@@ -9838,6 +9945,10 @@ type TestSummary struct {
 	// This member is required.
 	TotalTestRuns *int32
 
+	// The version of the test template that the test is pinned to. This value is 1
+	// for recommended test templates.
+	TestTemplateVersion *string
+
 	noSmithyDocumentSerde
 }
 
@@ -9863,6 +9974,9 @@ func (v *TestSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.TestSummary_testTemplateArn, *v.TestTemplateArn)
 	}
+	if v.TestTemplateVersion != nil {
+		s.WriteString(schemas.TestSummary_testTemplateVersion, *v.TestTemplateVersion)
+	}
 	if v.TotalTestRuns != nil {
 		s.WriteInt32(schemas.TestSummary_totalTestRuns, *v.TotalTestRuns)
 	}
@@ -9885,6 +9999,9 @@ func (v *TestSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestSummary_testTemplateArn:
 			v.TestTemplateArn = new(string)
 			return d.ReadString(schemas.TestSummary_testTemplateArn, v.TestTemplateArn)
+		case schemas.TestSummary_testTemplateVersion:
+			v.TestTemplateVersion = new(string)
+			return d.ReadString(schemas.TestSummary_testTemplateVersion, v.TestTemplateVersion)
 		case schemas.TestSummary_totalTestRuns:
 			v.TotalTestRuns = new(int32)
 			return d.ReadInt32(schemas.TestSummary_totalTestRuns, v.TotalTestRuns)
@@ -9910,11 +10027,52 @@ type TestTemplate struct {
 	// The fault actions the test template runs.
 	Actions []TestAction
 
+	// The date and time that the test template was created.
+	CreatedAt *time.Time
+
 	// A description of the test template.
 	Description *string
 
+	// How AWS Resilience Hub evaluates the runs of tests that you create from this
+	// test template.
+	EvaluationCriteria TestTemplateEvaluationCriteria
+
+	// The maximum duration of a test run, in minutes, calculated from the longest
+	// chain of actions in the test template. Present for custom test templates only.
+	MaxDurationInMinutes *int32
+
+	// The identifier of the organization that the test template is shared with.
+	// Present only while sharing is enabled.
+	OrganizationId *string
+
 	// The parameters the test template accepts.
 	Parameters []TestTemplateParameter
+
+	// Specifies whether the owner shares the test template with their organization.
+	// Returned only to the account that owns the template.
+	SharingEnabled *bool
+
+	// The tags on the test template. Recommended test templates don't have tags.
+	Tags map[string]string
+
+	// The scope of the disruption that the test template simulates.
+	TestBoundary TestTemplateTestBoundary
+
+	// The date and time that the description or organization sharing of the test
+	// template was last updated.
+	UpdatedAt *time.Time
+
+	// The version of the test template. Recommended test templates have a single
+	// version, 1.
+	Version *string
+
+	// The date and time that this version was created. Absent for version 1. For
+	// version 1, see createdAt .
+	VersionCreatedAt *time.Time
+
+	// The description of the changes in this version. Absent when the version has no
+	// description.
+	VersionDescription *string
 
 	noSmithyDocumentSerde
 }
@@ -9929,17 +10087,50 @@ func (v *TestTemplate) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Actions != nil {
 		serializeTestActionList(s, schemas.TestTemplate_actions, v.Actions)
 	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.TestTemplate_createdAt, *v.CreatedAt)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.TestTemplate_description, *v.Description)
+	}
+	if v.EvaluationCriteria != "" {
+		s.WriteString(schemas.TestTemplate_evaluationCriteria, string(v.EvaluationCriteria))
+	}
+	if v.MaxDurationInMinutes != nil {
+		s.WriteInt32(schemas.TestTemplate_maxDurationInMinutes, *v.MaxDurationInMinutes)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.TestTemplate_name, *v.Name)
 	}
+	if v.OrganizationId != nil {
+		s.WriteString(schemas.TestTemplate_organizationId, *v.OrganizationId)
+	}
 	if v.Parameters != nil {
 		serializeTestTemplateParameterList(s, schemas.TestTemplate_parameters, v.Parameters)
 	}
+	if v.SharingEnabled != nil {
+		s.WriteBool(schemas.TestTemplate_sharingEnabled, *v.SharingEnabled)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.TestTemplate_tags, v.Tags)
+	}
+	if v.TestBoundary != "" {
+		s.WriteString(schemas.TestTemplate_testBoundary, string(v.TestBoundary))
+	}
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.TestTemplate_testTemplateArn, *v.TestTemplateArn)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.TestTemplate_updatedAt, *v.UpdatedAt)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.TestTemplate_version, *v.Version)
+	}
+	if v.VersionCreatedAt != nil {
+		s.WriteTime(schemas.TestTemplate_versionCreatedAt, *v.VersionCreatedAt)
+	}
+	if v.VersionDescription != nil {
+		s.WriteString(schemas.TestTemplate_versionDescription, *v.VersionDescription)
 	}
 }
 func (v *TestTemplate) Deserialize(d smithy.ShapeDeserializer) error {
@@ -9947,17 +10138,123 @@ func (v *TestTemplate) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.TestTemplate_actions:
 			return deserializeTestActionList(d, schemas.TestTemplate_actions, &v.Actions)
+		case schemas.TestTemplate_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.TestTemplate_createdAt, v.CreatedAt)
 		case schemas.TestTemplate_description:
 			v.Description = new(string)
 			return d.ReadString(schemas.TestTemplate_description, v.Description)
+		case schemas.TestTemplate_evaluationCriteria:
+			var ev string
+			if err := d.ReadString(schemas.TestTemplate_evaluationCriteria, &ev); err != nil {
+				return err
+			}
+			v.EvaluationCriteria = TestTemplateEvaluationCriteria(ev)
+			return nil
+		case schemas.TestTemplate_maxDurationInMinutes:
+			v.MaxDurationInMinutes = new(int32)
+			return d.ReadInt32(schemas.TestTemplate_maxDurationInMinutes, v.MaxDurationInMinutes)
 		case schemas.TestTemplate_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.TestTemplate_name, v.Name)
+		case schemas.TestTemplate_organizationId:
+			v.OrganizationId = new(string)
+			return d.ReadString(schemas.TestTemplate_organizationId, v.OrganizationId)
 		case schemas.TestTemplate_parameters:
 			return deserializeTestTemplateParameterList(d, schemas.TestTemplate_parameters, &v.Parameters)
+		case schemas.TestTemplate_sharingEnabled:
+			v.SharingEnabled = new(bool)
+			return d.ReadBool(schemas.TestTemplate_sharingEnabled, v.SharingEnabled)
+		case schemas.TestTemplate_tags:
+			return deserializeTagMap(d, schemas.TestTemplate_tags, &v.Tags)
+		case schemas.TestTemplate_testBoundary:
+			var ev string
+			if err := d.ReadString(schemas.TestTemplate_testBoundary, &ev); err != nil {
+				return err
+			}
+			v.TestBoundary = TestTemplateTestBoundary(ev)
+			return nil
 		case schemas.TestTemplate_testTemplateArn:
 			v.TestTemplateArn = new(string)
 			return d.ReadString(schemas.TestTemplate_testTemplateArn, v.TestTemplateArn)
+		case schemas.TestTemplate_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.TestTemplate_updatedAt, v.UpdatedAt)
+		case schemas.TestTemplate_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.TestTemplate_version, v.Version)
+		case schemas.TestTemplate_versionCreatedAt:
+			v.VersionCreatedAt = new(time.Time)
+			return d.ReadTime(schemas.TestTemplate_versionCreatedAt, v.VersionCreatedAt)
+		case schemas.TestTemplate_versionDescription:
+			v.VersionDescription = new(string)
+			return d.ReadString(schemas.TestTemplate_versionDescription, v.VersionDescription)
+		}
+		return nil
+	})
+}
+
+// Defines a fault action in a custom test template.
+type TestTemplateActionInput struct {
+
+	// The identifier of the AWS Fault Injection Service (FIS) action to run, for
+	// example aws:ec2:stop-instances .
+	//
+	// This member is required.
+	ActionId *string
+
+	// A name for the action that is unique within the test template. The name can
+	// have up to 64 characters and can't contain whitespace. Other actions use this
+	// name in startAfter .
+	//
+	// This member is required.
+	ActionName *string
+
+	// The parameters of the FIS action, as key-value pairs.
+	Parameters map[string]string
+
+	// The names of the actions in the same test template that must finish before this
+	// action starts. You can specify up to 9 unique action names, and the actions
+	// can't form a loop. If you don't specify any, the action starts when the test run
+	// starts.
+	StartAfter []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TestTemplateActionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestTemplateActionInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestTemplateActionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionId != nil {
+		s.WriteString(schemas.TestTemplateActionInput_actionId, *v.ActionId)
+	}
+	if v.ActionName != nil {
+		s.WriteString(schemas.TestTemplateActionInput_actionName, *v.ActionName)
+	}
+	if v.Parameters != nil {
+		serializeTestTemplateActionParameters(s, schemas.TestTemplateActionInput_parameters, v.Parameters)
+	}
+	if v.StartAfter != nil {
+		serializeTestTemplateActionStartAfterList(s, schemas.TestTemplateActionInput_startAfter, v.StartAfter)
+	}
+}
+func (v *TestTemplateActionInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestTemplateActionInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestTemplateActionInput_actionId:
+			v.ActionId = new(string)
+			return d.ReadString(schemas.TestTemplateActionInput_actionId, v.ActionId)
+		case schemas.TestTemplateActionInput_actionName:
+			v.ActionName = new(string)
+			return d.ReadString(schemas.TestTemplateActionInput_actionName, v.ActionName)
+		case schemas.TestTemplateActionInput_parameters:
+			return deserializeTestTemplateActionParameters(d, schemas.TestTemplateActionInput_parameters, &v.Parameters)
+		case schemas.TestTemplateActionInput_startAfter:
+			return deserializeTestTemplateActionStartAfterList(d, schemas.TestTemplateActionInput_startAfter, &v.StartAfter)
 		}
 		return nil
 	})
@@ -10067,6 +10364,26 @@ type TestTemplateSummary struct {
 	// This member is required.
 	TestTemplateArn *string
 
+	// The date and time that the test template was created.
+	CreatedAt *time.Time
+
+	// The latest version of the test template.
+	LatestVersion *string
+
+	// The identifier of the organization that the test template is shared with.
+	// Present only while sharing is enabled.
+	OrganizationId *string
+
+	// Specifies whether the owner shares the test template with their organization.
+	// Returned only to the account that owns the template.
+	SharingEnabled *bool
+
+	// Where the test template comes from, relative to you.
+	Source TestTemplateSource
+
+	// The scope of the disruption that the test template simulates.
+	TestBoundary TestTemplateTestBoundary
+
 	noSmithyDocumentSerde
 }
 
@@ -10077,11 +10394,29 @@ func (v *TestTemplateSummary) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TestTemplateSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.TestTemplateSummary_createdAt, *v.CreatedAt)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.TestTemplateSummary_description, *v.Description)
 	}
+	if v.LatestVersion != nil {
+		s.WriteString(schemas.TestTemplateSummary_latestVersion, *v.LatestVersion)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.TestTemplateSummary_name, *v.Name)
+	}
+	if v.OrganizationId != nil {
+		s.WriteString(schemas.TestTemplateSummary_organizationId, *v.OrganizationId)
+	}
+	if v.SharingEnabled != nil {
+		s.WriteBool(schemas.TestTemplateSummary_sharingEnabled, *v.SharingEnabled)
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.TestTemplateSummary_source, string(v.Source))
+	}
+	if v.TestBoundary != "" {
+		s.WriteString(schemas.TestTemplateSummary_testBoundary, string(v.TestBoundary))
 	}
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.TestTemplateSummary_testTemplateArn, *v.TestTemplateArn)
@@ -10090,15 +10425,123 @@ func (v *TestTemplateSummary) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *TestTemplateSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TestTemplateSummary, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.TestTemplateSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.TestTemplateSummary_createdAt, v.CreatedAt)
 		case schemas.TestTemplateSummary_description:
 			v.Description = new(string)
 			return d.ReadString(schemas.TestTemplateSummary_description, v.Description)
+		case schemas.TestTemplateSummary_latestVersion:
+			v.LatestVersion = new(string)
+			return d.ReadString(schemas.TestTemplateSummary_latestVersion, v.LatestVersion)
 		case schemas.TestTemplateSummary_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.TestTemplateSummary_name, v.Name)
+		case schemas.TestTemplateSummary_organizationId:
+			v.OrganizationId = new(string)
+			return d.ReadString(schemas.TestTemplateSummary_organizationId, v.OrganizationId)
+		case schemas.TestTemplateSummary_sharingEnabled:
+			v.SharingEnabled = new(bool)
+			return d.ReadBool(schemas.TestTemplateSummary_sharingEnabled, v.SharingEnabled)
+		case schemas.TestTemplateSummary_source:
+			var ev string
+			if err := d.ReadString(schemas.TestTemplateSummary_source, &ev); err != nil {
+				return err
+			}
+			v.Source = TestTemplateSource(ev)
+			return nil
+		case schemas.TestTemplateSummary_testBoundary:
+			var ev string
+			if err := d.ReadString(schemas.TestTemplateSummary_testBoundary, &ev); err != nil {
+				return err
+			}
+			v.TestBoundary = TestTemplateTestBoundary(ev)
+			return nil
 		case schemas.TestTemplateSummary_testTemplateArn:
 			v.TestTemplateArn = new(string)
 			return d.ReadString(schemas.TestTemplateSummary_testTemplateArn, v.TestTemplateArn)
+		}
+		return nil
+	})
+}
+
+// Contains summary information about a version of a test template.
+type TestTemplateVersionSummary struct {
+
+	// The name of the test template.
+	//
+	// This member is required.
+	Name *string
+
+	// The ARN of the test template.
+	//
+	// This member is required.
+	TestTemplateArn *string
+
+	// The description of the test template.
+	Description *string
+
+	// The version number.
+	Version *string
+
+	// The date and time that this version was created. Absent for version 1. For
+	// version 1, see the createdAt of the test template.
+	VersionCreatedAt *time.Time
+
+	// The description of the changes in this version. Absent when the version has no
+	// description.
+	VersionDescription *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TestTemplateVersionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestTemplateVersionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestTemplateVersionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.TestTemplateVersionSummary_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TestTemplateVersionSummary_name, *v.Name)
+	}
+	if v.TestTemplateArn != nil {
+		s.WriteString(schemas.TestTemplateVersionSummary_testTemplateArn, *v.TestTemplateArn)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.TestTemplateVersionSummary_version, *v.Version)
+	}
+	if v.VersionCreatedAt != nil {
+		s.WriteTime(schemas.TestTemplateVersionSummary_versionCreatedAt, *v.VersionCreatedAt)
+	}
+	if v.VersionDescription != nil {
+		s.WriteString(schemas.TestTemplateVersionSummary_versionDescription, *v.VersionDescription)
+	}
+}
+func (v *TestTemplateVersionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestTemplateVersionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestTemplateVersionSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.TestTemplateVersionSummary_description, v.Description)
+		case schemas.TestTemplateVersionSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TestTemplateVersionSummary_name, v.Name)
+		case schemas.TestTemplateVersionSummary_testTemplateArn:
+			v.TestTemplateArn = new(string)
+			return d.ReadString(schemas.TestTemplateVersionSummary_testTemplateArn, v.TestTemplateArn)
+		case schemas.TestTemplateVersionSummary_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.TestTemplateVersionSummary_version, v.Version)
+		case schemas.TestTemplateVersionSummary_versionCreatedAt:
+			v.VersionCreatedAt = new(time.Time)
+			return d.ReadTime(schemas.TestTemplateVersionSummary_versionCreatedAt, v.VersionCreatedAt)
+		case schemas.TestTemplateVersionSummary_versionDescription:
+			v.VersionDescription = new(string)
+			return d.ReadString(schemas.TestTemplateVersionSummary_versionDescription, v.VersionDescription)
 		}
 		return nil
 	})

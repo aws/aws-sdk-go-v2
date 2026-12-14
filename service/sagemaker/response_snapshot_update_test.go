@@ -15652,6 +15652,20 @@ func TestUpdateResponseSnapshot_DescribeTrainingJob(t *testing.T) {
 			MaxEpoch:               ptr.Int64(1),
 		},
 		OutputModelPackageArn: ptr.String("__OutputModelPackageArn__"),
+		DetailedObservabilityConfig: &types.DetailedObservabilityConfig{
+			DcgmMetrics: &types.DcgmMetrics{
+				MetricLevel: types.DcgmMetricLevel("DISABLED"),
+			},
+			HostMetrics: &types.HostMetrics{
+				MetricLevel: types.HostMetricLevel("DISABLED"),
+			},
+			NcclMetrics: &types.NcclMetrics{
+				MetricLevel: types.NcclMetricLevel("DISABLED"),
+			},
+			NetworkMetrics: &types.NetworkMetrics{
+				MetricLevel: types.NetworkMetricLevel("DISABLED"),
+			},
+		},
 	}
 	proto := awsjson.New11(schemas.SageMaker)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeTrainingJob, schemas.DescribeTrainingJobResponse, schemas.DescribeTrainingJobResponse)

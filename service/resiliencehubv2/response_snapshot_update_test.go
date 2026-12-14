@@ -589,20 +589,37 @@ func TestUpdateResponseSnapshot_CreateSystem(t *testing.T) {
 func TestUpdateResponseSnapshot_CreateTest(t *testing.T) {
 	want := &CreateTestOutput{
 		Test: &types.Test{
-			TestId:          ptr.String("__TestId__"),
-			TestTemplateArn: ptr.String("__TestTemplateArn__"),
-			ServiceArn:      ptr.String("__ServiceArn__"),
-			Name:            ptr.String("__Name__"),
+			TestId:              ptr.String("__TestId__"),
+			TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+			TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+			ServiceArn:          ptr.String("__ServiceArn__"),
+			Name:                ptr.String("__Name__"),
 			Actions: []types.TestAction{
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 			},
 			LoggingConfiguration: &types.LoggingConfiguration{
@@ -627,9 +644,12 @@ func TestUpdateResponseSnapshot_CreateTest(t *testing.T) {
 					"__Member__",
 				},
 			},
-			TotalTestRuns:      ptr.Int32(1),
-			SuccessfulTestRuns: ptr.Int32(1),
-			CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EvaluationCriteria:   types.TestEvaluationCriteria("RTO"),
+			TestBoundary:         types.TestBoundary("MULTI_REGION"),
+			MaxDurationInMinutes: ptr.Int32(1),
+			TotalTestRuns:        ptr.Int32(1),
+			SuccessfulTestRuns:   ptr.Int32(1),
+			CreationTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 	}
 	proto := restjson1.New(schemas.NGRHServiceCore)
@@ -648,6 +668,180 @@ func TestUpdateResponseSnapshot_CreateTest(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CreateTest.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateTestTemplate(t *testing.T) {
+	want := &CreateTestTemplateOutput{
+		TestTemplate: &types.TestTemplate{
+			TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+			Name:               ptr.String("__Name__"),
+			TestBoundary:       types.TestTemplateTestBoundary("MULTI_REGION"),
+			EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+			Description:        ptr.String("__Description__"),
+			VersionDescription: ptr.String("__VersionDescription__"),
+			Parameters: []types.TestTemplateParameter{
+				{
+					Name:         ptr.String("__Name__"),
+					Description:  ptr.String("__Description__"),
+					Type:         types.ParameterType("STRING"),
+					Required:     ptr.Bool(true),
+					DefaultValue: ptr.String("__DefaultValue__"),
+					MaxValues:    ptr.Int32(1),
+				},
+				{
+					Name:         ptr.String("__Name__"),
+					Description:  ptr.String("__Description__"),
+					Type:         types.ParameterType("STRING"),
+					Required:     ptr.Bool(true),
+					DefaultValue: ptr.String("__DefaultValue__"),
+					MaxValues:    ptr.Int32(1),
+				},
+			},
+			Actions: []types.TestAction{
+				{
+					ActionId:     ptr.String("__ActionId__"),
+					Description:  ptr.String("__Description__"),
+					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					ActionId:     ptr.String("__ActionId__"),
+					Description:  ptr.String("__Description__"),
+					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			MaxDurationInMinutes: ptr.Int32(1),
+			Version:              ptr.String("__Version__"),
+			CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			VersionCreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+			SharingEnabled: ptr.Bool(true),
+			OrganizationId: ptr.String("__OrganizationId__"),
+		},
+	}
+	proto := restjson1.New(schemas.NGRHServiceCore)
+	opSchema := smithy.NewOperationSchema(schemas.CreateTestTemplate, schemas.CreateTestTemplateResponse, schemas.CreateTestTemplateResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateTestTemplate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateTestTemplateVersion(t *testing.T) {
+	want := &CreateTestTemplateVersionOutput{
+		TestTemplate: &types.TestTemplate{
+			TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+			Name:               ptr.String("__Name__"),
+			TestBoundary:       types.TestTemplateTestBoundary("MULTI_REGION"),
+			EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+			Description:        ptr.String("__Description__"),
+			VersionDescription: ptr.String("__VersionDescription__"),
+			Parameters: []types.TestTemplateParameter{
+				{
+					Name:         ptr.String("__Name__"),
+					Description:  ptr.String("__Description__"),
+					Type:         types.ParameterType("STRING"),
+					Required:     ptr.Bool(true),
+					DefaultValue: ptr.String("__DefaultValue__"),
+					MaxValues:    ptr.Int32(1),
+				},
+				{
+					Name:         ptr.String("__Name__"),
+					Description:  ptr.String("__Description__"),
+					Type:         types.ParameterType("STRING"),
+					Required:     ptr.Bool(true),
+					DefaultValue: ptr.String("__DefaultValue__"),
+					MaxValues:    ptr.Int32(1),
+				},
+			},
+			Actions: []types.TestAction{
+				{
+					ActionId:     ptr.String("__ActionId__"),
+					Description:  ptr.String("__Description__"),
+					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					ActionId:     ptr.String("__ActionId__"),
+					Description:  ptr.String("__Description__"),
+					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			MaxDurationInMinutes: ptr.Int32(1),
+			Version:              ptr.String("__Version__"),
+			CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			VersionCreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+			SharingEnabled: ptr.Bool(true),
+			OrganizationId: ptr.String("__OrganizationId__"),
+		},
+	}
+	proto := restjson1.New(schemas.NGRHServiceCore)
+	opSchema := smithy.NewOperationSchema(schemas.CreateTestTemplateVersion, schemas.CreateTestTemplateVersionResponse, schemas.CreateTestTemplateVersionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateTestTemplateVersion.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -899,6 +1093,30 @@ func TestUpdateResponseSnapshot_DeleteTestSources(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteTestSources.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteTestTemplate(t *testing.T) {
+	want := &DeleteTestTemplateOutput{
+		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+	}
+	proto := restjson1.New(schemas.NGRHServiceCore)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteTestTemplate, schemas.DeleteTestTemplateResponse, schemas.DeleteTestTemplateResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteTestTemplate.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1456,20 +1674,37 @@ func TestUpdateResponseSnapshot_GetSystem(t *testing.T) {
 func TestUpdateResponseSnapshot_GetTest(t *testing.T) {
 	want := &GetTestOutput{
 		Test: &types.Test{
-			TestId:          ptr.String("__TestId__"),
-			TestTemplateArn: ptr.String("__TestTemplateArn__"),
-			ServiceArn:      ptr.String("__ServiceArn__"),
-			Name:            ptr.String("__Name__"),
+			TestId:              ptr.String("__TestId__"),
+			TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+			TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+			ServiceArn:          ptr.String("__ServiceArn__"),
+			Name:                ptr.String("__Name__"),
 			Actions: []types.TestAction{
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 			},
 			LoggingConfiguration: &types.LoggingConfiguration{
@@ -1494,9 +1729,12 @@ func TestUpdateResponseSnapshot_GetTest(t *testing.T) {
 					"__Member__",
 				},
 			},
-			TotalTestRuns:      ptr.Int32(1),
-			SuccessfulTestRuns: ptr.Int32(1),
-			CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EvaluationCriteria:   types.TestEvaluationCriteria("RTO"),
+			TestBoundary:         types.TestBoundary("MULTI_REGION"),
+			MaxDurationInMinutes: ptr.Int32(1),
+			TotalTestRuns:        ptr.Int32(1),
+			SuccessfulTestRuns:   ptr.Int32(1),
+			CreationTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 	}
 	proto := restjson1.New(schemas.NGRHServiceCore)
@@ -1545,8 +1783,9 @@ func TestUpdateResponseSnapshot_GetTestRun(t *testing.T) {
 					"__Member__",
 				},
 			},
-			ErrorMessage: ptr.String("__ErrorMessage__"),
-			ReasonCode:   types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
+			MaxDurationInMinutes: ptr.Int32(1),
+			ErrorMessage:         ptr.String("__ErrorMessage__"),
+			ReasonCode:           types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
 			StopConditions: []types.StopCondition{
 				{
 					Source: types.StopConditionSource("aws:cloudwatch:alarm"),
@@ -1562,8 +1801,9 @@ func TestUpdateResponseSnapshot_GetTestRun(t *testing.T) {
 				CloudWatchLogGroupArn: ptr.String("__CloudWatchLogGroupArn__"),
 				LogSchemaVersion:      ptr.String("__LogSchemaVersion__"),
 			},
-			RoleName:        ptr.String("__RoleName__"),
-			TestTemplateArn: ptr.String("__TestTemplateArn__"),
+			RoleName:            ptr.String("__RoleName__"),
+			TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+			TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
 			ReportConfiguration: &types.TestRunReportConfiguration{
 				ReportOutput: []types.ReportOutputConfiguration{
 					&types.ReportOutputConfigurationMemberS3{
@@ -1708,9 +1948,12 @@ func TestUpdateResponseSnapshot_GetTestRun(t *testing.T) {
 func TestUpdateResponseSnapshot_GetTestTemplate(t *testing.T) {
 	want := &GetTestTemplateOutput{
 		TestTemplate: &types.TestTemplate{
-			TestTemplateArn: ptr.String("__TestTemplateArn__"),
-			Name:            ptr.String("__Name__"),
-			Description:     ptr.String("__Description__"),
+			TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+			Name:               ptr.String("__Name__"),
+			TestBoundary:       types.TestTemplateTestBoundary("MULTI_REGION"),
+			EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+			Description:        ptr.String("__Description__"),
+			VersionDescription: ptr.String("__VersionDescription__"),
 			Parameters: []types.TestTemplateParameter{
 				{
 					Name:         ptr.String("__Name__"),
@@ -1734,13 +1977,39 @@ func TestUpdateResponseSnapshot_GetTestTemplate(t *testing.T) {
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 			},
+			MaxDurationInMinutes: ptr.Int32(1),
+			Version:              ptr.String("__Version__"),
+			CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			VersionCreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+			SharingEnabled: ptr.Bool(true),
+			OrganizationId: ptr.String("__OrganizationId__"),
 		},
 	}
 	proto := restjson1.New(schemas.NGRHServiceCore)
@@ -3420,26 +3689,28 @@ func TestUpdateResponseSnapshot_ListTestRuns(t *testing.T) {
 	want := &ListTestRunsOutput{
 		TestRuns: []types.TestRunSummary{
 			{
-				TestRunId:        ptr.String("__TestRunId__"),
-				Status:           types.TestRunStatus("INITIALIZING"),
-				StartedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				TestTemplateArn:  ptr.String("__TestTemplateArn__"),
-				ServiceArn:       ptr.String("__ServiceArn__"),
-				ErrorMessage:     ptr.String("__ErrorMessage__"),
-				ReasonCode:       types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
-				AccountTargeting: types.AccountTargeting("SINGLE_ACCOUNT"),
+				TestRunId:           ptr.String("__TestRunId__"),
+				Status:              types.TestRunStatus("INITIALIZING"),
+				StartedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+				TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+				ServiceArn:          ptr.String("__ServiceArn__"),
+				ErrorMessage:        ptr.String("__ErrorMessage__"),
+				ReasonCode:          types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
+				AccountTargeting:    types.AccountTargeting("SINGLE_ACCOUNT"),
 			},
 			{
-				TestRunId:        ptr.String("__TestRunId__"),
-				Status:           types.TestRunStatus("INITIALIZING"),
-				StartedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				TestTemplateArn:  ptr.String("__TestTemplateArn__"),
-				ServiceArn:       ptr.String("__ServiceArn__"),
-				ErrorMessage:     ptr.String("__ErrorMessage__"),
-				ReasonCode:       types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
-				AccountTargeting: types.AccountTargeting("SINGLE_ACCOUNT"),
+				TestRunId:           ptr.String("__TestRunId__"),
+				Status:              types.TestRunStatus("INITIALIZING"),
+				StartedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+				TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+				ServiceArn:          ptr.String("__ServiceArn__"),
+				ErrorMessage:        ptr.String("__ErrorMessage__"),
+				ReasonCode:          types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
+				AccountTargeting:    types.AccountTargeting("SINGLE_ACCOUNT"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3508,6 +3779,48 @@ func TestUpdateResponseSnapshot_ListTestSources(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListTestTemplateVersions(t *testing.T) {
+	want := &ListTestTemplateVersionsOutput{
+		TestTemplateVersions: []types.TestTemplateVersionSummary{
+			{
+				TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+				Name:               ptr.String("__Name__"),
+				Description:        ptr.String("__Description__"),
+				VersionDescription: ptr.String("__VersionDescription__"),
+				VersionCreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Version:            ptr.String("__Version__"),
+			},
+			{
+				TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+				Name:               ptr.String("__Name__"),
+				Description:        ptr.String("__Description__"),
+				VersionDescription: ptr.String("__VersionDescription__"),
+				VersionCreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Version:            ptr.String("__Version__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.NGRHServiceCore)
+	opSchema := smithy.NewOperationSchema(schemas.ListTestTemplateVersions, schemas.ListTestTemplateVersionsResponse, schemas.ListTestTemplateVersionsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListTestTemplateVersions.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListTestTemplates(t *testing.T) {
 	want := &ListTestTemplatesOutput{
 		TestTemplates: []types.TestTemplateSummary{
@@ -3515,11 +3828,23 @@ func TestUpdateResponseSnapshot_ListTestTemplates(t *testing.T) {
 				TestTemplateArn: ptr.String("__TestTemplateArn__"),
 				Name:            ptr.String("__Name__"),
 				Description:     ptr.String("__Description__"),
+				TestBoundary:    types.TestTemplateTestBoundary("MULTI_REGION"),
+				LatestVersion:   ptr.String("__LatestVersion__"),
+				Source:          types.TestTemplateSource("AWS"),
+				CreatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SharingEnabled:  ptr.Bool(true),
+				OrganizationId:  ptr.String("__OrganizationId__"),
 			},
 			{
 				TestTemplateArn: ptr.String("__TestTemplateArn__"),
 				Name:            ptr.String("__Name__"),
 				Description:     ptr.String("__Description__"),
+				TestBoundary:    types.TestTemplateTestBoundary("MULTI_REGION"),
+				LatestVersion:   ptr.String("__LatestVersion__"),
+				Source:          types.TestTemplateSource("AWS"),
+				CreatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SharingEnabled:  ptr.Bool(true),
+				OrganizationId:  ptr.String("__OrganizationId__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3548,20 +3873,22 @@ func TestUpdateResponseSnapshot_ListTests(t *testing.T) {
 	want := &ListTestsOutput{
 		Tests: []types.TestSummary{
 			{
-				TestId:             ptr.String("__TestId__"),
-				TestTemplateArn:    ptr.String("__TestTemplateArn__"),
-				ServiceArn:         ptr.String("__ServiceArn__"),
-				TotalTestRuns:      ptr.Int32(1),
-				SuccessfulTestRuns: ptr.Int32(1),
-				CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TestId:              ptr.String("__TestId__"),
+				TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+				TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+				ServiceArn:          ptr.String("__ServiceArn__"),
+				TotalTestRuns:       ptr.Int32(1),
+				SuccessfulTestRuns:  ptr.Int32(1),
+				CreationTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
-				TestId:             ptr.String("__TestId__"),
-				TestTemplateArn:    ptr.String("__TestTemplateArn__"),
-				ServiceArn:         ptr.String("__ServiceArn__"),
-				TotalTestRuns:      ptr.Int32(1),
-				SuccessfulTestRuns: ptr.Int32(1),
-				CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TestId:              ptr.String("__TestId__"),
+				TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+				TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+				ServiceArn:          ptr.String("__ServiceArn__"),
+				TotalTestRuns:       ptr.Int32(1),
+				SuccessfulTestRuns:  ptr.Int32(1),
+				CreationTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -4325,20 +4652,37 @@ func TestUpdateResponseSnapshot_UpdateSystem(t *testing.T) {
 func TestUpdateResponseSnapshot_UpdateTest(t *testing.T) {
 	want := &UpdateTestOutput{
 		Test: &types.Test{
-			TestId:          ptr.String("__TestId__"),
-			TestTemplateArn: ptr.String("__TestTemplateArn__"),
-			ServiceArn:      ptr.String("__ServiceArn__"),
-			Name:            ptr.String("__Name__"),
+			TestId:              ptr.String("__TestId__"),
+			TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+			TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+			ServiceArn:          ptr.String("__ServiceArn__"),
+			Name:                ptr.String("__Name__"),
 			Actions: []types.TestAction{
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 			},
 			LoggingConfiguration: &types.LoggingConfiguration{
@@ -4363,9 +4707,12 @@ func TestUpdateResponseSnapshot_UpdateTest(t *testing.T) {
 					"__Member__",
 				},
 			},
-			TotalTestRuns:      ptr.Int32(1),
-			SuccessfulTestRuns: ptr.Int32(1),
-			CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EvaluationCriteria:   types.TestEvaluationCriteria("RTO"),
+			TestBoundary:         types.TestBoundary("MULTI_REGION"),
+			MaxDurationInMinutes: ptr.Int32(1),
+			TotalTestRuns:        ptr.Int32(1),
+			SuccessfulTestRuns:   ptr.Int32(1),
+			CreationTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 	}
 	proto := restjson1.New(schemas.NGRHServiceCore)
@@ -4384,6 +4731,93 @@ func TestUpdateResponseSnapshot_UpdateTest(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateTest.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateTestTemplate(t *testing.T) {
+	want := &UpdateTestTemplateOutput{
+		TestTemplate: &types.TestTemplate{
+			TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+			Name:               ptr.String("__Name__"),
+			TestBoundary:       types.TestTemplateTestBoundary("MULTI_REGION"),
+			EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+			Description:        ptr.String("__Description__"),
+			VersionDescription: ptr.String("__VersionDescription__"),
+			Parameters: []types.TestTemplateParameter{
+				{
+					Name:         ptr.String("__Name__"),
+					Description:  ptr.String("__Description__"),
+					Type:         types.ParameterType("STRING"),
+					Required:     ptr.Bool(true),
+					DefaultValue: ptr.String("__DefaultValue__"),
+					MaxValues:    ptr.Int32(1),
+				},
+				{
+					Name:         ptr.String("__Name__"),
+					Description:  ptr.String("__Description__"),
+					Type:         types.ParameterType("STRING"),
+					Required:     ptr.Bool(true),
+					DefaultValue: ptr.String("__DefaultValue__"),
+					MaxValues:    ptr.Int32(1),
+				},
+			},
+			Actions: []types.TestAction{
+				{
+					ActionId:     ptr.String("__ActionId__"),
+					Description:  ptr.String("__Description__"),
+					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					ActionId:     ptr.String("__ActionId__"),
+					Description:  ptr.String("__Description__"),
+					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			MaxDurationInMinutes: ptr.Int32(1),
+			Version:              ptr.String("__Version__"),
+			CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			VersionCreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+			SharingEnabled: ptr.Bool(true),
+			OrganizationId: ptr.String("__OrganizationId__"),
+		},
+	}
+	proto := restjson1.New(schemas.NGRHServiceCore)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateTestTemplate, schemas.UpdateTestTemplateResponse, schemas.UpdateTestTemplateResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateTestTemplate.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

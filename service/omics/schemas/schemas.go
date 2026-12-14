@@ -641,7 +641,7 @@ var eYS3U,
 	eSyS7, e1R3t, eSyVb,
 	eXNES, eNi7x, eOOZT, eCPkx, eOfwp, eIlg1, erZYR, e2tLR, e0BFc, e4lAe, eullK, eSmYX, enu6s, eZx84, eghu7, eqsL8, efuRh, eCn13, ejFCe, eBxx7, eb8jz, eMQNj, ecRbe, e5rgf, eZRgR, erx7R, e2MMt, eRs7v, eTHIB, ekcOa, ejZT7, eNRJw, eVUAp, esJvv, eW1Do, elglF, eKCuJ, e80sE, eUM1G, ePnHE, e8pCe, euVee, eyGKO, eensN, es33k, e8btf, epnmF,
 	eDIHq, eWxNZ, eKUor,
-	eBjsy, efW4M, eHdgv, eI1N4, e4HOy, e5Nwx, eykr3, eIa9M, ets3F, eb1ue, e6IMX, eAGDb, e9bLL, eX4Uf, eDggR, eaagz, eqIHW, envK1,
+	eBjsy, efW4M, eHdgv, eI1N4, e4HOy, e5Nwx, eykr3, eIa9M, ets3F, eb1ue, e6IMX, eAGDb, e9bLL, eX4Uf, eDggR, eaagz, eqIHW, envK1, eeZzT, esjRJ,
 	eddM2, eRDgM,
 	e5WF2, ekfzf, eyRPb, eXkKv, eUv6q, eJVAi,
 	eJqXr, ejCL1,
@@ -2077,7 +2077,7 @@ var m8FrX = lh(&h8FrX, &sSCWq, &sUH9v, &sIREd, &sqlSX, &sYTlG, &sJDsd, &sp4fJ, &
 var mSyS7 = l(&s1R3t, &sSyVb)
 var mXNES = lh(&hXNES, &sNi7x, &sOOZT, &sCPkx, &sOfwp, &sIlg1, &srZYR, &s2tLR, &s0BFc, &s4lAe, &sullK, &sSmYX, &snu6s, &sZx84, &sghu7, &sqsL8, &sfuRh, &sCn13, &sjFCe, &sBxx7, &sb8jz, &sMQNj, &scRbe, &s5rgf, &sZRgR, &srx7R, &s2MMt, &sRs7v, &sTHIB, &skcOa, &sjZT7, &sNRJw, &sVUAp, &ssJvv, &sW1Do, &slglF, &sKCuJ, &s80sE, &sUM1G, &sPnHE, &s8pCe, &suVee, &syGKO, &sensN, &ss33k, &s8btf, &spnmF)
 var mDIHq = l(&sWxNZ, &sKUor)
-var mBjsy = lh(&hBjsy, &sfW4M, &sHdgv, &sI1N4, &s4HOy, &s5Nwx, &sykr3, &sIa9M, &sts3F, &sb1ue, &s6IMX, &sAGDb, &s9bLL, &sX4Uf, &sDggR, &saagz, &sqIHW, &snvK1)
+var mBjsy = lh(&hBjsy, &sfW4M, &sHdgv, &sI1N4, &s4HOy, &s5Nwx, &sykr3, &sIa9M, &sts3F, &sb1ue, &s6IMX, &sAGDb, &s9bLL, &sX4Uf, &sDggR, &saagz, &sqIHW, &snvK1, &seZzT, &ssjRJ)
 var mddM2 = l(&sRDgM)
 var m5WF2 = l(&skfzf, &syRPb, &sXkKv, &sUv6q, &sJVAi)
 var mJqXr = l(&sjCL1)
@@ -2319,10 +2319,10 @@ var hXNES = smithy.MemberHash{Seed: 1660, Slots: []uint16{
 	0, 0, 0, 0, 0, 0, 0, 14, 0, 30, 0, 0, 43, 0, 0, 0, 0, 45, 0, 0, 0, 0, 7, 17,
 	0, 0, 39, 28, 0, 0, 0, 41,
 }}
-var hBjsy = smithy.MemberHash{Seed: 9, Slots: []uint16{
-	12, 0, 0, 14, 0, 0, 0, 0, 0, 10, 0, 3, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 9, 4, 0, 0, 0, 0, 0, 1, 0, 15, 5, 0, 0, 0, 17, 0, 11, 0, 0, 0, 0, 0,
-	0, 2, 0, 0, 0, 16, 8, 0, 0, 0, 7, 0, 0, 0, 0, 13,
+var hBjsy = smithy.MemberHash{Seed: 42, Slots: []uint16{
+	16, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 12, 19, 0, 13, 7, 0, 10, 6, 0,
+	0, 0, 5, 0, 14, 0, 0, 18, 0, 2, 9, 11, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 1, 0,
 }}
 var hNdBp = smithy.MemberHash{Seed: 13, Slots: []uint16{
 	0, 6, 13, 0, 2, 11, 0, 0, 0, 0, 0, 0, 3, 8, 0, 10, 5, 4, 12, 0, 0, 7, 0, 0,
@@ -3977,6 +3977,8 @@ var sDggR = f("instanceType", &ilGpf, nil, nil, ks, &eDggR)
 var saagz = f("failureReason", &i3ynO, nil, nil, ks, &eaagz)
 var sqIHW = f("imageDetails", &izS51, &mzS51, nil, kT, &eqIHW)
 var snvK1 = f("uuid", &iSqWY, nil, nil, ks, &envK1)
+var seZzT = f("networkingMode", &imAFd, nil, nil, ks, &eeZzT)
+var ssjRJ = f("configuration", &iyZDK, &myZDK, nil, kT, &esjRJ)
 var sddM2 = s(&iddM2, &mddM2, nil, kT, &eddM2)
 var sRDgM = f("s3AccessPointArn", &ih1zN, nil, &t123, ks, &eRDgM)
 var s5WF2 = s(&i5WF2, &m5WF2, nil, kT, &e5WF2)
@@ -6737,6 +6739,8 @@ var GetRunTaskResponse_instanceType = &sDggR
 var GetRunTaskResponse_failureReason = &saagz
 var GetRunTaskResponse_imageDetails = &sqIHW
 var GetRunTaskResponse_uuid = &snvK1
+var GetRunTaskResponse_networkingMode = &seZzT
+var GetRunTaskResponse_configuration = &ssjRJ
 
 var GetS3AccessPolicyRequest = &sddM2
 var GetS3AccessPolicyRequest_s3AccessPointArn = &sRDgM

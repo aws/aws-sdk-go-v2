@@ -33,15 +33,17 @@ func (c *Client) CreateCollector(ctx context.Context, params *CreateCollectorInp
 // Creates a Collector for the authenticated caller.
 type CreateCollectorInput struct {
 
-	// Caller-provided token that makes retried create requests return the original
-	// Collector rather than creating a duplicate.
+	// A unique, case-sensitive identifier that you provide to ensure the idempotency
+	// of the request.
 	ClientToken *string
 
-	// IAM role configuration used to collect Kubernetes cluster metadata. The
-	// authenticated caller must be allowed to pass its exact roleArn to Continuum.
+	// The kubernetes Cluster Role.
 	KubernetesClusterRole *types.KubernetesClusterRoleConfiguration
 
-	// Source to collect. Defaults to AWS_COLLECTOR when omitted.
+	// Tags to add to the Collector when it is created.
+	Tags map[string]string
+
+	// The type.
 	Type types.CollectorType
 
 	noSmithyDocumentSerde
@@ -62,6 +64,9 @@ func (v *CreateCollectorInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.KubernetesClusterRole.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateCollectorInput_tags, v.Tags)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.CreateCollectorInput_type, string(v.Type))
 	}
@@ -70,30 +75,33 @@ func (v *CreateCollectorInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains the identifier and ARN of the newly created Collector.
 type CreateCollectorOutput struct {
 
-	// The ARN of the created Collector.
+	// The Amazon Resource Name (ARN) of the collector.
 	//
 	// This member is required.
 	CollectorArn *string
 
-	// The unique identifier assigned to the Collector.
+	// The identifier of the collector.
 	//
 	// This member is required.
 	CollectorId *string
 
-	// The timestamp when the Collector was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The current lifecycle status.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status types.CollectorStatus
 
-	// The source collected by this Collector.
+	// The type.
 	//
 	// This member is required.
 	Type types.CollectorType
+
+	// The tags on the Collector.
+	Tags map[string]string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -120,6 +128,9 @@ func (v *CreateCollectorOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.CreateCollectorOutput_status, string(v.Status))
 	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateCollectorOutput_tags, v.Tags)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.CreateCollectorOutput_type, string(v.Type))
 	}
@@ -143,6 +154,8 @@ func (v *CreateCollectorOutput) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = types.CollectorStatus(ev)
 			return nil
+		case schemas.CreateCollectorOutput_tags:
+			return deserializeTagMap(d, schemas.CreateCollectorOutput_tags, &v.Tags)
 		case schemas.CreateCollectorOutput_type:
 			var ev string
 			if err := d.ReadString(schemas.CreateCollectorOutput_type, &ev); err != nil {

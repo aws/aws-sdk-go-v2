@@ -55,9 +55,10 @@ func (v *AnalysisNotFoundException) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
-//	A request to backfill is already in progress. Once the previous request is
+//	The error that's returned when a backfill request is already in progress or
 //
-// complete, you can create another request.
+// was made less than 24 hours ago. Wait until the current request finishes and 24
+// hours have passed since your last request, then try again.
 type BackfillLimitExceededException struct {
 	Message *string
 

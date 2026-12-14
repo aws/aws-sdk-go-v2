@@ -34,14 +34,16 @@ func (c *Client) CreateEnvironment(ctx context.Context, params *CreateEnvironmen
 // Pentest settings belong to configuration.pentestConfiguration.
 type CreateEnvironmentInput struct {
 
-	// The customer-visible name of the environment.
+	// The name of the resource.
 	//
 	// This member is required.
 	Name *string
 
-	// Type-specific configuration. Omission creates a code environment with the
-	// default operating policy and no sources.
+	// The configuration.
 	Configuration *types.CreateEnvironmentConfiguration
+
+	// Tags to add to the environment when it is created.
+	Tags map[string]string
 
 	noSmithyDocumentSerde
 }
@@ -61,30 +63,36 @@ func (v *CreateEnvironmentInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.CreateEnvironmentInput_name, *v.Name)
 	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateEnvironmentInput_tags, v.Tags)
+	}
 }
 
 // Contains the identifier and ARN of the newly created environment.
 type CreateEnvironmentOutput struct {
 
-	// The timestamp when the environment was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The ARN of the created environment.
+	// The Amazon Resource Name (ARN) of the environment.
 	//
 	// This member is required.
 	EnvironmentArn *string
 
-	// The unique identifier assigned to the environment.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// The initial status of the environment. Always ACTIVE on successful creation.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status types.EnvironmentStatus
+
+	// The tags on the environment.
+	Tags map[string]string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -111,6 +119,9 @@ func (v *CreateEnvironmentOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.CreateEnvironmentOutput_status, string(v.Status))
 	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateEnvironmentOutput_tags, v.Tags)
+	}
 }
 func (v *CreateEnvironmentOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CreateEnvironmentOutput, func(s *smithy.Schema) error {
@@ -131,6 +142,8 @@ func (v *CreateEnvironmentOutput) Deserialize(d smithy.ShapeDeserializer) error 
 			}
 			v.Status = types.EnvironmentStatus(ev)
 			return nil
+		case schemas.CreateEnvironmentOutput_tags:
+			return deserializeTagMap(d, schemas.CreateEnvironmentOutput_tags, &v.Tags)
 		}
 		return nil
 	})

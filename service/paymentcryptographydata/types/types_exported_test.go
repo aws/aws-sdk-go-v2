@@ -207,6 +207,12 @@ func ExampleEncryptionDecryptionAttributes_outputUsage() {
 	case *types.EncryptionDecryptionAttributesMemberSymmetric:
 		_ = v.Value // Value is types.SymmetricEncryptionAttributes
 
+	case *types.EncryptionDecryptionAttributesMemberZkaDecrypt:
+		_ = v.Value // Value is types.ZkaDecryptAttributes
+
+	case *types.EncryptionDecryptionAttributesMemberZkaEncrypt:
+		_ = v.Value // Value is types.ZkaEncryptAttributes
+
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
 
@@ -220,6 +226,8 @@ var _ *types.EmvEncryptionAttributes
 var _ *types.SymmetricEncryptionAttributes
 var _ *types.AsymmetricEncryptionAttributes
 var _ *types.DukptEncryptionAttributes
+var _ *types.ZkaEncryptAttributes
+var _ *types.ZkaDecryptAttributes
 
 func ExampleIncomingKeyMaterial_outputUsage() {
 	var union types.IncomingKeyMaterial
@@ -258,6 +266,12 @@ func ExampleMacAttributes_outputUsage() {
 	case *types.MacAttributesMemberEmvMac:
 		_ = v.Value // Value is types.MacAlgorithmEmv
 
+	case *types.MacAttributesMemberZkaGenerate:
+		_ = v.Value // Value is types.MacAlgorithmZkaGenerate
+
+	case *types.MacAttributesMemberZkaVerify:
+		_ = v.Value // Value is types.MacAlgorithmZkaVerify
+
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
 
@@ -267,6 +281,8 @@ func ExampleMacAttributes_outputUsage() {
 	}
 }
 
+var _ *types.MacAlgorithmZkaGenerate
+var _ *types.MacAlgorithmZkaVerify
 var _ *types.MacAlgorithmDukpt
 var _ types.MacAlgorithm
 var _ *types.MacAlgorithmEmv

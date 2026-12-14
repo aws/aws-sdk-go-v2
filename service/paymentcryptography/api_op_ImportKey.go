@@ -183,6 +183,25 @@ import (
 //   - CertificateAuthorityPublicKeyIdentifier : The keyARN of the CA that signed
 //     the public key certificate of the receiving ECC key pair.
 //
+// To import keys with key usage TR31_11_ZKA_MASTER_KEY
+//
+// Using this operation, you can import a TR31_11_ZKA_MASTER_KEY key as a
+// Tr31KeyBlock , DiffieHellmanTr31KeyBlock , Tr34KeyBlock , or KeyCryptogram . You
+// can use the imported key for session key derivation.
+//
+// The key under import must have the following attributes:
+//
+//   - KeyClass : SYMMETRIC_KEY
+//
+//   - KeyAlgorithm : TDES_2KEY
+//
+//   - KeyModesOfUse : DeriveKey
+//
+//   - KeyUsage : TR31_11_ZKA_MASTER_KEY
+//
+// When you use KeyCryptogram , provide these values in KeyAttributes for the key
+// under import.
+//
 // Cross-account use: This operation supports cross-account use when the key has a
 // resource-based policy that grants access. For more information, see [Resource-based policies].
 //

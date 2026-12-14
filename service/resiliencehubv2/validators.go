@@ -190,6 +190,46 @@ func (m *validateOpCreateTest) HandleInitialize(ctx context.Context, in middlewa
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateTestTemplate struct {
+}
+
+func (*validateOpCreateTestTemplate) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateTestTemplate) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateTestTemplateInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateTestTemplateInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateTestTemplateVersion struct {
+}
+
+func (*validateOpCreateTestTemplateVersion) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateTestTemplateVersion) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateTestTemplateVersionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateTestTemplateVersionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateUserJourney struct {
 }
 
@@ -385,6 +425,26 @@ func (m *validateOpDeleteTestSources) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteTestSourcesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteTestTemplate struct {
+}
+
+func (*validateOpDeleteTestTemplate) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteTestTemplate) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteTestTemplateInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteTestTemplateInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1050,6 +1110,26 @@ func (m *validateOpListTestSources) HandleInitialize(ctx context.Context, in mid
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListTestTemplateVersions struct {
+}
+
+func (*validateOpListTestTemplateVersions) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListTestTemplateVersions) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListTestTemplateVersionsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListTestTemplateVersionsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListUserJourneys struct {
 }
 
@@ -1390,6 +1470,26 @@ func (m *validateOpUpdateTest) HandleInitialize(ctx context.Context, in middlewa
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateTestTemplate struct {
+}
+
+func (*validateOpUpdateTestTemplate) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateTestTemplate) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateTestTemplateInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateTestTemplateInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateUserJourney struct {
 }
 
@@ -1446,6 +1546,14 @@ func addOpCreateTestValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateTest{}, middleware.After)
 }
 
+func addOpCreateTestTemplateValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateTestTemplate{}, middleware.After)
+}
+
+func addOpCreateTestTemplateVersionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateTestTemplateVersion{}, middleware.After)
+}
+
 func addOpCreateUserJourneyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateUserJourney{}, middleware.After)
 }
@@ -1484,6 +1592,10 @@ func addOpDeleteTestValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpDeleteTestSourcesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteTestSources{}, middleware.After)
+}
+
+func addOpDeleteTestTemplateValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteTestTemplate{}, middleware.After)
 }
 
 func addOpDeleteUserJourneyValidationMiddleware(stack *middleware.Stack) error {
@@ -1618,6 +1730,10 @@ func addOpListTestSourcesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListTestSources{}, middleware.After)
 }
 
+func addOpListTestTemplateVersionsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListTestTemplateVersions{}, middleware.After)
+}
+
 func addOpListUserJourneysValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListUserJourneys{}, middleware.After)
 }
@@ -1684,6 +1800,10 @@ func addOpUpdateSystemValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUpdateTestValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateTest{}, middleware.After)
+}
+
+func addOpUpdateTestTemplateValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateTestTemplate{}, middleware.After)
 }
 
 func addOpUpdateUserJourneyValidationMiddleware(stack *middleware.Stack) error {
@@ -2087,6 +2207,41 @@ func validateTestSourceInputList(v []types.TestSourceInput) error {
 	}
 }
 
+func validateTestTemplateActionInput(v *types.TestTemplateActionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TestTemplateActionInput"}
+	if v.ActionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ActionName"))
+	}
+	if v.ActionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ActionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTestTemplateActionInputsList(v []types.TestTemplateActionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TestTemplateActionInputsList"}
+	for i := range v {
+		if err := validateTestTemplateActionInput(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateAssertionInput(v *CreateAssertionInput) error {
 	if v == nil {
 		return nil
@@ -2275,6 +2430,57 @@ func validateOpCreateTestInput(v *CreateTestInput) error {
 	}
 }
 
+func validateOpCreateTestTemplateInput(v *CreateTestTemplateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateTestTemplateInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Description == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Description"))
+	}
+	if len(v.TestBoundary) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("TestBoundary"))
+	}
+	if len(v.EvaluationCriteria) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("EvaluationCriteria"))
+	}
+	if v.Actions == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Actions"))
+	} else if v.Actions != nil {
+		if err := validateTestTemplateActionInputsList(v.Actions); err != nil {
+			invalidParams.AddNested("Actions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateTestTemplateVersionInput(v *CreateTestTemplateVersionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateTestTemplateVersionInput"}
+	if v.TestTemplateArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TestTemplateArn"))
+	}
+	if v.Actions != nil {
+		if err := validateTestTemplateActionInputsList(v.Actions); err != nil {
+			invalidParams.AddNested("Actions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateUserJourneyInput(v *CreateUserJourneyInput) error {
 	if v == nil {
 		return nil
@@ -2448,6 +2654,21 @@ func validateOpDeleteTestSourcesInput(v *DeleteTestSourcesInput) error {
 		if err := validateTestSourceInputList(v.TestSources); err != nil {
 			invalidParams.AddNested("TestSources", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteTestTemplateInput(v *DeleteTestTemplateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteTestTemplateInput"}
+	if v.TestTemplateArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TestTemplateArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2992,6 +3213,21 @@ func validateOpListTestSourcesInput(v *ListTestSourcesInput) error {
 	}
 }
 
+func validateOpListTestTemplateVersionsInput(v *ListTestTemplateVersionsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListTestTemplateVersionsInput"}
+	if v.TestTemplateArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TestTemplateArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListUserJourneysInput(v *ListUserJourneysInput) error {
 	if v == nil {
 		return nil
@@ -3302,6 +3538,21 @@ func validateOpUpdateTestInput(v *UpdateTestInput) error {
 		if err := validateStopConditionList(v.StopConditions); err != nil {
 			invalidParams.AddNested("StopConditions", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateTestTemplateInput(v *UpdateTestTemplateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateTestTemplateInput"}
+	if v.TestTemplateArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TestTemplateArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

@@ -335,6 +335,7 @@ func TestCheckRequestSnapshot_CreateReport(t *testing.T) {
 	input := &CreateReportInput{
 		ServiceArn:  ptr.String("__ServiceArn__"),
 		ReportType:  types.ReportType("FAILURE_MODE"),
+		TestRunId:   ptr.String("__TestRunId__"),
 		ClientToken: ptr.String("__ClientToken__"),
 	}
 	body := &bytes.Buffer{}
@@ -572,6 +573,7 @@ func TestCheckRequestSnapshot_CreateTest(t *testing.T) {
 				"__Member__",
 			},
 		},
+		TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -592,6 +594,119 @@ func TestCheckRequestSnapshot_CreateTest(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateTestTemplate(t *testing.T) {
+	input := &CreateTestTemplateInput{
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		TestBoundary:       types.TestTemplateTestBoundary("MULTI_REGION"),
+		EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+		Actions: []types.TestTemplateActionInput{
+			{
+				ActionName: ptr.String("__ActionName__"),
+				ActionId:   ptr.String("__ActionId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+				StartAfter: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				ActionName: ptr.String("__ActionName__"),
+				ActionId:   ptr.String("__ActionId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+				StartAfter: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		SharingEnabled: ptr.Bool(true),
+		ClientToken:    ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateTestTemplate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTestTemplate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateTestTemplateVersion(t *testing.T) {
+	input := &CreateTestTemplateVersionInput{
+		TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+		EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+		Actions: []types.TestTemplateActionInput{
+			{
+				ActionName: ptr.String("__ActionName__"),
+				ActionId:   ptr.String("__ActionId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+				StartAfter: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				ActionName: ptr.String("__ActionName__"),
+				ActionId:   ptr.String("__ActionId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+				StartAfter: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		VersionDescription: ptr.String("__VersionDescription__"),
+		ClientToken:        ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateTestTemplateVersion(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTestTemplateVersion"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -888,6 +1003,33 @@ func TestCheckRequestSnapshot_DeleteTestSources(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTestSources"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteTestTemplate(t *testing.T) {
+	input := &DeleteTestTemplateInput{
+		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteTestTemplate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTestTemplate"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1198,7 +1340,8 @@ func TestCheckRequestSnapshot_GetTestRun(t *testing.T) {
 
 func TestCheckRequestSnapshot_GetTestTemplate(t *testing.T) {
 	input := &GetTestTemplateInput{
-		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+		TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+		TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2127,6 +2270,7 @@ func TestCheckRequestSnapshot_ListTestSources(t *testing.T) {
 
 func TestCheckRequestSnapshot_ListTestTemplates(t *testing.T) {
 	input := &ListTestTemplatesInput{
+		Source:     types.TestTemplateSource("AWS"),
 		MaxResults: ptr.Int32(1),
 		NextToken:  ptr.String("__NextToken__"),
 	}
@@ -2149,6 +2293,35 @@ func TestCheckRequestSnapshot_ListTestTemplates(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTestTemplates"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListTestTemplateVersions(t *testing.T) {
+	input := &ListTestTemplateVersionsInput{
+		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+		MaxResults:      ptr.Int32(1),
+		NextToken:       ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListTestTemplateVersions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTestTemplateVersions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2759,6 +2932,7 @@ func TestCheckRequestSnapshot_UpdateTest(t *testing.T) {
 				"__Member__",
 			},
 		},
+		TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2779,6 +2953,35 @@ func TestCheckRequestSnapshot_UpdateTest(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateTest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateTestTemplate(t *testing.T) {
+	input := &UpdateTestTemplateInput{
+		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+		Description:     ptr.String("__Description__"),
+		SharingEnabled:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateTestTemplate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateTestTemplate"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2942,6 +3145,7 @@ func TestUpdateRequestSnapshot_CreateReport(t *testing.T) {
 	input := &CreateReportInput{
 		ServiceArn:  ptr.String("__ServiceArn__"),
 		ReportType:  types.ReportType("FAILURE_MODE"),
+		TestRunId:   ptr.String("__TestRunId__"),
 		ClientToken: ptr.String("__ClientToken__"),
 	}
 	body := &bytes.Buffer{}
@@ -3179,6 +3383,7 @@ func TestUpdateRequestSnapshot_CreateTest(t *testing.T) {
 				"__Member__",
 			},
 		},
+		TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3199,6 +3404,119 @@ func TestUpdateRequestSnapshot_CreateTest(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateTestTemplate(t *testing.T) {
+	input := &CreateTestTemplateInput{
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		TestBoundary:       types.TestTemplateTestBoundary("MULTI_REGION"),
+		EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+		Actions: []types.TestTemplateActionInput{
+			{
+				ActionName: ptr.String("__ActionName__"),
+				ActionId:   ptr.String("__ActionId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+				StartAfter: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				ActionName: ptr.String("__ActionName__"),
+				ActionId:   ptr.String("__ActionId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+				StartAfter: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		SharingEnabled: ptr.Bool(true),
+		ClientToken:    ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateTestTemplate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTestTemplate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateTestTemplateVersion(t *testing.T) {
+	input := &CreateTestTemplateVersionInput{
+		TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+		EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+		Actions: []types.TestTemplateActionInput{
+			{
+				ActionName: ptr.String("__ActionName__"),
+				ActionId:   ptr.String("__ActionId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+				StartAfter: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				ActionName: ptr.String("__ActionName__"),
+				ActionId:   ptr.String("__ActionId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+				StartAfter: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		VersionDescription: ptr.String("__VersionDescription__"),
+		ClientToken:        ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateTestTemplateVersion(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTestTemplateVersion"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3495,6 +3813,33 @@ func TestUpdateRequestSnapshot_DeleteTestSources(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTestSources"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteTestTemplate(t *testing.T) {
+	input := &DeleteTestTemplateInput{
+		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteTestTemplate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTestTemplate"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3805,7 +4150,8 @@ func TestUpdateRequestSnapshot_GetTestRun(t *testing.T) {
 
 func TestUpdateRequestSnapshot_GetTestTemplate(t *testing.T) {
 	input := &GetTestTemplateInput{
-		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+		TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+		TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4734,6 +5080,7 @@ func TestUpdateRequestSnapshot_ListTestSources(t *testing.T) {
 
 func TestUpdateRequestSnapshot_ListTestTemplates(t *testing.T) {
 	input := &ListTestTemplatesInput{
+		Source:     types.TestTemplateSource("AWS"),
 		MaxResults: ptr.Int32(1),
 		NextToken:  ptr.String("__NextToken__"),
 	}
@@ -4756,6 +5103,35 @@ func TestUpdateRequestSnapshot_ListTestTemplates(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTestTemplates"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListTestTemplateVersions(t *testing.T) {
+	input := &ListTestTemplateVersionsInput{
+		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+		MaxResults:      ptr.Int32(1),
+		NextToken:       ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListTestTemplateVersions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTestTemplateVersions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5366,6 +5742,7 @@ func TestUpdateRequestSnapshot_UpdateTest(t *testing.T) {
 				"__Member__",
 			},
 		},
+		TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5386,6 +5763,35 @@ func TestUpdateRequestSnapshot_UpdateTest(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateTest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateTestTemplate(t *testing.T) {
+	input := &UpdateTestTemplateInput{
+		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+		Description:     ptr.String("__Description__"),
+		SharingEnabled:  ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateTestTemplate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateTestTemplate"); err != nil {
 		t.Fatal(err)
 	}
 }

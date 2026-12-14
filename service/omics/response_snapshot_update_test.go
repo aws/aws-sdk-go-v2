@@ -2030,7 +2030,13 @@ func TestUpdateResponseSnapshot_GetRunTask(t *testing.T) {
 			ImageDigest: ptr.String("__ImageDigest__"),
 			SourceImage: ptr.String("__SourceImage__"),
 		},
-		Uuid: ptr.String("__Uuid__"),
+		Uuid:           ptr.String("__Uuid__"),
+		NetworkingMode: types.NetworkingMode("RESTRICTED"),
+		Configuration: &types.ConfigurationDetails{
+			Name: ptr.String("__Name__"),
+			Arn:  ptr.String("__Arn__"),
+			Uuid: ptr.String("__Uuid__"),
+		},
 	}
 	proto := restjson1.New(schemas.Omics)
 	opSchema := smithy.NewOperationSchema(schemas.GetRunTask, schemas.GetRunTaskResponse, schemas.GetRunTaskResponse)

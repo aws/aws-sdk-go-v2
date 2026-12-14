@@ -41,7 +41,7 @@ type SendEventInput struct {
 	RoomIdentifier *string
 
 	// Application-defined metadata to attach to the event sent to clients. The
-	// maximum length of the metadata is 1 KB total.
+	// maximum length of the metadata is 4 KB total.
 	Attributes map[string]string
 
 	noSmithyDocumentSerde

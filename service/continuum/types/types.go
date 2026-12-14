@@ -20,7 +20,7 @@ type AffectedPackage struct {
 	// The earliest version that resolves the issue, when one is known.
 	FixedInVersion *string
 
-	// The ecosystem supplying the package.
+	// The package Manager.
 	PackageManager *string
 
 	// The affected version.
@@ -69,16 +69,15 @@ func (v *AffectedPackage) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// One Collector associated with an Environment.
+// The associated Collector.
 type AssociatedCollector struct {
 
-	// The ARN of the associated Collector. The account and Region encoded in this ARN
-	// identify cross-account and cross-Region associations.
+	// The Amazon Resource Name (ARN) of the collector.
 	//
 	// This member is required.
 	CollectorArn *string
 
-	// The unique identifier of the associated Collector.
+	// The identifier of the collector.
 	//
 	// This member is required.
 	CollectorId *string
@@ -114,34 +113,30 @@ func (v *AssociatedCollector) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// A summary of one Environment associated with a Collector. This shape
-// intentionally remains distinct from EnvironmentSummary so the two list
-// operations can evolve independently.
+// The associated Environment.
 type AssociatedEnvironment struct {
 
-	// The timestamp when the associated Environment was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The ARN of the associated Environment. The account encoded in this ARN
-	// identifies cross-account associations; association mutations require its Region
-	// to match the Collector's Region.
+	// The Amazon Resource Name (ARN) of the environment.
 	//
 	// This member is required.
 	EnvironmentArn *string
 
-	// The unique identifier of the associated Environment.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// The customer-visible name of the associated Environment.
+	// The name of the resource.
 	//
 	// This member is required.
 	Name *string
 
-	// The current operational status of the associated Environment.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status EnvironmentStatus
@@ -199,23 +194,19 @@ func (v *AssociatedEnvironment) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Code-specific environment properties. GetEnvironment returns the source and
-// operating policy; UpdateEnvironment returns Collector details and the latest
-// scan.
+// The code Configuration Details.
 type CodeConfigurationDetails struct {
 
-	// Collector data access configuration. Omitted when no Collector data access role
-	// is configured.
+	// Collector data access configuration returned for an environment.
 	CollectorDetails *CollectorDetails
 
-	// Operating policy in the shape accepted by CreateEnvironment and
-	// UpdateEnvironment.
+	// Environment-level operating policy.
 	EnvironmentConfiguration *EnvironmentConfiguration
 
-	// The newest scan requested for this environment, if one exists.
+	// The latest Scan.
 	LatestScan *CodeScanSummary
 
-	// Sources in the shape accepted by CreateEnvironment and UpdateEnvironment.
+	// GA source configuration for code and customer-authored context.
 	SourceConfiguration *EnvironmentSourceConfiguration
 
 	noSmithyDocumentSerde
@@ -269,40 +260,36 @@ func (v *CodeConfigurationDetails) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
-// Complete customer-visible data for one environment scan.
-//
-// Kept distinct from CodeScanSummary so GetCodeScan can grow independently of
-// ListCodeScans without changing its response contract.
+// The code Scan Data.
 type CodeScanData struct {
 
-	// Time at which Continuum accepted the scan request.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// Why the scan was created. Always present.
+	// The origin.
 	//
 	// This member is required.
 	Origin ScanOrigin
 
-	// The unique scan identifier.
+	// The identifier of the scan Run.
 	//
 	// This member is required.
 	ScanRunId *string
 
-	// Current customer-visible status.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status ScanStatus
 
-	// Time at which a terminal result was recorded.
+	// The completed At.
 	CompletedAt *time.Time
 
-	// Failure detail present for unsuccessful scans.
+	// The failure Message.
 	FailureMessage *string
 
-	// Phase this scan failed in. Present only when status is FAILED, and absent for a
-	// scan that failed before this field existed.
+	// The failure Stage.
 	FailureStage ScanFailureStage
 
 	noSmithyDocumentSerde
@@ -378,37 +365,36 @@ func (v *CodeScanData) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Customer-visible summary of one environment scan.
+// The code Scan Summary.
 type CodeScanSummary struct {
 
-	// Time at which Continuum accepted the scan request.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// Why the scan was created. Always present.
+	// The origin.
 	//
 	// This member is required.
 	Origin ScanOrigin
 
-	// The unique scan identifier.
+	// The identifier of the scan Run.
 	//
 	// This member is required.
 	ScanRunId *string
 
-	// Current customer-visible status.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status ScanStatus
 
-	// Time at which a terminal result was recorded.
+	// The completed At.
 	CompletedAt *time.Time
 
-	// Failure detail present for unsuccessful scans.
+	// The failure Message.
 	FailureMessage *string
 
-	// Phase this scan failed in. Present only when status is FAILED, and absent for a
-	// scan that failed before this field existed.
+	// The failure Stage.
 	FailureStage ScanFailureStage
 
 	noSmithyDocumentSerde
@@ -487,9 +473,7 @@ func (v *CodeScanSummary) Deserialize(d smithy.ShapeDeserializer) error {
 // Collector data access configuration returned for an environment.
 type CollectorDetails struct {
 
-	// IAM role that Continuum assumes to authorize its access to associated Collector
-	// inventory. Required for nonempty Collector inventory resolution, in the same
-	// account or across accounts. This is independent from any S3 source role.
+	// The Amazon Resource Name (ARN) of the collector Data Access Role.
 	CollectorDataAccessRoleArn *string
 
 	noSmithyDocumentSerde
@@ -517,30 +501,30 @@ func (v *CollectorDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// A summary of a Collector returned in list responses.
+// The collector Summary.
 type CollectorSummary struct {
 
-	// The ARN of the Collector.
+	// The Amazon Resource Name (ARN) of the collector.
 	//
 	// This member is required.
 	CollectorArn *string
 
-	// The unique identifier of the Collector.
+	// The identifier of the collector.
 	//
 	// This member is required.
 	CollectorId *string
 
-	// The timestamp when the Collector was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The current lifecycle status.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status CollectorStatus
 
-	// The source collected by this Collector.
+	// The type.
 	//
 	// This member is required.
 	Type CollectorType
@@ -747,13 +731,13 @@ func (v *ConditionValueMemberStringValue) Deserialize(d smithy.ShapeDeserializer
 	return d.ReadString(schemas.ConditionValue_stringValue, &v.Value)
 }
 
-// Source and operating-policy settings for a new code environment.
+// The create Code Configuration.
 type CreateCodeConfiguration struct {
 
 	// Environment-level operating policy.
 	EnvironmentConfiguration *EnvironmentConfiguration
 
-	// Source configuration for the environment.
+	// GA source configuration for code and customer-authored context.
 	SourceConfiguration *EnvironmentSourceConfiguration
 
 	noSmithyDocumentSerde
@@ -791,12 +775,14 @@ func (v *CreateCodeConfiguration) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
-// Type-specific configuration for a new environment. Omission creates a code
-// environment with the default operating policy and no sources.
+// The create Environment Configuration.
 type CreateEnvironmentConfiguration struct {
 
-	// Configuration for a code-scanning environment.
+	// The code Configuration.
 	CodeConfiguration *CreateCodeConfiguration
+
+	// Configuration for pentesting. An empty object is rejected.
+	PentestConfiguration *PentestConfigurationInput
 
 	noSmithyDocumentSerde
 }
@@ -813,6 +799,11 @@ func (v *CreateEnvironmentConfiguration) SerializeMembers(s smithy.ShapeSerializ
 		v.CodeConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.PentestConfiguration != nil {
+		s.WriteStruct(schemas.CreateEnvironmentConfiguration_pentestConfiguration)
+		v.PentestConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *CreateEnvironmentConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CreateEnvironmentConfiguration, func(s *smithy.Schema) error {
@@ -820,6 +811,9 @@ func (v *CreateEnvironmentConfiguration) Deserialize(d smithy.ShapeDeserializer)
 		case schemas.CreateEnvironmentConfiguration_codeConfiguration:
 			v.CodeConfiguration = &CreateCodeConfiguration{}
 			return v.CodeConfiguration.Deserialize(d)
+		case schemas.CreateEnvironmentConfiguration_pentestConfiguration:
+			v.PentestConfiguration = &PentestConfigurationInput{}
+			return v.PentestConfiguration.Deserialize(d)
 		}
 		return nil
 	})
@@ -885,6 +879,46 @@ func (v *DecisionEvidenceMemberPolicyRuleMatch) Serialize(s smithy.ShapeSerializ
 }
 func (v *DecisionEvidenceMemberPolicyRuleMatch) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
+}
+
+// Information about a failed pentest deletion attempt.
+type DeletePentestFailure struct {
+
+	// Identifier of the pentest that failed to delete.
+	PentestId *string
+
+	// Reason for the deletion failure.
+	Reason *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeletePentestFailure) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeletePentestFailure)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeletePentestFailure) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PentestId != nil {
+		s.WriteString(schemas.DeletePentestFailure_pentestId, *v.PentestId)
+	}
+	if v.Reason != nil {
+		s.WriteString(schemas.DeletePentestFailure_reason, *v.Reason)
+	}
+}
+func (v *DeletePentestFailure) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeletePentestFailure, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeletePentestFailure_pentestId:
+			v.PentestId = new(string)
+			return d.ReadString(schemas.DeletePentestFailure_pentestId, v.PentestId)
+		case schemas.DeletePentestFailure_reason:
+			v.Reason = new(string)
+			return d.ReadString(schemas.DeletePentestFailure_reason, v.Reason)
+		}
+		return nil
+	})
 }
 
 // The state of a delivered pull or merge request, as Continuum last read it from
@@ -989,7 +1023,7 @@ func (v *DenyWhen) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Identity only. Future providers may add union members without duplicating state.
+// The destination Target.
 //
 // The following types satisfy this interface:
 //
@@ -1000,8 +1034,7 @@ type DestinationTarget interface {
 	isDestinationTarget()
 }
 
-// The GitHub repository the patch is delivered to, including the pull request
-// once it is opened.
+// The github.
 type DestinationTargetMemberGithub struct {
 	Value GitHubTarget
 
@@ -1036,7 +1069,7 @@ func (v *DestinationTargetMemberGitlab) Deserialize(d smithy.ShapeDeserializer) 
 	return v.Value.Deserialize(d)
 }
 
-// The S3 object the patch is delivered to.
+// The s3.
 type DestinationTargetMemberS3 struct {
 	Value S3Target
 
@@ -1067,12 +1100,10 @@ type EnvironmentConfiguration struct {
 	// Network policy for agent execution.
 	Network *EnvironmentNetworkConfiguration
 
-	// Whether Continuum creates a patch for a proposed remediation. Defaults to
-	// DISABLED.
+	// The patch Creation Policy.
 	PatchCreationPolicy PatchCreationPolicy
 
-	// Recurring scan interval: P1D (1 day), P2D (2 days), or P7D (7 days). PT0H
-	// disables recurring scans. Defaults to P1D when creating an environment.
+	// The scan Frequency.
 	ScanFrequency *string
 
 	noSmithyDocumentSerde
@@ -1136,12 +1167,15 @@ func (v *EnvironmentConfiguration) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
-// Type-specific configuration and state returned by GetEnvironment and
-// UpdateEnvironment.
+// The environment Configuration Details.
 type EnvironmentConfigurationDetails struct {
 
-	// Configuration and scan state for a code-scanning environment.
+	// The code Configuration.
 	CodeConfiguration *CodeConfigurationDetails
+
+	// The environment's pentest configuration. Omitted when the environment has no
+	// pentest configuration.
+	PentestConfiguration *PentestConfigurationDetails
 
 	noSmithyDocumentSerde
 }
@@ -1158,6 +1192,11 @@ func (v *EnvironmentConfigurationDetails) SerializeMembers(s smithy.ShapeSeriali
 		v.CodeConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.PentestConfiguration != nil {
+		s.WriteStruct(schemas.EnvironmentConfigurationDetails_pentestConfiguration)
+		v.PentestConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *EnvironmentConfigurationDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EnvironmentConfigurationDetails, func(s *smithy.Schema) error {
@@ -1165,36 +1204,38 @@ func (v *EnvironmentConfigurationDetails) Deserialize(d smithy.ShapeDeserializer
 		case schemas.EnvironmentConfigurationDetails_codeConfiguration:
 			v.CodeConfiguration = &CodeConfigurationDetails{}
 			return v.CodeConfiguration.Deserialize(d)
+		case schemas.EnvironmentConfigurationDetails_pentestConfiguration:
+			v.PentestConfiguration = &PentestConfigurationDetails{}
+			return v.PentestConfiguration.Deserialize(d)
 		}
 		return nil
 	})
 }
 
-// Summary of an environment returned in list responses.
+// The environment List Entry.
 type EnvironmentListEntry struct {
 
-	// The timestamp when the environment was created. Preserve the existing
-	// EnvironmentSummary.createdAt date-time wire format.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The ARN of the environment.
+	// The Amazon Resource Name (ARN) of the environment.
 	//
 	// This member is required.
 	EnvironmentArn *string
 
-	// The unique identifier of the environment.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// The customer-visible name of the environment.
+	// The name of the resource.
 	//
 	// This member is required.
 	Name *string
 
-	// The current operational status of the environment.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status EnvironmentStatus
@@ -1255,7 +1296,7 @@ func (v *EnvironmentListEntry) Deserialize(d smithy.ShapeDeserializer) error {
 // Network policy for agent execution.
 type EnvironmentNetworkConfiguration struct {
 
-	// Domains that an environment's agent execution may contact.
+	// The allowed Domains.
 	AllowedDomains []string
 
 	noSmithyDocumentSerde
@@ -1290,13 +1331,12 @@ type EnvironmentRepositorySource struct {
 	// This member is required.
 	IntegrationId *string
 
-	// Repository selected from that integration: owner/repository for GitHub, or the
-	// project's full (possibly nested) path for GitLab.
+	// The repository.
 	//
 	// This member is required.
 	Repository *string
 
-	// Branch used when a scan does not choose a more specific revision.
+	// The default Branch.
 	DefaultBranch *string
 
 	noSmithyDocumentSerde
@@ -1346,10 +1386,10 @@ type EnvironmentS3IntegrationSource struct {
 	// This member is required.
 	IntegrationId *string
 
-	// Prefix containing source code. Defaults to code/ when omitted.
+	// The code Prefix.
 	CodePrefix *string
 
-	// Prefix containing customer-authored context. Defaults to context/ when omitted.
+	// The context Prefix.
 	ContextPrefix *string
 
 	noSmithyDocumentSerde
@@ -1392,10 +1432,10 @@ func (v *EnvironmentS3IntegrationSource) Deserialize(d smithy.ShapeDeserializer)
 // GA source configuration for code and customer-authored context.
 type EnvironmentSourceConfiguration struct {
 
-	// Explicit repository selections from previously-created integrations.
+	// The repository Sources.
 	RepositorySources []EnvironmentRepositorySource
 
-	// S3 sources backed by previously-created S3 integrations.
+	// The s3 Sources.
 	S3Sources []EnvironmentS3IntegrationSource
 
 	noSmithyDocumentSerde
@@ -1430,21 +1470,13 @@ func (v *EnvironmentSourceConfiguration) Deserialize(d smithy.ShapeDeserializer)
 // One compliance check behind a posture finding.
 type FindingComplianceCheck struct {
 
-	// Free-form prose about a finding (summary, detailed analysis, rationale,
-	// remediation guidance). Capped well below the finding document's own 256 KB
-	// limit, since several of these can appear on one finding.
+	// The description.
 	Description *string
 
-	// A vulnerability-taxonomy label: the producer's category, sub-category, or OWASP
-	// category. Deliberately unconstrained beyond length -- producers do not share a
-	// taxonomy, so this is NOT a stable filter key across finding types. Use cweIds
-	// when a stable classification is needed.
+	// The name of the resource.
 	Name *string
 
-	// A vulnerability-taxonomy label: the producer's category, sub-category, or OWASP
-	// category. Deliberately unconstrained beyond length -- producers do not share a
-	// taxonomy, so this is NOT a stable filter key across finding types. Use cweIds
-	// when a stable classification is needed.
+	// The identifier of the uid.
 	Uid *string
 
 	noSmithyDocumentSerde
@@ -1487,13 +1519,13 @@ func (v *FindingComplianceCheck) Deserialize(d smithy.ShapeDeserializer) error {
 // A code citation supporting a validation verdict.
 type FindingEvidence struct {
 
-	// The file the evidence was found in.
+	// The file.
 	File *string
 
-	// The 1-indexed line, when known.
+	// The line.
 	Line *int32
 
-	// The cited excerpt.
+	// The snippet.
 	Snippet *string
 
 	noSmithyDocumentSerde
@@ -1536,13 +1568,13 @@ func (v *FindingEvidence) Deserialize(d smithy.ShapeDeserializer) error {
 // A code location a finding points at.
 type FindingLocation struct {
 
-	// 1-indexed last line, when the producer reported a range.
+	// The end Line.
 	EndLine *int32
 
-	// Repository-relative path.
+	// The file Path.
 	FilePath *string
 
-	// 1-indexed first line of the affected range.
+	// The start Line.
 	StartLine *int32
 
 	noSmithyDocumentSerde
@@ -1586,50 +1618,40 @@ func (v *FindingLocation) Deserialize(d smithy.ShapeDeserializer) error {
 // Finding class. Absent for a vulnerability finding.
 type FindingPosture struct {
 
-	// The application the posture was assessed against.
+	// The application.
 	Application *string
 
-	// A vulnerability-taxonomy label: the producer's category, sub-category, or OWASP
-	// category. Deliberately unconstrained beyond length -- producers do not share a
-	// taxonomy, so this is NOT a stable filter key across finding types. Use cweIds
-	// when a stable classification is needed.
+	// The identifier of the application Uid.
 	ApplicationUid *string
 
-	// A vulnerability-taxonomy label: the producer's category, sub-category, or OWASP
-	// category. Deliberately unconstrained beyond length -- producers do not share a
-	// taxonomy, so this is NOT a stable filter key across finding types. Use cweIds
-	// when a stable classification is needed.
+	// The application Version.
 	ApplicationVersion *string
 
-	// The individual checks performed.
+	// The checks.
 	Checks []FindingComplianceCheck
 
-	// The control assessed, and the producer's description of it.
+	// The control.
 	Control *string
 
-	// Free-form prose about a finding (summary, detailed analysis, rationale,
-	// remediation guidance). Capped well below the finding document's own 256 KB
-	// limit, since several of these can appear on one finding.
+	// The description.
 	Description *string
 
-	// Free-form prose about a finding (summary, detailed analysis, rationale,
-	// remediation guidance). Capped well below the finding document's own 256 KB
-	// limit, since several of these can appear on one finding.
+	// The remediation.
 	Remediation *string
 
-	// A free-form list of strings carried verbatim from a producer.
+	// The remediation References.
 	RemediationReferences []string
 
-	// A free-form list of strings carried verbatim from a producer.
+	// The requirements.
 	Requirements []string
 
-	// Standards and requirements the control maps to.
+	// The standards.
 	Standards []string
 
-	// The producer's compliance status, and the enum value behind it.
+	// The current status of the resource.
 	Status *string
 
-	// The producer's numeric enum value for status .
+	// The identifier of the status.
 	StatusId *int32
 
 	noSmithyDocumentSerde
@@ -1722,26 +1744,16 @@ func (v *FindingPosture) Deserialize(d smithy.ShapeDeserializer) error {
 // A cloud or application resource a finding concerns.
 type FindingResource struct {
 
-	// A vulnerability-taxonomy label: the producer's category, sub-category, or OWASP
-	// category. Deliberately unconstrained beyond length -- producers do not share a
-	// taxonomy, so this is NOT a stable filter key across finding types. Use cweIds
-	// when a stable classification is needed.
+	// The name of the resource.
 	Name *string
 
-	// A vulnerability-taxonomy label: the producer's category, sub-category, or OWASP
-	// category. Deliberately unconstrained beyond length -- producers do not share a
-	// taxonomy, so this is NOT a stable filter key across finding types. Use cweIds
-	// when a stable classification is needed.
+	// The region.
 	Region *string
 
-	// A vulnerability-taxonomy label: the producer's category, sub-category, or OWASP
-	// category. Deliberately unconstrained beyond length -- producers do not share a
-	// taxonomy, so this is NOT a stable filter key across finding types. Use cweIds
-	// when a stable classification is needed.
+	// The type.
 	Type *string
 
-	// A resource identifier -- a cloud ARN, a context-graph node id, or whatever
-	// identifier scheme the producer uses.
+	// The identifier of the uid.
 	Uid *string
 
 	noSmithyDocumentSerde
@@ -1789,101 +1801,93 @@ func (v *FindingResource) Deserialize(d smithy.ShapeDeserializer) error {
 
 // A summary of a finding returned in list responses. Shares
 // FindingLifecycleFields with the read operations so the list and get projections
-// cannot drift. Carries a lean content subset -- fetch the finding for its full
+// cannot drift. Carries a lean content subset — fetch the finding for its full
 // contents.
 type FindingSummary struct {
 
-	// The timestamp when the finding was ingested.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The environment that owns the finding.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// The ARN of the finding.
+	// The Amazon Resource Name (ARN) of the finding.
 	//
 	// This member is required.
 	FindingArn *string
 
-	// The unique identifier of the finding.
+	// The identifier of the finding.
 	//
 	// This member is required.
 	FindingId *string
 
-	// When the producer reported the finding -- its own clock, which is not
-	// Continuum's ingestion time. createdAt is when Continuum accepted it; these are
-	// genuinely different instants and a reader usually wants this one.
-	//
-	// For CreateCodeFinding, this is the submitted OCSF document's own top-level time
-	// . For findings Continuum's scanner produces, it is the finding's own creation
-	// time.
-	//
-	// Continuum does not validate it for plausibility: a producer's value is echoed
-	// as given, so a timestamp here asserts the unit and format, not that the instant
-	// is genuine.
+	// The reported At.
 	//
 	// This member is required.
 	ReportedAt *time.Time
 
-	// The finding's severity.
+	// The severity.
 	//
 	// This member is required.
 	Severity FindingSeverityId
 
-	// The system that produced the finding.
+	// The source.
 	//
 	// This member is required.
 	Source *string
 
-	// The producer's own identifier for the finding.
+	// The identifier of the source Finding.
 	//
 	// This member is required.
 	SourceFindingId *string
 
-	// The current lifecycle status of the finding.
+	// The lifecycle status of a finding as it moves through Continuum's processing
+	// pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is
+	// promoted into a separate Issue (not yet implemented), which owns the subsequent
+	// remediation lifecycle; the finding's own status does not change after that.
 	//
 	// This member is required.
 	Status FindingStatus
 
-	// The timestamp when the status last transitioned.
+	// The status Updated At.
 	//
 	// This member is required.
 	StatusUpdatedAt *time.Time
 
-	// The producer's title for the finding.
+	// The title.
 	//
 	// This member is required.
 	Title *string
 
-	// What kind of finding this is.
+	// What kind of finding this is, and who produced it.
 	//
 	// This member is required.
 	Type FindingType
 
-	// The producer's vulnerability category.
+	// The category.
 	Category *string
 
-	// When processing finished, whether by creating an issue or discarding. Absent
-	// while the finding is still in flight.
+	// The completed At.
 	CompletedAt *time.Time
 
-	// The issue Continuum created from this finding.
+	// The identifier of the created Issue.
 	CreatedIssueId *string
 
-	// Why the finding was not escalated. Present only when status is DISCARDED.
+	// Why a finding was not escalated into an issue. Present only when status is
+	// DISCARDED.
 	DiscardReason FindingDiscardReason
 
-	// Customer-facing explanation accompanying discardReason .
+	// The discard Reasoning.
 	DiscardReasoning *string
 
-	// The existing issue this finding duplicates. Present only for the DUPLICATE_OF_*
-	// discard reasons.
+	// The identifier of the duplicate Of Issue.
 	DuplicateOfIssueId *string
 
-	// The file the finding is about, when it has a code location.
+	// The file Path.
 	FilePath *string
 
 	// May be present when status is NOT_PURSUED: why Continuum did not pursue it.
@@ -1891,14 +1895,10 @@ type FindingSummary struct {
 	// in practice FOCUS_MODE.
 	NotPursuedReason NotPursuedReason
 
-	// The scan that produced the finding, when it came from one. For a finding
-	// Continuum's scanner produced, this is the Continuum scan run (see GetCodeScan).
-	// For a finding submitted with CreateCodeFinding, it is the OCSF document's
-	// metadata.correlation_uid , when that value is a valid ScanRunId. Absent when the
-	// finding did not come from a scan.
+	// The identifier of the scan Run.
 	ScanRunId *string
 
-	// Human-readable context about the current status.
+	// The status Message.
 	StatusMessage *string
 
 	noSmithyDocumentSerde
@@ -2073,37 +2073,35 @@ func (v *FindingSummary) Deserialize(d smithy.ShapeDeserializer) error {
 }
 
 // A validator's assessment of a finding. Present only when validation actually
-// ran -- absent for finding types that are ingested untested, rather than
-// reporting a verdict Continuum did not reach.
+// ran — absent for finding types that are ingested untested, rather than reporting
+// a verdict Continuum did not reach.
 type FindingValidation struct {
 
-	// The validator's conclusion.
+	// A validator's conclusion about whether a finding is real.
 	//
 	// This member is required.
 	Verdict FindingVerdict
 
-	// Why the validator reached that verdict.
+	// Why a validator rejected a finding. NONE accompanies a true positive.
 	BlockingReason FindingBlockingReason
 
-	// The validator's confidence, from 0.0 to 1.0 inclusive. Advisory: it does not
-	// drive Continuum's own routing decisions. The range is enforced server-side, not
-	// by a @range trait -- the smithy-rs server SDK does not support range constraints
-	// on double shapes (smithy-rs#2007).
+	// The confidence.
 	Confidence *float64
 
-	// Code citations supporting the verdict.
+	// The evidence.
 	Evidence []FindingEvidence
 
-	// Controls the validator found that reduce exploitability.
+	// The mitigating Controls.
 	MitigatingControls []string
 
-	// Conditions exploitation depends on, which bound the severity.
+	// The preconditions.
 	Preconditions []string
 
-	// The validator's reasoning.
+	// The rationale.
 	Rationale *string
 
-	// The validator's severity conclusion.
+	// A validator's severity conclusion. UNCHANGED means the producer's reported
+	// severity stands.
 	SeverityAdjustment FindingSeverityAdjustment
 
 	noSmithyDocumentSerde
@@ -2186,55 +2184,49 @@ func (v *FindingValidation) Deserialize(d smithy.ShapeDeserializer) error {
 // several; each carries its own identity, locations and remediation.
 type FindingVulnerability struct {
 
-	// Further CWEs the producer attributed to this same vulnerability.
+	// The additional Cwe Ids.
 	AdditionalCweIds []string
 
-	// Software packages implicated by a finding.
+	// The affected Packages.
 	AffectedPackages []AffectedPackage
 
-	// The vulnerable fragment, when the producer supplied one.
+	// The code.
 	Code *string
 
-	// A CVE identifier, e.g. "CVE-2020-8203".
+	// The identifier of the cve.
 	CveId *string
 
-	// The CVSS base score for cveId , when the producer supplies one, from 0.0 to 10.0.
+	// The cvss Base Score.
 	CvssBaseScore *float64
 
-	// The producer's human-readable caption for cweId .
+	// The cwe Caption.
 	CweCaption *string
 
-	// Primary CWE for this vulnerability, e.g. "CWE-89".
+	// The identifier of the cwe.
 	CweId *string
 
-	// Free-form prose about a finding (summary, detailed analysis, rationale,
-	// remediation guidance). Capped well below the finding document's own 256 KB
-	// limit, since several of these can appear on one finding.
+	// The description.
 	Description *string
 
-	// The producer's extended analysis for this vulnerability.
+	// The details.
 	Details *string
 
-	// The producer's description of how completely a fix is available.
+	// The fix Coverage.
 	FixCoverage *string
 
-	// The producer's enum value behind fixCoverage .
+	// The identifier of the fix Coverage.
 	FixCoverageId *int32
 
-	// Every location this vulnerability was reported at.
+	// The locations.
 	Locations []FindingLocation
 
-	// Free-form prose about a finding (summary, detailed analysis, rationale,
-	// remediation guidance). Capped well below the finding document's own 256 KB
-	// limit, since several of these can appear on one finding.
+	// The remediation.
 	Remediation *string
 
-	// A free-form list of strings carried verbatim from a producer.
+	// The remediation References.
 	RemediationReferences []string
 
-	// The title of a finding, from the producer's own title -- OCSF
-	// finding_info.title, or the scanner's finding title. Length matches the OCSF
-	// title constraint.
+	// The title.
 	Title *string
 
 	noSmithyDocumentSerde
@@ -2345,20 +2337,20 @@ func (v *FindingVulnerability) Deserialize(d smithy.ShapeDeserializer) error {
 // Validation's verdict for one attack flow.
 type FlowVerdict struct {
 
-	// Identifier of the attack flow assessed.
+	// The identifier of the flow.
 	//
 	// This member is required.
 	FlowId *string
 
-	// Outcome for this flow.
+	// The verdict.
 	//
 	// This member is required.
 	Verdict FlowVerdictValue
 
-	// Confidence in this flow's verdict. Absent when out of range.
+	// The confidence.
 	Confidence *float64
 
-	// Citations supporting the verdict.
+	// The evidence.
 	Evidence []string
 
 	noSmithyDocumentSerde
@@ -2473,8 +2465,6 @@ type GitHubConfiguration struct {
 
 	// OAuth authorization used to establish the integration. Required on create; not
 	// returned on read operations.
-	//
-	// This member is required.
 	Authorization *GitHubAuthorizationConfiguration
 
 	// Optional name of the GitHub organization to associate with the integration. If
@@ -2546,25 +2536,23 @@ func (v *GitHubDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The GitHub repository a patch is delivered to, and the pull request that
-// carries it once opened.
+// The git Hub Target.
 type GitHubTarget struct {
 
-	// The GitHub user or organization that owns the repository.
+	// The owner.
 	//
 	// This member is required.
 	Owner *string
 
-	// The repository name.
+	// The repository.
 	//
 	// This member is required.
 	Repository *string
 
-	// The head commit SHA of the pull request. Absent until the pull request is
-	// opened.
+	// The head Sha.
 	HeadSha *string
 
-	// Repository-scoped pull request number assigned by GitHub.
+	// The pull Request Number.
 	PullRequestNumber *int64
 
 	noSmithyDocumentSerde
@@ -2831,20 +2819,20 @@ func (v *GitLabTarget) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Summary of a Continuum integration returned in list responses.
+// A summary of an integration returned in list responses.
 type IntegrationSummary struct {
 
-	// The timestamp when the integration was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The ARN of the integration.
+	// The Amazon Resource Name (ARN) of the integration.
 	//
 	// This member is required.
 	IntegrationArn *string
 
-	// The unique identifier of the integration.
+	// The identifier of the integration.
 	//
 	// This member is required.
 	IntegrationId *string
@@ -2854,17 +2842,17 @@ type IntegrationSummary struct {
 	// This member is required.
 	IntegrationType IntegrationType
 
-	// The name of the integration.
+	// The name of the resource.
 	//
 	// This member is required.
 	Name *string
 
-	// Provider-specific details for the integration.
+	// Provider-specific details for an integration. Only one member will be present.
 	//
 	// This member is required.
 	ProviderDetails ProviderDetails
 
-	// The timestamp when the integration was last updated.
+	// The timestamp when the resource was last updated.
 	//
 	// This member is required.
 	UpdatedAt *time.Time
@@ -2958,13 +2946,9 @@ type IssueArtifactBody interface {
 	isIssueArtifactBody()
 }
 
-// Projected PATCH content: the remediation patch for one repository, with the
-// descriptors needed to verify and apply it and the state of its delivery to the
-// customer's own bucket or repository.
-//
-// Every PATCH projects here. The descriptors come from members Control Plane
-// computes or owns when it stores the patch, not from producer metadata, so this
-// member is the whole PATCH contract and metadata is omitted for it.
+// Projected content for a PATCH artifact: the remediation patch for one
+// repository, with the descriptors needed to verify and apply it and the state of
+// its delivery to the customer's own bucket or repository.
 type IssueArtifactBodyMemberPatch struct {
 	Value PatchBody
 
@@ -2981,13 +2965,8 @@ func (v *IssueArtifactBodyMemberPatch) Deserialize(d smithy.ShapeDeserializer) e
 	return v.Value.Deserialize(d)
 }
 
-// Projected EVIDENCE content whose stored envelope declares artifact_kind:
-// prevalidation_signals — the severity signals prioritization uses.
-//
-// One artifactType can select different members here: EVIDENCE also carries the
-// prioritization markdown narrative, which is not JSON and so returns through raw
-// . The member is therefore chosen by artifactType AND, for a type that carries
-// more than one payload kind, the content's own discriminator.
+// Projected content for an EVIDENCE artifact carrying prioritization's
+// prevalidation signals.
 type IssueArtifactBodyMemberPrevalidationSignals struct {
 	Value PrevalidationSignalsBody
 
@@ -3004,8 +2983,7 @@ func (v *IssueArtifactBodyMemberPrevalidationSignals) Deserialize(d smithy.Shape
 	return v.Value.Deserialize(d)
 }
 
-// The producer's content verbatim, for an artifactType with no defined shape or
-// content that failed to parse against its shape.
+// The raw.
 type IssueArtifactBodyMemberRaw struct {
 	Value string
 
@@ -3020,11 +2998,8 @@ func (v *IssueArtifactBodyMemberRaw) Deserialize(d smithy.ShapeDeserializer) err
 	return d.ReadString(schemas.IssueArtifactBody_raw, &v.Value)
 }
 
-// Projected REMEDIATION_PROPOSAL content: a patch the remediation agent produced,
-// with the descriptors needed to apply and verify it.
-//
-// REMEDIATION_PROPOSAL content that does not match this shape is returned through
-// raw .
+// Projected content for a REMEDIATION_PROPOSAL artifact: the patch the
+// remediation agent produced, with the descriptors needed to apply and verify it.
 type IssueArtifactBodyMemberRemediationProposal struct {
 	Value RemediationProposalBody
 
@@ -3041,7 +3016,8 @@ func (v *IssueArtifactBodyMemberRemediationProposal) Deserialize(d smithy.ShapeD
 	return v.Value.Deserialize(d)
 }
 
-// Projected VALIDATION_EVIDENCE content.
+// Projected content for a VALIDATION_EVIDENCE artifact: the validation agent's
+// durable proof of exploitability.
 type IssueArtifactBodyMemberValidationEvidence struct {
 	Value ValidationEvidenceBody
 
@@ -3061,33 +3037,32 @@ func (v *IssueArtifactBodyMemberValidationEvidence) Deserialize(d smithy.ShapeDe
 // A summary of an artifact returned in list responses.
 type IssueArtifactItem struct {
 
-	// The unique identifier of the artifact.
+	// The identifier of the artifact.
 	//
 	// This member is required.
 	ArtifactId *string
 
-	// Semantic category of the artifact.
+	// The artifact Type.
 	//
 	// This member is required.
 	ArtifactType IssueArtifactType
 
-	// Size of the artifact content in bytes. The content itself is returned by
-	// GetCodeIssueArtifact.
+	// The content Size Bytes.
 	//
 	// This member is required.
 	ContentSizeBytes *int64
 
-	// The timestamp when the artifact was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// MIME type of the artifact content.
+	// The media Type.
 	//
 	// This member is required.
 	MediaType *string
 
-	// The agent that produced the artifact.
+	// The producer.
 	//
 	// This member is required.
 	Producer *IssueArtifactProducerSummary
@@ -3153,10 +3128,10 @@ func (v *IssueArtifactItem) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The agent that produced an artifact.
+// The issue Artifact Producer Summary.
 type IssueArtifactProducerSummary struct {
 
-	// Stable producer name, such as ContinuumValidation.
+	// The agent.
 	//
 	// This member is required.
 	Agent *string
@@ -3227,37 +3202,30 @@ func (v *IssueBudget) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Customer delivery of the patches Continuum produced for an issue, summarized
-// across the issue's PATCH artifacts when the issue is read. Each artifact keeps
-// its own delivery.destination with the full detail; this summary lets a caller
-// see a failed delivery without listing artifacts.
+// The issue Patch Delivery.
 type IssuePatchDelivery struct {
 
-	// Number of those patches whose delivery failed or exhausted its retries.
+	// The failed Count.
 	//
 	// This member is required.
 	FailedCount *int32
 
-	// Number of the issue's patches that have a destination delivery.
+	// The patch Count.
 	//
 	// This member is required.
 	PatchCount *int32
 
-	// The overall result, in priority order: FAILED when any patch's destination
-	// delivery failed or exhausted its retries; otherwise PENDING while any is still
-	// in progress; otherwise SUCCEEDED when at least one was delivered; otherwise
-	// SKIPPED.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status IssuePatchDeliveryStatus
 
-	// Number of those patches delivered to their destination.
+	// The succeeded Count.
 	//
 	// This member is required.
 	SucceededCount *int32
 
-	// Distinct reasons of the failed deliveries, in ascending order. Present only
-	// when failedCount is greater than zero.
+	// The failure Reasons.
 	FailureReasons []DeliveryReason
 
 	// Distinct modeled reasons of the skipped deliveries, in ascending order. Absent
@@ -3324,56 +3292,52 @@ func (v *IssuePatchDelivery) Deserialize(d smithy.ShapeDeserializer) error {
 // A summary of an issue returned in list responses.
 type IssueSummary struct {
 
-	// The timestamp when the issue was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The ARN of the issue.
+	// The Amazon Resource Name (ARN) of the issue.
 	//
 	// This member is required.
 	IssueArn *string
 
-	// The unique identifier of the issue.
+	// The identifier of the issue.
 	//
 	// This member is required.
 	IssueId *string
 
-	// The name of the issue.
+	// The name of the resource.
 	//
 	// This member is required.
 	Name *string
 
-	// The current lifecycle status of the issue.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status IssueStatus
 
-	// The timestamp when the status or phase last changed.
+	// The status Updated At.
 	//
 	// This member is required.
 	StatusUpdatedAt *time.Time
 
-	// The likelihood that this issue is a true positive, expressed as a percentage
-	// (0-100).
+	// The confidence.
 	Confidence *int32
 
-	// The part of the workflow the issue is in. Present when status is IN_PROGRESS,
-	// and when status is FAILED and the failing phase is known.
+	// The phase.
 	Phase IssuePhase
 
-	// Scanner-derived severity assigned to the issue.
+	// The severity.
 	Severity IssueSeverity
 
-	// Customer-facing explanation of statusReason. Present only when status is FAILED.
+	// The status Message.
 	StatusMessage *string
 
-	// Why the issue failed. Present only when status is FAILED.
+	// The status Reason.
 	StatusReason IssueStatusReason
 
-	// The timestamp when any field of the issue last changed. Advances on every
-	// mutation (including score-only updates that do not transition status), so it is
-	// greater than or equal to statusUpdatedAt.
+	// The timestamp when the resource was last updated.
 	UpdatedAt *time.Time
 
 	noSmithyDocumentSerde
@@ -3483,18 +3447,15 @@ func (v *IssueSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Complete configuration for the IAM role Continuum assumes to collect Kubernetes
-// cluster metadata.
+// The kubernetes Cluster Role Configuration.
 type KubernetesClusterRoleConfiguration struct {
 
-	// IAM role the authenticated caller passes to Continuum.
+	// The Amazon Resource Name (ARN) of the role.
 	//
 	// This member is required.
 	RoleArn *string
 
-	// Optional external ID Continuum supplies when assuming roleArn. This must match
-	// the role trust policy when configured and does not replace the caller's
-	// iam:PassRole permission.
+	// The identifier of the external.
 	ExternalId *string
 
 	noSmithyDocumentSerde
@@ -3528,7 +3489,7 @@ func (v *KubernetesClusterRoleConfiguration) Deserialize(d smithy.ShapeDeseriali
 	})
 }
 
-// One complete mutation of the Collector's Kubernetes IAM role configuration.
+// The kubernetes Cluster Role Update.
 //
 // The following types satisfy this interface:
 //
@@ -3538,7 +3499,7 @@ type KubernetesClusterRoleUpdate interface {
 	isKubernetesClusterRoleUpdate()
 }
 
-// Remove the configured role and external ID.
+// The remove.
 type KubernetesClusterRoleUpdateMemberRemove struct {
 	Value RemoveKubernetesClusterRole
 
@@ -3555,7 +3516,7 @@ func (v *KubernetesClusterRoleUpdateMemberRemove) Deserialize(d smithy.ShapeDese
 	return v.Value.Deserialize(d)
 }
 
-// Replace the complete role configuration.
+// The set.
 type KubernetesClusterRoleUpdateMemberSet struct {
 	Value KubernetesClusterRoleConfiguration
 
@@ -3901,38 +3862,29 @@ func (v *PackageIdentity) Deserialize(d smithy.ShapeDeserializer) error {
 // its delivery to the customer's own bucket or repository.
 type PatchBody struct {
 
-	// The patch exactly as stored, unmodified. Control Plane accepted it only as a
-	// text unified diff, so git apply applies it.
+	// The patch.
 	//
 	// This member is required.
 	Patch *string
 
-	// SHA-256 of the patch's UTF-8 bytes in lowercase hex, computed by Control Plane
-	// when it stored the patch.
-	//
-	// Lets a caller confirm the patch it applies is byte-for-byte the one that was
-	// reviewed. Computed over the patch bytes, so it is verifiable against patch
-	// without trusting this value.
+	// The patch Sha256.
 	//
 	// This member is required.
 	PatchSha256 *string
 
-	// Size of the patch in UTF-8 bytes, the unit the digest is computed over.
+	// The size Bytes.
 	//
 	// This member is required.
 	SizeBytes *int64
 
-	// Delivery of the patch to the customer's bucket or repository. Absent when the
-	// artifact has no delivery destination.
+	// Delivery of a patch to a destination the customer owns: an object in the
+	// environment's source bucket or a pull request in the source repository.
 	Delivery *PatchDelivery
 
-	// The patch's wire format, read from the patch itself, which determines how to
-	// apply it. Absent when the patch starts with neither a git mailbox header nor a
-	// diff --git header.
+	// The format.
 	Format PatchFormat
 
-	// The repository the patch applies to, as named in the source snapshot it was
-	// generated against.
+	// The repository Name.
 	RepositoryName *string
 
 	noSmithyDocumentSerde
@@ -4000,12 +3952,12 @@ func (v *PatchBody) Deserialize(d smithy.ShapeDeserializer) error {
 // environment's source bucket or a pull request in the source repository.
 type PatchDelivery struct {
 
-	// How far delivery to the destination has progressed.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status DeliveryStatus
 
-	// When the delivery status last changed.
+	// The timestamp when the resource was last updated.
 	//
 	// This member is required.
 	UpdatedAt *time.Time
@@ -4015,8 +3967,7 @@ type PatchDelivery struct {
 	// reads it, and for deliveries that are not a pull or merge request.
 	ChangeRequest *DeliveredChangeRequest
 
-	// Where the patch was or will be delivered. Absent while the destination is still
-	// being resolved, or when delivery was skipped before a destination was known.
+	// The target.
 	Target DestinationTarget
 
 	noSmithyDocumentSerde
@@ -4067,29 +4018,4158 @@ func (v *PatchDelivery) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Validation's result for one finding within a multi-finding bundle.
-type PerFindingResult struct {
+// Represents a penetration test configuration and execution details.
+type Pentest struct {
 
-	// Exploitability verdict for this finding.
+	// Collection of assets to be tested or used during the penetration test.
 	//
 	// This member is required.
-	Exploitable ExploitabilityVerdict
+	Assets *PentestAssets
 
-	// The finding assessed.
+	// ID of the Continuum Environment.
+	//
+	// This member is required.
+	EnvironmentId *string
+
+	// Unique identifier for the pentest.
+	//
+	// This member is required.
+	PentestId *string
+
+	// Title or name of the penetration test.
+	//
+	// This member is required.
+	Title *string
+
+	// Strategy for cleaning up resources after pentest job completion.
+	CleanUpStrategy PentestCleanUpStrategy
+
+	// Strategy for code remediation on findings.
+	CodeRemediationStrategy PentestCodeRemediationStrategy
+
+	// Timestamp when the pentest was created.
+	CreatedAt *time.Time
+
+	// List of managed skills to disable for this pentest.
+	DisableManagedSkills []PentestSkillType
+
+	// A list of risk types excluded from the pentest execution.
+	ExcludeRiskTypes []PentestRiskType
+
+	// CloudWatch log group and stream prefix where pentest execution logs are stored.
+	LogConfig *PentestCloudWatchLog
+
+	// Max billable hours for jobs created from this pentest.
+	MaxTaskHours *float64
+
+	// Configuration for network traffic filtering.
+	NetworkTrafficConfig *PentestNetworkTrafficConfig
+
+	// Service role ARN for accessing customer resources.
+	ServiceRole *string
+
+	// Strategy for threat modeling when the pentest runs.
+	ThreatModelingStrategy PentestThreatModelingStrategy
+
+	// Timestamp when the pentest was last updated.
+	UpdatedAt *time.Time
+
+	// VPC configuration that the security testing environment accesses.
+	VpcConfig *PentestVpcConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *Pentest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Pentest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Pentest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Assets != nil {
+		s.WriteStruct(schemas.Pentest_assets)
+		v.Assets.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CleanUpStrategy != "" {
+		s.WriteString(schemas.Pentest_cleanUpStrategy, string(v.CleanUpStrategy))
+	}
+	if v.CodeRemediationStrategy != "" {
+		s.WriteString(schemas.Pentest_codeRemediationStrategy, string(v.CodeRemediationStrategy))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Pentest_createdAt, *v.CreatedAt)
+	}
+	if v.DisableManagedSkills != nil {
+		serializePentestSkillTypeList(s, schemas.Pentest_disableManagedSkills, v.DisableManagedSkills)
+	}
+	if v.EnvironmentId != nil {
+		s.WriteString(schemas.Pentest_environmentId, *v.EnvironmentId)
+	}
+	if v.ExcludeRiskTypes != nil {
+		serializePentestRiskTypeList(s, schemas.Pentest_excludeRiskTypes, v.ExcludeRiskTypes)
+	}
+	if v.LogConfig != nil {
+		s.WriteStruct(schemas.Pentest_logConfig)
+		v.LogConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MaxTaskHours != nil {
+		s.WriteFloat64(schemas.Pentest_maxTaskHours, *v.MaxTaskHours)
+	}
+	if v.NetworkTrafficConfig != nil {
+		s.WriteStruct(schemas.Pentest_networkTrafficConfig)
+		v.NetworkTrafficConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PentestId != nil {
+		s.WriteString(schemas.Pentest_pentestId, *v.PentestId)
+	}
+	if v.ServiceRole != nil {
+		s.WriteString(schemas.Pentest_serviceRole, *v.ServiceRole)
+	}
+	if v.ThreatModelingStrategy != "" {
+		s.WriteString(schemas.Pentest_threatModelingStrategy, string(v.ThreatModelingStrategy))
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.Pentest_title, *v.Title)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.Pentest_updatedAt, *v.UpdatedAt)
+	}
+	if v.VpcConfig != nil {
+		s.WriteStruct(schemas.Pentest_vpcConfig)
+		v.VpcConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Pentest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Pentest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Pentest_assets:
+			v.Assets = &PentestAssets{}
+			return v.Assets.Deserialize(d)
+		case schemas.Pentest_cleanUpStrategy:
+			var ev string
+			if err := d.ReadString(schemas.Pentest_cleanUpStrategy, &ev); err != nil {
+				return err
+			}
+			v.CleanUpStrategy = PentestCleanUpStrategy(ev)
+			return nil
+		case schemas.Pentest_codeRemediationStrategy:
+			var ev string
+			if err := d.ReadString(schemas.Pentest_codeRemediationStrategy, &ev); err != nil {
+				return err
+			}
+			v.CodeRemediationStrategy = PentestCodeRemediationStrategy(ev)
+			return nil
+		case schemas.Pentest_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Pentest_createdAt, v.CreatedAt)
+		case schemas.Pentest_disableManagedSkills:
+			return deserializePentestSkillTypeList(d, schemas.Pentest_disableManagedSkills, &v.DisableManagedSkills)
+		case schemas.Pentest_environmentId:
+			v.EnvironmentId = new(string)
+			return d.ReadString(schemas.Pentest_environmentId, v.EnvironmentId)
+		case schemas.Pentest_excludeRiskTypes:
+			return deserializePentestRiskTypeList(d, schemas.Pentest_excludeRiskTypes, &v.ExcludeRiskTypes)
+		case schemas.Pentest_logConfig:
+			v.LogConfig = &PentestCloudWatchLog{}
+			return v.LogConfig.Deserialize(d)
+		case schemas.Pentest_maxTaskHours:
+			v.MaxTaskHours = new(float64)
+			return d.ReadFloat64(schemas.Pentest_maxTaskHours, v.MaxTaskHours)
+		case schemas.Pentest_networkTrafficConfig:
+			v.NetworkTrafficConfig = &PentestNetworkTrafficConfig{}
+			return v.NetworkTrafficConfig.Deserialize(d)
+		case schemas.Pentest_pentestId:
+			v.PentestId = new(string)
+			return d.ReadString(schemas.Pentest_pentestId, v.PentestId)
+		case schemas.Pentest_serviceRole:
+			v.ServiceRole = new(string)
+			return d.ReadString(schemas.Pentest_serviceRole, v.ServiceRole)
+		case schemas.Pentest_threatModelingStrategy:
+			var ev string
+			if err := d.ReadString(schemas.Pentest_threatModelingStrategy, &ev); err != nil {
+				return err
+			}
+			v.ThreatModelingStrategy = PentestThreatModelingStrategy(ev)
+			return nil
+		case schemas.Pentest_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.Pentest_title, v.Title)
+		case schemas.Pentest_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.Pentest_updatedAt, v.UpdatedAt)
+		case schemas.Pentest_vpcConfig:
+			v.VpcConfig = &PentestVpcConfig{}
+			return v.VpcConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Represents an entity that interacts with the system during security testing.
+type PentestActor struct {
+
+	// Authentication information used by the actor to access resources.
+	Authentication *PentestAuthentication
+
+	// Additional description or details about the actor.
+	Description *string
+
+	// Whether email-based MFA is enabled for this actor.
+	EnableEmailMfa *bool
+
+	// Unique identifier for the actor (case-insensitive).
+	Identifier *string
+
+	// Server-generated email address that receives this actor's MFA codes, by
+	// forwarding or by direct sign-up on the target application.
+	MfaForwardingAddress *string
+
+	// List of URIs accessible with the actor's credentials.
+	Uris []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestActor) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestActor)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestActor) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Authentication != nil {
+		s.WriteStruct(schemas.PentestActor_authentication)
+		v.Authentication.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.PentestActor_description, *v.Description)
+	}
+	if v.EnableEmailMfa != nil {
+		s.WriteBool(schemas.PentestActor_enableEmailMfa, *v.EnableEmailMfa)
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.PentestActor_identifier, *v.Identifier)
+	}
+	if v.MfaForwardingAddress != nil {
+		s.WriteString(schemas.PentestActor_mfaForwardingAddress, *v.MfaForwardingAddress)
+	}
+	if v.Uris != nil {
+		serializeUriList(s, schemas.PentestActor_uris, v.Uris)
+	}
+}
+func (v *PentestActor) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestActor, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestActor_authentication:
+			v.Authentication = &PentestAuthentication{}
+			return v.Authentication.Deserialize(d)
+		case schemas.PentestActor_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.PentestActor_description, v.Description)
+		case schemas.PentestActor_enableEmailMfa:
+			v.EnableEmailMfa = new(bool)
+			return d.ReadBool(schemas.PentestActor_enableEmailMfa, v.EnableEmailMfa)
+		case schemas.PentestActor_identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.PentestActor_identifier, v.Identifier)
+		case schemas.PentestActor_mfaForwardingAddress:
+			v.MfaForwardingAddress = new(string)
+			return d.ReadString(schemas.PentestActor_mfaForwardingAddress, v.MfaForwardingAddress)
+		case schemas.PentestActor_uris:
+			return deserializeUriList(d, schemas.PentestActor_uris, &v.Uris)
+		}
+		return nil
+	})
+}
+
+// An MFA message received for an actor on a delivery channel.
+type PentestActorMessage struct {
+
+	// Plain-text body of the message, containing the MFA code or verification link.
+	Body *string
+
+	// Time the message was received.
+	ReceivedAt *time.Time
+
+	// Address the message was sent from: an email address, or an E.164 phone number
+	// for SMS.
+	Sender *string
+
+	// Subject line of the message; present for email, absent for channels without a
+	// subject.
+	Subject *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestActorMessage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestActorMessage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestActorMessage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Body != nil {
+		s.WriteString(schemas.PentestActorMessage_body, *v.Body)
+	}
+	if v.ReceivedAt != nil {
+		s.WriteTime(schemas.PentestActorMessage_receivedAt, *v.ReceivedAt)
+	}
+	if v.Sender != nil {
+		s.WriteString(schemas.PentestActorMessage_sender, *v.Sender)
+	}
+	if v.Subject != nil {
+		s.WriteString(schemas.PentestActorMessage_subject, *v.Subject)
+	}
+}
+func (v *PentestActorMessage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestActorMessage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestActorMessage_body:
+			v.Body = new(string)
+			return d.ReadString(schemas.PentestActorMessage_body, v.Body)
+		case schemas.PentestActorMessage_receivedAt:
+			v.ReceivedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestActorMessage_receivedAt, v.ReceivedAt)
+		case schemas.PentestActorMessage_sender:
+			v.Sender = new(string)
+			return d.ReadString(schemas.PentestActorMessage_sender, v.Sender)
+		case schemas.PentestActorMessage_subject:
+			v.Subject = new(string)
+			return d.ReadString(schemas.PentestActorMessage_subject, v.Subject)
+		}
+		return nil
+	})
+}
+
+// Collection of assets to be tested or used during a penetration test.
+type PentestAssets struct {
+
+	// List of actors that interact with the system.
+	Actors []PentestActor
+
+	// Client certificates for mTLS authentication to target hosts.
+	ClientCertificates []PentestClientCertificate
+
+	// List of documents providing context for testing.
+	Documents []PentestDocumentInfo
+
+	// List of web application endpoints to test.
+	Endpoints []PentestEndpoint
+
+	// List of integrated code repositories.
+	IntegratedRepositories []PentestIntegratedRepository
+
+	// List of source code repositories for static analysis.
+	SourceCode []PentestSourceCodeRepository
+
+	// Trust anchors for validating target endpoint TLS certificates, for endpoints
+	// served by a private/internal CA, an intermediate CA, or a self-signed
+	// certificate.
+	TrustedCaCertificates []PentestTrustedCaCertificate
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestAssets) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestAssets)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestAssets) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Actors != nil {
+		serializePentestActorList(s, schemas.PentestAssets_actors, v.Actors)
+	}
+	if v.ClientCertificates != nil {
+		serializePentestClientCertificateList(s, schemas.PentestAssets_clientCertificates, v.ClientCertificates)
+	}
+	if v.Documents != nil {
+		serializePentestDocumentList(s, schemas.PentestAssets_documents, v.Documents)
+	}
+	if v.Endpoints != nil {
+		serializePentestEndpointList(s, schemas.PentestAssets_endpoints, v.Endpoints)
+	}
+	if v.IntegratedRepositories != nil {
+		serializePentestIntegratedRepositoryList(s, schemas.PentestAssets_integratedRepositories, v.IntegratedRepositories)
+	}
+	if v.SourceCode != nil {
+		serializePentestSourceCodeRepositoryList(s, schemas.PentestAssets_sourceCode, v.SourceCode)
+	}
+	if v.TrustedCaCertificates != nil {
+		serializePentestTrustedCaCertificateList(s, schemas.PentestAssets_trustedCaCertificates, v.TrustedCaCertificates)
+	}
+}
+func (v *PentestAssets) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestAssets, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestAssets_actors:
+			return deserializePentestActorList(d, schemas.PentestAssets_actors, &v.Actors)
+		case schemas.PentestAssets_clientCertificates:
+			return deserializePentestClientCertificateList(d, schemas.PentestAssets_clientCertificates, &v.ClientCertificates)
+		case schemas.PentestAssets_documents:
+			return deserializePentestDocumentList(d, schemas.PentestAssets_documents, &v.Documents)
+		case schemas.PentestAssets_endpoints:
+			return deserializePentestEndpointList(d, schemas.PentestAssets_endpoints, &v.Endpoints)
+		case schemas.PentestAssets_integratedRepositories:
+			return deserializePentestIntegratedRepositoryList(d, schemas.PentestAssets_integratedRepositories, &v.IntegratedRepositories)
+		case schemas.PentestAssets_sourceCode:
+			return deserializePentestSourceCodeRepositoryList(d, schemas.PentestAssets_sourceCode, &v.SourceCode)
+		case schemas.PentestAssets_trustedCaCertificates:
+			return deserializePentestTrustedCaCertificateList(d, schemas.PentestAssets_trustedCaCertificates, &v.TrustedCaCertificates)
+		}
+		return nil
+	})
+}
+
+// Authentication information used to access protected resources.
+type PentestAuthentication struct {
+
+	// Provider type for the authentication credentials.
+	ProviderType PentestAuthenticationProviderType
+
+	// Authentication credential value or reference.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestAuthentication) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestAuthentication)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestAuthentication) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProviderType != "" {
+		s.WriteString(schemas.PentestAuthentication_providerType, string(v.ProviderType))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.PentestAuthentication_value, *v.Value)
+	}
+}
+func (v *PentestAuthentication) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestAuthentication, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestAuthentication_providerType:
+			var ev string
+			if err := d.ReadString(schemas.PentestAuthentication_providerType, &ev); err != nil {
+				return err
+			}
+			v.ProviderType = PentestAuthenticationProviderType(ev)
+			return nil
+		case schemas.PentestAuthentication_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.PentestAuthentication_value, v.Value)
+		}
+		return nil
+	})
+}
+
+// AWS resource configuration.
+type PentestAwsResources struct {
+
+	// IAM role ARNs. The caller must have iam:PassRole permission for every role
+	// supplied.
+	IamRoles []string
+
+	// Lambda function ARNs used to retrieve tester credentials for pentests.
+	LambdaFunctionArns []string
+
+	// CloudWatch log group ARNs.
+	LogGroups []string
+
+	// S3 bucket ARNs.
+	S3Buckets []string
+
+	// SecretsManager secret ARNs used to store tester credentials for pentests.
+	SecretArns []string
+
+	// VPC configurations.
+	Vpcs []PentestVpc
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestAwsResources) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestAwsResources)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestAwsResources) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IamRoles != nil {
+		serializePentestIamRoleArns(s, schemas.PentestAwsResources_iamRoles, v.IamRoles)
+	}
+	if v.LambdaFunctionArns != nil {
+		serializePentestLambdaFunctionArns(s, schemas.PentestAwsResources_lambdaFunctionArns, v.LambdaFunctionArns)
+	}
+	if v.LogGroups != nil {
+		serializePentestLogGroupArns(s, schemas.PentestAwsResources_logGroups, v.LogGroups)
+	}
+	if v.S3Buckets != nil {
+		serializePentestS3BucketArns(s, schemas.PentestAwsResources_s3Buckets, v.S3Buckets)
+	}
+	if v.SecretArns != nil {
+		serializePentestSecretArns(s, schemas.PentestAwsResources_secretArns, v.SecretArns)
+	}
+	if v.Vpcs != nil {
+		serializePentestVpcs(s, schemas.PentestAwsResources_vpcs, v.Vpcs)
+	}
+}
+func (v *PentestAwsResources) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestAwsResources, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestAwsResources_iamRoles:
+			return deserializePentestIamRoleArns(d, schemas.PentestAwsResources_iamRoles, &v.IamRoles)
+		case schemas.PentestAwsResources_lambdaFunctionArns:
+			return deserializePentestLambdaFunctionArns(d, schemas.PentestAwsResources_lambdaFunctionArns, &v.LambdaFunctionArns)
+		case schemas.PentestAwsResources_logGroups:
+			return deserializePentestLogGroupArns(d, schemas.PentestAwsResources_logGroups, &v.LogGroups)
+		case schemas.PentestAwsResources_s3Buckets:
+			return deserializePentestS3BucketArns(d, schemas.PentestAwsResources_s3Buckets, &v.S3Buckets)
+		case schemas.PentestAwsResources_secretArns:
+			return deserializePentestSecretArns(d, schemas.PentestAwsResources_secretArns, &v.SecretArns)
+		case schemas.PentestAwsResources_vpcs:
+			return deserializePentestVpcs(d, schemas.PentestAwsResources_vpcs, &v.Vpcs)
+		}
+		return nil
+	})
+}
+
+// Source of a trusted CA certificate. Exactly one member must be set.
+//
+// The following types satisfy this interface:
+//
+//	PentestCaCertificateSourceMemberInlinePem
+//	PentestCaCertificateSourceMemberS3Location
+type PentestCaCertificateSource interface {
+	isPentestCaCertificateSource()
+}
+
+// PEM-encoded X.509 certificate supplied inline.
+type PentestCaCertificateSourceMemberInlinePem struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*PentestCaCertificateSourceMemberInlinePem) isPentestCaCertificateSource() {}
+func (v *PentestCaCertificateSourceMemberInlinePem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.PentestCaCertificateSource_inlinePem, v.Value)
+}
+func (v *PentestCaCertificateSourceMemberInlinePem) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.PentestCaCertificateSource_inlinePem, &v.Value)
+}
+
+// S3 location URI string of a customer-staged certificate.
+type PentestCaCertificateSourceMemberS3Location struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*PentestCaCertificateSourceMemberS3Location) isPentestCaCertificateSource() {}
+func (v *PentestCaCertificateSourceMemberS3Location) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.PentestCaCertificateSource_s3Location, v.Value)
+}
+func (v *PentestCaCertificateSourceMemberS3Location) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.PentestCaCertificateSource_s3Location, &v.Value)
+}
+
+// Represents a category classification for tasks.
+type PentestCategory struct {
+
+	// Whether this is the primary category for the task.
+	IsPrimary *bool
+
+	// Name of the category.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestCategory) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestCategory)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestCategory) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsPrimary != nil {
+		s.WriteBool(schemas.PentestCategory_isPrimary, *v.IsPrimary)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PentestCategory_name, *v.Name)
+	}
+}
+func (v *PentestCategory) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestCategory, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestCategory_isPrimary:
+			v.IsPrimary = new(bool)
+			return d.ReadBool(schemas.PentestCategory_isPrimary, v.IsPrimary)
+		case schemas.PentestCategory_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PentestCategory_name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Client certificate for mTLS authentication to target hosts.
+type PentestClientCertificate struct {
+
+	// Customer-chosen name for this client certificate, used in error messages.
+	//
+	// This member is required.
+	Name *string
+
+	// Origins (scheme + host + optional port) this certificate applies to. Paths are
+	// rejected. Matched to assets.endpoints by hostname. One cert per hostname.
+	//
+	// This member is required.
+	Origins []string
+
+	// Secrets Manager ARN containing the certificate and private key.
+	//
+	// This member is required.
+	SecretArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestClientCertificate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestClientCertificate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestClientCertificate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.PentestClientCertificate_name, *v.Name)
+	}
+	if v.Origins != nil {
+		serializePentestClientCertificateOriginList(s, schemas.PentestClientCertificate_origins, v.Origins)
+	}
+	if v.SecretArn != nil {
+		s.WriteString(schemas.PentestClientCertificate_secretArn, *v.SecretArn)
+	}
+}
+func (v *PentestClientCertificate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestClientCertificate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestClientCertificate_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PentestClientCertificate_name, v.Name)
+		case schemas.PentestClientCertificate_origins:
+			return deserializePentestClientCertificateOriginList(d, schemas.PentestClientCertificate_origins, &v.Origins)
+		case schemas.PentestClientCertificate_secretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.PentestClientCertificate_secretArn, v.SecretArn)
+		}
+		return nil
+	})
+}
+
+// Reference to logs stored in CloudWatch.
+type PentestCloudWatchLog struct {
+
+	// Name of the CloudWatch log group.
+	LogGroup *string
+
+	// Name of the CloudWatch log stream.
+	LogStream *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestCloudWatchLog) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestCloudWatchLog)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestCloudWatchLog) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogGroup != nil {
+		s.WriteString(schemas.PentestCloudWatchLog_logGroup, *v.LogGroup)
+	}
+	if v.LogStream != nil {
+		s.WriteString(schemas.PentestCloudWatchLog_logStream, *v.LogStream)
+	}
+}
+func (v *PentestCloudWatchLog) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestCloudWatchLog, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestCloudWatchLog_logGroup:
+			v.LogGroup = new(string)
+			return d.ReadString(schemas.PentestCloudWatchLog_logGroup, v.LogGroup)
+		case schemas.PentestCloudWatchLog_logStream:
+			v.LogStream = new(string)
+			return d.ReadString(schemas.PentestCloudWatchLog_logStream, v.LogStream)
+		}
+		return nil
+	})
+}
+
+// Code remediation task for a finding.
+type PentestCodeRemediationTask struct {
+
+	// Code remediation task status.
+	//
+	// This member is required.
+	Status PentestCodeRemediationTaskStatus
+
+	// Reason of the code remediation task status.
+	StatusReason *string
+
+	// Code remediation task details.
+	TaskDetails []PentestCodeRemediationTaskDetails
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestCodeRemediationTask) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestCodeRemediationTask)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestCodeRemediationTask) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.PentestCodeRemediationTask_status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteString(schemas.PentestCodeRemediationTask_statusReason, *v.StatusReason)
+	}
+	if v.TaskDetails != nil {
+		serializePentestCodeRemediationTaskDetailsList(s, schemas.PentestCodeRemediationTask_taskDetails, v.TaskDetails)
+	}
+}
+func (v *PentestCodeRemediationTask) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestCodeRemediationTask, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestCodeRemediationTask_status:
+			var ev string
+			if err := d.ReadString(schemas.PentestCodeRemediationTask_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PentestCodeRemediationTaskStatus(ev)
+			return nil
+		case schemas.PentestCodeRemediationTask_statusReason:
+			v.StatusReason = new(string)
+			return d.ReadString(schemas.PentestCodeRemediationTask_statusReason, v.StatusReason)
+		case schemas.PentestCodeRemediationTask_taskDetails:
+			return deserializePentestCodeRemediationTaskDetailsList(d, schemas.PentestCodeRemediationTask_taskDetails, &v.TaskDetails)
+		}
+		return nil
+	})
+}
+
+// Code remediation details for a single repository.
+type PentestCodeRemediationTaskDetails struct {
+
+	// The link to the code diff for the remediation.
+	CodeDiffLink *string
+
+	// The link to the pull request created for the remediation.
+	PullRequestLink *string
+
+	// The name of an associated repository where the remediation was applied.
+	RepoName *string
+
+	// Status of the code remediation job for this repository.
+	Status PentestCodeRemediationJobStatus
+
+	// Code that classifies the code remediation job status.
+	StatusCode *string
+
+	// Reason for the code remediation job status.
+	StatusReason *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestCodeRemediationTaskDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestCodeRemediationTaskDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestCodeRemediationTaskDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CodeDiffLink != nil {
+		s.WriteString(schemas.PentestCodeRemediationTaskDetails_codeDiffLink, *v.CodeDiffLink)
+	}
+	if v.PullRequestLink != nil {
+		s.WriteString(schemas.PentestCodeRemediationTaskDetails_pullRequestLink, *v.PullRequestLink)
+	}
+	if v.RepoName != nil {
+		s.WriteString(schemas.PentestCodeRemediationTaskDetails_repoName, *v.RepoName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PentestCodeRemediationTaskDetails_status, string(v.Status))
+	}
+	if v.StatusCode != nil {
+		s.WriteString(schemas.PentestCodeRemediationTaskDetails_statusCode, *v.StatusCode)
+	}
+	if v.StatusReason != nil {
+		s.WriteString(schemas.PentestCodeRemediationTaskDetails_statusReason, *v.StatusReason)
+	}
+}
+func (v *PentestCodeRemediationTaskDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestCodeRemediationTaskDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestCodeRemediationTaskDetails_codeDiffLink:
+			v.CodeDiffLink = new(string)
+			return d.ReadString(schemas.PentestCodeRemediationTaskDetails_codeDiffLink, v.CodeDiffLink)
+		case schemas.PentestCodeRemediationTaskDetails_pullRequestLink:
+			v.PullRequestLink = new(string)
+			return d.ReadString(schemas.PentestCodeRemediationTaskDetails_pullRequestLink, v.PullRequestLink)
+		case schemas.PentestCodeRemediationTaskDetails_repoName:
+			v.RepoName = new(string)
+			return d.ReadString(schemas.PentestCodeRemediationTaskDetails_repoName, v.RepoName)
+		case schemas.PentestCodeRemediationTaskDetails_status:
+			var ev string
+			if err := d.ReadString(schemas.PentestCodeRemediationTaskDetails_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PentestCodeRemediationJobStatus(ev)
+			return nil
+		case schemas.PentestCodeRemediationTaskDetails_statusCode:
+			v.StatusCode = new(string)
+			return d.ReadString(schemas.PentestCodeRemediationTaskDetails_statusCode, v.StatusCode)
+		case schemas.PentestCodeRemediationTaskDetails_statusReason:
+			v.StatusReason = new(string)
+			return d.ReadString(schemas.PentestCodeRemediationTaskDetails_statusReason, v.StatusReason)
+		}
+		return nil
+	})
+}
+
+// Pentest settings stored for an environment. Returned only when the environment
+// has a pentest configuration.
+type PentestConfigurationDetails struct {
+
+	// AWS resource configurations.
+	AwsResources *PentestAwsResources
+
+	// List of target domain IDs that can be used in pentests.
+	TargetDomainIds []string
+
+	// The timestamp when the pentest configuration was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestConfigurationDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestConfigurationDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestConfigurationDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsResources != nil {
+		s.WriteStruct(schemas.PentestConfigurationDetails_awsResources)
+		v.AwsResources.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetDomainIds != nil {
+		serializePentestTargetDomainIds(s, schemas.PentestConfigurationDetails_targetDomainIds, v.TargetDomainIds)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestConfigurationDetails_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PentestConfigurationDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestConfigurationDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestConfigurationDetails_awsResources:
+			v.AwsResources = &PentestAwsResources{}
+			return v.AwsResources.Deserialize(d)
+		case schemas.PentestConfigurationDetails_targetDomainIds:
+			return deserializePentestTargetDomainIds(d, schemas.PentestConfigurationDetails_targetDomainIds, &v.TargetDomainIds)
+		case schemas.PentestConfigurationDetails_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestConfigurationDetails_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Pentest settings for an environment. Every member is optional. On
+// UpdateEnvironment , an empty object removes the environment's pentest
+// configuration, and each member that is set replaces the stored member while
+// unset members keep their stored values. On CreateEnvironment , an empty object
+// is rejected.
+type PentestConfigurationInput struct {
+
+	// AWS resource configurations.
+	AwsResources *PentestAwsResources
+
+	// List of target domain IDs that can be used in pentests. Each ID names a target
+	// domain in the caller's account, with the ARN
+	// arn:{partition}:continuum:{region}:{account}:pentest-target-domain/{targetDomainId}
+	// .
+	TargetDomainIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestConfigurationInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsResources != nil {
+		s.WriteStruct(schemas.PentestConfigurationInput_awsResources)
+		v.AwsResources.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetDomainIds != nil {
+		serializePentestTargetDomainIds(s, schemas.PentestConfigurationInput_targetDomainIds, v.TargetDomainIds)
+	}
+}
+func (v *PentestConfigurationInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestConfigurationInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestConfigurationInput_awsResources:
+			v.AwsResources = &PentestAwsResources{}
+			return v.AwsResources.Deserialize(d)
+		case schemas.PentestConfigurationInput_targetDomainIds:
+			return deserializePentestTargetDomainIds(d, schemas.PentestConfigurationInput_targetDomainIds, &v.TargetDomainIds)
+		}
+		return nil
+	})
+}
+
+// Custom headers to be set for network requests.
+type PentestCustomHeader struct {
+
+	// Name of header to set value for.
+	Name *string
+
+	// Value to set for header.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestCustomHeader) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestCustomHeader)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestCustomHeader) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.PentestCustomHeader_name, *v.Name)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.PentestCustomHeader_value, *v.Value)
+	}
+}
+func (v *PentestCustomHeader) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestCustomHeader, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestCustomHeader_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PentestCustomHeader_name, v.Name)
+		case schemas.PentestCustomHeader_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.PentestCustomHeader_value, v.Value)
+		}
+		return nil
+	})
+}
+
+// Represents a discovered endpoint during pentest execution.
+type PentestDiscoveredEndpoint struct {
+
+	// ID of the Continuum Environment.
+	//
+	// This member is required.
+	EnvironmentId *string
+
+	// Identifier of the pentest job that discovered this endpoint.
+	//
+	// This member is required.
+	PentestJobId *string
+
+	// Identifier of the task that discovered this endpoint.
+	//
+	// This member is required.
+	TaskId *string
+
+	// The URI of the discovered endpoint.
+	//
+	// This member is required.
+	Uri *string
+
+	// Additional description of the endpoint.
+	Description *string
+
+	// Optional evidence or additional information about the endpoint.
+	Evidence *string
+
+	// Operation or action associated with the endpoint.
+	Operation *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestDiscoveredEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestDiscoveredEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestDiscoveredEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.PentestDiscoveredEndpoint_description, *v.Description)
+	}
+	if v.EnvironmentId != nil {
+		s.WriteString(schemas.PentestDiscoveredEndpoint_environmentId, *v.EnvironmentId)
+	}
+	if v.Evidence != nil {
+		s.WriteString(schemas.PentestDiscoveredEndpoint_evidence, *v.Evidence)
+	}
+	if v.Operation != nil {
+		s.WriteString(schemas.PentestDiscoveredEndpoint_operation, *v.Operation)
+	}
+	if v.PentestJobId != nil {
+		s.WriteString(schemas.PentestDiscoveredEndpoint_pentestJobId, *v.PentestJobId)
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.PentestDiscoveredEndpoint_taskId, *v.TaskId)
+	}
+	if v.Uri != nil {
+		s.WriteString(schemas.PentestDiscoveredEndpoint_uri, *v.Uri)
+	}
+}
+func (v *PentestDiscoveredEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestDiscoveredEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestDiscoveredEndpoint_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.PentestDiscoveredEndpoint_description, v.Description)
+		case schemas.PentestDiscoveredEndpoint_environmentId:
+			v.EnvironmentId = new(string)
+			return d.ReadString(schemas.PentestDiscoveredEndpoint_environmentId, v.EnvironmentId)
+		case schemas.PentestDiscoveredEndpoint_evidence:
+			v.Evidence = new(string)
+			return d.ReadString(schemas.PentestDiscoveredEndpoint_evidence, v.Evidence)
+		case schemas.PentestDiscoveredEndpoint_operation:
+			v.Operation = new(string)
+			return d.ReadString(schemas.PentestDiscoveredEndpoint_operation, v.Operation)
+		case schemas.PentestDiscoveredEndpoint_pentestJobId:
+			v.PentestJobId = new(string)
+			return d.ReadString(schemas.PentestDiscoveredEndpoint_pentestJobId, v.PentestJobId)
+		case schemas.PentestDiscoveredEndpoint_taskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.PentestDiscoveredEndpoint_taskId, v.TaskId)
+		case schemas.PentestDiscoveredEndpoint_uri:
+			v.Uri = new(string)
+			return d.ReadString(schemas.PentestDiscoveredEndpoint_uri, v.Uri)
+		}
+		return nil
+	})
+}
+
+// Information about a document relevant to security testing.
+type PentestDocumentInfo struct {
+
+	// S3 storage location of the document.
+	S3Location *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestDocumentInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestDocumentInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestDocumentInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3Location != nil {
+		s.WriteString(schemas.PentestDocumentInfo_s3Location, *v.S3Location)
+	}
+}
+func (v *PentestDocumentInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestDocumentInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestDocumentInfo_s3Location:
+			v.S3Location = new(string)
+			return d.ReadString(schemas.PentestDocumentInfo_s3Location, v.S3Location)
+		}
+		return nil
+	})
+}
+
+// Represents a web application endpoint to be tested.
+type PentestEndpoint struct {
+
+	// URI of the endpoint to test.
+	Uri *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Uri != nil {
+		s.WriteString(schemas.PentestEndpoint_uri, *v.Uri)
+	}
+}
+func (v *PentestEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestEndpoint_uri:
+			v.Uri = new(string)
+			return d.ReadString(schemas.PentestEndpoint_uri, v.Uri)
+		}
+		return nil
+	})
+}
+
+// Error information regarding the pentest job.
+type PentestErrorInformation struct {
+
+	// Pentest job failure error code.
+	Code PentestErrorCode
+
+	// Pentest job failure error message.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestErrorInformation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestErrorInformation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestErrorInformation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.PentestErrorInformation_code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.PentestErrorInformation_message, *v.Message)
+	}
+}
+func (v *PentestErrorInformation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestErrorInformation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestErrorInformation_code:
+			var ev string
+			if err := d.ReadString(schemas.PentestErrorInformation_code, &ev); err != nil {
+				return err
+			}
+			v.Code = PentestErrorCode(ev)
+			return nil
+		case schemas.PentestErrorInformation_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.PentestErrorInformation_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Additional context about a pentest or task execution.
+type PentestExecutionContext struct {
+
+	// Context associated with a pentest or task execution.
+	Context *string
+
+	// The category of context.
+	ContextType PentestContextType
+
+	// Timestamp associated with a pentest or task execution.
+	Timestamp *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestExecutionContext) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestExecutionContext)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestExecutionContext) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Context != nil {
+		s.WriteString(schemas.PentestExecutionContext_context, *v.Context)
+	}
+	if v.ContextType != "" {
+		s.WriteString(schemas.PentestExecutionContext_contextType, string(v.ContextType))
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.PentestExecutionContext_timestamp, *v.Timestamp)
+	}
+}
+func (v *PentestExecutionContext) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestExecutionContext, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestExecutionContext_context:
+			v.Context = new(string)
+			return d.ReadString(schemas.PentestExecutionContext_context, v.Context)
+		case schemas.PentestExecutionContext_contextType:
+			var ev string
+			if err := d.ReadString(schemas.PentestExecutionContext_contextType, &ev); err != nil {
+				return err
+			}
+			v.ContextType = PentestContextType(ev)
+			return nil
+		case schemas.PentestExecutionContext_timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.PentestExecutionContext_timestamp, v.Timestamp)
+		}
+		return nil
+	})
+}
+
+// Represents a security vulnerability or issue discovered during testing.
+type PentestFinding struct {
+
+	// ID of the Continuum Environment.
+	//
+	// This member is required.
+	EnvironmentId *string
+
+	// Unique identifier for the finding.
 	//
 	// This member is required.
 	FindingId *string
 
-	// Confidence in this finding's verdict. Absent when out of range.
+	// Summary of automatic adjustments applied to this finding based on learned
+	// preferences. Not yet set for pentest findings: the pentest runtime does not send
+	// it when it stores the finding.
+	AlignmentRationale *string
+
+	// Proof-of-concept code demonstrating the vulnerability.
+	AttackScript *string
+
+	// Code Remediation Task.
+	CodeRemediationTask *PentestCodeRemediationTask
+
+	// Confidence level of the finding.
+	Confidence PentestConfidenceLevel
+
+	// Timestamp when the finding was created.
+	CreatedAt *time.Time
+
+	// Optional customer note for the finding.
+	CustomerNote *string
+
+	// Detailed description of the security vulnerability.
+	Description *string
+
+	// Identifier of the task or agent that last updated this finding.
+	LastUpdatedBy *string
+
+	// Name or title of the finding.
+	Name *string
+
+	// Identifier of the original finding that this revalidation finding is linked to.
+	OriginalFindingId *string
+
+	// Identifier of the parent penetration test.
+	PentestId *string
+
+	// Identifier of the pentest job ID.
+	PentestJobId *string
+
+	// Justification for the assigned risk score.
+	Reasoning *string
+
+	// Suggested code changes to fix the vulnerability.
+	RemediationCode *string
+
+	// Identifier of the revalidation jobs that retested this finding.
+	RevalidationJobIds []string
+
+	// Severity level of the identified risk.
+	RiskLevel PentestRiskLevel
+
+	// Risk score associated with the finding.
+	RiskScore *string
+
+	// Type of security risk identified.
+	RiskType *string
+
+	// Current status of the finding.
+	Status PentestFindingStatus
+
+	// Identifier of the associated task.
+	TaskId *string
+
+	// Timestamp when the finding was last updated.
+	UpdatedAt *time.Time
+
+	// Sandbox validation status of the finding.
+	ValidationStatus PentestFindingValidationStatus
+
+	// Verification script metadata for reproducing the finding.
+	VerificationScript *PentestVerificationScript
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestFinding) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestFinding)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestFinding) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AlignmentRationale != nil {
+		s.WriteString(schemas.PentestFinding_alignmentRationale, *v.AlignmentRationale)
+	}
+	if v.AttackScript != nil {
+		s.WriteString(schemas.PentestFinding_attackScript, *v.AttackScript)
+	}
+	if v.CodeRemediationTask != nil {
+		s.WriteStruct(schemas.PentestFinding_codeRemediationTask)
+		v.CodeRemediationTask.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Confidence != "" {
+		s.WriteString(schemas.PentestFinding_confidence, string(v.Confidence))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PentestFinding_createdAt, *v.CreatedAt)
+	}
+	if v.CustomerNote != nil {
+		s.WriteString(schemas.PentestFinding_customerNote, *v.CustomerNote)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.PentestFinding_description, *v.Description)
+	}
+	if v.EnvironmentId != nil {
+		s.WriteString(schemas.PentestFinding_environmentId, *v.EnvironmentId)
+	}
+	if v.FindingId != nil {
+		s.WriteString(schemas.PentestFinding_findingId, *v.FindingId)
+	}
+	if v.LastUpdatedBy != nil {
+		s.WriteString(schemas.PentestFinding_lastUpdatedBy, *v.LastUpdatedBy)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PentestFinding_name, *v.Name)
+	}
+	if v.OriginalFindingId != nil {
+		s.WriteString(schemas.PentestFinding_originalFindingId, *v.OriginalFindingId)
+	}
+	if v.PentestId != nil {
+		s.WriteString(schemas.PentestFinding_pentestId, *v.PentestId)
+	}
+	if v.PentestJobId != nil {
+		s.WriteString(schemas.PentestFinding_pentestJobId, *v.PentestJobId)
+	}
+	if v.Reasoning != nil {
+		s.WriteString(schemas.PentestFinding_reasoning, *v.Reasoning)
+	}
+	if v.RemediationCode != nil {
+		s.WriteString(schemas.PentestFinding_remediationCode, *v.RemediationCode)
+	}
+	if v.RevalidationJobIds != nil {
+		serializeStringList(s, schemas.PentestFinding_revalidationJobIds, v.RevalidationJobIds)
+	}
+	if v.RiskLevel != "" {
+		s.WriteString(schemas.PentestFinding_riskLevel, string(v.RiskLevel))
+	}
+	if v.RiskScore != nil {
+		s.WriteString(schemas.PentestFinding_riskScore, *v.RiskScore)
+	}
+	if v.RiskType != nil {
+		s.WriteString(schemas.PentestFinding_riskType, *v.RiskType)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PentestFinding_status, string(v.Status))
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.PentestFinding_taskId, *v.TaskId)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestFinding_updatedAt, *v.UpdatedAt)
+	}
+	if v.ValidationStatus != "" {
+		s.WriteString(schemas.PentestFinding_validationStatus, string(v.ValidationStatus))
+	}
+	if v.VerificationScript != nil {
+		s.WriteStruct(schemas.PentestFinding_verificationScript)
+		v.VerificationScript.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PentestFinding) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestFinding, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestFinding_alignmentRationale:
+			v.AlignmentRationale = new(string)
+			return d.ReadString(schemas.PentestFinding_alignmentRationale, v.AlignmentRationale)
+		case schemas.PentestFinding_attackScript:
+			v.AttackScript = new(string)
+			return d.ReadString(schemas.PentestFinding_attackScript, v.AttackScript)
+		case schemas.PentestFinding_codeRemediationTask:
+			v.CodeRemediationTask = &PentestCodeRemediationTask{}
+			return v.CodeRemediationTask.Deserialize(d)
+		case schemas.PentestFinding_confidence:
+			var ev string
+			if err := d.ReadString(schemas.PentestFinding_confidence, &ev); err != nil {
+				return err
+			}
+			v.Confidence = PentestConfidenceLevel(ev)
+			return nil
+		case schemas.PentestFinding_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestFinding_createdAt, v.CreatedAt)
+		case schemas.PentestFinding_customerNote:
+			v.CustomerNote = new(string)
+			return d.ReadString(schemas.PentestFinding_customerNote, v.CustomerNote)
+		case schemas.PentestFinding_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.PentestFinding_description, v.Description)
+		case schemas.PentestFinding_environmentId:
+			v.EnvironmentId = new(string)
+			return d.ReadString(schemas.PentestFinding_environmentId, v.EnvironmentId)
+		case schemas.PentestFinding_findingId:
+			v.FindingId = new(string)
+			return d.ReadString(schemas.PentestFinding_findingId, v.FindingId)
+		case schemas.PentestFinding_lastUpdatedBy:
+			v.LastUpdatedBy = new(string)
+			return d.ReadString(schemas.PentestFinding_lastUpdatedBy, v.LastUpdatedBy)
+		case schemas.PentestFinding_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PentestFinding_name, v.Name)
+		case schemas.PentestFinding_originalFindingId:
+			v.OriginalFindingId = new(string)
+			return d.ReadString(schemas.PentestFinding_originalFindingId, v.OriginalFindingId)
+		case schemas.PentestFinding_pentestId:
+			v.PentestId = new(string)
+			return d.ReadString(schemas.PentestFinding_pentestId, v.PentestId)
+		case schemas.PentestFinding_pentestJobId:
+			v.PentestJobId = new(string)
+			return d.ReadString(schemas.PentestFinding_pentestJobId, v.PentestJobId)
+		case schemas.PentestFinding_reasoning:
+			v.Reasoning = new(string)
+			return d.ReadString(schemas.PentestFinding_reasoning, v.Reasoning)
+		case schemas.PentestFinding_remediationCode:
+			v.RemediationCode = new(string)
+			return d.ReadString(schemas.PentestFinding_remediationCode, v.RemediationCode)
+		case schemas.PentestFinding_revalidationJobIds:
+			return deserializeStringList(d, schemas.PentestFinding_revalidationJobIds, &v.RevalidationJobIds)
+		case schemas.PentestFinding_riskLevel:
+			var ev string
+			if err := d.ReadString(schemas.PentestFinding_riskLevel, &ev); err != nil {
+				return err
+			}
+			v.RiskLevel = PentestRiskLevel(ev)
+			return nil
+		case schemas.PentestFinding_riskScore:
+			v.RiskScore = new(string)
+			return d.ReadString(schemas.PentestFinding_riskScore, v.RiskScore)
+		case schemas.PentestFinding_riskType:
+			v.RiskType = new(string)
+			return d.ReadString(schemas.PentestFinding_riskType, v.RiskType)
+		case schemas.PentestFinding_status:
+			var ev string
+			if err := d.ReadString(schemas.PentestFinding_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PentestFindingStatus(ev)
+			return nil
+		case schemas.PentestFinding_taskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.PentestFinding_taskId, v.TaskId)
+		case schemas.PentestFinding_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestFinding_updatedAt, v.UpdatedAt)
+		case schemas.PentestFinding_validationStatus:
+			var ev string
+			if err := d.ReadString(schemas.PentestFinding_validationStatus, &ev); err != nil {
+				return err
+			}
+			v.ValidationStatus = PentestFindingValidationStatus(ev)
+			return nil
+		case schemas.PentestFinding_verificationScript:
+			v.VerificationScript = &PentestVerificationScript{}
+			return v.VerificationScript.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Summary information for a security finding.
+type PentestFindingSummary struct {
+
+	// ID of the Continuum Environment the finding is in.
+	//
+	// This member is required.
+	EnvironmentId *string
+
+	// Unique identifier for the finding.
+	//
+	// This member is required.
+	FindingId *string
+
+	// Confidence level of the finding.
+	Confidence PentestConfidenceLevel
+
+	// Timestamp when the finding was created.
+	CreatedAt *time.Time
+
+	// Name or title of the finding.
+	Name *string
+
+	// Identifier of the parent penetration test.
+	PentestId *string
+
+	// Identifier of the pentest job ID.
+	PentestJobId *string
+
+	// Severity level of the identified risk.
+	RiskLevel PentestRiskLevel
+
+	// Type of security risk identified.
+	RiskType *string
+
+	// Current status of the finding.
+	Status PentestFindingStatus
+
+	// Timestamp when the finding was last updated.
+	UpdatedAt *time.Time
+
+	// Sandbox validation status of the finding.
+	ValidationStatus PentestFindingValidationStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestFindingSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestFindingSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestFindingSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Confidence != "" {
+		s.WriteString(schemas.PentestFindingSummary_confidence, string(v.Confidence))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PentestFindingSummary_createdAt, *v.CreatedAt)
+	}
+	if v.EnvironmentId != nil {
+		s.WriteString(schemas.PentestFindingSummary_environmentId, *v.EnvironmentId)
+	}
+	if v.FindingId != nil {
+		s.WriteString(schemas.PentestFindingSummary_findingId, *v.FindingId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PentestFindingSummary_name, *v.Name)
+	}
+	if v.PentestId != nil {
+		s.WriteString(schemas.PentestFindingSummary_pentestId, *v.PentestId)
+	}
+	if v.PentestJobId != nil {
+		s.WriteString(schemas.PentestFindingSummary_pentestJobId, *v.PentestJobId)
+	}
+	if v.RiskLevel != "" {
+		s.WriteString(schemas.PentestFindingSummary_riskLevel, string(v.RiskLevel))
+	}
+	if v.RiskType != nil {
+		s.WriteString(schemas.PentestFindingSummary_riskType, *v.RiskType)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PentestFindingSummary_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestFindingSummary_updatedAt, *v.UpdatedAt)
+	}
+	if v.ValidationStatus != "" {
+		s.WriteString(schemas.PentestFindingSummary_validationStatus, string(v.ValidationStatus))
+	}
+}
+func (v *PentestFindingSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestFindingSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestFindingSummary_confidence:
+			var ev string
+			if err := d.ReadString(schemas.PentestFindingSummary_confidence, &ev); err != nil {
+				return err
+			}
+			v.Confidence = PentestConfidenceLevel(ev)
+			return nil
+		case schemas.PentestFindingSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestFindingSummary_createdAt, v.CreatedAt)
+		case schemas.PentestFindingSummary_environmentId:
+			v.EnvironmentId = new(string)
+			return d.ReadString(schemas.PentestFindingSummary_environmentId, v.EnvironmentId)
+		case schemas.PentestFindingSummary_findingId:
+			v.FindingId = new(string)
+			return d.ReadString(schemas.PentestFindingSummary_findingId, v.FindingId)
+		case schemas.PentestFindingSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PentestFindingSummary_name, v.Name)
+		case schemas.PentestFindingSummary_pentestId:
+			v.PentestId = new(string)
+			return d.ReadString(schemas.PentestFindingSummary_pentestId, v.PentestId)
+		case schemas.PentestFindingSummary_pentestJobId:
+			v.PentestJobId = new(string)
+			return d.ReadString(schemas.PentestFindingSummary_pentestJobId, v.PentestJobId)
+		case schemas.PentestFindingSummary_riskLevel:
+			var ev string
+			if err := d.ReadString(schemas.PentestFindingSummary_riskLevel, &ev); err != nil {
+				return err
+			}
+			v.RiskLevel = PentestRiskLevel(ev)
+			return nil
+		case schemas.PentestFindingSummary_riskType:
+			v.RiskType = new(string)
+			return d.ReadString(schemas.PentestFindingSummary_riskType, v.RiskType)
+		case schemas.PentestFindingSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.PentestFindingSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PentestFindingStatus(ev)
+			return nil
+		case schemas.PentestFindingSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestFindingSummary_updatedAt, v.UpdatedAt)
+		case schemas.PentestFindingSummary_validationStatus:
+			var ev string
+			if err := d.ReadString(schemas.PentestFindingSummary_validationStatus, &ev); err != nil {
+				return err
+			}
+			v.ValidationStatus = PentestFindingValidationStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Metadata about an integrated GitHub repository.
+type PentestGitHubRepositoryMetadata struct {
+
+	// Name of the resource, such as the repository name.
+	//
+	// This member is required.
+	Name *string
+
+	// Owner of the repository.
+	//
+	// This member is required.
+	Owner *string
+
+	// Unique resource identifier from the vendor
+	//
+	// This member is required.
+	ProviderResourceId *string
+
+	// Access / Visibility Type of the integrated resource.
+	AccessType PentestRepositoryAccessType
+
+	// Base URL of the self-hosted GitHub Enterprise Server instance hosting this
+	// repository. Absent for GitHub.com.
+	InstanceUrl *string
+
+	// Reference branch e.g. main.
+	Reference *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestGitHubRepositoryMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestGitHubRepositoryMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestGitHubRepositoryMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessType != "" {
+		s.WriteString(schemas.PentestGitHubRepositoryMetadata_accessType, string(v.AccessType))
+	}
+	if v.InstanceUrl != nil {
+		s.WriteString(schemas.PentestGitHubRepositoryMetadata_instanceUrl, *v.InstanceUrl)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PentestGitHubRepositoryMetadata_name, *v.Name)
+	}
+	if v.Owner != nil {
+		s.WriteString(schemas.PentestGitHubRepositoryMetadata_owner, *v.Owner)
+	}
+	if v.ProviderResourceId != nil {
+		s.WriteString(schemas.PentestGitHubRepositoryMetadata_providerResourceId, *v.ProviderResourceId)
+	}
+	if v.Reference != nil {
+		s.WriteString(schemas.PentestGitHubRepositoryMetadata_reference, *v.Reference)
+	}
+}
+func (v *PentestGitHubRepositoryMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestGitHubRepositoryMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestGitHubRepositoryMetadata_accessType:
+			var ev string
+			if err := d.ReadString(schemas.PentestGitHubRepositoryMetadata_accessType, &ev); err != nil {
+				return err
+			}
+			v.AccessType = PentestRepositoryAccessType(ev)
+			return nil
+		case schemas.PentestGitHubRepositoryMetadata_instanceUrl:
+			v.InstanceUrl = new(string)
+			return d.ReadString(schemas.PentestGitHubRepositoryMetadata_instanceUrl, v.InstanceUrl)
+		case schemas.PentestGitHubRepositoryMetadata_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PentestGitHubRepositoryMetadata_name, v.Name)
+		case schemas.PentestGitHubRepositoryMetadata_owner:
+			v.Owner = new(string)
+			return d.ReadString(schemas.PentestGitHubRepositoryMetadata_owner, v.Owner)
+		case schemas.PentestGitHubRepositoryMetadata_providerResourceId:
+			v.ProviderResourceId = new(string)
+			return d.ReadString(schemas.PentestGitHubRepositoryMetadata_providerResourceId, v.ProviderResourceId)
+		case schemas.PentestGitHubRepositoryMetadata_reference:
+			v.Reference = new(string)
+			return d.ReadString(schemas.PentestGitHubRepositoryMetadata_reference, v.Reference)
+		}
+		return nil
+	})
+}
+
+// A GitHub repository to integrate as a resource.
+type PentestGitHubRepositoryResource struct {
+
+	// Name of the resource, such as the repository name.
+	//
+	// This member is required.
+	Name *string
+
+	// Owner of the repository.
+	//
+	// This member is required.
+	Owner *string
+
+	// Unique resource identifier from the vendor
+	//
+	// Deprecated: Will be removed from frontend service once console no longer uses
+	// it. (We may still use it internally for storage and mediation service. Don't
+	// blindly deprecate it completely.) The user has no knowledge on this id, this
+	// comes directly from the Provider, e.g: GitHub
+	ProviderResourceId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestGitHubRepositoryResource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestGitHubRepositoryResource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestGitHubRepositoryResource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.PentestGitHubRepositoryResource_name, *v.Name)
+	}
+	if v.Owner != nil {
+		s.WriteString(schemas.PentestGitHubRepositoryResource_owner, *v.Owner)
+	}
+	if v.ProviderResourceId != nil {
+		s.WriteString(schemas.PentestGitHubRepositoryResource_providerResourceId, *v.ProviderResourceId)
+	}
+}
+func (v *PentestGitHubRepositoryResource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestGitHubRepositoryResource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestGitHubRepositoryResource_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PentestGitHubRepositoryResource_name, v.Name)
+		case schemas.PentestGitHubRepositoryResource_owner:
+			v.Owner = new(string)
+			return d.ReadString(schemas.PentestGitHubRepositoryResource_owner, v.Owner)
+		case schemas.PentestGitHubRepositoryResource_providerResourceId:
+			v.ProviderResourceId = new(string)
+			return d.ReadString(schemas.PentestGitHubRepositoryResource_providerResourceId, v.ProviderResourceId)
+		}
+		return nil
+	})
+}
+
+// Capabilities for GitHub repositories.
+type PentestGitHubResourceCapabilities struct {
+
+	// Create pull requests with automated fixes.
+	RemediateCode *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestGitHubResourceCapabilities) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestGitHubResourceCapabilities)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestGitHubResourceCapabilities) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RemediateCode != nil {
+		s.WriteBool(schemas.PentestGitHubResourceCapabilities_remediateCode, *v.RemediateCode)
+	}
+}
+func (v *PentestGitHubResourceCapabilities) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestGitHubResourceCapabilities, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestGitHubResourceCapabilities_remediateCode:
+			v.RemediateCode = new(bool)
+			return d.ReadBool(schemas.PentestGitHubResourceCapabilities_remediateCode, v.RemediateCode)
+		}
+		return nil
+	})
+}
+
+// Metadata about an integrated GitLab project.
+type PentestGitLabRepositoryMetadata struct {
+
+	// Name of the resource, such as the project name.
+	//
+	// This member is required.
+	Name *string
+
+	// Namespace (group or user path) that owns the project.
+	//
+	// This member is required.
+	Namespace *string
+
+	// Unique resource identifier from the vendor
+	//
+	// This member is required.
+	ProviderResourceId *string
+
+	// Access / Visibility Type of the integrated resource.
+	AccessType PentestRepositoryAccessType
+
+	// Base URL of the self-managed GitLab instance hosting this project. Absent for
+	// GitLab.com.
+	InstanceUrl *string
+
+	// Reference branch e.g. main.
+	Reference *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestGitLabRepositoryMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestGitLabRepositoryMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestGitLabRepositoryMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessType != "" {
+		s.WriteString(schemas.PentestGitLabRepositoryMetadata_accessType, string(v.AccessType))
+	}
+	if v.InstanceUrl != nil {
+		s.WriteString(schemas.PentestGitLabRepositoryMetadata_instanceUrl, *v.InstanceUrl)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PentestGitLabRepositoryMetadata_name, *v.Name)
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.PentestGitLabRepositoryMetadata_namespace, *v.Namespace)
+	}
+	if v.ProviderResourceId != nil {
+		s.WriteString(schemas.PentestGitLabRepositoryMetadata_providerResourceId, *v.ProviderResourceId)
+	}
+	if v.Reference != nil {
+		s.WriteString(schemas.PentestGitLabRepositoryMetadata_reference, *v.Reference)
+	}
+}
+func (v *PentestGitLabRepositoryMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestGitLabRepositoryMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestGitLabRepositoryMetadata_accessType:
+			var ev string
+			if err := d.ReadString(schemas.PentestGitLabRepositoryMetadata_accessType, &ev); err != nil {
+				return err
+			}
+			v.AccessType = PentestRepositoryAccessType(ev)
+			return nil
+		case schemas.PentestGitLabRepositoryMetadata_instanceUrl:
+			v.InstanceUrl = new(string)
+			return d.ReadString(schemas.PentestGitLabRepositoryMetadata_instanceUrl, v.InstanceUrl)
+		case schemas.PentestGitLabRepositoryMetadata_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PentestGitLabRepositoryMetadata_name, v.Name)
+		case schemas.PentestGitLabRepositoryMetadata_namespace:
+			v.Namespace = new(string)
+			return d.ReadString(schemas.PentestGitLabRepositoryMetadata_namespace, v.Namespace)
+		case schemas.PentestGitLabRepositoryMetadata_providerResourceId:
+			v.ProviderResourceId = new(string)
+			return d.ReadString(schemas.PentestGitLabRepositoryMetadata_providerResourceId, v.ProviderResourceId)
+		case schemas.PentestGitLabRepositoryMetadata_reference:
+			v.Reference = new(string)
+			return d.ReadString(schemas.PentestGitLabRepositoryMetadata_reference, v.Reference)
+		}
+		return nil
+	})
+}
+
+// A GitLab project to integrate as a resource.
+type PentestGitLabRepositoryResource struct {
+
+	// Name of the resource, such as the project name.
+	//
+	// This member is required.
+	Name *string
+
+	// Namespace (group or user path) that owns the project.
+	//
+	// This member is required.
+	Namespace *string
+
+	// Unique resource identifier from the vendor
+	//
+	// Deprecated: Will be removed from frontend service once console no longer uses
+	// it. (We may still use it internally for storage and mediation service. Don't
+	// blindly deprecate it completely.) The user has no knowledge on this id, this
+	// comes directly from the Provider, e.g: GitHub
+	ProviderResourceId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestGitLabRepositoryResource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestGitLabRepositoryResource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestGitLabRepositoryResource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.PentestGitLabRepositoryResource_name, *v.Name)
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.PentestGitLabRepositoryResource_namespace, *v.Namespace)
+	}
+	if v.ProviderResourceId != nil {
+		s.WriteString(schemas.PentestGitLabRepositoryResource_providerResourceId, *v.ProviderResourceId)
+	}
+}
+func (v *PentestGitLabRepositoryResource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestGitLabRepositoryResource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestGitLabRepositoryResource_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PentestGitLabRepositoryResource_name, v.Name)
+		case schemas.PentestGitLabRepositoryResource_namespace:
+			v.Namespace = new(string)
+			return d.ReadString(schemas.PentestGitLabRepositoryResource_namespace, v.Namespace)
+		case schemas.PentestGitLabRepositoryResource_providerResourceId:
+			v.ProviderResourceId = new(string)
+			return d.ReadString(schemas.PentestGitLabRepositoryResource_providerResourceId, v.ProviderResourceId)
+		}
+		return nil
+	})
+}
+
+// Capabilities for GitLab repositories.
+type PentestGitLabResourceCapabilities struct {
+
+	// Create merge requests with automated fixes.
+	RemediateCode *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestGitLabResourceCapabilities) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestGitLabResourceCapabilities)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestGitLabResourceCapabilities) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RemediateCode != nil {
+		s.WriteBool(schemas.PentestGitLabResourceCapabilities_remediateCode, *v.RemediateCode)
+	}
+}
+func (v *PentestGitLabResourceCapabilities) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestGitLabResourceCapabilities, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestGitLabResourceCapabilities_remediateCode:
+			v.RemediateCode = new(bool)
+			return d.ReadBool(schemas.PentestGitLabResourceCapabilities_remediateCode, v.RemediateCode)
+		}
+		return nil
+	})
+}
+
+// Information about an integrated repository.
+type PentestIntegratedRepository struct {
+
+	// Integration identifier.
+	//
+	// This member is required.
+	IntegrationId *string
+
+	// External provider resource identifier, e.g., Github repository identifier.
+	//
+	// This member is required.
+	ProviderResourceId *string
+
+	// An optional override for the repository branch.
+	Branch *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestIntegratedRepository) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestIntegratedRepository)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestIntegratedRepository) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Branch != nil {
+		s.WriteString(schemas.PentestIntegratedRepository_branch, *v.Branch)
+	}
+	if v.IntegrationId != nil {
+		s.WriteString(schemas.PentestIntegratedRepository_integrationId, *v.IntegrationId)
+	}
+	if v.ProviderResourceId != nil {
+		s.WriteString(schemas.PentestIntegratedRepository_providerResourceId, *v.ProviderResourceId)
+	}
+}
+func (v *PentestIntegratedRepository) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestIntegratedRepository, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestIntegratedRepository_branch:
+			v.Branch = new(string)
+			return d.ReadString(schemas.PentestIntegratedRepository_branch, v.Branch)
+		case schemas.PentestIntegratedRepository_integrationId:
+			v.IntegrationId = new(string)
+			return d.ReadString(schemas.PentestIntegratedRepository_integrationId, v.IntegrationId)
+		case schemas.PentestIntegratedRepository_providerResourceId:
+			v.ProviderResourceId = new(string)
+			return d.ReadString(schemas.PentestIntegratedRepository_providerResourceId, v.ProviderResourceId)
+		}
+		return nil
+	})
+}
+
+// A resource from a third-party provider. Set exactly one member, for the
+// provider of the resource.
+//
+// The following types satisfy this interface:
+//
+//	PentestIntegratedResourceMemberGithubRepository
+//	PentestIntegratedResourceMemberGitlabRepository
+type PentestIntegratedResource interface {
+	isPentestIntegratedResource()
+}
+
+// The GitHub repository resource information.
+type PentestIntegratedResourceMemberGithubRepository struct {
+	Value PentestGitHubRepositoryResource
+
+	noSmithyDocumentSerde
+}
+
+func (*PentestIntegratedResourceMemberGithubRepository) isPentestIntegratedResource() {}
+func (v *PentestIntegratedResourceMemberGithubRepository) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestIntegratedResource_githubRepository)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PentestIntegratedResourceMemberGithubRepository) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The GitLab repository resource information.
+type PentestIntegratedResourceMemberGitlabRepository struct {
+	Value PentestGitLabRepositoryResource
+
+	noSmithyDocumentSerde
+}
+
+func (*PentestIntegratedResourceMemberGitlabRepository) isPentestIntegratedResource() {}
+func (v *PentestIntegratedResourceMemberGitlabRepository) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestIntegratedResource_gitlabRepository)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PentestIntegratedResourceMemberGitlabRepository) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A resource to integrate, with the capabilities to enable for it.
+type PentestIntegratedResourceInputItem struct {
+
+	// Configuration of the resource.
+	//
+	// This member is required.
+	Resource PentestIntegratedResource
+
+	// Provider-specific capabilities for the resource.
+	Capabilities PentestProviderResourceCapabilities
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestIntegratedResourceInputItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestIntegratedResourceInputItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestIntegratedResourceInputItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Capabilities != nil {
+		serializePentestProviderResourceCapabilities(s, schemas.PentestIntegratedResourceInputItem_capabilities, v.Capabilities)
+	}
+	if v.Resource != nil {
+		serializePentestIntegratedResource(s, schemas.PentestIntegratedResourceInputItem_resource, v.Resource)
+	}
+}
+func (v *PentestIntegratedResourceInputItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestIntegratedResourceInputItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestIntegratedResourceInputItem_capabilities:
+			return deserializePentestProviderResourceCapabilities(d, schemas.PentestIntegratedResourceInputItem_capabilities, &v.Capabilities)
+		case schemas.PentestIntegratedResourceInputItem_resource:
+			return deserializePentestIntegratedResource(d, schemas.PentestIntegratedResourceInputItem_resource, &v.Resource)
+		}
+		return nil
+	})
+}
+
+// Provider-specific metadata about an integrated resource. Exactly one member is
+// set.
+//
+// The following types satisfy this interface:
+//
+//	PentestIntegratedResourceMetadataMemberGithubRepository
+//	PentestIntegratedResourceMetadataMemberGitlabRepository
+type PentestIntegratedResourceMetadata interface {
+	isPentestIntegratedResourceMetadata()
+}
+
+// The GitHub repository metadata.
+type PentestIntegratedResourceMetadataMemberGithubRepository struct {
+	Value PentestGitHubRepositoryMetadata
+
+	noSmithyDocumentSerde
+}
+
+func (*PentestIntegratedResourceMetadataMemberGithubRepository) isPentestIntegratedResourceMetadata() {
+}
+func (v *PentestIntegratedResourceMetadataMemberGithubRepository) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestIntegratedResourceMetadata_githubRepository)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PentestIntegratedResourceMetadataMemberGithubRepository) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The GitLab repository metadata.
+type PentestIntegratedResourceMetadataMemberGitlabRepository struct {
+	Value PentestGitLabRepositoryMetadata
+
+	noSmithyDocumentSerde
+}
+
+func (*PentestIntegratedResourceMetadataMemberGitlabRepository) isPentestIntegratedResourceMetadata() {
+}
+func (v *PentestIntegratedResourceMetadataMemberGitlabRepository) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestIntegratedResourceMetadata_gitlabRepository)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PentestIntegratedResourceMetadataMemberGitlabRepository) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Summary information about an integrated resource.
+type PentestIntegratedResourceSummary struct {
+
+	// The unique identifier of the integration that provides access to the resource.
+	//
+	// This member is required.
+	IntegrationId *string
+
+	// The metadata for the integrated resource.
+	//
+	// This member is required.
+	Resource PentestIntegratedResourceMetadata
+
+	// The capabilities enabled for the integrated resource.
+	Capabilities PentestProviderResourceCapabilities
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestIntegratedResourceSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestIntegratedResourceSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestIntegratedResourceSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Capabilities != nil {
+		serializePentestProviderResourceCapabilities(s, schemas.PentestIntegratedResourceSummary_capabilities, v.Capabilities)
+	}
+	if v.IntegrationId != nil {
+		s.WriteString(schemas.PentestIntegratedResourceSummary_integrationId, *v.IntegrationId)
+	}
+	if v.Resource != nil {
+		serializePentestIntegratedResourceMetadata(s, schemas.PentestIntegratedResourceSummary_resource, v.Resource)
+	}
+}
+func (v *PentestIntegratedResourceSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestIntegratedResourceSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestIntegratedResourceSummary_capabilities:
+			return deserializePentestProviderResourceCapabilities(d, schemas.PentestIntegratedResourceSummary_capabilities, &v.Capabilities)
+		case schemas.PentestIntegratedResourceSummary_integrationId:
+			v.IntegrationId = new(string)
+			return d.ReadString(schemas.PentestIntegratedResourceSummary_integrationId, v.IntegrationId)
+		case schemas.PentestIntegratedResourceSummary_resource:
+			return deserializePentestIntegratedResourceMetadata(d, schemas.PentestIntegratedResourceSummary_resource, &v.Resource)
+		}
+		return nil
+	})
+}
+
+// Represents a pentest job.
+type PentestJob struct {
+
+	// List of actors that interact with the system.
+	Actors []PentestActor
+
+	// Strategy for cleaning up resources after pentest job completion.
+	CleanUpStrategy PentestCleanUpStrategy
+
+	// Client certificates for mTLS authentication to target hosts.
+	ClientCertificates []PentestClientCertificate
+
+	// Strategy for code remediation on findings.
+	CodeRemediationStrategy PentestCodeRemediationStrategy
+
+	// Timestamp when the pentest job was created.
+	CreatedAt *time.Time
+
+	// List of managed skills to disable for this pentest job.
+	DisableManagedSkills []PentestSkillType
+
+	// List of documents providing context for testing.
+	Documents []PentestDocumentInfo
+
+	// List of web application endpoints to test.
+	Endpoints []PentestEndpoint
+
+	// Error information regarding the pentest job.
+	ErrorInformation *PentestErrorInformation
+
+	// A list of risk types excluded from the pentest job.
+	ExcludeRiskTypes []PentestRiskType
+
+	// A list of execution context messages associated with the pentest job.
+	ExecutionContext []PentestExecutionContext
+
+	// List of integrated code repositories.
+	IntegratedRepositories []PentestIntegratedRepository
+
+	// Type of pentest job execution (FULL or REVALIDATION). Defaults to FULL.
+	JobType PentestJobType
+
+	// CloudWatch log group and stream prefix where pentest job logs are stored.
+	LogConfig *PentestCloudWatchLog
+
+	// Max billable hours for the pentest job.
+	MaxTaskHours *float64
+
+	// Configuration for network traffic filtering.
+	NetworkTrafficConfig *PentestNetworkTrafficConfig
+
+	// Overview or description of the pentest job.
+	Overview *string
+
+	// Identifier of the parent penetration test.
+	PentestId *string
+
+	// Unique identifier of the pentest job.
+	PentestJobId *string
+
+	// Identifier of the threat model run this pentest job triggered.
+	PentestThreatModelRunId *string
+
+	// List of finding IDs to revalidate. Required when jobType is REVALIDATION.
+	SelectedFindingIds []string
+
+	// Service role ARN for accessing customer resources.
+	ServiceRole *string
+
+	// List of source code repositories for static analysis.
+	SourceCode []PentestSourceCodeRepository
+
+	// Current status of the pentest job.
+	Status PentestJobStatus
+
+	// List of execution steps for the pentest job.
+	Steps []PentestStep
+
+	// Title or name of the penetration test.
+	Title *string
+
+	// Trust anchors for validating target endpoint TLS certificates, for endpoints
+	// served by a private/internal CA, an intermediate CA, or a self-signed
+	// certificate.
+	TrustedCaCertificates []PentestTrustedCaCertificate
+
+	// Timestamp when the pentest job was last updated.
+	UpdatedAt *time.Time
+
+	// VPC configuration that the security testing environment accesses.
+	VpcConfig *PentestVpcConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestJob) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestJob)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestJob) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Actors != nil {
+		serializePentestActorList(s, schemas.PentestJob_actors, v.Actors)
+	}
+	if v.CleanUpStrategy != "" {
+		s.WriteString(schemas.PentestJob_cleanUpStrategy, string(v.CleanUpStrategy))
+	}
+	if v.ClientCertificates != nil {
+		serializePentestClientCertificateList(s, schemas.PentestJob_clientCertificates, v.ClientCertificates)
+	}
+	if v.CodeRemediationStrategy != "" {
+		s.WriteString(schemas.PentestJob_codeRemediationStrategy, string(v.CodeRemediationStrategy))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PentestJob_createdAt, *v.CreatedAt)
+	}
+	if v.DisableManagedSkills != nil {
+		serializePentestSkillTypeList(s, schemas.PentestJob_disableManagedSkills, v.DisableManagedSkills)
+	}
+	if v.Documents != nil {
+		serializePentestDocumentList(s, schemas.PentestJob_documents, v.Documents)
+	}
+	if v.Endpoints != nil {
+		serializePentestEndpointList(s, schemas.PentestJob_endpoints, v.Endpoints)
+	}
+	if v.ErrorInformation != nil {
+		s.WriteStruct(schemas.PentestJob_errorInformation)
+		v.ErrorInformation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ExcludeRiskTypes != nil {
+		serializePentestRiskTypeList(s, schemas.PentestJob_excludeRiskTypes, v.ExcludeRiskTypes)
+	}
+	if v.ExecutionContext != nil {
+		serializePentestExecutionContextList(s, schemas.PentestJob_executionContext, v.ExecutionContext)
+	}
+	if v.IntegratedRepositories != nil {
+		serializePentestIntegratedRepositoryList(s, schemas.PentestJob_integratedRepositories, v.IntegratedRepositories)
+	}
+	if v.JobType != "" {
+		s.WriteString(schemas.PentestJob_jobType, string(v.JobType))
+	}
+	if v.LogConfig != nil {
+		s.WriteStruct(schemas.PentestJob_logConfig)
+		v.LogConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MaxTaskHours != nil {
+		s.WriteFloat64(schemas.PentestJob_maxTaskHours, *v.MaxTaskHours)
+	}
+	if v.NetworkTrafficConfig != nil {
+		s.WriteStruct(schemas.PentestJob_networkTrafficConfig)
+		v.NetworkTrafficConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Overview != nil {
+		s.WriteString(schemas.PentestJob_overview, *v.Overview)
+	}
+	if v.PentestId != nil {
+		s.WriteString(schemas.PentestJob_pentestId, *v.PentestId)
+	}
+	if v.PentestJobId != nil {
+		s.WriteString(schemas.PentestJob_pentestJobId, *v.PentestJobId)
+	}
+	if v.PentestThreatModelRunId != nil {
+		s.WriteString(schemas.PentestJob_pentestThreatModelRunId, *v.PentestThreatModelRunId)
+	}
+	if v.SelectedFindingIds != nil {
+		serializeStringList(s, schemas.PentestJob_selectedFindingIds, v.SelectedFindingIds)
+	}
+	if v.ServiceRole != nil {
+		s.WriteString(schemas.PentestJob_serviceRole, *v.ServiceRole)
+	}
+	if v.SourceCode != nil {
+		serializePentestSourceCodeRepositoryList(s, schemas.PentestJob_sourceCode, v.SourceCode)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PentestJob_status, string(v.Status))
+	}
+	if v.Steps != nil {
+		serializePentestStepList(s, schemas.PentestJob_steps, v.Steps)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.PentestJob_title, *v.Title)
+	}
+	if v.TrustedCaCertificates != nil {
+		serializePentestTrustedCaCertificateList(s, schemas.PentestJob_trustedCaCertificates, v.TrustedCaCertificates)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestJob_updatedAt, *v.UpdatedAt)
+	}
+	if v.VpcConfig != nil {
+		s.WriteStruct(schemas.PentestJob_vpcConfig)
+		v.VpcConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PentestJob) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestJob, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestJob_actors:
+			return deserializePentestActorList(d, schemas.PentestJob_actors, &v.Actors)
+		case schemas.PentestJob_cleanUpStrategy:
+			var ev string
+			if err := d.ReadString(schemas.PentestJob_cleanUpStrategy, &ev); err != nil {
+				return err
+			}
+			v.CleanUpStrategy = PentestCleanUpStrategy(ev)
+			return nil
+		case schemas.PentestJob_clientCertificates:
+			return deserializePentestClientCertificateList(d, schemas.PentestJob_clientCertificates, &v.ClientCertificates)
+		case schemas.PentestJob_codeRemediationStrategy:
+			var ev string
+			if err := d.ReadString(schemas.PentestJob_codeRemediationStrategy, &ev); err != nil {
+				return err
+			}
+			v.CodeRemediationStrategy = PentestCodeRemediationStrategy(ev)
+			return nil
+		case schemas.PentestJob_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestJob_createdAt, v.CreatedAt)
+		case schemas.PentestJob_disableManagedSkills:
+			return deserializePentestSkillTypeList(d, schemas.PentestJob_disableManagedSkills, &v.DisableManagedSkills)
+		case schemas.PentestJob_documents:
+			return deserializePentestDocumentList(d, schemas.PentestJob_documents, &v.Documents)
+		case schemas.PentestJob_endpoints:
+			return deserializePentestEndpointList(d, schemas.PentestJob_endpoints, &v.Endpoints)
+		case schemas.PentestJob_errorInformation:
+			v.ErrorInformation = &PentestErrorInformation{}
+			return v.ErrorInformation.Deserialize(d)
+		case schemas.PentestJob_excludeRiskTypes:
+			return deserializePentestRiskTypeList(d, schemas.PentestJob_excludeRiskTypes, &v.ExcludeRiskTypes)
+		case schemas.PentestJob_executionContext:
+			return deserializePentestExecutionContextList(d, schemas.PentestJob_executionContext, &v.ExecutionContext)
+		case schemas.PentestJob_integratedRepositories:
+			return deserializePentestIntegratedRepositoryList(d, schemas.PentestJob_integratedRepositories, &v.IntegratedRepositories)
+		case schemas.PentestJob_jobType:
+			var ev string
+			if err := d.ReadString(schemas.PentestJob_jobType, &ev); err != nil {
+				return err
+			}
+			v.JobType = PentestJobType(ev)
+			return nil
+		case schemas.PentestJob_logConfig:
+			v.LogConfig = &PentestCloudWatchLog{}
+			return v.LogConfig.Deserialize(d)
+		case schemas.PentestJob_maxTaskHours:
+			v.MaxTaskHours = new(float64)
+			return d.ReadFloat64(schemas.PentestJob_maxTaskHours, v.MaxTaskHours)
+		case schemas.PentestJob_networkTrafficConfig:
+			v.NetworkTrafficConfig = &PentestNetworkTrafficConfig{}
+			return v.NetworkTrafficConfig.Deserialize(d)
+		case schemas.PentestJob_overview:
+			v.Overview = new(string)
+			return d.ReadString(schemas.PentestJob_overview, v.Overview)
+		case schemas.PentestJob_pentestId:
+			v.PentestId = new(string)
+			return d.ReadString(schemas.PentestJob_pentestId, v.PentestId)
+		case schemas.PentestJob_pentestJobId:
+			v.PentestJobId = new(string)
+			return d.ReadString(schemas.PentestJob_pentestJobId, v.PentestJobId)
+		case schemas.PentestJob_pentestThreatModelRunId:
+			v.PentestThreatModelRunId = new(string)
+			return d.ReadString(schemas.PentestJob_pentestThreatModelRunId, v.PentestThreatModelRunId)
+		case schemas.PentestJob_selectedFindingIds:
+			return deserializeStringList(d, schemas.PentestJob_selectedFindingIds, &v.SelectedFindingIds)
+		case schemas.PentestJob_serviceRole:
+			v.ServiceRole = new(string)
+			return d.ReadString(schemas.PentestJob_serviceRole, v.ServiceRole)
+		case schemas.PentestJob_sourceCode:
+			return deserializePentestSourceCodeRepositoryList(d, schemas.PentestJob_sourceCode, &v.SourceCode)
+		case schemas.PentestJob_status:
+			var ev string
+			if err := d.ReadString(schemas.PentestJob_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PentestJobStatus(ev)
+			return nil
+		case schemas.PentestJob_steps:
+			return deserializePentestStepList(d, schemas.PentestJob_steps, &v.Steps)
+		case schemas.PentestJob_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.PentestJob_title, v.Title)
+		case schemas.PentestJob_trustedCaCertificates:
+			return deserializePentestTrustedCaCertificateList(d, schemas.PentestJob_trustedCaCertificates, &v.TrustedCaCertificates)
+		case schemas.PentestJob_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestJob_updatedAt, v.UpdatedAt)
+		case schemas.PentestJob_vpcConfig:
+			v.VpcConfig = &PentestVpcConfig{}
+			return v.VpcConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Summary information for a pentest job.
+type PentestJobSummary struct {
+
+	// Identifier of the parent penetration test.
+	//
+	// This member is required.
+	PentestId *string
+
+	// Unique identifier of the pentest job.
+	//
+	// This member is required.
+	PentestJobId *string
+
+	// Timestamp when the pentest job was created.
+	CreatedAt *time.Time
+
+	// Type of pentest job execution.
+	JobType PentestJobType
+
+	// Current status of the pentest job.
+	Status PentestJobStatus
+
+	// Title or name of the penetration test.
+	Title *string
+
+	// Timestamp when the pentest job was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestJobSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestJobSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestJobSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PentestJobSummary_createdAt, *v.CreatedAt)
+	}
+	if v.JobType != "" {
+		s.WriteString(schemas.PentestJobSummary_jobType, string(v.JobType))
+	}
+	if v.PentestId != nil {
+		s.WriteString(schemas.PentestJobSummary_pentestId, *v.PentestId)
+	}
+	if v.PentestJobId != nil {
+		s.WriteString(schemas.PentestJobSummary_pentestJobId, *v.PentestJobId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PentestJobSummary_status, string(v.Status))
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.PentestJobSummary_title, *v.Title)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestJobSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PentestJobSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestJobSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestJobSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestJobSummary_createdAt, v.CreatedAt)
+		case schemas.PentestJobSummary_jobType:
+			var ev string
+			if err := d.ReadString(schemas.PentestJobSummary_jobType, &ev); err != nil {
+				return err
+			}
+			v.JobType = PentestJobType(ev)
+			return nil
+		case schemas.PentestJobSummary_pentestId:
+			v.PentestId = new(string)
+			return d.ReadString(schemas.PentestJobSummary_pentestId, v.PentestId)
+		case schemas.PentestJobSummary_pentestJobId:
+			v.PentestJobId = new(string)
+			return d.ReadString(schemas.PentestJobSummary_pentestJobId, v.PentestJobId)
+		case schemas.PentestJobSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.PentestJobSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PentestJobStatus(ev)
+			return nil
+		case schemas.PentestJobSummary_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.PentestJobSummary_title, v.Title)
+		case schemas.PentestJobSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestJobSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Location information for execution logs.
+type PentestLogLocation struct {
+
+	// CloudWatch log information if logs are stored in CloudWatch.
+	CloudWatchLog *PentestCloudWatchLog
+
+	// Type of log storage.
+	LogType PentestLogType
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestLogLocation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestLogLocation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestLogLocation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudWatchLog != nil {
+		s.WriteStruct(schemas.PentestLogLocation_cloudWatchLog)
+		v.CloudWatchLog.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LogType != "" {
+		s.WriteString(schemas.PentestLogLocation_logType, string(v.LogType))
+	}
+}
+func (v *PentestLogLocation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestLogLocation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestLogLocation_cloudWatchLog:
+			v.CloudWatchLog = &PentestCloudWatchLog{}
+			return v.CloudWatchLog.Deserialize(d)
+		case schemas.PentestLogLocation_logType:
+			var ev string
+			if err := d.ReadString(schemas.PentestLogLocation_logType, &ev); err != nil {
+				return err
+			}
+			v.LogType = PentestLogType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Configuration for network traffic filtering.
+type PentestNetworkTrafficConfig struct {
+
+	// The list of custom HTTP headers to include in network traffic during testing.
+	CustomHeaders []PentestCustomHeader
+
+	// The list of network traffic rules that control which URLs are allowed or denied
+	// during testing.
+	Rules []PentestNetworkTrafficRule
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestNetworkTrafficConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestNetworkTrafficConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestNetworkTrafficConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomHeaders != nil {
+		serializePentestCustomHeaderList(s, schemas.PentestNetworkTrafficConfig_customHeaders, v.CustomHeaders)
+	}
+	if v.Rules != nil {
+		serializePentestNetworkTrafficRuleList(s, schemas.PentestNetworkTrafficConfig_rules, v.Rules)
+	}
+}
+func (v *PentestNetworkTrafficConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestNetworkTrafficConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestNetworkTrafficConfig_customHeaders:
+			return deserializePentestCustomHeaderList(d, schemas.PentestNetworkTrafficConfig_customHeaders, &v.CustomHeaders)
+		case schemas.PentestNetworkTrafficConfig_rules:
+			return deserializePentestNetworkTrafficRuleList(d, schemas.PentestNetworkTrafficConfig_rules, &v.Rules)
+		}
+		return nil
+	})
+}
+
+// Network traffic filtering rules.
+type PentestNetworkTrafficRule struct {
+
+	// Action to take when the rule matches.
+	Effect PentestNetworkTrafficRuleEffect
+
+	// Type of network traffic rule.
+	NetworkTrafficRuleType PentestNetworkTrafficRuleType
+
+	// Pattern to match against.
+	Pattern *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestNetworkTrafficRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestNetworkTrafficRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestNetworkTrafficRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Effect != "" {
+		s.WriteString(schemas.PentestNetworkTrafficRule_effect, string(v.Effect))
+	}
+	if v.NetworkTrafficRuleType != "" {
+		s.WriteString(schemas.PentestNetworkTrafficRule_networkTrafficRuleType, string(v.NetworkTrafficRuleType))
+	}
+	if v.Pattern != nil {
+		s.WriteString(schemas.PentestNetworkTrafficRule_pattern, *v.Pattern)
+	}
+}
+func (v *PentestNetworkTrafficRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestNetworkTrafficRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestNetworkTrafficRule_effect:
+			var ev string
+			if err := d.ReadString(schemas.PentestNetworkTrafficRule_effect, &ev); err != nil {
+				return err
+			}
+			v.Effect = PentestNetworkTrafficRuleEffect(ev)
+			return nil
+		case schemas.PentestNetworkTrafficRule_networkTrafficRuleType:
+			var ev string
+			if err := d.ReadString(schemas.PentestNetworkTrafficRule_networkTrafficRuleType, &ev); err != nil {
+				return err
+			}
+			v.NetworkTrafficRuleType = PentestNetworkTrafficRuleType(ev)
+			return nil
+		case schemas.PentestNetworkTrafficRule_pattern:
+			v.Pattern = new(string)
+			return d.ReadString(schemas.PentestNetworkTrafficRule_pattern, v.Pattern)
+		}
+		return nil
+	})
+}
+
+// Provider-specific capabilities for integrated resources.
+//
+// The following types satisfy this interface:
+//
+//	PentestProviderResourceCapabilitiesMemberGithub
+//	PentestProviderResourceCapabilitiesMemberGitlab
+type PentestProviderResourceCapabilities interface {
+	isPentestProviderResourceCapabilities()
+}
+
+// The capabilities of a GitHub repository.
+type PentestProviderResourceCapabilitiesMemberGithub struct {
+	Value PentestGitHubResourceCapabilities
+
+	noSmithyDocumentSerde
+}
+
+func (*PentestProviderResourceCapabilitiesMemberGithub) isPentestProviderResourceCapabilities() {}
+func (v *PentestProviderResourceCapabilitiesMemberGithub) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestProviderResourceCapabilities_github)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PentestProviderResourceCapabilitiesMemberGithub) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The capabilities of a GitLab project.
+type PentestProviderResourceCapabilitiesMemberGitlab struct {
+	Value PentestGitLabResourceCapabilities
+
+	noSmithyDocumentSerde
+}
+
+func (*PentestProviderResourceCapabilitiesMemberGitlab) isPentestProviderResourceCapabilities() {}
+func (v *PentestProviderResourceCapabilitiesMemberGitlab) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestProviderResourceCapabilities_gitlab)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PentestProviderResourceCapabilitiesMemberGitlab) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Information about a source code repository for static analysis.
+type PentestSourceCodeRepository struct {
+
+	// S3 storage location of the repository.
+	S3Location *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestSourceCodeRepository) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestSourceCodeRepository)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestSourceCodeRepository) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3Location != nil {
+		s.WriteString(schemas.PentestSourceCodeRepository_s3Location, *v.S3Location)
+	}
+}
+func (v *PentestSourceCodeRepository) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestSourceCodeRepository, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestSourceCodeRepository_s3Location:
+			v.S3Location = new(string)
+			return d.ReadString(schemas.PentestSourceCodeRepository_s3Location, v.S3Location)
+		}
+		return nil
+	})
+}
+
+// Represents a single step in pentest job execution.
+type PentestStep struct {
+
+	// Timestamp when the step was created.
+	CreatedAt *time.Time
+
+	// Name of the execution step.
+	Name PentestStepName
+
+	// Current status of the step.
+	Status PentestStepStatus
+
+	// Timestamp when the step was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestStep) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestStep)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestStep) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PentestStep_createdAt, *v.CreatedAt)
+	}
+	if v.Name != "" {
+		s.WriteString(schemas.PentestStep_name, string(v.Name))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PentestStep_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestStep_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PentestStep) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestStep, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestStep_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestStep_createdAt, v.CreatedAt)
+		case schemas.PentestStep_name:
+			var ev string
+			if err := d.ReadString(schemas.PentestStep_name, &ev); err != nil {
+				return err
+			}
+			v.Name = PentestStepName(ev)
+			return nil
+		case schemas.PentestStep_status:
+			var ev string
+			if err := d.ReadString(schemas.PentestStep_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PentestStepStatus(ev)
+			return nil
+		case schemas.PentestStep_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestStep_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Summary information for a penetration test.
+type PentestSummary struct {
+
+	// ID of the Continuum Environment the pentest is in.
+	//
+	// This member is required.
+	EnvironmentId *string
+
+	// Unique identifier for the pentest.
+	//
+	// This member is required.
+	PentestId *string
+
+	// Title or name of the penetration test.
+	//
+	// This member is required.
+	Title *string
+
+	// Timestamp when the pentest was created.
+	CreatedAt *time.Time
+
+	// Timestamp when the pentest was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PentestSummary_createdAt, *v.CreatedAt)
+	}
+	if v.EnvironmentId != nil {
+		s.WriteString(schemas.PentestSummary_environmentId, *v.EnvironmentId)
+	}
+	if v.PentestId != nil {
+		s.WriteString(schemas.PentestSummary_pentestId, *v.PentestId)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.PentestSummary_title, *v.Title)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PentestSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestSummary_createdAt, v.CreatedAt)
+		case schemas.PentestSummary_environmentId:
+			v.EnvironmentId = new(string)
+			return d.ReadString(schemas.PentestSummary_environmentId, v.EnvironmentId)
+		case schemas.PentestSummary_pentestId:
+			v.PentestId = new(string)
+			return d.ReadString(schemas.PentestSummary_pentestId, v.PentestId)
+		case schemas.PentestSummary_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.PentestSummary_title, v.Title)
+		case schemas.PentestSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Represents a specific security testing task within a penetration test.
+type PentestTask struct {
+
+	// Unique identifier for the task.
+	//
+	// This member is required.
+	TaskId *string
+
+	// List of categories associated with this task.
+	Categories []PentestCategory
+
+	// Timestamp when the task was created.
+	CreatedAt *time.Time
+
+	// Detailed description of the task's purpose and scope.
+	Description *string
+
+	// ID of the Continuum Environment.
+	EnvironmentId *string
+
+	// Current status of the task execution.
+	ExecutionStatus PentestTaskExecutionStatus
+
+	// Location of execution logs for auditing and review.
+	LogsLocation *PentestLogLocation
+
+	// Identifier of the parent penetration test.
+	PentestId *string
+
+	// Identifier of the pentest job that ran this task.
+	PentestJobId *string
+
+	// Type of security risk this task is designed to test.
+	RiskType PentestRiskType
+
+	// Active work hours for the task.
+	TaskHours *float64
+
+	// Title or name of the task.
+	Title *string
+
+	// Timestamp when the task was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestTask) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestTask)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestTask) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Categories != nil {
+		serializePentestCategoryList(s, schemas.PentestTask_categories, v.Categories)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PentestTask_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.PentestTask_description, *v.Description)
+	}
+	if v.EnvironmentId != nil {
+		s.WriteString(schemas.PentestTask_environmentId, *v.EnvironmentId)
+	}
+	if v.ExecutionStatus != "" {
+		s.WriteString(schemas.PentestTask_executionStatus, string(v.ExecutionStatus))
+	}
+	if v.LogsLocation != nil {
+		s.WriteStruct(schemas.PentestTask_logsLocation)
+		v.LogsLocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PentestId != nil {
+		s.WriteString(schemas.PentestTask_pentestId, *v.PentestId)
+	}
+	if v.PentestJobId != nil {
+		s.WriteString(schemas.PentestTask_pentestJobId, *v.PentestJobId)
+	}
+	if v.RiskType != "" {
+		s.WriteString(schemas.PentestTask_riskType, string(v.RiskType))
+	}
+	if v.TaskHours != nil {
+		s.WriteFloat64(schemas.PentestTask_taskHours, *v.TaskHours)
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.PentestTask_taskId, *v.TaskId)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.PentestTask_title, *v.Title)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestTask_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PentestTask) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestTask, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestTask_categories:
+			return deserializePentestCategoryList(d, schemas.PentestTask_categories, &v.Categories)
+		case schemas.PentestTask_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestTask_createdAt, v.CreatedAt)
+		case schemas.PentestTask_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.PentestTask_description, v.Description)
+		case schemas.PentestTask_environmentId:
+			v.EnvironmentId = new(string)
+			return d.ReadString(schemas.PentestTask_environmentId, v.EnvironmentId)
+		case schemas.PentestTask_executionStatus:
+			var ev string
+			if err := d.ReadString(schemas.PentestTask_executionStatus, &ev); err != nil {
+				return err
+			}
+			v.ExecutionStatus = PentestTaskExecutionStatus(ev)
+			return nil
+		case schemas.PentestTask_logsLocation:
+			v.LogsLocation = &PentestLogLocation{}
+			return v.LogsLocation.Deserialize(d)
+		case schemas.PentestTask_pentestId:
+			v.PentestId = new(string)
+			return d.ReadString(schemas.PentestTask_pentestId, v.PentestId)
+		case schemas.PentestTask_pentestJobId:
+			v.PentestJobId = new(string)
+			return d.ReadString(schemas.PentestTask_pentestJobId, v.PentestJobId)
+		case schemas.PentestTask_riskType:
+			var ev string
+			if err := d.ReadString(schemas.PentestTask_riskType, &ev); err != nil {
+				return err
+			}
+			v.RiskType = PentestRiskType(ev)
+			return nil
+		case schemas.PentestTask_taskHours:
+			v.TaskHours = new(float64)
+			return d.ReadFloat64(schemas.PentestTask_taskHours, v.TaskHours)
+		case schemas.PentestTask_taskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.PentestTask_taskId, v.TaskId)
+		case schemas.PentestTask_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.PentestTask_title, v.Title)
+		case schemas.PentestTask_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestTask_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Summary information for a security testing task.
+type PentestTaskSummary struct {
+
+	// Unique identifier for the task.
+	//
+	// This member is required.
+	TaskId *string
+
+	// Timestamp when the task was created.
+	CreatedAt *time.Time
+
+	// ID of the Continuum Environment.
+	EnvironmentId *string
+
+	// Current status of the task execution.
+	ExecutionStatus PentestTaskExecutionStatus
+
+	// Identifier of the parent penetration test.
+	PentestId *string
+
+	// Identifier of the pentest job that ran this task.
+	PentestJobId *string
+
+	// Type of security risk this task is designed to test.
+	RiskType PentestRiskType
+
+	// Active work hours for the task.
+	TaskHours *float64
+
+	// Title or name of the task.
+	Title *string
+
+	// Timestamp when the task was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestTaskSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestTaskSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestTaskSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PentestTaskSummary_createdAt, *v.CreatedAt)
+	}
+	if v.EnvironmentId != nil {
+		s.WriteString(schemas.PentestTaskSummary_environmentId, *v.EnvironmentId)
+	}
+	if v.ExecutionStatus != "" {
+		s.WriteString(schemas.PentestTaskSummary_executionStatus, string(v.ExecutionStatus))
+	}
+	if v.PentestId != nil {
+		s.WriteString(schemas.PentestTaskSummary_pentestId, *v.PentestId)
+	}
+	if v.PentestJobId != nil {
+		s.WriteString(schemas.PentestTaskSummary_pentestJobId, *v.PentestJobId)
+	}
+	if v.RiskType != "" {
+		s.WriteString(schemas.PentestTaskSummary_riskType, string(v.RiskType))
+	}
+	if v.TaskHours != nil {
+		s.WriteFloat64(schemas.PentestTaskSummary_taskHours, *v.TaskHours)
+	}
+	if v.TaskId != nil {
+		s.WriteString(schemas.PentestTaskSummary_taskId, *v.TaskId)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.PentestTaskSummary_title, *v.Title)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestTaskSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PentestTaskSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestTaskSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestTaskSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestTaskSummary_createdAt, v.CreatedAt)
+		case schemas.PentestTaskSummary_environmentId:
+			v.EnvironmentId = new(string)
+			return d.ReadString(schemas.PentestTaskSummary_environmentId, v.EnvironmentId)
+		case schemas.PentestTaskSummary_executionStatus:
+			var ev string
+			if err := d.ReadString(schemas.PentestTaskSummary_executionStatus, &ev); err != nil {
+				return err
+			}
+			v.ExecutionStatus = PentestTaskExecutionStatus(ev)
+			return nil
+		case schemas.PentestTaskSummary_pentestId:
+			v.PentestId = new(string)
+			return d.ReadString(schemas.PentestTaskSummary_pentestId, v.PentestId)
+		case schemas.PentestTaskSummary_pentestJobId:
+			v.PentestJobId = new(string)
+			return d.ReadString(schemas.PentestTaskSummary_pentestJobId, v.PentestJobId)
+		case schemas.PentestTaskSummary_riskType:
+			var ev string
+			if err := d.ReadString(schemas.PentestTaskSummary_riskType, &ev); err != nil {
+				return err
+			}
+			v.RiskType = PentestRiskType(ev)
+			return nil
+		case schemas.PentestTaskSummary_taskHours:
+			v.TaskHours = new(float64)
+			return d.ReadFloat64(schemas.PentestTaskSummary_taskHours, v.TaskHours)
+		case schemas.PentestTaskSummary_taskId:
+			v.TaskId = new(string)
+			return d.ReadString(schemas.PentestTaskSummary_taskId, v.TaskId)
+		case schemas.PentestTaskSummary_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.PentestTaskSummary_title, v.Title)
+		case schemas.PentestTaskSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestTaskSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// A threat identified by a pentest threat model run.
+type PentestThreat struct {
+
+	// The data flow diagram element this threat is anchored to.
+	Anchor *PentestThreatAnchorShape
+
+	// The date and time the threat was created, in UTC format.
+	CreatedAt *time.Time
+
+	// Whether a customer or the service created the threat.
+	CreatedBy PentestThreatActor
+
+	// The source code files supporting the threat.
+	Evidence []PentestThreatEvidenceShape
+
+	// The specific assets affected by the threat.
+	ImpactedAssets []string
+
+	// The unique identifier of the pentest threat model run that produced the threat.
+	PentestThreatModelRunId *string
+
+	// The conditions required for the threat to be exploitable.
+	Prerequisites *string
+
+	// The recommended mitigation guidance for this threat.
+	Recommendation *string
+
+	// The severity of the threat.
+	Severity PentestThreatSeverity
+
+	// The natural-language threat statement.
+	Statement *string
+
+	// The status of the threat.
+	Status PentestThreatStatus
+
+	// The STRIDE categories applicable to this threat.
+	Stride []StrideCategory
+
+	// What the threat source can do.
+	ThreatAction *string
+
+	// The unique identifier of the threat.
+	ThreatId *string
+
+	// The direct consequence of the threat action.
+	ThreatImpact *string
+
+	// The actor or origin of the threat.
+	ThreatSource *string
+
+	// A short title summarizing the threat.
+	Title *string
+
+	// The date and time the threat was last updated, in UTC format.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestThreat) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestThreat)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestThreat) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Anchor != nil {
+		s.WriteStruct(schemas.PentestThreat_anchor)
+		v.Anchor.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PentestThreat_createdAt, *v.CreatedAt)
+	}
+	if v.CreatedBy != "" {
+		s.WriteString(schemas.PentestThreat_createdBy, string(v.CreatedBy))
+	}
+	if v.Evidence != nil {
+		serializePentestThreatEvidenceList(s, schemas.PentestThreat_evidence, v.Evidence)
+	}
+	if v.ImpactedAssets != nil {
+		serializeSensitiveThreatTextList(s, schemas.PentestThreat_impactedAssets, v.ImpactedAssets)
+	}
+	if v.PentestThreatModelRunId != nil {
+		s.WriteString(schemas.PentestThreat_pentestThreatModelRunId, *v.PentestThreatModelRunId)
+	}
+	if v.Prerequisites != nil {
+		s.WriteString(schemas.PentestThreat_prerequisites, *v.Prerequisites)
+	}
+	if v.Recommendation != nil {
+		s.WriteString(schemas.PentestThreat_recommendation, *v.Recommendation)
+	}
+	if v.Severity != "" {
+		s.WriteString(schemas.PentestThreat_severity, string(v.Severity))
+	}
+	if v.Statement != nil {
+		s.WriteString(schemas.PentestThreat_statement, *v.Statement)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PentestThreat_status, string(v.Status))
+	}
+	if v.Stride != nil {
+		serializeStrideCategoryList(s, schemas.PentestThreat_stride, v.Stride)
+	}
+	if v.ThreatAction != nil {
+		s.WriteString(schemas.PentestThreat_threatAction, *v.ThreatAction)
+	}
+	if v.ThreatId != nil {
+		s.WriteString(schemas.PentestThreat_threatId, *v.ThreatId)
+	}
+	if v.ThreatImpact != nil {
+		s.WriteString(schemas.PentestThreat_threatImpact, *v.ThreatImpact)
+	}
+	if v.ThreatSource != nil {
+		s.WriteString(schemas.PentestThreat_threatSource, *v.ThreatSource)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.PentestThreat_title, *v.Title)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestThreat_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PentestThreat) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestThreat, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestThreat_anchor:
+			v.Anchor = &PentestThreatAnchorShape{}
+			return v.Anchor.Deserialize(d)
+		case schemas.PentestThreat_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestThreat_createdAt, v.CreatedAt)
+		case schemas.PentestThreat_createdBy:
+			var ev string
+			if err := d.ReadString(schemas.PentestThreat_createdBy, &ev); err != nil {
+				return err
+			}
+			v.CreatedBy = PentestThreatActor(ev)
+			return nil
+		case schemas.PentestThreat_evidence:
+			return deserializePentestThreatEvidenceList(d, schemas.PentestThreat_evidence, &v.Evidence)
+		case schemas.PentestThreat_impactedAssets:
+			return deserializeSensitiveThreatTextList(d, schemas.PentestThreat_impactedAssets, &v.ImpactedAssets)
+		case schemas.PentestThreat_pentestThreatModelRunId:
+			v.PentestThreatModelRunId = new(string)
+			return d.ReadString(schemas.PentestThreat_pentestThreatModelRunId, v.PentestThreatModelRunId)
+		case schemas.PentestThreat_prerequisites:
+			v.Prerequisites = new(string)
+			return d.ReadString(schemas.PentestThreat_prerequisites, v.Prerequisites)
+		case schemas.PentestThreat_recommendation:
+			v.Recommendation = new(string)
+			return d.ReadString(schemas.PentestThreat_recommendation, v.Recommendation)
+		case schemas.PentestThreat_severity:
+			var ev string
+			if err := d.ReadString(schemas.PentestThreat_severity, &ev); err != nil {
+				return err
+			}
+			v.Severity = PentestThreatSeverity(ev)
+			return nil
+		case schemas.PentestThreat_statement:
+			v.Statement = new(string)
+			return d.ReadString(schemas.PentestThreat_statement, v.Statement)
+		case schemas.PentestThreat_status:
+			var ev string
+			if err := d.ReadString(schemas.PentestThreat_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PentestThreatStatus(ev)
+			return nil
+		case schemas.PentestThreat_stride:
+			return deserializeStrideCategoryList(d, schemas.PentestThreat_stride, &v.Stride)
+		case schemas.PentestThreat_threatAction:
+			v.ThreatAction = new(string)
+			return d.ReadString(schemas.PentestThreat_threatAction, v.ThreatAction)
+		case schemas.PentestThreat_threatId:
+			v.ThreatId = new(string)
+			return d.ReadString(schemas.PentestThreat_threatId, v.ThreatId)
+		case schemas.PentestThreat_threatImpact:
+			v.ThreatImpact = new(string)
+			return d.ReadString(schemas.PentestThreat_threatImpact, v.ThreatImpact)
+		case schemas.PentestThreat_threatSource:
+			v.ThreatSource = new(string)
+			return d.ReadString(schemas.PentestThreat_threatSource, v.ThreatSource)
+		case schemas.PentestThreat_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.PentestThreat_title, v.Title)
+		case schemas.PentestThreat_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestThreat_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// The data flow diagram element that a threat is anchored to.
+type PentestThreatAnchorShape struct {
+
+	// The identifier of the data flow diagram element.
+	Id *string
+
+	// The kind of data flow diagram element.
+	Kind *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestThreatAnchorShape) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestThreatAnchorShape)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestThreatAnchorShape) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.PentestThreatAnchorShape_id, *v.Id)
+	}
+	if v.Kind != nil {
+		s.WriteString(schemas.PentestThreatAnchorShape_kind, *v.Kind)
+	}
+}
+func (v *PentestThreatAnchorShape) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestThreatAnchorShape, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestThreatAnchorShape_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.PentestThreatAnchorShape_id, v.Id)
+		case schemas.PentestThreatAnchorShape_kind:
+			v.Kind = new(string)
+			return d.ReadString(schemas.PentestThreatAnchorShape_kind, v.Kind)
+		}
+		return nil
+	})
+}
+
+// A source code file that supports a threat.
+type PentestThreatEvidenceShape struct {
+
+	// The package identifier containing the evidence file.
+	PackageId *string
+
+	// A short statement citing the files that support the threat.
+	Path *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestThreatEvidenceShape) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestThreatEvidenceShape)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestThreatEvidenceShape) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PackageId != nil {
+		s.WriteString(schemas.PentestThreatEvidenceShape_packageId, *v.PackageId)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.PentestThreatEvidenceShape_path, *v.Path)
+	}
+}
+func (v *PentestThreatEvidenceShape) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestThreatEvidenceShape, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestThreatEvidenceShape_packageId:
+			v.PackageId = new(string)
+			return d.ReadString(schemas.PentestThreatEvidenceShape_packageId, v.PackageId)
+		case schemas.PentestThreatEvidenceShape_path:
+			v.Path = new(string)
+			return d.ReadString(schemas.PentestThreatEvidenceShape_path, v.Path)
+		}
+		return nil
+	})
+}
+
+// A pentest threat model run, which identifies the threats to the application
+// under test.
+type PentestThreatModelRun struct {
+
+	// The date and time the pentest threat model run was created, in UTC format.
+	CreatedAt *time.Time
+
+	// List of documents used for threat modeling.
+	Documents []PentestDocumentInfo
+
+	// ID of the Continuum Environment the threat model run is in.
+	EnvironmentId *string
+
+	// Details of why the pentest threat model run ended without completing.
+	ErrorInformation *PentestErrorInformation
+
+	// The date and time the pentest threat model run execution ended, in UTC format.
+	ExecutionEndTime *time.Time
+
+	// The date and time the pentest threat model run execution started, in UTC format.
+	ExecutionStartTime *time.Time
+
+	// List of integrated code repositories for threat modeling.
+	IntegratedRepositories []PentestIntegratedRepository
+
+	// The unique identifier of the pentest that the threat model run belongs to.
+	PentestId *string
+
+	// The unique identifier of the pentest threat model run.
+	PentestThreatModelRunId *string
+
+	// List of source code repositories for threat modeling.
+	SourceCode []PentestSourceCodeRepository
+
+	// The status of the pentest threat model run.
+	Status PentestJobStatus
+
+	// System overview generated during threat modeling.
+	SystemOverview *string
+
+	// The title of the pentest threat model run.
+	Title *string
+
+	// The date and time the pentest threat model run was last updated, in UTC format.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestThreatModelRun) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestThreatModelRun)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestThreatModelRun) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PentestThreatModelRun_createdAt, *v.CreatedAt)
+	}
+	if v.Documents != nil {
+		serializePentestDocumentList(s, schemas.PentestThreatModelRun_documents, v.Documents)
+	}
+	if v.EnvironmentId != nil {
+		s.WriteString(schemas.PentestThreatModelRun_environmentId, *v.EnvironmentId)
+	}
+	if v.ErrorInformation != nil {
+		s.WriteStruct(schemas.PentestThreatModelRun_errorInformation)
+		v.ErrorInformation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ExecutionEndTime != nil {
+		s.WriteTime(schemas.PentestThreatModelRun_executionEndTime, *v.ExecutionEndTime)
+	}
+	if v.ExecutionStartTime != nil {
+		s.WriteTime(schemas.PentestThreatModelRun_executionStartTime, *v.ExecutionStartTime)
+	}
+	if v.IntegratedRepositories != nil {
+		serializePentestIntegratedRepositoryList(s, schemas.PentestThreatModelRun_integratedRepositories, v.IntegratedRepositories)
+	}
+	if v.PentestId != nil {
+		s.WriteString(schemas.PentestThreatModelRun_pentestId, *v.PentestId)
+	}
+	if v.PentestThreatModelRunId != nil {
+		s.WriteString(schemas.PentestThreatModelRun_pentestThreatModelRunId, *v.PentestThreatModelRunId)
+	}
+	if v.SourceCode != nil {
+		serializePentestSourceCodeRepositoryList(s, schemas.PentestThreatModelRun_sourceCode, v.SourceCode)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PentestThreatModelRun_status, string(v.Status))
+	}
+	if v.SystemOverview != nil {
+		s.WriteString(schemas.PentestThreatModelRun_systemOverview, *v.SystemOverview)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.PentestThreatModelRun_title, *v.Title)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestThreatModelRun_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PentestThreatModelRun) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestThreatModelRun, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestThreatModelRun_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestThreatModelRun_createdAt, v.CreatedAt)
+		case schemas.PentestThreatModelRun_documents:
+			return deserializePentestDocumentList(d, schemas.PentestThreatModelRun_documents, &v.Documents)
+		case schemas.PentestThreatModelRun_environmentId:
+			v.EnvironmentId = new(string)
+			return d.ReadString(schemas.PentestThreatModelRun_environmentId, v.EnvironmentId)
+		case schemas.PentestThreatModelRun_errorInformation:
+			v.ErrorInformation = &PentestErrorInformation{}
+			return v.ErrorInformation.Deserialize(d)
+		case schemas.PentestThreatModelRun_executionEndTime:
+			v.ExecutionEndTime = new(time.Time)
+			return d.ReadTime(schemas.PentestThreatModelRun_executionEndTime, v.ExecutionEndTime)
+		case schemas.PentestThreatModelRun_executionStartTime:
+			v.ExecutionStartTime = new(time.Time)
+			return d.ReadTime(schemas.PentestThreatModelRun_executionStartTime, v.ExecutionStartTime)
+		case schemas.PentestThreatModelRun_integratedRepositories:
+			return deserializePentestIntegratedRepositoryList(d, schemas.PentestThreatModelRun_integratedRepositories, &v.IntegratedRepositories)
+		case schemas.PentestThreatModelRun_pentestId:
+			v.PentestId = new(string)
+			return d.ReadString(schemas.PentestThreatModelRun_pentestId, v.PentestId)
+		case schemas.PentestThreatModelRun_pentestThreatModelRunId:
+			v.PentestThreatModelRunId = new(string)
+			return d.ReadString(schemas.PentestThreatModelRun_pentestThreatModelRunId, v.PentestThreatModelRunId)
+		case schemas.PentestThreatModelRun_sourceCode:
+			return deserializePentestSourceCodeRepositoryList(d, schemas.PentestThreatModelRun_sourceCode, &v.SourceCode)
+		case schemas.PentestThreatModelRun_status:
+			var ev string
+			if err := d.ReadString(schemas.PentestThreatModelRun_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PentestJobStatus(ev)
+			return nil
+		case schemas.PentestThreatModelRun_systemOverview:
+			v.SystemOverview = new(string)
+			return d.ReadString(schemas.PentestThreatModelRun_systemOverview, v.SystemOverview)
+		case schemas.PentestThreatModelRun_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.PentestThreatModelRun_title, v.Title)
+		case schemas.PentestThreatModelRun_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestThreatModelRun_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Summary information about a pentest threat model run.
+type PentestThreatModelRunSummary struct {
+
+	// The unique identifier of the pentest that the threat model run belongs to.
+	//
+	// This member is required.
+	PentestId *string
+
+	// The unique identifier of the pentest threat model run.
+	//
+	// This member is required.
+	PentestThreatModelRunId *string
+
+	// The date and time the pentest threat model run was created, in UTC format.
+	CreatedAt *time.Time
+
+	// ID of the Continuum Environment the threat model run is in.
+	EnvironmentId *string
+
+	// The status of the pentest threat model run.
+	Status PentestJobStatus
+
+	// The title of the pentest threat model run.
+	Title *string
+
+	// The date and time the pentest threat model run was last updated, in UTC format.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestThreatModelRunSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestThreatModelRunSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestThreatModelRunSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PentestThreatModelRunSummary_createdAt, *v.CreatedAt)
+	}
+	if v.EnvironmentId != nil {
+		s.WriteString(schemas.PentestThreatModelRunSummary_environmentId, *v.EnvironmentId)
+	}
+	if v.PentestId != nil {
+		s.WriteString(schemas.PentestThreatModelRunSummary_pentestId, *v.PentestId)
+	}
+	if v.PentestThreatModelRunId != nil {
+		s.WriteString(schemas.PentestThreatModelRunSummary_pentestThreatModelRunId, *v.PentestThreatModelRunId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PentestThreatModelRunSummary_status, string(v.Status))
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.PentestThreatModelRunSummary_title, *v.Title)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestThreatModelRunSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PentestThreatModelRunSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestThreatModelRunSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestThreatModelRunSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestThreatModelRunSummary_createdAt, v.CreatedAt)
+		case schemas.PentestThreatModelRunSummary_environmentId:
+			v.EnvironmentId = new(string)
+			return d.ReadString(schemas.PentestThreatModelRunSummary_environmentId, v.EnvironmentId)
+		case schemas.PentestThreatModelRunSummary_pentestId:
+			v.PentestId = new(string)
+			return d.ReadString(schemas.PentestThreatModelRunSummary_pentestId, v.PentestId)
+		case schemas.PentestThreatModelRunSummary_pentestThreatModelRunId:
+			v.PentestThreatModelRunId = new(string)
+			return d.ReadString(schemas.PentestThreatModelRunSummary_pentestThreatModelRunId, v.PentestThreatModelRunId)
+		case schemas.PentestThreatModelRunSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.PentestThreatModelRunSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PentestJobStatus(ev)
+			return nil
+		case schemas.PentestThreatModelRunSummary_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.PentestThreatModelRunSummary_title, v.Title)
+		case schemas.PentestThreatModelRunSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestThreatModelRunSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Summary information about a threat.
+type PentestThreatSummary struct {
+
+	// The date and time the threat was created, in UTC format.
+	CreatedAt *time.Time
+
+	// Whether a customer or the service created the threat.
+	CreatedBy PentestThreatActor
+
+	// The unique identifier of the pentest threat model run that produced the threat.
+	PentestThreatModelRunId *string
+
+	// The severity of the threat.
+	Severity PentestThreatSeverity
+
+	// The natural-language threat statement.
+	Statement *string
+
+	// The status of the threat.
+	Status PentestThreatStatus
+
+	// The STRIDE categories applicable to this threat.
+	Stride []StrideCategory
+
+	// The unique identifier of the threat.
+	ThreatId *string
+
+	// A short title summarizing the threat.
+	Title *string
+
+	// The date and time the threat was last updated, in UTC format.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestThreatSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestThreatSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestThreatSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PentestThreatSummary_createdAt, *v.CreatedAt)
+	}
+	if v.CreatedBy != "" {
+		s.WriteString(schemas.PentestThreatSummary_createdBy, string(v.CreatedBy))
+	}
+	if v.PentestThreatModelRunId != nil {
+		s.WriteString(schemas.PentestThreatSummary_pentestThreatModelRunId, *v.PentestThreatModelRunId)
+	}
+	if v.Severity != "" {
+		s.WriteString(schemas.PentestThreatSummary_severity, string(v.Severity))
+	}
+	if v.Statement != nil {
+		s.WriteString(schemas.PentestThreatSummary_statement, *v.Statement)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PentestThreatSummary_status, string(v.Status))
+	}
+	if v.Stride != nil {
+		serializeStrideCategoryList(s, schemas.PentestThreatSummary_stride, v.Stride)
+	}
+	if v.ThreatId != nil {
+		s.WriteString(schemas.PentestThreatSummary_threatId, *v.ThreatId)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.PentestThreatSummary_title, *v.Title)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PentestThreatSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PentestThreatSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestThreatSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestThreatSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestThreatSummary_createdAt, v.CreatedAt)
+		case schemas.PentestThreatSummary_createdBy:
+			var ev string
+			if err := d.ReadString(schemas.PentestThreatSummary_createdBy, &ev); err != nil {
+				return err
+			}
+			v.CreatedBy = PentestThreatActor(ev)
+			return nil
+		case schemas.PentestThreatSummary_pentestThreatModelRunId:
+			v.PentestThreatModelRunId = new(string)
+			return d.ReadString(schemas.PentestThreatSummary_pentestThreatModelRunId, v.PentestThreatModelRunId)
+		case schemas.PentestThreatSummary_severity:
+			var ev string
+			if err := d.ReadString(schemas.PentestThreatSummary_severity, &ev); err != nil {
+				return err
+			}
+			v.Severity = PentestThreatSeverity(ev)
+			return nil
+		case schemas.PentestThreatSummary_statement:
+			v.Statement = new(string)
+			return d.ReadString(schemas.PentestThreatSummary_statement, v.Statement)
+		case schemas.PentestThreatSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.PentestThreatSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PentestThreatStatus(ev)
+			return nil
+		case schemas.PentestThreatSummary_stride:
+			return deserializeStrideCategoryList(d, schemas.PentestThreatSummary_stride, &v.Stride)
+		case schemas.PentestThreatSummary_threatId:
+			v.ThreatId = new(string)
+			return d.ReadString(schemas.PentestThreatSummary_threatId, v.ThreatId)
+		case schemas.PentestThreatSummary_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.PentestThreatSummary_title, v.Title)
+		case schemas.PentestThreatSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PentestThreatSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Trust anchor used when validating a target endpoint's TLS certificate.
+type PentestTrustedCaCertificate struct {
+
+	// Where to read the certificate from.
+	//
+	// This member is required.
+	Source PentestCaCertificateSource
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestTrustedCaCertificate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestTrustedCaCertificate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestTrustedCaCertificate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Source != nil {
+		serializePentestCaCertificateSource(s, schemas.PentestTrustedCaCertificate_source, v.Source)
+	}
+}
+func (v *PentestTrustedCaCertificate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestTrustedCaCertificate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestTrustedCaCertificate_source:
+			return deserializePentestCaCertificateSource(d, schemas.PentestTrustedCaCertificate_source, &v.Source)
+		}
+		return nil
+	})
+}
+
+// Verification script metadata for reproducing a finding.
+type PentestVerificationScript struct {
+
+	// Environment variables required to run the script (redacted values).
+	EnvVars []PentestVerificationScriptEnvVar
+
+	// Instructions for running the script.
+	Instructions *string
+
+	// Type of script: python or bash.
+	ScriptType *string
+
+	// Script URL.
+	ScriptUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestVerificationScript) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestVerificationScript)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestVerificationScript) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnvVars != nil {
+		serializePentestVerificationScriptEnvVarList(s, schemas.PentestVerificationScript_envVars, v.EnvVars)
+	}
+	if v.Instructions != nil {
+		s.WriteString(schemas.PentestVerificationScript_instructions, *v.Instructions)
+	}
+	if v.ScriptType != nil {
+		s.WriteString(schemas.PentestVerificationScript_scriptType, *v.ScriptType)
+	}
+	if v.ScriptUrl != nil {
+		s.WriteString(schemas.PentestVerificationScript_scriptUrl, *v.ScriptUrl)
+	}
+}
+func (v *PentestVerificationScript) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestVerificationScript, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestVerificationScript_envVars:
+			return deserializePentestVerificationScriptEnvVarList(d, schemas.PentestVerificationScript_envVars, &v.EnvVars)
+		case schemas.PentestVerificationScript_instructions:
+			v.Instructions = new(string)
+			return d.ReadString(schemas.PentestVerificationScript_instructions, v.Instructions)
+		case schemas.PentestVerificationScript_scriptType:
+			v.ScriptType = new(string)
+			return d.ReadString(schemas.PentestVerificationScript_scriptType, v.ScriptType)
+		case schemas.PentestVerificationScript_scriptUrl:
+			v.ScriptUrl = new(string)
+			return d.ReadString(schemas.PentestVerificationScript_scriptUrl, v.ScriptUrl)
+		}
+		return nil
+	})
+}
+
+// Environment variable for a verification script.
+type PentestVerificationScriptEnvVar struct {
+
+	// Environment variable name.
+	Name *string
+
+	// Environment variable value.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestVerificationScriptEnvVar) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestVerificationScriptEnvVar)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestVerificationScriptEnvVar) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.PentestVerificationScriptEnvVar_name, *v.Name)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.PentestVerificationScriptEnvVar_value, *v.Value)
+	}
+}
+func (v *PentestVerificationScriptEnvVar) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestVerificationScriptEnvVar, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestVerificationScriptEnvVar_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PentestVerificationScriptEnvVar_name, v.Name)
+		case schemas.PentestVerificationScriptEnvVar_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.PentestVerificationScriptEnvVar_value, v.Value)
+		}
+		return nil
+	})
+}
+
+// Customer VPC configuration that the security testing environment accesses.
+type PentestVpc struct {
+
+	// List of security group ARNs in the customer VPC.
+	//
+	// This member is required.
+	SecurityGroupArns []string
+
+	// List of subnet ARNs in the customer VPC.
+	//
+	// This member is required.
+	SubnetArns []string
+
+	// ARN of the customer VPC.
+	//
+	// This member is required.
+	VpcArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestVpc) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestVpc)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestVpc) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecurityGroupArns != nil {
+		serializePentestSecurityGroupArns(s, schemas.PentestVpc_securityGroupArns, v.SecurityGroupArns)
+	}
+	if v.SubnetArns != nil {
+		serializePentestSubnetArns(s, schemas.PentestVpc_subnetArns, v.SubnetArns)
+	}
+	if v.VpcArn != nil {
+		s.WriteString(schemas.PentestVpc_vpcArn, *v.VpcArn)
+	}
+}
+func (v *PentestVpc) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestVpc, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestVpc_securityGroupArns:
+			return deserializePentestSecurityGroupArns(d, schemas.PentestVpc_securityGroupArns, &v.SecurityGroupArns)
+		case schemas.PentestVpc_subnetArns:
+			return deserializePentestSubnetArns(d, schemas.PentestVpc_subnetArns, &v.SubnetArns)
+		case schemas.PentestVpc_vpcArn:
+			v.VpcArn = new(string)
+			return d.ReadString(schemas.PentestVpc_vpcArn, v.VpcArn)
+		}
+		return nil
+	})
+}
+
+// Customer VPC configuration that the security testing environment accesses.
+type PentestVpcConfig struct {
+
+	// List of security group ARNs in the customer VPC.
+	SecurityGroupArns []string
+
+	// List of subnet ARNs in the customer VPC.
+	SubnetArns []string
+
+	// ARN of the customer VPC.
+	VpcArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PentestVpcConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PentestVpcConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PentestVpcConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecurityGroupArns != nil {
+		serializePentestVpcConfigSecurityGroupArns(s, schemas.PentestVpcConfig_securityGroupArns, v.SecurityGroupArns)
+	}
+	if v.SubnetArns != nil {
+		serializePentestVpcConfigSubnetArns(s, schemas.PentestVpcConfig_subnetArns, v.SubnetArns)
+	}
+	if v.VpcArn != nil {
+		s.WriteString(schemas.PentestVpcConfig_vpcArn, *v.VpcArn)
+	}
+}
+func (v *PentestVpcConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PentestVpcConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PentestVpcConfig_securityGroupArns:
+			return deserializePentestVpcConfigSecurityGroupArns(d, schemas.PentestVpcConfig_securityGroupArns, &v.SecurityGroupArns)
+		case schemas.PentestVpcConfig_subnetArns:
+			return deserializePentestVpcConfigSubnetArns(d, schemas.PentestVpcConfig_subnetArns, &v.SubnetArns)
+		case schemas.PentestVpcConfig_vpcArn:
+			v.VpcArn = new(string)
+			return d.ReadString(schemas.PentestVpcConfig_vpcArn, v.VpcArn)
+		}
+		return nil
+	})
+}
+
+// Validation's result for one finding within a multi-finding bundle.
+type PerFindingResult struct {
+
+	// The exploitable.
+	//
+	// This member is required.
+	Exploitable ExploitabilityVerdict
+
+	// The identifier of the finding.
+	//
+	// This member is required.
+	FindingId *string
+
+	// The confidence.
 	Confidence *float64
 
-	// Exploit artifact produced for this finding, when there was one.
+	// A concrete exploit payload and the effect validation observed from it.
 	ExploitArtifact *ValidationExploitArtifact
 
-	// Per-flow verdicts recorded for this finding.
+	// The flow Verdicts.
 	FlowVerdicts []FlowVerdict
 
-	// Reasoning chain recorded for this finding.
+	// The reasoning Chain.
 	ReasoningChain []ReasoningStep
 
 	noSmithyDocumentSerde
@@ -4529,47 +8609,43 @@ func (v *PolicySummary) Deserialize(d smithy.ShapeDeserializer) error {
 // One producer's conclusion about one subject on one scoring dimension.
 type PrevalidationSignal struct {
 
-	// The deterministic values the producer computed from its assessment.
+	// Deterministic values the producer computed from its assessment, as distinct
+	// from the assessment itself.
 	Computed *SignalComputation
 
-	// The producer's conclusion.
+	// The conclusion.
 	Conclusion *string
 
-	// The producer's confidence in this conclusion, on its native 0-1 scale. Absent
-	// when the stored value falls outside 0-1.
+	// The confidence.
 	Confidence *float64
 
-	// Why the producer is or is not sure, kept structured rather than prose.
+	// A producer's structured rationale for a signal's confidence.
 	ConfidenceReasoning *SignalConfidenceReasoning
 
-	// The axis this signal speaks to. Absent when the producer reported a dimension
-	// with no mapping yet.
+	// The dimension.
 	Dimension SignalDimension
 
-	// What validation established about exploitability, on an exploitability signal.
-	// This summarizes the verdict the signal was derived from; the proof itself is the
-	// VALIDATION_EVIDENCE artifact it cites.
+	// What validation established about exploitability, as summarized onto the
+	// scoring signal derived from it.
 	Exploitability *SignalExploitability
 
-	// The three impact dimensions an impact signal assessed, each with the basis the
-	// producer had for it. These are what the computed impact band is derived from.
+	// The three impact dimensions an impact signal assessed. The computed impact band
+	// is derived from attackerGains and blastRadius, then shifted by targetValue.
 	ImpactDimensions *SignalImpactDimensions
 
-	// The four exploit preconditions a likelihood signal assessed, each with the
-	// basis the producer had for it.
+	// The four preconditions a likelihood signal assessed.
 	Preconditions *SignalPreconditions
 
-	// Stable name of the producer that emitted this signal.
+	// The identifier of the producer.
 	ProducerId *string
 
-	// Version of that producer.
+	// The producer Version.
 	ProducerVersion *string
 
-	// The signal's own rating. This is an input to scoring and is NOT the finding's
-	// severity.
+	// The signal Strength.
 	SignalStrength SignalStrength
 
-	// What this signal is about, such as a finding or issue reference.
+	// The subject Ref.
 	SubjectRef *string
 
 	noSmithyDocumentSerde
@@ -4685,10 +8761,10 @@ func (v *PrevalidationSignal) Deserialize(d smithy.ShapeDeserializer) error {
 // prevalidation signals.
 type PrevalidationSignalsBody struct {
 
-	// The agent that produced this signal set.
+	// The produced By.
 	ProducedBy *string
 
-	// The signals backing the Issue's proposed severity.
+	// The signals.
 	Signals []PrevalidationSignal
 
 	noSmithyDocumentSerde
@@ -4733,7 +8809,8 @@ type ProviderConfiguration interface {
 	isProviderConfiguration()
 }
 
-// Configuration for a GitHub.com integration.
+// Configuration for a GitHub.com integration using the OAuth authorization code
+// flow.
 type ProviderConfigurationMemberGithub struct {
 	Value GitHubConfiguration
 
@@ -4750,7 +8827,7 @@ func (v *ProviderConfigurationMemberGithub) Deserialize(d smithy.ShapeDeserializ
 	return v.Value.Deserialize(d)
 }
 
-// Configuration for a GitLab integration.
+// Configuration for a GitLab integration using a pasted access token.
 type ProviderConfigurationMemberGitlab struct {
 	Value GitLabConfiguration
 
@@ -4784,7 +8861,7 @@ func (v *ProviderConfigurationMemberS3) Deserialize(d smithy.ShapeDeserializer) 
 	return v.Value.Deserialize(d)
 }
 
-// Provider-specific details for an integration. Exactly one member is present.
+// Provider-specific details for an integration. Only one member will be present.
 //
 // The following types satisfy this interface:
 //
@@ -4829,7 +8906,8 @@ func (v *ProviderDetailsMemberGitlab) Deserialize(d smithy.ShapeDeserializer) er
 	return v.Value.Deserialize(d)
 }
 
-// Public details for a customer-managed S3 integration.
+// Public details for a customer-managed S3 integration. The sensitive external ID
+// is intentionally omitted.
 type ProviderDetailsMemberS3 struct {
 	Value S3Details
 
@@ -4849,22 +8927,22 @@ func (v *ProviderDetailsMemberS3) Deserialize(d smithy.ShapeDeserializer) error 
 // One step in the validation agent's reasoning chain.
 type ReasoningStep struct {
 
-	// The claim or conclusion reached at this step.
+	// The claim.
 	//
 	// This member is required.
 	Claim *string
 
-	// Citation supporting the claim.
+	// The source.
 	//
 	// This member is required.
 	Source *string
 
-	// Position of this step in the chain.
+	// The step.
 	//
 	// This member is required.
 	Step *int32
 
-	// Confidence in this individual claim, on the producer's native 0-1 scale.
+	// The confidence.
 	Confidence *float64
 
 	noSmithyDocumentSerde
@@ -4914,23 +8992,18 @@ func (v *ReasoningStep) Deserialize(d smithy.ShapeDeserializer) error {
 // remediation agent produced, with the descriptors needed to apply and verify it.
 type RemediationProposalBody struct {
 
-	// The patch exactly as the remediation agent produced it, unmodified.
+	// The patch.
 	//
 	// This member is required.
 	Patch *string
 
-	// Filename the producer suggests for the patch, when it named one.
+	// The filename.
 	Filename *string
 
-	// The patch's wire format, which determines how to apply it. Absent when the
-	// producer recorded a format with no mapping yet.
+	// The format.
 	Format PatchFormat
 
-	// SHA-256 of the patch bytes in lowercase hex, as recorded by the producer.
-	//
-	// Lets a caller confirm the patch it applies is byte-for-byte the one that was
-	// reviewed. Computed over the patch bytes, so it is verifiable against patch
-	// without trusting this value.
+	// The patch Sha256.
 	PatchSha256 *string
 
 	noSmithyDocumentSerde
@@ -4980,7 +9053,7 @@ func (v *RemediationProposalBody) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
-// Empty marker selecting removal in KubernetesClusterRoleUpdate.
+// The remove Kubernetes Cluster Role.
 type RemoveKubernetesClusterRole struct {
 	noSmithyDocumentSerde
 }
@@ -5068,18 +9141,17 @@ func (v *Rule) Deserialize(d smithy.ShapeDeserializer) error {
 // Configuration for a customer-managed S3 integration.
 type S3Configuration struct {
 
-	// Customer-managed source bucket name.
+	// The bucket.
 	//
 	// This member is required.
 	Bucket *string
 
-	// Caller-provided external ID required by the role's trust policy. Sensitive;
-	// never returned on read operations.
+	// The identifier of the external.
 	//
 	// This member is required.
 	ExternalId *string
 
-	// IAM role Continuum assumes to read from the source bucket.
+	// The Amazon Resource Name (ARN) of the role.
 	//
 	// This member is required.
 	RoleArn *string
@@ -5122,15 +9194,15 @@ func (v *S3Configuration) Deserialize(d smithy.ShapeDeserializer) error {
 }
 
 // Public details for a customer-managed S3 integration. The sensitive external ID
-// is omitted.
+// is intentionally omitted.
 type S3Details struct {
 
-	// Customer-managed S3 bucket name.
+	// The bucket.
 	//
 	// This member is required.
 	Bucket *string
 
-	// IAM role Continuum assumes to read from a customer-managed S3 bucket.
+	// The Amazon Resource Name (ARN) of the role.
 	//
 	// This member is required.
 	RoleArn *string
@@ -5166,20 +9238,20 @@ func (v *S3Details) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The S3 object a patch is delivered to.
+// The s3 Target.
 type S3Target struct {
 
-	// Customer-managed S3 bucket name.
+	// The bucket.
 	//
 	// This member is required.
 	Bucket *string
 
-	// The object key of the delivered patch.
+	// The key.
 	//
 	// This member is required.
 	Key *string
 
-	// The S3 version ID of the delivered object, when the bucket is versioned.
+	// The version.
 	Version *string
 
 	noSmithyDocumentSerde
@@ -5222,17 +9294,16 @@ func (v *S3Target) Deserialize(d smithy.ShapeDeserializer) error {
 // The assessed access-level precondition with the basis behind it.
 type SignalAccessPrecondition struct {
 
-	// Where the producer's determination came from.
+	// The basis.
 	Basis SignalBasis
 
-	// What the producer could not determine, when anything was missing.
+	// The missing Info.
 	MissingInfo *string
 
-	// The producer's explanation.
+	// The reason.
 	Reason *string
 
-	// The level of access exploitation requires. Absent when the producer reported a
-	// level with no mapping yet.
+	// The value.
 	Value SignalAccessLevel
 
 	noSmithyDocumentSerde
@@ -5289,17 +9360,16 @@ func (v *SignalAccessPrecondition) Deserialize(d smithy.ShapeDeserializer) error
 // The assessed attacker-gains dimension with the basis behind it.
 type SignalAttackerGainsDimension struct {
 
-	// Where the producer's determination came from.
+	// The basis.
 	Basis SignalBasis
 
-	// What the producer could not determine, when anything was missing.
+	// The missing Info.
 	MissingInfo *string
 
-	// The producer's explanation.
+	// The reason.
 	Reason *string
 
-	// The capability exploitation grants. Absent when the producer reported a value
-	// with no mapping yet.
+	// The value.
 	Value SignalAttackerGains
 
 	noSmithyDocumentSerde
@@ -5356,17 +9426,16 @@ func (v *SignalAttackerGainsDimension) Deserialize(d smithy.ShapeDeserializer) e
 // The assessed blast-radius dimension with the basis behind it.
 type SignalBlastRadiusDimension struct {
 
-	// Where the producer's determination came from.
+	// The basis.
 	Basis SignalBasis
 
-	// What the producer could not determine, when anything was missing.
+	// The missing Info.
 	MissingInfo *string
 
-	// The producer's explanation.
+	// The reason.
 	Reason *string
 
-	// How far the consequences reach. Absent when the producer reported a value with
-	// no mapping yet.
+	// The value.
 	Value SignalBlastRadius
 
 	noSmithyDocumentSerde
@@ -5424,13 +9493,13 @@ func (v *SignalBlastRadiusDimension) Deserialize(d smithy.ShapeDeserializer) err
 // from the assessment itself.
 type SignalComputation struct {
 
-	// How many of the four exploit preconditions act as barriers (0-4).
+	// The barriers.
 	Barriers *int32
 
-	// Computed impact band, on an impact signal.
+	// The impact Band.
 	ImpactBand SignalBand
 
-	// Computed likelihood band, on a likelihood signal.
+	// The likelihood Band.
 	LikelihoodBand SignalBand
 
 	noSmithyDocumentSerde
@@ -5481,12 +9550,12 @@ func (v *SignalComputation) Deserialize(d smithy.ShapeDeserializer) error {
 // A producer's structured rationale for a signal's confidence.
 type SignalConfidenceReasoning struct {
 
-	// One-line rationale.
+	// The summary.
 	//
 	// This member is required.
 	Summary *string
 
-	// The individual factors behind it.
+	// The factors.
 	Factors []string
 
 	noSmithyDocumentSerde
@@ -5523,34 +9592,22 @@ func (v *SignalConfidenceReasoning) Deserialize(d smithy.ShapeDeserializer) erro
 // scoring signal derived from it.
 type SignalExploitability struct {
 
-	// How strong the evidence behind the verdict is.
+	// The confidence Tier.
 	ConfidenceTier ValidationConfidenceTier
 
-	// The highest impact layer validation reached, 1-5, as a measure of how far the
-	// attack path was walked.
+	// The highest Layer Reached.
 	HighestLayerReached *int32
 
-	// Whether validation reached the high-value sink the attack path posited.
-	//
-	// A Boolean rather than an enum: the sink was either reached or it was not, and
-	// how far the walk got when it was not is already carried, with more precision, by
-	// highestLayerReached . An unknown is the absent member.
+	// The reached Crown Jewels.
 	ReachedCrownJewels *bool
 
-	// Whether the proven exploit is automatable rather than one-off.
-	//
-	// A Boolean for the same reason as SignalPrecondition.value : validation records a
-	// bool, and an unknown is the absent member.
+	// The scriptable.
 	Scriptable *bool
 
-	// The VALIDATION_EVIDENCE artifact on this same issue holding the proof this
-	// verdict summarizes. Fetch it with GetCodeIssueArtifact for the full reasoning
-	// chain and exploit artifact.
+	// The identifier of the source Validation Artifact.
 	SourceValidationArtifactId *string
 
-	// Validation's verdict. UNCERTAIN covers a run that was inconclusive — out of
-	// budget, an ambiguous failure, or no decisive layer reached — and is never a
-	// refutation.
+	// The verdict.
 	Verdict ExploitabilityVerdict
 
 	noSmithyDocumentSerde
@@ -5620,13 +9677,13 @@ func (v *SignalExploitability) Deserialize(d smithy.ShapeDeserializer) error {
 // is derived from attackerGains and blastRadius, then shifted by targetValue.
 type SignalImpactDimensions struct {
 
-	// What the attacker gains from exploitation.
+	// The assessed attacker-gains dimension with the basis behind it.
 	AttackerGains *SignalAttackerGainsDimension
 
-	// How far the consequences reach.
+	// The assessed blast-radius dimension with the basis behind it.
 	BlastRadius *SignalBlastRadiusDimension
 
-	// How valuable the target is, which can shift the band off its base value.
+	// The assessed target-value dimension with the basis behind it.
 	TargetValue *SignalTargetValueDimension
 
 	noSmithyDocumentSerde
@@ -5675,24 +9732,16 @@ func (v *SignalImpactDimensions) Deserialize(d smithy.ShapeDeserializer) error {
 // One assessed precondition with the basis behind it.
 type SignalPrecondition struct {
 
-	// Where the producer's determination came from.
+	// The basis.
 	Basis SignalBasis
 
-	// What the producer could not determine, when anything was missing.
+	// The missing Info.
 	MissingInfo *string
 
-	// The producer's explanation.
+	// The reason.
 	Reason *string
 
-	// The producer's determination.
-	//
-	// A Boolean rather than an enum, against the Common Terms preference for enums on
-	// extensibility grounds. The question each precondition answers is closed — is the
-	// code reachable, is configuration required, must a user other than the attacker
-	// interact — and the only third state, "not determined", is already expressed by
-	// omitting this member, which the projection does whenever the stored value is not
-	// a bool. An enum would give two ways to say the same thing, while basis and
-	// missingInfo already qualify how firm the answer is.
+	// The value.
 	Value *bool
 
 	noSmithyDocumentSerde
@@ -5745,17 +9794,16 @@ func (v *SignalPrecondition) Deserialize(d smithy.ShapeDeserializer) error {
 // The four preconditions a likelihood signal assessed.
 type SignalPreconditions struct {
 
-	// What level of access exploitation requires.
+	// The assessed access-level precondition with the basis behind it.
 	AccessLevel *SignalAccessPrecondition
 
-	// Whether exploitation depends on a non-default configuration.
+	// One assessed precondition with the basis behind it.
 	ConfigurationNeeded *SignalPrecondition
 
-	// Whether the vulnerable code path is reachable by an attacker.
+	// One assessed precondition with the basis behind it.
 	ReachableFromAttacker *SignalPrecondition
 
-	// Whether exploitation requires a user other than the attacker to take part, for
-	// example by opening a link or a file (CVSS User Interaction).
+	// One assessed precondition with the basis behind it.
 	UserInteractionRequired *SignalPrecondition
 
 	noSmithyDocumentSerde
@@ -5812,17 +9860,16 @@ func (v *SignalPreconditions) Deserialize(d smithy.ShapeDeserializer) error {
 // The assessed target-value dimension with the basis behind it.
 type SignalTargetValueDimension struct {
 
-	// Where the producer's determination came from.
+	// The basis.
 	Basis SignalBasis
 
-	// What the producer could not determine, when anything was missing.
+	// The missing Info.
 	MissingInfo *string
 
-	// The producer's explanation.
+	// The reason.
 	Reason *string
 
-	// How valuable the target is. Absent when the producer reported a value with no
-	// mapping yet.
+	// The value.
 	Value SignalTargetValue
 
 	noSmithyDocumentSerde
@@ -6023,20 +10070,315 @@ func (v *SupplyChainPolicyException) Deserialize(d smithy.ShapeDeserializer) err
 	})
 }
 
-// Mutable source and operating-policy settings for a code environment.
+// Represents an target domain.
+type TargetDomain struct {
+
+	// Name of the registered target domain.
+	//
+	// This member is required.
+	DomainName *string
+
+	// Unique identifier of the target domain.
+	//
+	// This member is required.
+	TargetDomainId *string
+
+	// Timestamp when the target domain was registered.
+	CreatedAt *time.Time
+
+	// Verification details to verify registered target domain.
+	VerificationDetails *TargetDomainVerificationDetails
+
+	// Current verification status of the registered target domain.
+	VerificationStatus TargetDomainStatus
+
+	// Reason for the current target domain verification status.
+	VerificationStatusReason *string
+
+	// Timestamp when the target domain was last successfully verified.
+	VerifiedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *TargetDomain) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetDomain)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TargetDomain) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.TargetDomain_createdAt, *v.CreatedAt)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.TargetDomain_domainName, *v.DomainName)
+	}
+	if v.TargetDomainId != nil {
+		s.WriteString(schemas.TargetDomain_targetDomainId, *v.TargetDomainId)
+	}
+	if v.VerificationDetails != nil {
+		s.WriteStruct(schemas.TargetDomain_verificationDetails)
+		v.VerificationDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VerificationStatus != "" {
+		s.WriteString(schemas.TargetDomain_verificationStatus, string(v.VerificationStatus))
+	}
+	if v.VerificationStatusReason != nil {
+		s.WriteString(schemas.TargetDomain_verificationStatusReason, *v.VerificationStatusReason)
+	}
+	if v.VerifiedAt != nil {
+		s.WriteTime(schemas.TargetDomain_verifiedAt, *v.VerifiedAt)
+	}
+}
+func (v *TargetDomain) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TargetDomain, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TargetDomain_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.TargetDomain_createdAt, v.CreatedAt)
+		case schemas.TargetDomain_domainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.TargetDomain_domainName, v.DomainName)
+		case schemas.TargetDomain_targetDomainId:
+			v.TargetDomainId = new(string)
+			return d.ReadString(schemas.TargetDomain_targetDomainId, v.TargetDomainId)
+		case schemas.TargetDomain_verificationDetails:
+			v.VerificationDetails = &TargetDomainVerificationDetails{}
+			return v.VerificationDetails.Deserialize(d)
+		case schemas.TargetDomain_verificationStatus:
+			var ev string
+			if err := d.ReadString(schemas.TargetDomain_verificationStatus, &ev); err != nil {
+				return err
+			}
+			v.VerificationStatus = TargetDomainStatus(ev)
+			return nil
+		case schemas.TargetDomain_verificationStatusReason:
+			v.VerificationStatusReason = new(string)
+			return d.ReadString(schemas.TargetDomain_verificationStatusReason, v.VerificationStatusReason)
+		case schemas.TargetDomain_verifiedAt:
+			v.VerifiedAt = new(time.Time)
+			return d.ReadTime(schemas.TargetDomain_verifiedAt, v.VerifiedAt)
+		}
+		return nil
+	})
+}
+
+// Represents dns txt verification details.
+type TargetDomainDnsVerification struct {
+
+	// Record name to be added in DNS for target domain.
+	DnsRecordName *string
+
+	// Type of record to be added in DNS for target domain.
+	DnsRecordType TargetDomainDnsRecordType
+
+	// Token used to verify domain ownership.
+	Token *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TargetDomainDnsVerification) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetDomainDnsVerification)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TargetDomainDnsVerification) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DnsRecordName != nil {
+		s.WriteString(schemas.TargetDomainDnsVerification_dnsRecordName, *v.DnsRecordName)
+	}
+	if v.DnsRecordType != "" {
+		s.WriteString(schemas.TargetDomainDnsVerification_dnsRecordType, string(v.DnsRecordType))
+	}
+	if v.Token != nil {
+		s.WriteString(schemas.TargetDomainDnsVerification_token, *v.Token)
+	}
+}
+func (v *TargetDomainDnsVerification) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TargetDomainDnsVerification, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TargetDomainDnsVerification_dnsRecordName:
+			v.DnsRecordName = new(string)
+			return d.ReadString(schemas.TargetDomainDnsVerification_dnsRecordName, v.DnsRecordName)
+		case schemas.TargetDomainDnsVerification_dnsRecordType:
+			var ev string
+			if err := d.ReadString(schemas.TargetDomainDnsVerification_dnsRecordType, &ev); err != nil {
+				return err
+			}
+			v.DnsRecordType = TargetDomainDnsRecordType(ev)
+			return nil
+		case schemas.TargetDomainDnsVerification_token:
+			v.Token = new(string)
+			return d.ReadString(schemas.TargetDomainDnsVerification_token, v.Token)
+		}
+		return nil
+	})
+}
+
+// Represents http route verification details.
+type TargetDomainHttpVerification struct {
+
+	// Route path where verification token should be placed.
+	RoutePath *string
+
+	// Token used to verify domain ownership.
+	Token *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TargetDomainHttpVerification) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetDomainHttpVerification)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TargetDomainHttpVerification) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RoutePath != nil {
+		s.WriteString(schemas.TargetDomainHttpVerification_routePath, *v.RoutePath)
+	}
+	if v.Token != nil {
+		s.WriteString(schemas.TargetDomainHttpVerification_token, *v.Token)
+	}
+}
+func (v *TargetDomainHttpVerification) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TargetDomainHttpVerification, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TargetDomainHttpVerification_routePath:
+			v.RoutePath = new(string)
+			return d.ReadString(schemas.TargetDomainHttpVerification_routePath, v.RoutePath)
+		case schemas.TargetDomainHttpVerification_token:
+			v.Token = new(string)
+			return d.ReadString(schemas.TargetDomainHttpVerification_token, v.Token)
+		}
+		return nil
+	})
+}
+
+// Summary information for a target domain.
+type TargetDomainSummary struct {
+
+	// Name of the registered target domain.
+	//
+	// This member is required.
+	DomainName *string
+
+	// Unique identifier of the target domain.
+	//
+	// This member is required.
+	TargetDomainId *string
+
+	// Current verification status of the registered target domain.
+	VerificationStatus TargetDomainStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *TargetDomainSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetDomainSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TargetDomainSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DomainName != nil {
+		s.WriteString(schemas.TargetDomainSummary_domainName, *v.DomainName)
+	}
+	if v.TargetDomainId != nil {
+		s.WriteString(schemas.TargetDomainSummary_targetDomainId, *v.TargetDomainId)
+	}
+	if v.VerificationStatus != "" {
+		s.WriteString(schemas.TargetDomainSummary_verificationStatus, string(v.VerificationStatus))
+	}
+}
+func (v *TargetDomainSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TargetDomainSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TargetDomainSummary_domainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.TargetDomainSummary_domainName, v.DomainName)
+		case schemas.TargetDomainSummary_targetDomainId:
+			v.TargetDomainId = new(string)
+			return d.ReadString(schemas.TargetDomainSummary_targetDomainId, v.TargetDomainId)
+		case schemas.TargetDomainSummary_verificationStatus:
+			var ev string
+			if err := d.ReadString(schemas.TargetDomainSummary_verificationStatus, &ev); err != nil {
+				return err
+			}
+			v.VerificationStatus = TargetDomainStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Verification details to verify registered target domain.
+type TargetDomainVerificationDetails struct {
+
+	// Represents dns txt verification details.
+	DnsTxt *TargetDomainDnsVerification
+
+	// Represents http route verification details.
+	HttpRoute *TargetDomainHttpVerification
+
+	// Type of domain ownership verification method.
+	Method DomainVerificationMethod
+
+	noSmithyDocumentSerde
+}
+
+func (v *TargetDomainVerificationDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetDomainVerificationDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TargetDomainVerificationDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DnsTxt != nil {
+		s.WriteStruct(schemas.TargetDomainVerificationDetails_dnsTxt)
+		v.DnsTxt.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HttpRoute != nil {
+		s.WriteStruct(schemas.TargetDomainVerificationDetails_httpRoute)
+		v.HttpRoute.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Method != "" {
+		s.WriteString(schemas.TargetDomainVerificationDetails_method, string(v.Method))
+	}
+}
+func (v *TargetDomainVerificationDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TargetDomainVerificationDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TargetDomainVerificationDetails_dnsTxt:
+			v.DnsTxt = &TargetDomainDnsVerification{}
+			return v.DnsTxt.Deserialize(d)
+		case schemas.TargetDomainVerificationDetails_httpRoute:
+			v.HttpRoute = &TargetDomainHttpVerification{}
+			return v.HttpRoute.Deserialize(d)
+		case schemas.TargetDomainVerificationDetails_method:
+			var ev string
+			if err := d.ReadString(schemas.TargetDomainVerificationDetails_method, &ev); err != nil {
+				return err
+			}
+			v.Method = DomainVerificationMethod(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The update Code Configuration.
 type UpdateCodeConfiguration struct {
 
-	// Operating-policy changes. network replaces the environment's network policy; a
-	// network without allowedDomains allows no domains. Builds accepted before the
-	// change keep the domains they were accepted with. patchCreationPolicy replaces
-	// the patch creation policy. scanFrequency updates scan cadence. focusMode
-	// replaces the focus mode and applies only to findings created after the change;
-	// findings created before it are unaffected. Omitted members preserve their stored
-	// values.
+	// Environment-level operating policy.
 	EnvironmentConfiguration *EnvironmentConfiguration
 
-	// Source changes. s3Sources replaces the environment's S3 source, and
-	// repositorySources replaces its repository selections.
+	// GA source configuration for code and customer-authored context.
 	SourceConfiguration *EnvironmentSourceConfiguration
 
 	noSmithyDocumentSerde
@@ -6074,11 +10416,16 @@ func (v *UpdateCodeConfiguration) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
-// Type-specific changes to an environment. Omitted members preserve stored values.
+// The update Environment Configuration.
 type UpdateEnvironmentConfiguration struct {
 
-	// Changes to a code-scanning environment.
+	// The code Configuration.
 	CodeConfiguration *UpdateCodeConfiguration
+
+	// Changes to the pentest configuration. Omission or null preserves it. An empty
+	// object, or an object whose members are all null, removes it. Each member that is
+	// set replaces the stored member; unset members keep their stored values.
+	PentestConfiguration *PentestConfigurationInput
 
 	noSmithyDocumentSerde
 }
@@ -6095,6 +10442,11 @@ func (v *UpdateEnvironmentConfiguration) SerializeMembers(s smithy.ShapeSerializ
 		v.CodeConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.PentestConfiguration != nil {
+		s.WriteStruct(schemas.UpdateEnvironmentConfiguration_pentestConfiguration)
+		v.PentestConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *UpdateEnvironmentConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UpdateEnvironmentConfiguration, func(s *smithy.Schema) error {
@@ -6102,13 +10454,15 @@ func (v *UpdateEnvironmentConfiguration) Deserialize(d smithy.ShapeDeserializer)
 		case schemas.UpdateEnvironmentConfiguration_codeConfiguration:
 			v.CodeConfiguration = &UpdateCodeConfiguration{}
 			return v.CodeConfiguration.Deserialize(d)
+		case schemas.UpdateEnvironmentConfiguration_pentestConfiguration:
+			v.PentestConfiguration = &PentestConfigurationInput{}
+			return v.PentestConfiguration.Deserialize(d)
 		}
 		return nil
 	})
 }
 
-// Provider-specific changes for updating a Continuum integration. Only S3 is
-// supported.
+// The update Provider Configuration.
 //
 // The following types satisfy this interface:
 //
@@ -6117,7 +10471,8 @@ type UpdateProviderConfiguration interface {
 	isUpdateProviderConfiguration()
 }
 
-// Replacement credentials for a customer-managed S3 integration.
+// Replacement credentials for a customer-managed S3 integration. The bucket
+// cannot be changed.
 type UpdateProviderConfigurationMemberS3 struct {
 	Value UpdateS3Configuration
 
@@ -6138,13 +10493,12 @@ func (v *UpdateProviderConfigurationMemberS3) Deserialize(d smithy.ShapeDeserial
 // cannot be changed.
 type UpdateS3Configuration struct {
 
-	// Role to use. Supply the current role when rotating only the external ID.
+	// The Amazon Resource Name (ARN) of the role.
 	//
 	// This member is required.
 	RoleArn *string
 
-	// If omitted, the existing external ID is preserved. Sensitive; never included on
-	// read.
+	// The identifier of the external.
 	ExternalId *string
 
 	noSmithyDocumentSerde
@@ -6182,43 +10536,33 @@ func (v *UpdateS3Configuration) Deserialize(d smithy.ShapeDeserializer) error {
 // durable proof of exploitability.
 type ValidationEvidenceBody struct {
 
-	// Exploitability verdict. Explicit UNCERTAIN replaces the producer's tri-state
-	// exploitable: true | false | null , so an absent verdict is never confused with a
-	// negative one.
+	// The exploitable.
 	//
 	// This member is required.
 	Exploitable ExploitabilityVerdict
 
-	// Identifiers of attack flows upgraded to Confirmed provenance.
+	// The attack Flows Confirmed.
 	AttackFlowsConfirmed []string
 
-	// Proof the agent produced by executing code against the repository under test,
-	// with the output that execution produced.
+	// Proof of exploitability the validation agent produced by executing code against
+	// the repository under test, with the output that execution produced.
 	ExecutedProof *ValidationExecutedProof
 
-	// Concrete payload and its observed effect, when validation produced one by
-	// sending an HTTP request.
-	//
-	// Only an HTTP proof projects here. A validation agent that proves exploitability
-	// by RUNNING code against the repository projects executedProof , and one that
-	// proves it by reading the source projects sourceAnalysis . All three are mutually
-	// exclusive: at most one is present.
+	// A concrete exploit payload and the effect validation observed from it.
 	ExploitArtifact *ValidationExploitArtifact
 
-	// One verdict per attack flow assessed in the bundle.
+	// The flow Verdicts.
 	FlowVerdicts []FlowVerdict
 
-	// Per-finding breakdown for a multi-finding bundle. Absent for a single-finding
-	// bundle.
+	// The per Finding Results.
 	PerFindingResults []PerFindingResult
 
-	// Proof the agent produced by reading the repository's source, with nothing built
-	// or run.
+	// Proof of exploitability the validation agent produced by reading the
+	// repository's source, with nothing built or run. Further members, such as diagram
+	// and references, can be added later as optional details.
 	SourceAnalysis *ValidationSourceAnalysis
 
-	// How the validation run ended. Absent when the producer reported a status with
-	// no mapping yet: the rest of the body still projects, so one unmapped enum never
-	// costs a customer the whole artifact.
+	// The terminal Status.
 	TerminalStatus ValidationTerminalStatus
 
 	noSmithyDocumentSerde
@@ -6347,19 +10691,15 @@ func (v *ValidationExceptionField) Deserialize(d smithy.ShapeDeserializer) error
 // the repository under test, with the output that execution produced.
 type ValidationExecutedProof struct {
 
-	// The code that was run. Not a request payload: it imports the repository's own
-	// modules and drives the vulnerable code path directly.
+	// The code.
 	//
 	// This member is required.
 	Code *ValidationProofCode
 
-	// Effect the execution actually produced. observedEffect rather than effect : this
-	// one was witnessed, and the name has to stay distinguishable from
-	// ValidationSourceAnalysis.inferredEffect , which was not.
+	// The observed Effect.
 	ObservedEffect ExploitEffect
 
-	// What the execution printed, including the agent's own PASS/FAIL assertions.
-	// Absent when the run printed nothing retained.
+	// The output.
 	Output *ValidationProofOutput
 
 	// Runtime before/after states of paths declared before the gate. Empty means none
@@ -6431,33 +10771,33 @@ func (v *ValidationExecutedProof) Deserialize(d smithy.ShapeDeserializer) error 
 // A concrete exploit payload and the effect validation observed from it.
 type ValidationExploitArtifact struct {
 
-	// Effect observed from sending the payload.
+	// The effect.
 	//
 	// This member is required.
 	Effect ExploitEffect
 
-	// HTTP method the payload was sent with.
+	// The http Method.
 	//
 	// This member is required.
 	HttpMethod ArtifactHttpMethod
 
-	// The exact payload sent.
+	// The payload.
 	//
 	// This member is required.
 	Payload *string
 
-	// Target the payload was sent to.
+	// The target Url.
 	//
 	// This member is required.
 	TargetUrl *string
 
-	// Headers sent with the payload.
+	// The headers.
 	Headers map[string]string
 
-	// Leading portion of the response body, bounded by the producer.
+	// The response Snippet.
 	ResponseSnippet *string
 
-	// HTTP status observed in the response.
+	// The response Status.
 	ResponseStatus *int32
 
 	noSmithyDocumentSerde
@@ -6528,15 +10868,10 @@ func (v *ValidationExploitArtifact) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
-// The whole declared harness and its invocation. Declaration completeness is not
-// guaranteed.
+// The validation Proof Code.
 type ValidationProofCode struct {
 
-	// Runtime pre-gate text of declared program files, helpers, payloads, fixtures
-	// and configuration, in declaration order with the main file first when retained.
-	// Zero-byte helpers are skipped; whitespace-only nonempty files are retained.
-	// Legacy content has one unnamed payload entry. Command present and no entry
-	// having a path means command-only: one actual command entry.
+	// The proof Code.
 	//
 	// This member is required.
 	ProofCode []ValidationProofMaterial
@@ -6584,12 +10919,10 @@ func (v *ValidationProofCode) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// One proof program file. Further members, such as path and purpose, can be added
-// later as optional details.
+// The validation Proof Material.
 type ValidationProofMaterial struct {
 
-	// Pre-gate file text, including whitespace-only files, or the actual command for
-	// command-only.
+	// The content.
 	//
 	// This member is required.
 	Content *string
@@ -6630,12 +10963,10 @@ func (v *ValidationProofMaterial) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
-// Retained run output. Further members, such as completion and
-// outputCompleteness, can be added later as optional details.
+// The validation Proof Output.
 type ValidationProofOutput struct {
 
-	// What the run printed: standard output and standard error merged, as retained.
-	// The text may be empty.
+	// The console Output.
 	//
 	// This member is required.
 	ConsoleOutput *string
@@ -6795,8 +11126,7 @@ func (v *ValidationProofSetting) Deserialize(d smithy.ShapeDeserializer) error {
 // and references, can be added later as optional details.
 type ValidationSourceAnalysis struct {
 
-	// The non-blank analysis as Markdown: the annotated entry-to-sink walk, its
-	// citations, and why the checked guards are absent or bypassed.
+	// The summary.
 	//
 	// This member is required.
 	Summary *string
@@ -6804,9 +11134,7 @@ type ValidationSourceAnalysis struct {
 	// Mermaid flowchart of the entry-to-sink path. Absent: none produced.
 	Diagram *string
 
-	// Effect the agent concluded WOULD occur. Deliberately not effect : nothing was
-	// executed, so this is reasoned from the source and must not be read as an
-	// observation. See ValidationExecutedProof.observedEffect .
+	// The inferred Effect.
 	InferredEffect ExploitEffect
 
 	// Exact source lines cited by diagram nodes. Absent: none retained.
@@ -6944,12 +11272,16 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isConditionValue()              {}
-func (*UnknownUnionMember) isDecisionEvidence()            {}
-func (*UnknownUnionMember) isDestinationTarget()           {}
-func (*UnknownUnionMember) isIssueArtifactBody()           {}
-func (*UnknownUnionMember) isKubernetesClusterRoleUpdate() {}
-func (*UnknownUnionMember) isPolicyListEntry()             {}
-func (*UnknownUnionMember) isProviderConfiguration()       {}
-func (*UnknownUnionMember) isProviderDetails()             {}
-func (*UnknownUnionMember) isUpdateProviderConfiguration() {}
+func (*UnknownUnionMember) isConditionValue()                      {}
+func (*UnknownUnionMember) isDecisionEvidence()                    {}
+func (*UnknownUnionMember) isDestinationTarget()                   {}
+func (*UnknownUnionMember) isIssueArtifactBody()                   {}
+func (*UnknownUnionMember) isKubernetesClusterRoleUpdate()         {}
+func (*UnknownUnionMember) isPentestCaCertificateSource()          {}
+func (*UnknownUnionMember) isPentestIntegratedResource()           {}
+func (*UnknownUnionMember) isPentestIntegratedResourceMetadata()   {}
+func (*UnknownUnionMember) isPentestProviderResourceCapabilities() {}
+func (*UnknownUnionMember) isPolicyListEntry()                     {}
+func (*UnknownUnionMember) isProviderConfiguration()               {}
+func (*UnknownUnionMember) isProviderDetails()                     {}
+func (*UnknownUnionMember) isUpdateProviderConfiguration()         {}

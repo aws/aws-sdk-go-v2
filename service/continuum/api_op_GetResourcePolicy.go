@@ -28,7 +28,7 @@ func (c *Client) GetResourcePolicy(ctx context.Context, params *GetResourcePolic
 // Specifies the resource.
 type GetResourcePolicyInput struct {
 
-	// The ARN of a resource in the caller's account.
+	// The Amazon Resource Name (ARN) of the resource.
 	//
 	// This member is required.
 	Arn *string
@@ -51,19 +51,17 @@ func (v *GetResourcePolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains the resource policy.
 type GetResourcePolicyOutput struct {
 
-	// The ARN of a Continuum resource that supports a resource policy. Collectors are
-	// the only supported resource type; other well-formed Continuum ARNs are rejected
-	// with ValidationException.
+	// The Amazon Resource Name (ARN) of the resource.
 	//
 	// This member is required.
 	Arn *string
 
-	// A resource policy in displayable JSON form.
+	// The policy.
 	//
 	// This member is required.
 	Policy *string
 
-	// Opaque optimistic-concurrency token for a resource policy.
+	// The identifier of the revision.
 	//
 	// This member is required.
 	RevisionId *string

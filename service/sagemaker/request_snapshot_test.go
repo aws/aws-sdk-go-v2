@@ -9893,6 +9893,20 @@ func TestCheckRequestSnapshot_CreateTrainingJob(t *testing.T) {
 			ModelPackageGroupArn:  ptr.String("__ModelPackageGroupArn__"),
 			SourceModelPackageArn: ptr.String("__SourceModelPackageArn__"),
 		},
+		DetailedObservabilityConfig: &types.DetailedObservabilityConfig{
+			DcgmMetrics: &types.DcgmMetrics{
+				MetricLevel: types.DcgmMetricLevel("DISABLED"),
+			},
+			HostMetrics: &types.HostMetrics{
+				MetricLevel: types.HostMetricLevel("DISABLED"),
+			},
+			NcclMetrics: &types.NcclMetrics{
+				MetricLevel: types.NcclMetricLevel("DISABLED"),
+			},
+			NetworkMetrics: &types.NetworkMetrics{
+				MetricLevel: types.NetworkMetricLevel("DISABLED"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -34406,6 +34420,20 @@ func TestUpdateRequestSnapshot_CreateTrainingJob(t *testing.T) {
 		ModelPackageConfig: &types.ModelPackageConfig{
 			ModelPackageGroupArn:  ptr.String("__ModelPackageGroupArn__"),
 			SourceModelPackageArn: ptr.String("__SourceModelPackageArn__"),
+		},
+		DetailedObservabilityConfig: &types.DetailedObservabilityConfig{
+			DcgmMetrics: &types.DcgmMetrics{
+				MetricLevel: types.DcgmMetricLevel("DISABLED"),
+			},
+			HostMetrics: &types.HostMetrics{
+				MetricLevel: types.HostMetricLevel("DISABLED"),
+			},
+			NcclMetrics: &types.NcclMetrics{
+				MetricLevel: types.NcclMetricLevel("DISABLED"),
+			},
+			NetworkMetrics: &types.NetworkMetrics{
+				MetricLevel: types.NetworkMetricLevel("DISABLED"),
+			},
 		},
 	}
 	body := &bytes.Buffer{}

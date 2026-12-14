@@ -28,18 +28,20 @@ func (c *Client) PutResourcePolicy(ctx context.Context, params *PutResourcePolic
 // Specifies the resource and its new policy.
 type PutResourcePolicyInput struct {
 
-	// The ARN of a resource in the caller's account.
+	// The Amazon Resource Name (ARN) of the resource.
 	//
 	// This member is required.
 	Arn *string
 
-	// Optional optimistic-concurrency token for the currently observed policy.
+	// The identifier of the expected Revision.
 	ExpectedRevisionId *string
 
-	// Omit or supply an empty Statement array to clear resource-policy grants and
-	// store the canonical empty-statement policy. Cross-account access is denied;
-	// same-account access remains subject to identity policies. Use an explicit Deny
-	// statement to deny same-account principals too.
+	// The resource policy document to attach.
+	//
+	// The following example policy allows the specified AWS account (the environment
+	// account) to call continuum:GetCollectorDataAccessAuthorization on the collector
+	// identified by the resource ARN. This authorizes cross-account collector data
+	// access.
 	Policy *string
 
 	noSmithyDocumentSerde
@@ -66,19 +68,17 @@ func (v *PutResourcePolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains the stored resource policy.
 type PutResourcePolicyOutput struct {
 
-	// The ARN of a Continuum resource that supports a resource policy. Collectors are
-	// the only supported resource type; other well-formed Continuum ARNs are rejected
-	// with ValidationException.
+	// The Amazon Resource Name (ARN) of the resource.
 	//
 	// This member is required.
 	Arn *string
 
-	// A resource policy in displayable JSON form.
+	// The policy.
 	//
 	// This member is required.
 	Policy *string
 
-	// Opaque optimistic-concurrency token for a resource policy.
+	// The identifier of the revision.
 	//
 	// This member is required.
 	RevisionId *string

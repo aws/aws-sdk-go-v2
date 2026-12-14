@@ -47,8 +47,7 @@ func (v *ListCollectorsInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains summaries of the caller account's Collectors.
 type ListCollectorsOutput struct {
 
-	// The Collectors owned by the authenticated caller's account. At most one result
-	// is currently returned, so no result ordering applies.
+	// The items.
 	//
 	// This member is required.
 	Items []types.CollectorSummary

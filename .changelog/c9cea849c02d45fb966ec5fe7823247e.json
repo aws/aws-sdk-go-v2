@@ -1,0 +1,8 @@
+{
+    "id": "c9cea849-c02d-45fb-966e-c5fe7823247e",
+    "type": "feature",
+    "description": "Adds support for Continuum for penetration testing in the Continuum SDK",
+    "modules": [
+        "service/continuum"
+    ]
+}

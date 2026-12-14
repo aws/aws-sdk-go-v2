@@ -259,6 +259,24 @@ var _ *types.JobMember
 var _ *types.FarmMember
 var _ *types.QueueMember
 
+func ExampleMultiRegionConfiguration_outputUsage() {
+	var union types.MultiRegionConfiguration
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.MultiRegionConfigurationMemberRegionSelection:
+		_ = v.Value // Value is types.RegionSelectionConfiguration
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.RegionSelectionConfiguration
+
 func ExampleSchedulingConfiguration_outputUsage() {
 	var union types.SchedulingConfiguration
 	// type switches can be used to check the union value

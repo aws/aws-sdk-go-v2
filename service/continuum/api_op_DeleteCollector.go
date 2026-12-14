@@ -30,7 +30,7 @@ func (c *Client) DeleteCollector(ctx context.Context, params *DeleteCollectorInp
 // Specifies the Collector to delete.
 type DeleteCollectorInput struct {
 
-	// The unique identifier of the Collector to delete.
+	// The identifier of the collector.
 	//
 	// This member is required.
 	CollectorId *string

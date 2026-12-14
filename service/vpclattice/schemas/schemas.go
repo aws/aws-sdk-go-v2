@@ -180,6 +180,7 @@ var eEd0Z,
 	euQvC, eXzwk, e8Czg, e1aEY, eid3J, ephvP, e9sml, ef1U6,
 	elyoN, eMAtG,
 	ebsxB, eb0ut,
+	ev9RK,
 	eXYwW,
 	eEW8R,
 	ejHDT, edTBI, eov5Q,
@@ -335,7 +336,7 @@ var eEd0Z,
 	e9mxD, eNvF1, eu1bK, eqX2k, eZ65c, erDHM, esMBm, e806O, et09T, ecJ5u, evjTM,
 	euM6h, ey5XO, eF0H9, ejTlK, en2Hn, esvAv, eX9bP, eJSzZ, e0YQo,
 	eW76V, eP5Ei, eKDX2, e61Fc, e4Qez, eyH3l, emfJB,
-	e9JLo, eYH4D, eihiM, eSgd1, eShW4, emm86, eoowM, eyYlo,
+	e9JLo, eYH4D, eihiM, eSgd1, eShW4, emm86, eoowM, eyYlo, e49NS,
 	e1l83, e9BJE, etzqc, eLrkt, eTrPy, eqX8e,
 	ed8nZ, eTurR, eFjGr, eZL1q, eo9o0, eUFcB,
 	ecA7M, efvyf, eNoAl, ehqxC, eIQh2, eVNON,
@@ -344,7 +345,7 @@ var eEd0Z,
 	e3dGf, eYymN, eIvPM, e59r0, eBoGy, ehHkm, edGSU,
 	e2ZiU, er4RS, e7g0n, e5vNo, eCFw2, euY4k, efsRa, eo5CE,
 	elyQH, ezWVb, e6a0S, eo2Td, e842X, eM83j, eh1i5, eDdHG,
-	eyRc0, emGps, eqvNB, ecyka, eSGor, eiPvl, ejeDq, eF7h0, eqpdK, eF5lS,
+	eyRc0, emGps, eqvNB, ecyka, eSGor, eiPvl, ejeDq, eF7h0, eqpdK, ePAlY, eF5lS,
 	e43k6, eZhRY, eT4yd, ey7yW, eKQVe, epSB1,
 	eK56m, eGbZN, eLZoQ, eqyu5, epqmE, eROhp, eM6bh,
 	e9tht, eyWsl,
@@ -404,7 +405,7 @@ var eEd0Z,
 	e4sn4, eDW1G, eV1OJ, e53R5, e22YX, eZvZF, evFbJ, ec37f, e8Fad, enOWt, ehFyj, ec1VP, evHjG, e5LlS, ea7Ii, eE9sp,
 	e9G9Q, ek7xh,
 	eTMLU, eRnkM, ewGsr, eFd9a, e3oFW, eHGTF, egavk, e9C3u, ejnqY, ewtPH, evVR3, eO5da, eX6RW, eHkW1, ew3n0, egKL5,
-	eYn7W, e4fge, efyjR, eyAqp, e2BoG, e3eFY, eRilA, eLhYp, e8d1I, eqpzf, ecGAy, eOSWF, e60jc, e5UiI,
+	eYn7W, e4fge, efyjR, eyAqp, e2BoG, e3eFY, eRilA, eLhYp, e8d1I, eqpzf, ecGAy, eOSWF, eEuYK, e60jc, e5UiI,
 	e63aO, emEzc,
 	eBAyy, eXZxS, eNeJW, eXs1w, eWKS9, ewFGr, epFwb, e8Jhw, eRSu7, eG361, em6C6, eNFzz,
 	epujx, eSUiO, eezuV, eSoP3,
@@ -461,12 +462,12 @@ var eEd0Z,
 	eG8ZN, ep6LS, eY9Vi, eEkL7, eoY6y, eSOdp, etfJ9, eiYaZ, euryv, eFGJv,
 	eMEfN, e5ddN, ex9mg, eOqDR, edBOx, ekrxJ, eyCi3,
 	eI8F1, eVPOp, eh6ho, e0xHc, eW6Ss, e5dnI, eVXUB, eVou3,
-	ek6CU, eu6HS, e1wZC, ekGkJ, e5K7J,
+	ek6CU, eu6HS, e1wZC, ekGkJ, e5K7J, e00fW,
 	ee9OM, eHLZA, e4Y7o,
 	e2FyD, eI6ON, e6bHd, euopV, eFwEV,
 	eAaPz, e4THP, eFJuL, eWyhN, efGpk,
 	eM7Yw, e4ig8, eDoWM, erTBt, eXlzE, ecrcz, ePgG9, eTY6W,
-	exEyB, ebIvE, e3gNa, etwQU, e5r71, eN7uE, eTVgf, e1My6,
+	exEyB, ebIvE, e3gNa, etwQU, e5r71, eN7uE, eTVgf, e1My6, eKUfv,
 	e7VTX, e2ENf, exMf9,
 	eE2Ks, eR9bw, e3X9F, etqoh, e8raA, e62ZX, e2rtu smithy.SchemaExtensions
 
@@ -610,6 +611,7 @@ var iv2nZ = n("ListenerProtocol")
 var iuQvC = n("ListenerSummary")
 var ilyoN = n("ListenerSummaryList")
 var ibsxB = n("Matcher")
+var iv9RK = n("MaxRequestDurationSeconds")
 var iXYwW = n("MaxResults")
 var iEW8R = n("NextToken")
 var ijHDT = n("PathMatch")
@@ -1251,7 +1253,7 @@ var m54F3 = lh(&h54F3, &s4ZRG, &siJKP, &szcVV, &sHfbv, &s6kit, &szsTX, &suNGO, &
 var m9mxD = lh(&h9mxD, &sNvF1, &su1bK, &sqX2k, &sZ65c, &srDHM, &ssMBm, &s806O, &st09T, &scJ5u, &svjTM)
 var muM6h = l(&sy5XO, &sF0H9, &sjTlK, &sn2Hn, &ssvAv, &sX9bP, &sJSzZ, &s0YQo)
 var mW76V = l(&sP5Ei, &sKDX2, &s61Fc, &s4Qez, &syH3l, &smfJB)
-var m9JLo = l(&sYH4D, &sihiM, &sSgd1, &sShW4, &smm86, &soowM, &syYlo)
+var m9JLo = l(&sYH4D, &sihiM, &sSgd1, &sShW4, &smm86, &soowM, &syYlo, &s49NS)
 var m1l83 = l(&s9BJE, &stzqc, &sLrkt, &sTrPy, &sqX8e)
 var md8nZ = l(&sTurR, &sFjGr, &sZL1q, &so9o0, &sUFcB)
 var mcA7M = l(&sfvyf, &sNoAl, &shqxC, &sIQh2, &sVNON)
@@ -1260,7 +1262,7 @@ var mDytm = l(&sho2r, &spix1, &syUZb, &szSeM)
 var m3dGf = l(&sYymN, &sIvPM, &s59r0, &sBoGy, &shHkm, &sdGSU)
 var m2ZiU = l(&sr4RS, &s7g0n, &s5vNo, &sCFw2, &suY4k, &sfsRa, &so5CE)
 var mlyQH = l(&szWVb, &s6a0S, &so2Td, &s842X, &sM83j, &sh1i5, &sDdHG)
-var myRc0 = lh(&hyRc0, &smGps, &sqvNB, &scyka, &sSGor, &siPvl, &sjeDq, &sF7h0, &sqpdK, &sF5lS)
+var myRc0 = lh(&hyRc0, &smGps, &sqvNB, &scyka, &sSGor, &siPvl, &sjeDq, &sF7h0, &sqpdK, &sPAlY, &sF5lS)
 var m43k6 = l(&sZhRY, &sT4yd, &sy7yW, &sKQVe, &spSB1)
 var mK56m = l(&sGbZN, &sLZoQ, &sqyu5, &spqmE, &sROhp, &sM6bh)
 var m9tht = l(&syWsl)
@@ -1312,7 +1314,7 @@ var mmDQ9 = l(&szbym)
 var m4sn4 = lh(&h4sn4, &sDW1G, &sV1OJ, &s53R5, &s22YX, &sZvZF, &svFbJ, &sc37f, &s8Fad, &snOWt, &shFyj, &sc1VP, &svHjG, &s5LlS, &sa7Ii, &sE9sp)
 var m9G9Q = l(&sk7xh)
 var mTMLU = lh(&hTMLU, &sRnkM, &swGsr, &sFd9a, &s3oFW, &sHGTF, &sgavk, &s9C3u, &sjnqY, &swtPH, &svVR3, &sO5da, &sX6RW, &sHkW1, &sw3n0, &sgKL5)
-var mYn7W = lh(&hYn7W, &s4fge, &sfyjR, &syAqp, &s2BoG, &s3eFY, &sRilA, &sLhYp, &s8d1I, &sqpzf, &scGAy, &sOSWF, &s60jc, &s5UiI)
+var mYn7W = lh(&hYn7W, &s4fge, &sfyjR, &syAqp, &s2BoG, &s3eFY, &sRilA, &sLhYp, &s8d1I, &sqpzf, &scGAy, &sOSWF, &sEuYK, &s60jc, &s5UiI)
 var m63aO = l(&smEzc)
 var mBAyy = lh(&hBAyy, &sXZxS, &sNeJW, &sXs1w, &sWKS9, &swFGr, &spFwb, &s8Jhw, &sRSu7, &sG361, &sm6C6, &sNFzz)
 var mpujx = l(&sSUiO, &sezuV, &sSoP3)
@@ -1366,12 +1368,12 @@ var mgyr3 = l(&sUEev, &soaI3, &sv88P)
 var mG8ZN = lh(&hG8ZN, &sp6LS, &sY9Vi, &sEkL7, &soY6y, &sSOdp, &stfJ9, &siYaZ, &suryv, &sFGJv)
 var mMEfN = l(&s5ddN, &sx9mg, &sOqDR, &sdBOx, &skrxJ, &syCi3)
 var mI8F1 = l(&sVPOp, &sh6ho, &s0xHc, &sW6Ss, &s5dnI, &sVXUB, &sVou3)
-var mk6CU = l(&su6HS, &s1wZC, &skGkJ, &s5K7J)
+var mk6CU = l(&su6HS, &s1wZC, &skGkJ, &s5K7J, &s00fW)
 var me9OM = l(&sHLZA, &s4Y7o)
 var m2FyD = l(&sI6ON, &s6bHd, &suopV, &sFwEV)
 var mAaPz = l(&s4THP, &sFJuL, &sWyhN, &sfGpk)
 var mM7Yw = l(&s4ig8, &sDoWM, &srTBt, &sXlzE, &scrcz, &sPgG9, &sTY6W)
-var mxEyB = l(&sbIvE, &s3gNa, &stwQU, &s5r71, &sN7uE, &sTVgf, &s1My6)
+var mxEyB = l(&sbIvE, &s3gNa, &stwQU, &s5r71, &sN7uE, &sTVgf, &s1My6, &sKUfv)
 var m7VTX = l(&s2ENf, &sxMf9)
 var mE2Ks = l(&sR9bw, &s3X9F, &stqoh, &s8raA, &s62ZX, &s2rtu)
 
@@ -1424,9 +1426,9 @@ var h9mxD = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	3, 0, 0, 1, 0, 0, 0, 0, 0, 10, 0, 9, 0, 0, 2, 0, 7, 0, 4, 0, 0, 8, 0, 5,
 	0, 6, 0, 0, 0, 0, 0, 0,
 }}
-var hyRc0 = smithy.MemberHash{Seed: 1, Slots: []uint16{
-	2, 1, 0, 0, 0, 0, 3, 0, 8, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 9, 0, 6, 4,
-	0, 0, 0, 5, 0, 0, 0, 0,
+var hyRc0 = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	10, 0, 2, 3, 0, 7, 0, 0, 0, 0, 0, 0, 9, 0, 5, 0, 0, 0, 8, 0, 0, 1, 0, 0,
+	0, 0, 0, 6, 0, 4, 0, 0,
 }}
 var hNVPt = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	1, 2, 0, 9, 6, 0, 3, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 5, 4, 0, 0, 0, 0, 7,
@@ -1462,9 +1464,9 @@ var hTMLU = smithy.MemberHash{Seed: 37, Slots: []uint16{
 	0, 0, 1, 13, 0, 0, 0, 12, 2, 0, 0, 0, 0, 10, 4, 0, 9, 0, 7, 11, 15, 6, 0, 0,
 	0, 14, 8, 0, 5, 3, 0, 0,
 }}
-var hYn7W = smithy.MemberHash{Seed: 1, Slots: []uint16{
-	3, 1, 0, 4, 0, 0, 2, 12, 11, 0, 5, 0, 10, 0, 0, 0, 0, 0, 0, 0, 6, 0, 9, 7,
-	0, 0, 0, 8, 0, 13, 0, 0,
+var hYn7W = smithy.MemberHash{Seed: 93, Slots: []uint16{
+	14, 0, 0, 0, 7, 0, 0, 13, 0, 0, 0, 11, 10, 9, 12, 4, 0, 0, 0, 6, 0, 1, 3, 0,
+	0, 0, 0, 5, 0, 8, 2, 0,
 }}
 var hBAyy = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	0, 0, 0, 5, 0, 0, 3, 10, 0, 4, 0, 0, 0, 2, 9, 0, 0, 1, 0, 7, 0, 8, 0, 0,
@@ -1684,6 +1686,7 @@ var slyoN = s(&ilyoN, &mlyoN, nil, kL, &elyoN)
 var sMAtG = f("member", &iuQvC, &muQvC, nil, kT, &eMAtG)
 var sbsxB = s(&ibsxB, &mbsxB, nil, kU, &ebsxB)
 var sb0ut = f("httpCode", &iI6tk, nil, nil, ks, &eb0ut)
+var sv9RK = s(&iv9RK, nil, nil, ki, &ev9RK)
 var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
 var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
 var sjHDT = s(&ijHDT, &mjHDT, nil, kT, &ejHDT)
@@ -2164,6 +2167,7 @@ var sShW4 = f("customDomainName", &iKsL6, nil, nil, ks, &eShW4)
 var smm86 = f("certificateArn", &iWrKr, nil, nil, ks, &emm86)
 var soowM = f("authType", &i5hsB, nil, nil, ks, &eoowM)
 var syYlo = f("idleTimeoutSeconds", &itmah, nil, nil, ki, &eyYlo)
+var s49NS = f("maxRequestDurationSeconds", &iv9RK, nil, nil, ki, &e49NS)
 var s1l83 = s(&i1l83, &m1l83, nil, kT, &e1l83)
 var s9BJE = f("clientToken", &iMQq9, nil, nil, ks, &e9BJE)
 var stzqc = f("name", &im2HL, nil, nil, ks, &etzqc)
@@ -2225,6 +2229,7 @@ var siPvl = f("certificateArn", &iWrKr, nil, nil, ks, &eiPvl)
 var sjeDq = f("status", &iA0Rz, nil, nil, ks, &ejeDq)
 var sF7h0 = f("authType", &i5hsB, nil, nil, ks, &eF7h0)
 var sqpdK = f("idleTimeoutSeconds", &itmah, nil, nil, ki, &eqpdK)
+var sPAlY = f("maxRequestDurationSeconds", &iv9RK, nil, nil, ki, &ePAlY)
 var sF5lS = f("dnsEntry", &i271I, &m271I, nil, kT, &eF5lS)
 var s43k6 = s(&i43k6, &m43k6, nil, kT, &e43k6)
 var sZhRY = f("name", &i3Dyj, nil, nil, ks, &eZhRY)
@@ -2503,6 +2508,7 @@ var s8d1I = f("certificateArn", &iWrKr, nil, nil, ks, &e8d1I)
 var sqpzf = f("status", &iA0Rz, nil, nil, ks, &eqpzf)
 var scGAy = f("authType", &i5hsB, nil, nil, ks, &ecGAy)
 var sOSWF = f("idleTimeoutSeconds", &itmah, nil, nil, ki, &eOSWF)
+var sEuYK = f("maxRequestDurationSeconds", &iv9RK, nil, nil, ki, &eEuYK)
 var s60jc = f("failureCode", &iMrN8, nil, nil, ks, &e60jc)
 var s5UiI = f("failureMessage", &iIRgW, nil, nil, ks, &e5UiI)
 var s63aO = s(&i63aO, &m63aO, nil, kT, &e63aO)
@@ -2743,6 +2749,7 @@ var su6HS = f("serviceIdentifier", &iwaiN, nil, &t84, ks, &eu6HS)
 var s1wZC = f("certificateArn", &iWrKr, nil, nil, ks, &e1wZC)
 var skGkJ = f("authType", &i5hsB, nil, nil, ks, &ekGkJ)
 var s5K7J = f("idleTimeoutSeconds", &itmah, nil, nil, ki, &e5K7J)
+var s00fW = f("maxRequestDurationSeconds", &iv9RK, nil, nil, ki, &e00fW)
 var se9OM = s(&ie9OM, &me9OM, nil, kT, &ee9OM)
 var sHLZA = f("serviceNetworkIdentifier", &iOKg4, nil, &t84, ks, &eHLZA)
 var s4Y7o = f("authType", &i5hsB, nil, nil, ks, &e4Y7o)
@@ -2772,6 +2779,7 @@ var s5r71 = f("customDomainName", &iKsL6, nil, nil, ks, &e5r71)
 var sN7uE = f("certificateArn", &iWrKr, nil, nil, ks, &eN7uE)
 var sTVgf = f("authType", &i5hsB, nil, nil, ks, &eTVgf)
 var s1My6 = f("idleTimeoutSeconds", &itmah, nil, nil, ki, &e1My6)
+var sKUfv = f("maxRequestDurationSeconds", &iv9RK, nil, nil, ki, &eKUfv)
 var s7VTX = s(&i7VTX, &m7VTX, nil, kT, &e7VTX)
 var s2ENf = f("targetGroupIdentifier", &iMmwU, nil, &t84, ks, &e2ENf)
 var sxMf9 = f("healthCheck", &iKsI5, &mKsI5, nil, kT, &exMf9)
@@ -3127,6 +3135,8 @@ var _ListenerSummaryList_member = &sMAtG
 
 var Matcher = &sbsxB
 var Matcher_httpCode = &sb0ut
+
+var _MaxRequestDurationSeconds = &sv9RK
 
 var _MaxResults = &sXYwW
 
@@ -3763,6 +3773,7 @@ var CreateServiceRequest_customDomainName = &sShW4
 var CreateServiceRequest_certificateArn = &smm86
 var CreateServiceRequest_authType = &soowM
 var CreateServiceRequest_idleTimeoutSeconds = &syYlo
+var CreateServiceRequest_maxRequestDurationSeconds = &s49NS
 
 var CreateServiceNetworkRequest = &s1l83
 var CreateServiceNetworkRequest_clientToken = &s9BJE
@@ -3833,6 +3844,7 @@ var CreateServiceResponse_certificateArn = &siPvl
 var CreateServiceResponse_status = &sjeDq
 var CreateServiceResponse_authType = &sF7h0
 var CreateServiceResponse_idleTimeoutSeconds = &sqpdK
+var CreateServiceResponse_maxRequestDurationSeconds = &sPAlY
 var CreateServiceResponse_dnsEntry = &sF5lS
 
 var CreateTargetGroupRequest = &s43k6
@@ -4171,6 +4183,7 @@ var GetServiceResponse_certificateArn = &s8d1I
 var GetServiceResponse_status = &sqpzf
 var GetServiceResponse_authType = &scGAy
 var GetServiceResponse_idleTimeoutSeconds = &sOSWF
+var GetServiceResponse_maxRequestDurationSeconds = &sEuYK
 var GetServiceResponse_failureCode = &s60jc
 var GetServiceResponse_failureMessage = &s5UiI
 
@@ -4468,6 +4481,7 @@ var UpdateServiceRequest_serviceIdentifier = &su6HS
 var UpdateServiceRequest_certificateArn = &s1wZC
 var UpdateServiceRequest_authType = &skGkJ
 var UpdateServiceRequest_idleTimeoutSeconds = &s5K7J
+var UpdateServiceRequest_maxRequestDurationSeconds = &s00fW
 
 var UpdateServiceNetworkRequest = &se9OM
 var UpdateServiceNetworkRequest_serviceNetworkIdentifier = &sHLZA
@@ -4502,6 +4516,7 @@ var UpdateServiceResponse_customDomainName = &s5r71
 var UpdateServiceResponse_certificateArn = &sN7uE
 var UpdateServiceResponse_authType = &sTVgf
 var UpdateServiceResponse_idleTimeoutSeconds = &s1My6
+var UpdateServiceResponse_maxRequestDurationSeconds = &sKUfv
 
 var UpdateTargetGroupRequest = &s7VTX
 var UpdateTargetGroupRequest_targetGroupIdentifier = &s2ENf

@@ -173,7 +173,9 @@ type AcceleratorSelection struct {
 	// for some and leave others blank, Amazon Web Services Deadline Cloud raises an
 	// exception.
 	//
-	// All accelerator types support grid:r595 and grid:r580 .
+	// Most accelerator types support grid:r595 and grid:r580 . The rtx-pro-4500
+	// accelerator requires the latest runtime and does not support setting grid:r595
+	// or grid:r580 directly.
 	//
 	// All accelerators in a fleet must use the same runtime version. You cannot mix
 	// different runtime versions within a single fleet.
@@ -5459,6 +5461,11 @@ type HostPropertiesResponse struct {
 	// The IP address of the host.
 	IpAddresses *IpAddresses
 
+	// The Amazon Web Services Region (for example, us-west-2 ) in which the host is
+	// running. For a worker in a multi-Region fleet, this can differ from the Region
+	// of the fleet's farm.
+	Region *string
+
 	noSmithyDocumentSerde
 }
 
@@ -5483,6 +5490,9 @@ func (v *HostPropertiesResponse) SerializeMembers(s smithy.ShapeSerializer) {
 		v.IpAddresses.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.Region != nil {
+		s.WriteString(schemas.HostPropertiesResponse_region, *v.Region)
+	}
 }
 func (v *HostPropertiesResponse) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.HostPropertiesResponse, func(s *smithy.Schema) error {
@@ -5499,6 +5509,9 @@ func (v *HostPropertiesResponse) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.HostPropertiesResponse_ipAddresses:
 			v.IpAddresses = &IpAddresses{}
 			return v.IpAddresses.Deserialize(d)
+		case schemas.HostPropertiesResponse_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.HostPropertiesResponse_region, v.Region)
 		}
 		return nil
 	})
@@ -5694,6 +5707,14 @@ type JobAttachmentSettings struct {
 	// This member is required.
 	S3BucketName *string
 
+	// The job attachment storage for additional Amazon Web Services Regions when the
+	// queue is associated with a multi-Region fleet. Workers in each additional Region
+	// read job attachments data from the bucket configured for that Region instead of
+	// accessing the home Region's bucket. If not provided, the queue has no
+	// additional-Region job attachment storage and can't be associated with a
+	// multi-Region fleet.
+	MultiRegionSettings *MultiRegionJobAttachmentSettings
+
 	noSmithyDocumentSerde
 }
 
@@ -5704,6 +5725,11 @@ func (v *JobAttachmentSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *JobAttachmentSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MultiRegionSettings != nil {
+		s.WriteStruct(schemas.JobAttachmentSettings_multiRegionSettings)
+		v.MultiRegionSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.RootPrefix != nil {
 		s.WriteString(schemas.JobAttachmentSettings_rootPrefix, *v.RootPrefix)
 	}
@@ -5714,6 +5740,9 @@ func (v *JobAttachmentSettings) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *JobAttachmentSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.JobAttachmentSettings, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.JobAttachmentSettings_multiRegionSettings:
+			v.MultiRegionSettings = &MultiRegionJobAttachmentSettings{}
+			return v.MultiRegionSettings.Deserialize(d)
 		case schemas.JobAttachmentSettings_rootPrefix:
 			v.RootPrefix = new(string)
 			return d.ReadString(schemas.JobAttachmentSettings_rootPrefix, v.RootPrefix)
@@ -7687,6 +7716,69 @@ func (v *MonitorSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Defines how a multi-Region service managed Amazon EC2 fleet selects the Amazon
+// Web Services Regions in which it launches workers.
+//
+// The following types satisfy this interface:
+//
+//	MultiRegionConfigurationMemberRegionSelection
+type MultiRegionConfiguration interface {
+	isMultiRegionConfiguration()
+}
+
+// Specifies the Amazon Web Services Regions in which the fleet can launch workers
+// in addition to the Region of the fleet's farm.
+type MultiRegionConfigurationMemberRegionSelection struct {
+	Value RegionSelectionConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*MultiRegionConfigurationMemberRegionSelection) isMultiRegionConfiguration() {}
+func (v *MultiRegionConfigurationMemberRegionSelection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MultiRegionConfiguration_regionSelection)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MultiRegionConfigurationMemberRegionSelection) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Describes where a queue's job attachments data is stored across additional
+// Amazon Web Services Regions for use with a multi-Region fleet.
+type MultiRegionJobAttachmentSettings struct {
+
+	// The per-Region job attachment storage settings. When the queue is associated
+	// with a multi-Region fleet, every additional Region of the fleet must have an
+	// entry.
+	//
+	// This member is required.
+	Regions []RegionalJobAttachmentSetting
+
+	noSmithyDocumentSerde
+}
+
+func (v *MultiRegionJobAttachmentSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MultiRegionJobAttachmentSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MultiRegionJobAttachmentSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Regions != nil {
+		serializeRegionalJobAttachmentSettings(s, schemas.MultiRegionJobAttachmentSettings_regions, v.Regions)
+	}
+}
+func (v *MultiRegionJobAttachmentSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MultiRegionJobAttachmentSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MultiRegionJobAttachmentSettings_regions:
+			return deserializeRegionalJobAttachmentSettings(d, schemas.MultiRegionJobAttachmentSettings_regions, &v.Regions)
+		}
+		return nil
+	})
+}
+
 // The details of a filtered search for parameters.
 type ParameterFilterExpression struct {
 
@@ -8579,6 +8671,134 @@ func (v *QueueSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The job attachments storage settings for a single additional Amazon Web
+// Services Region, including the Amazon S3 bucket name and an optional Amazon S3
+// prefix.
+type RegionalJobAttachmentSetting struct {
+
+	// The Amazon Web Services Region (for example, us-west-2 ) that these job
+	// attachments storage settings apply to.
+	//
+	// This member is required.
+	Region *string
+
+	// The root prefix for job attachments storage in this Region.
+	//
+	// This member is required.
+	RootPrefix *string
+
+	// The Amazon S3 bucket name for job attachments storage in this Region.
+	//
+	// This member is required.
+	S3BucketName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RegionalJobAttachmentSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegionalJobAttachmentSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegionalJobAttachmentSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.RegionalJobAttachmentSetting_region, *v.Region)
+	}
+	if v.RootPrefix != nil {
+		s.WriteString(schemas.RegionalJobAttachmentSetting_rootPrefix, *v.RootPrefix)
+	}
+	if v.S3BucketName != nil {
+		s.WriteString(schemas.RegionalJobAttachmentSetting_s3BucketName, *v.S3BucketName)
+	}
+}
+func (v *RegionalJobAttachmentSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegionalJobAttachmentSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegionalJobAttachmentSetting_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.RegionalJobAttachmentSetting_region, v.Region)
+		case schemas.RegionalJobAttachmentSetting_rootPrefix:
+			v.RootPrefix = new(string)
+			return d.ReadString(schemas.RegionalJobAttachmentSetting_rootPrefix, v.RootPrefix)
+		case schemas.RegionalJobAttachmentSetting_s3BucketName:
+			v.S3BucketName = new(string)
+			return d.ReadString(schemas.RegionalJobAttachmentSetting_s3BucketName, v.S3BucketName)
+		}
+		return nil
+	})
+}
+
+// Identifies an Amazon Web Services Region in which a multi-Region fleet can
+// launch workers.
+type RegionConfiguration struct {
+
+	// The Amazon Web Services Region (for example, us-west-2 ) in which the fleet can
+	// launch workers.
+	//
+	// This member is required.
+	Region *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RegionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.RegionConfiguration_region, *v.Region)
+	}
+}
+func (v *RegionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegionConfiguration_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.RegionConfiguration_region, v.Region)
+		}
+		return nil
+	})
+}
+
+// Configures multi-Region selection using an explicit list of additional Amazon
+// Web Services Regions, beyond the Region of the fleet's farm.
+type RegionSelectionConfiguration struct {
+
+	// The list of additional Amazon Web Services Regions in which the fleet can
+	// launch workers. Each entry identifies one Region. To make the fleet
+	// single-Region, omit multiRegionConfiguration .
+	//
+	// This member is required.
+	Regions []RegionConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *RegionSelectionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegionSelectionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegionSelectionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Regions != nil {
+		serializeAdditionalFleetRegions(s, schemas.RegionSelectionConfiguration_regions, v.Regions)
+	}
+}
+func (v *RegionSelectionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegionSelectionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegionSelectionConfiguration_regions:
+			return deserializeAdditionalFleetRegions(d, schemas.RegionSelectionConfiguration_regions, &v.Regions)
+		}
+		return nil
+	})
+}
+
 // The details of a budget action.
 type ResponseBudgetAction struct {
 
@@ -9200,6 +9420,10 @@ type ServiceManagedEc2FleetConfiguration struct {
 	// The auto scaling configuration settings for the service managed EC2 fleet.
 	AutoScalingConfiguration *ServiceManagedEc2AutoScalingConfiguration
 
+	// The multi-Region configuration for the service managed Amazon EC2 fleet, which
+	// controls the Amazon Web Services Regions in which the fleet can launch workers.
+	MultiRegionConfiguration MultiRegionConfiguration
+
 	// The persistent volume configuration for the service managed EC2 fleet.
 	PersistentVolumeConfiguration *PersistentVolumeConfiguration
 
@@ -9234,6 +9458,9 @@ func (v *ServiceManagedEc2FleetConfiguration) SerializeMembers(s smithy.ShapeSer
 		v.InstanceMarketOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.MultiRegionConfiguration != nil {
+		serializeMultiRegionConfiguration(s, schemas.ServiceManagedEc2FleetConfiguration_multiRegionConfiguration, v.MultiRegionConfiguration)
+	}
 	if v.PersistentVolumeConfiguration != nil {
 		s.WriteStruct(schemas.ServiceManagedEc2FleetConfiguration_persistentVolumeConfiguration)
 		v.PersistentVolumeConfiguration.SerializeMembers(s)
@@ -9260,6 +9487,8 @@ func (v *ServiceManagedEc2FleetConfiguration) Deserialize(d smithy.ShapeDeserial
 		case schemas.ServiceManagedEc2FleetConfiguration_instanceMarketOptions:
 			v.InstanceMarketOptions = &ServiceManagedEc2InstanceMarketOptions{}
 			return v.InstanceMarketOptions.Deserialize(d)
+		case schemas.ServiceManagedEc2FleetConfiguration_multiRegionConfiguration:
+			return deserializeMultiRegionConfiguration(d, schemas.ServiceManagedEc2FleetConfiguration_multiRegionConfiguration, &v.MultiRegionConfiguration)
 		case schemas.ServiceManagedEc2FleetConfiguration_persistentVolumeConfiguration:
 			v.PersistentVolumeConfiguration = &PersistentVolumeConfiguration{}
 			return v.PersistentVolumeConfiguration.Deserialize(d)
@@ -9928,6 +10157,10 @@ type Statistics struct {
 	// The queue ID.
 	QueueId *string
 
+	// The Amazon Web Services Region (for example, us-west-2 ) in which the usage
+	// occurred.
+	Region *string
+
 	// The type of usage for the statistics.
 	UsageType UsageType
 
@@ -9976,6 +10209,9 @@ func (v *Statistics) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.QueueId != nil {
 		s.WriteString(schemas.Statistics_queueId, *v.QueueId)
 	}
+	if v.Region != nil {
+		s.WriteString(schemas.Statistics_region, *v.Region)
+	}
 	if v.RuntimeInSeconds != nil {
 		s.WriteStruct(schemas.Statistics_runtimeInSeconds)
 		v.RuntimeInSeconds.SerializeMembers(s)
@@ -10021,6 +10257,9 @@ func (v *Statistics) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Statistics_queueId:
 			v.QueueId = new(string)
 			return d.ReadString(schemas.Statistics_queueId, v.QueueId)
+		case schemas.Statistics_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.Statistics_region, v.Region)
 		case schemas.Statistics_runtimeInSeconds:
 			v.RuntimeInSeconds = &Stats{}
 			return v.RuntimeInSeconds.Deserialize(d)
@@ -12906,6 +13145,7 @@ func (*UnknownUnionMember) isJobEntity()                       {}
 func (*UnknownUnionMember) isJobEntityIdentifiersUnion()       {}
 func (*UnknownUnionMember) isJobParameter()                    {}
 func (*UnknownUnionMember) isMembershipSummary()               {}
+func (*UnknownUnionMember) isMultiRegionConfiguration()        {}
 func (*UnknownUnionMember) isSchedulingConfiguration()         {}
 func (*UnknownUnionMember) isSchedulingMaxPriorityOverride()   {}
 func (*UnknownUnionMember) isSchedulingMinPriorityOverride()   {}

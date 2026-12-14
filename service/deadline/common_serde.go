@@ -237,6 +237,17 @@ func serializeMembershipSummary(s smithy.ShapeSerializer, schema *smithy.Schema,
 	}
 }
 
+func serializeMultiRegionConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v types.MultiRegionConfiguration) {
+	switch vv := v.(type) {
+	case *types.MultiRegionConfigurationMemberRegionSelection:
+		s.WriteUnion(schema, schemas.MultiRegionConfiguration_regionSelection)
+		s.WriteStruct(schemas.MultiRegionConfiguration_regionSelection)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializeSchedulingConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v types.SchedulingConfiguration) {
 	switch vv := v.(type) {
 	case *types.SchedulingConfigurationMemberPriorityBalanced:
@@ -655,6 +666,18 @@ func deserializeMembershipSummary(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	})
 }
 
+func deserializeMultiRegionConfiguration(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.MultiRegionConfiguration) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.MultiRegionConfiguration_regionSelection:
+			vv := &types.MultiRegionConfigurationMemberRegionSelection{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 func deserializeSchedulingConfiguration(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.SchedulingConfiguration) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
@@ -874,6 +897,16 @@ func serializeAcceleratorTypes(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeAcquiredLimits(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AcquiredLimit) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAdditionalFleetRegions(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RegionConfiguration) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -1585,6 +1618,16 @@ func serializeQueueSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 	s.CloseList()
 }
 
+func serializeRegionalJobAttachmentSettings(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RegionalJobAttachmentSetting) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeRequiredFileSystemLocationNames(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1949,6 +1992,28 @@ func deserializeAcquiredLimits(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 		}
 
 		vv = types.AcquiredLimit{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAdditionalFleetRegions(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.RegionConfiguration) error {
+	*v = make([]types.RegionConfiguration, 0)
+	var vv types.RegionConfiguration
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RegionConfiguration
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.RegionConfiguration{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -3581,6 +3646,28 @@ func deserializeQueueSummaries(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 		}
 
 		vv = types.QueueSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeRegionalJobAttachmentSettings(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.RegionalJobAttachmentSetting) error {
+	*v = make([]types.RegionalJobAttachmentSetting, 0)
+	var vv types.RegionalJobAttachmentSetting
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RegionalJobAttachmentSetting
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.RegionalJobAttachmentSetting{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

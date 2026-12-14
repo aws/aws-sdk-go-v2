@@ -30,7 +30,7 @@ func (c *Client) ListCodeFindings(ctx context.Context, params *ListCodeFindingsI
 // Specifies the environment and pagination parameters for listing findings.
 type ListCodeFindingsInput struct {
 
-	// The environment whose findings to list.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
@@ -66,7 +66,7 @@ func (v *ListCodeFindingsInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains the list of finding summaries and an optional pagination token.
 type ListCodeFindingsOutput struct {
 
-	// The findings in the environment, ordered by findingId descending.
+	// The items.
 	//
 	// This member is required.
 	Items []types.FindingSummary

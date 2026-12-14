@@ -13,6 +13,9 @@ import (
 
 // Returns information about the Detective administrator account for an
 // organization. Can only be called by the organization management account.
+//
+// ListOrganizationAdminAccounts is authorized on the
+// detective:ListOrganizationAdminAccount identity-based action.
 func (c *Client) ListOrganizationAdminAccounts(ctx context.Context, params *ListOrganizationAdminAccountsInput, optFns ...func(*Options)) (*ListOrganizationAdminAccountsOutput, error) {
 	if params == nil {
 		params = &ListOrganizationAdminAccountsInput{}

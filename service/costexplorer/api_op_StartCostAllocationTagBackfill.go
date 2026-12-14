@@ -10,12 +10,12 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-//	Request a cost allocation tag backfill. This will backfill the activation
+//	Backfills the activation status (either active or inactive ) of all tag keys
 //
-// status (either active or inactive ) for all tag keys from para:BackfillFrom up
-// to the time this request is made.
-//
-// You can request a backfill once every 24 hours.
+// from BackfillFrom up to the time that you make this request, so that cost data
+// for those months uses each tag key's current status. You can request a backfill
+// once every 24 hours, and only when no other backfill is in progress. Otherwise,
+// the request fails with a BackfillLimitExceededException .
 func (c *Client) StartCostAllocationTagBackfill(ctx context.Context, params *StartCostAllocationTagBackfillInput, optFns ...func(*Options)) (*StartCostAllocationTagBackfillOutput, error) {
 	if params == nil {
 		params = &StartCostAllocationTagBackfillInput{}
@@ -33,9 +33,10 @@ func (c *Client) StartCostAllocationTagBackfill(ctx context.Context, params *Sta
 
 type StartCostAllocationTagBackfillInput struct {
 
-	//  The date you want the backfill to start from. The date can only be a first day
-	// of the month (a billing start date). Dates can't precede the previous twelve
-	// months, or in the future.
+	//  The date you want the backfill to start from. The date must be the first day
+	// of a month at 00:00:00 UTC, for example 2024-02-01T00:00:00Z . You can choose
+	// the current month or any of the previous 12 months. You can't choose a future
+	// month.
 	//
 	// This member is required.
 	BackfillFrom *string

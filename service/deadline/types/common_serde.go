@@ -236,6 +236,17 @@ func serializeMembershipSummary(s smithy.ShapeSerializer, schema *smithy.Schema,
 	}
 }
 
+func serializeMultiRegionConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v MultiRegionConfiguration) {
+	switch vv := v.(type) {
+	case *MultiRegionConfigurationMemberRegionSelection:
+		s.WriteUnion(schema, schemas.MultiRegionConfiguration_regionSelection)
+		s.WriteStruct(schemas.MultiRegionConfiguration_regionSelection)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializeSchedulingConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v SchedulingConfiguration) {
 	switch vv := v.(type) {
 	case *SchedulingConfigurationMemberPriorityBalanced:
@@ -654,6 +665,18 @@ func deserializeMembershipSummary(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	})
 }
 
+func deserializeMultiRegionConfiguration(d smithy.ShapeDeserializer, s *smithy.Schema, v *MultiRegionConfiguration) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.MultiRegionConfiguration_regionSelection:
+			vv := &MultiRegionConfigurationMemberRegionSelection{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 func deserializeSchedulingConfiguration(d smithy.ShapeDeserializer, s *smithy.Schema, v *SchedulingConfiguration) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
@@ -873,6 +896,16 @@ func serializeAcceleratorTypes(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeAcquiredLimits(s smithy.ShapeSerializer, schema *smithy.Schema, v []AcquiredLimit) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAdditionalFleetRegions(s smithy.ShapeSerializer, schema *smithy.Schema, v []RegionConfiguration) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -1584,6 +1617,16 @@ func serializeQueueSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 	s.CloseList()
 }
 
+func serializeRegionalJobAttachmentSettings(s smithy.ShapeSerializer, schema *smithy.Schema, v []RegionalJobAttachmentSetting) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeRequiredFileSystemLocationNames(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1948,6 +1991,28 @@ func deserializeAcquiredLimits(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 		}
 
 		vv = AcquiredLimit{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAdditionalFleetRegions(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]RegionConfiguration) error {
+	*v = make([]RegionConfiguration, 0)
+	var vv RegionConfiguration
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RegionConfiguration
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = RegionConfiguration{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -3580,6 +3645,28 @@ func deserializeQueueSummaries(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 		}
 
 		vv = QueueSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeRegionalJobAttachmentSettings(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]RegionalJobAttachmentSetting) error {
+	*v = make([]RegionalJobAttachmentSetting, 0)
+	var vv RegionalJobAttachmentSetting
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RegionalJobAttachmentSetting
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = RegionalJobAttachmentSetting{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

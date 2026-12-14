@@ -10,6 +10,7 @@ import (
 const ns = "com.amazonaws.inspectorscan"
 
 const (
+	kz = smithy.ShapeTypeBoolean
 	kd = smithy.ShapeTypeDocument
 	ke = smithy.ShapeTypeEnum
 	ki = smithy.ShapeTypeInteger
@@ -40,12 +41,15 @@ var eaZAd,
 	eXwBg, eIsGp, eIPvv,
 	efU9f, e8KDs, eGS4K, e8tWv,
 	eYg7Z,
+	edyuc,
 	eOkKV, eJb8b, ezMF9,
+	ensqN,
+	euJif,
 	eOfYK, eCVAt, epjkU, eTDeQ,
 	eaupK, eAgyP, efV2R,
 	eZSIT, ecTtF,
 	eKUWJ, eSppT, e8IQy, eY0BF, ebD2u, eaUct,
-	eAFiU, emoFc, eyg8a,
+	eAFiU, emoFc, eyg8a, emyKU, e0w1e, ePEMA,
 	eHiaq, e4S5Y smithy.SchemaExtensions
 
 var iaZAd = n("ScanSbom")
@@ -55,7 +59,10 @@ var iw1MU = n("InternalServerException")
 var iXwBg = n("InternalServerExceptionReason")
 var ifU9f = n("OutputFormat")
 var iYg7Z = n("Sbom")
+var idyuc = n("ScanDuplicates")
 var iOkKV = n("ThrottlingException")
+var insqN = n("Truncated")
+var iuJif = n("UseVendorAdvisories")
 var iOfYK = n("ValidationException")
 var iaupK = n("ValidationExceptionField")
 var iZSIT = n("ValidationExceptionFields")
@@ -84,7 +91,7 @@ var mOfYK = l(&sCVAt, &spjkU, &sTDeQ)
 var maupK = l(&sAgyP, &sfV2R)
 var mZSIT = l(&scTtF)
 var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &sbD2u, &saUct)
-var mAFiU = l(&smoFc, &syg8a)
+var mAFiU = l(&smoFc, &syg8a, &smyKU, &s0w1e, &sPEMA)
 var mHiaq = l(&s4S5Y)
 
 var saZAd = s(&iaZAd, nil, &t1, kO, &eaZAd)
@@ -103,9 +110,12 @@ var s8KDs = f("CYCLONE_DX_1_5", &pUnit, nil, nil, kT, &e8KDs)
 var sGS4K = f("INSPECTOR", &pUnit, nil, nil, kT, &eGS4K)
 var s8tWv = f("INSPECTOR_ALT", &pUnit, nil, nil, kT, &e8tWv)
 var sYg7Z = s(&iYg7Z, nil, nil, kd, &eYg7Z)
+var sdyuc = s(&idyuc, nil, nil, kz, &edyuc)
 var sOkKV = s(&iOkKV, &mOkKV, &t5, kT, &eOkKV)
 var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
 var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t4, ki, &ezMF9)
+var snsqN = s(&insqN, nil, nil, kz, &ensqN)
+var suJif = s(&iuJif, nil, nil, kz, &euJif)
 var sOfYK = s(&iOfYK, &mOfYK, &t6, kT, &eOfYK)
 var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
 var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
@@ -124,6 +134,9 @@ var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
 var sAFiU = s(&iAFiU, &mAFiU, nil, kT, &eAFiU)
 var smoFc = f("sbom", &iYg7Z, nil, nil, kd, &emoFc)
 var syg8a = f("outputFormat", &ifU9f, &mfU9f, nil, ke, &eyg8a)
+var smyKU = f("truncated", &insqN, nil, nil, kz, &emyKU)
+var s0w1e = f("scanDuplicates", &idyuc, nil, nil, kz, &e0w1e)
+var sPEMA = f("useVendorAdvisories", &iuJif, nil, nil, kz, &ePEMA)
 var sHiaq = s(&iHiaq, &mHiaq, nil, kT, &eHiaq)
 var s4S5Y = f("sbom", &iYg7Z, nil, nil, kd, &e4S5Y)
 
@@ -150,9 +163,15 @@ var OutputFormat_INSPECTOR_ALT = &s8tWv
 
 var _Sbom = &sYg7Z
 
+var _ScanDuplicates = &sdyuc
+
 var ThrottlingException = &sOkKV
 var ThrottlingException_message = &sJb8b
 var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _Truncated = &snsqN
+
+var _UseVendorAdvisories = &suJif
 
 var ValidationException = &sOfYK
 var ValidationException_message = &sCVAt
@@ -176,6 +195,9 @@ var ValidationExceptionReason_OTHER = &saUct
 var ScanSbomRequest = &sAFiU
 var ScanSbomRequest_sbom = &smoFc
 var ScanSbomRequest_outputFormat = &syg8a
+var ScanSbomRequest_truncated = &smyKU
+var ScanSbomRequest_scanDuplicates = &s0w1e
+var ScanSbomRequest_useVendorAdvisories = &sPEMA
 
 var ScanSbomResponse = &sHiaq
 var ScanSbomResponse_sbom = &s4S5Y

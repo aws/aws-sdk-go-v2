@@ -20,8 +20,9 @@ import (
 // from PEK (Pin Encryption Key) to BDK (Base Derivation Key) for DUKPT or from BDK
 // for DUKPT to PEK.
 //
-// Amazon Web Services Payment Cryptography also supports use of dynamic keys and
-// ECDH (Elliptic Curve Diffie-Hellman) based key exchange for this operation.
+// Amazon Web Services Payment Cryptography also supports use of dynamic keys,
+// ECDH (Elliptic Curve Diffie-Hellman) based key exchange, and DK (ZKA) PAC
+// session key derivation for this operation.
 //
 // Dynamic keys allow you to pass a PEK as a TR-31 WrappedKeyBlock. They can be
 // used when key material is frequently rotated, such as during every card
@@ -39,6 +40,13 @@ import (
 // the PIN block from PEK to a ECDH derived encryption key. For more information on
 // establishing ECDH derived keys, see the [Creating keys]in the Amazon Web Services Payment
 // Cryptography User Guide.
+//
+// To translate a PIN block using DK (ZKA), you must already have a DK (ZKA) key
+// in your account with KeyUsage set to TR31_11_ZKA_MASTER_KEY , KeyAlgorithm set
+// to TDES_2KEY , and KeyModesOfUse set to DeriveKey . Only one side of the
+// translation can use a DK (ZKA) key, and the PIN block on that side must use ISO
+// 9564 format 0. You can't use a DK (ZKA) key in a translation that specifies
+// IncomingAs2805Attributes .
 //
 // The allowed combinations of PIN block format translations are guided by PCI. It
 // is important to note that not all encrypted PIN block formats (example, format
@@ -92,7 +100,7 @@ type TranslatePinDataInput struct {
 	EncryptedPinBlock *string
 
 	// The keyARN of the encryption key under which incoming PIN block data is
-	// encrypted. This key type can be PEK or BDK.
+	// encrypted. This key type can be PEK, BDK, or DK (ZKA) key.
 	//
 	// For dynamic keys, it is the keyARN of KEK of the TR-31 wrapped PEK. For ECDH,
 	// it is the keyARN of the asymmetric ECC key.
@@ -107,7 +115,7 @@ type TranslatePinDataInput struct {
 	IncomingTranslationAttributes types.TranslationIsoFormats
 
 	// The keyARN of the encryption key for encrypting outgoing PIN block data. This
-	// key type can be PEK or BDK.
+	// key type can be PEK, BDK, or DK (ZKA) key.
 	//
 	// For ECDH, it is the keyARN of the asymmetric ECC key.
 	//
@@ -132,6 +140,11 @@ type TranslatePinDataInput struct {
 	// block data is encrypted.
 	IncomingWrappedKey *types.WrappedKey
 
+	// The attributes and values to use for incoming DK (ZKA) key for PIN block
+	// translation. These attributes are required when the incoming key is a DK (ZKA)
+	// key, and you can't use them with any other incoming key.
+	IncomingZkaAttributes *types.IncomingZkaPekDerivationAttributes
+
 	// The attributes and values to use for outgoing DUKPT encryption key after PIN
 	// block translation.
 	OutgoingDukptAttributes *types.DukptDerivationAttributes
@@ -139,6 +152,11 @@ type TranslatePinDataInput struct {
 	// The WrappedKeyBlock containing the encryption key for encrypting outgoing PIN
 	// block data.
 	OutgoingWrappedKey *types.WrappedKey
+
+	// The attributes and values to use for outgoing DK (ZKA) key after PIN block
+	// translation. These attributes are optional, and you can use them only when the
+	// outgoing key is a DK (ZKA) key.
+	OutgoingZkaAttributes *types.OutgoingZkaPekDerivationAttributes
 
 	noSmithyDocumentSerde
 }
@@ -174,6 +192,11 @@ func (v *TranslatePinDataInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.IncomingWrappedKey.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.IncomingZkaAttributes != nil {
+		s.WriteStruct(schemas.TranslatePinDataInput_IncomingZkaAttributes)
+		v.IncomingZkaAttributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.OutgoingDukptAttributes != nil {
 		s.WriteStruct(schemas.TranslatePinDataInput_OutgoingDukptAttributes)
 		v.OutgoingDukptAttributes.SerializeMembers(s)
@@ -188,6 +211,11 @@ func (v *TranslatePinDataInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.OutgoingWrappedKey != nil {
 		s.WriteStruct(schemas.TranslatePinDataInput_OutgoingWrappedKey)
 		v.OutgoingWrappedKey.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OutgoingZkaAttributes != nil {
+		s.WriteStruct(schemas.TranslatePinDataInput_OutgoingZkaAttributes)
+		v.OutgoingZkaAttributes.SerializeMembers(s)
 		s.CloseStruct()
 	}
 }
@@ -215,6 +243,11 @@ type TranslatePinDataOutput struct {
 	// This member is required.
 	PinBlock *string
 
+	// This is the random value used to derive the outgoing PIN block session key.
+	// Amazon Web Services Payment Cryptography returns it only when the outgoing key
+	// is a DK (ZKA) key.
+	RandomValue *string
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -237,6 +270,9 @@ func (v *TranslatePinDataOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PinBlock != nil {
 		s.WriteString(schemas.TranslatePinDataOutput_PinBlock, *v.PinBlock)
 	}
+	if v.RandomValue != nil {
+		s.WriteString(schemas.TranslatePinDataOutput_RandomValue, *v.RandomValue)
+	}
 }
 func (v *TranslatePinDataOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TranslatePinDataOutput, func(s *smithy.Schema) error {
@@ -250,6 +286,9 @@ func (v *TranslatePinDataOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TranslatePinDataOutput_PinBlock:
 			v.PinBlock = new(string)
 			return d.ReadString(schemas.TranslatePinDataOutput_PinBlock, v.PinBlock)
+		case schemas.TranslatePinDataOutput_RandomValue:
+			v.RandomValue = new(string)
+			return d.ReadString(schemas.TranslatePinDataOutput_RandomValue, v.RandomValue)
 		}
 		return nil
 	})

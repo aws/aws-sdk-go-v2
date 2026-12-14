@@ -580,10 +580,11 @@ func TestCheckRequestSnapshot_CreateService(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
-		CustomDomainName:   ptr.String("__CustomDomainName__"),
-		CertificateArn:     ptr.String("__CertificateArn__"),
-		AuthType:           types.AuthType("NONE"),
-		IdleTimeoutSeconds: ptr.Int32(1),
+		CustomDomainName:          ptr.String("__CustomDomainName__"),
+		CertificateArn:            ptr.String("__CertificateArn__"),
+		AuthType:                  types.AuthType("NONE"),
+		IdleTimeoutSeconds:        ptr.Int32(1),
+		MaxRequestDurationSeconds: ptr.Int32(1),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2509,10 +2510,11 @@ func TestCheckRequestSnapshot_UpdateRule(t *testing.T) {
 
 func TestCheckRequestSnapshot_UpdateService(t *testing.T) {
 	input := &UpdateServiceInput{
-		ServiceIdentifier:  ptr.String("__ServiceIdentifier__"),
-		CertificateArn:     ptr.String("__CertificateArn__"),
-		AuthType:           types.AuthType("NONE"),
-		IdleTimeoutSeconds: ptr.Int32(1),
+		ServiceIdentifier:         ptr.String("__ServiceIdentifier__"),
+		CertificateArn:            ptr.String("__CertificateArn__"),
+		AuthType:                  types.AuthType("NONE"),
+		IdleTimeoutSeconds:        ptr.Int32(1),
+		MaxRequestDurationSeconds: ptr.Int32(1),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3019,10 +3021,11 @@ func TestUpdateRequestSnapshot_CreateService(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
-		CustomDomainName:   ptr.String("__CustomDomainName__"),
-		CertificateArn:     ptr.String("__CertificateArn__"),
-		AuthType:           types.AuthType("NONE"),
-		IdleTimeoutSeconds: ptr.Int32(1),
+		CustomDomainName:          ptr.String("__CustomDomainName__"),
+		CertificateArn:            ptr.String("__CertificateArn__"),
+		AuthType:                  types.AuthType("NONE"),
+		IdleTimeoutSeconds:        ptr.Int32(1),
+		MaxRequestDurationSeconds: ptr.Int32(1),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4948,10 +4951,11 @@ func TestUpdateRequestSnapshot_UpdateRule(t *testing.T) {
 
 func TestUpdateRequestSnapshot_UpdateService(t *testing.T) {
 	input := &UpdateServiceInput{
-		ServiceIdentifier:  ptr.String("__ServiceIdentifier__"),
-		CertificateArn:     ptr.String("__CertificateArn__"),
-		AuthType:           types.AuthType("NONE"),
-		IdleTimeoutSeconds: ptr.Int32(1),
+		ServiceIdentifier:         ptr.String("__ServiceIdentifier__"),
+		CertificateArn:            ptr.String("__CertificateArn__"),
+		AuthType:                  types.AuthType("NONE"),
+		IdleTimeoutSeconds:        ptr.Int32(1),
+		MaxRequestDurationSeconds: ptr.Int32(1),
 	}
 	body := &bytes.Buffer{}
 	method := ""

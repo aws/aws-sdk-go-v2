@@ -994,6 +994,16 @@ func validateEncryptionDecryptionAttributes(v types.EncryptionDecryptionAttribut
 			invalidParams.AddNested("[Symmetric]", err.(smithy.InvalidParamsError))
 		}
 
+	case *types.EncryptionDecryptionAttributesMemberZkaDecrypt:
+		if err := validateZkaDecryptAttributes(&uv.Value); err != nil {
+			invalidParams.AddNested("[ZkaDecrypt]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.EncryptionDecryptionAttributesMemberZkaEncrypt:
+		if err := validateZkaEncryptAttributes(&uv.Value); err != nil {
+			invalidParams.AddNested("[ZkaEncrypt]", err.(smithy.InvalidParamsError))
+		}
+
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1171,6 +1181,21 @@ func validateIncomingKeyMaterial(v types.IncomingKeyMaterial) error {
 	}
 }
 
+func validateIncomingZkaPekDerivationAttributes(v *types.IncomingZkaPekDerivationAttributes) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IncomingZkaPekDerivationAttributes"}
+	if v.RandomValue == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RandomValue"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateKekValidationRequest(v *types.KekValidationRequest) error {
 	if v == nil {
 		return nil
@@ -1246,6 +1271,39 @@ func validateMacAlgorithmEmv(v *types.MacAlgorithmEmv) error {
 	}
 }
 
+func validateMacAlgorithmZkaGenerate(v *types.MacAlgorithmZkaGenerate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MacAlgorithmZkaGenerate"}
+	if len(v.Algorithm) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Algorithm"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMacAlgorithmZkaVerify(v *types.MacAlgorithmZkaVerify) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MacAlgorithmZkaVerify"}
+	if len(v.Algorithm) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Algorithm"))
+	}
+	if v.RandomValue == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RandomValue"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateMacAttributes(v types.MacAttributes) error {
 	if v == nil {
 		return nil
@@ -1270,6 +1328,16 @@ func validateMacAttributes(v types.MacAttributes) error {
 	case *types.MacAttributesMemberEmvMac:
 		if err := validateMacAlgorithmEmv(&uv.Value); err != nil {
 			invalidParams.AddNested("[EmvMac]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.MacAttributesMemberZkaGenerate:
+		if err := validateMacAlgorithmZkaGenerate(&uv.Value); err != nil {
+			invalidParams.AddNested("[ZkaGenerate]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.MacAttributesMemberZkaVerify:
+		if err := validateMacAlgorithmZkaVerify(&uv.Value); err != nil {
+			invalidParams.AddNested("[ZkaVerify]", err.(smithy.InvalidParamsError))
 		}
 
 	}
@@ -1797,6 +1865,39 @@ func validateWrappedKeyMaterial(v types.WrappedKeyMaterial) error {
 	}
 }
 
+func validateZkaDecryptAttributes(v *types.ZkaDecryptAttributes) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ZkaDecryptAttributes"}
+	if len(v.Mode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Mode"))
+	}
+	if v.RandomValue == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RandomValue"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateZkaEncryptAttributes(v *types.ZkaEncryptAttributes) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ZkaEncryptAttributes"}
+	if len(v.Mode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Mode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDecryptDataInput(v *DecryptDataInput) error {
 	if v == nil {
 		return nil
@@ -2152,6 +2253,11 @@ func validateOpTranslatePinDataInput(v *TranslatePinDataInput) error {
 	if v.IncomingAs2805Attributes != nil {
 		if err := validateAs2805PekDerivationAttributes(v.IncomingAs2805Attributes); err != nil {
 			invalidParams.AddNested("IncomingAs2805Attributes", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.IncomingZkaAttributes != nil {
+		if err := validateIncomingZkaPekDerivationAttributes(v.IncomingZkaAttributes); err != nil {
+			invalidParams.AddNested("IncomingZkaAttributes", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

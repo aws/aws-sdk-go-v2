@@ -150,6 +150,7 @@ func TestCheckResponseSnapshot_EncryptData(t *testing.T) {
 		KeyArn:        ptr.String("__KeyArn__"),
 		KeyCheckValue: ptr.String("__KeyCheckValue__"),
 		CipherText:    ptr.String("__CipherText__"),
+		RandomValue:   ptr.String("__RandomValue__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("EncryptData.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -288,6 +289,7 @@ func TestCheckResponseSnapshot_GenerateMac(t *testing.T) {
 		KeyArn:        ptr.String("__KeyArn__"),
 		KeyCheckValue: ptr.String("__KeyCheckValue__"),
 		Mac:           ptr.String("__Mac__"),
+		RandomValue:   ptr.String("__RandomValue__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GenerateMac.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -514,6 +516,7 @@ func TestCheckResponseSnapshot_TranslatePinData(t *testing.T) {
 		PinBlock:      ptr.String("__PinBlock__"),
 		KeyArn:        ptr.String("__KeyArn__"),
 		KeyCheckValue: ptr.String("__KeyCheckValue__"),
+		RandomValue:   ptr.String("__RandomValue__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("TranslatePinData.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -562,6 +565,12 @@ func TestCheckResponseSnapshot_TranslatePinData(t *testing.T) {
 		IncomingAs2805Attributes: &types.As2805PekDerivationAttributes{
 			SystemTraceAuditNumber: ptr.String("__SystemTraceAuditNumber__"),
 			TransactionAmount:      ptr.String("__TransactionAmount__"),
+		},
+		IncomingZkaAttributes: &types.IncomingZkaPekDerivationAttributes{
+			RandomValue: ptr.String("__RandomValue__"),
+		},
+		OutgoingZkaAttributes: &types.OutgoingZkaPekDerivationAttributes{
+			RandomValue: ptr.String("__RandomValue__"),
 		},
 	})
 	if err != nil {

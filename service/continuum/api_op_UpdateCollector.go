@@ -33,18 +33,15 @@ func (c *Client) UpdateCollector(ctx context.Context, params *UpdateCollectorInp
 // externalId are replaced or removed together.
 type UpdateCollectorInput struct {
 
-	// The unique identifier of the Collector to update.
+	// The identifier of the collector.
 	//
 	// This member is required.
 	CollectorId *string
 
-	// Atomic update to the IAM role configuration used to collect Kubernetes cluster
-	// metadata. The set variant requires a complete configuration; the authenticated
-	// caller must be allowed to pass its exact roleArn to Continuum. The remove
-	// variant clears both the role and external ID.
+	// The kubernetes Cluster Role.
 	KubernetesClusterRole types.KubernetesClusterRoleUpdate
 
-	// The new customer-visible name.
+	// The name of the resource.
 	Name *string
 
 	noSmithyDocumentSerde
@@ -71,41 +68,40 @@ func (v *UpdateCollectorInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains the current state of the updated Collector.
 type UpdateCollectorOutput struct {
 
-	// The ARN of the updated Collector.
+	// The Amazon Resource Name (ARN) of the collector.
 	//
 	// This member is required.
 	CollectorArn *string
 
-	// The unique identifier of the updated Collector.
+	// The identifier of the collector.
 	//
 	// This member is required.
 	CollectorId *string
 
-	// The timestamp when the Collector was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The current lifecycle status.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status types.CollectorStatus
 
-	// The source collected by this Collector.
+	// The type.
 	//
 	// This member is required.
 	Type types.CollectorType
 
-	// The time of the last successful UpdateCollector call, returned at whole-second
-	// precision in the same date-time format as createdAt.
+	// The timestamp when the resource was last updated.
 	//
 	// This member is required.
 	UpdatedAt *time.Time
 
-	// The ARN of the provisioned AWS Config Recorder.
+	// The Amazon Resource Name (ARN) of the config Recorder.
 	ConfigRecorderArn *string
 
-	// IAM role used to collect Kubernetes cluster metadata.
+	// The Amazon Resource Name (ARN) of the kubernetes Cluster Role.
 	KubernetesClusterRoleArn *string
 
 	// Metadata pertaining to the operation's result.

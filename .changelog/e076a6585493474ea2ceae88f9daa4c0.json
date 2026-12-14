@@ -1,0 +1,8 @@
+{
+    "id": "e076a658-5493-474e-a2ce-ae88f9daa4c0",
+    "type": "feature",
+    "description": "Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services",
+    "modules": [
+        "service/vpclattice"
+    ]
+}

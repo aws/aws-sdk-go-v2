@@ -11,8 +11,8 @@ import (
 )
 
 // Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric
-// (RSA), or derived (DUKPT or EMV) encryption key scheme. For more information,
-// see [Encrypt data]in the Amazon Web Services Payment Cryptography User Guide.
+// (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more
+// information, see [Encrypt data]in the Amazon Web Services Payment Cryptography User Guide.
 //
 // You can generate an encryption key within Amazon Web Services Payment
 // Cryptography by calling [CreateKey]. You can import your own encryption key by calling [ImportKey].
@@ -45,6 +45,10 @@ import (
 // in your account with KeyModesOfUse set to DeriveKey , or you can generate a new
 // DUKPT key by calling [CreateKey]. To encrypt using EMV, you must already have an IMK
 // (Issuer Master Key) key in your account with KeyModesOfUse set to DeriveKey .
+//
+// To encrypt using DK (ZKA) session key derivation, you must already have a DK
+// (ZKA) key in your account with KeyUsage set to TR31_11_ZKA_MASTER_KEY ,
+// KeyAlgorithm set to TDES_2KEY , and KeyModesOfUse set to DeriveKey .
 //
 // For information about valid keys for this operation, see [Understanding key attributes] and [Key types for specific data operations] in the Amazon
 // Web Services Payment Cryptography User Guide.
@@ -164,6 +168,12 @@ type EncryptDataOutput struct {
 	// specification.
 	KeyCheckValue *string
 
+	// This is the random value used to derive the data session key. Amazon Web
+	// Services Payment Cryptography returns it only when EncryptionAttributes is
+	// ZkaEncrypt . If you provided a RandomValue in the request, this is the same
+	// value.
+	RandomValue *string
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -186,6 +196,9 @@ func (v *EncryptDataOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.KeyCheckValue != nil {
 		s.WriteString(schemas.EncryptDataOutput_KeyCheckValue, *v.KeyCheckValue)
 	}
+	if v.RandomValue != nil {
+		s.WriteString(schemas.EncryptDataOutput_RandomValue, *v.RandomValue)
+	}
 }
 func (v *EncryptDataOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EncryptDataOutput, func(s *smithy.Schema) error {
@@ -199,6 +212,9 @@ func (v *EncryptDataOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.EncryptDataOutput_KeyCheckValue:
 			v.KeyCheckValue = new(string)
 			return d.ReadString(schemas.EncryptDataOutput_KeyCheckValue, v.KeyCheckValue)
+		case schemas.EncryptDataOutput_RandomValue:
+			v.RandomValue = new(string)
+			return d.ReadString(schemas.EncryptDataOutput_RandomValue, v.RandomValue)
 		}
 		return nil
 	})

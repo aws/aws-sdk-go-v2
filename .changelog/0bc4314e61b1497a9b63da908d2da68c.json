@@ -1,0 +1,8 @@
+{
+    "id": "0bc4314e-61b1-497a-9b63-da908d2da68c",
+    "type": "documentation",
+    "description": "Update the GetPart API reference, that objects in Archive Access tier or Deep Archive Access tier of the Intelligent Tiering storage class specifically are not supported.",
+    "modules": [
+        "service/s3"
+    ]
+}

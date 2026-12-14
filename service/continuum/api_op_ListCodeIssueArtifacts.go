@@ -32,18 +32,17 @@ func (c *Client) ListCodeIssueArtifacts(ctx context.Context, params *ListCodeIss
 // artifacts.
 type ListCodeIssueArtifactsInput struct {
 
-	// The environment that owns the issue.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// The issue whose artifacts to list.
+	// The identifier of the issue.
 	//
 	// This member is required.
 	IssueId *string
 
-	// Optional filter for a semantic artifact category. Omit to list all artifacts
-	// attached to the issue.
+	// The artifact Type.
 	ArtifactType types.IssueArtifactType
 
 	// The maximum number of results to return in a single call.
@@ -83,7 +82,7 @@ func (v *ListCodeIssueArtifactsInput) SerializeMembers(s smithy.ShapeSerializer)
 // Contains the list of artifact summaries and an optional pagination token.
 type ListCodeIssueArtifactsOutput struct {
 
-	// The artifacts attached to the issue, ordered by artifactId descending.
+	// The items.
 	//
 	// This member is required.
 	Items []types.IssueArtifactItem

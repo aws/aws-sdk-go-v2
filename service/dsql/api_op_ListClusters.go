@@ -30,8 +30,9 @@ func (c *Client) ListClusters(ctx context.Context, params *ListClustersInput, op
 type ListClustersInput struct {
 
 	// Specifies whether to include deleted clusters that you can still recover. If
-	// true , the list includes deleted clusters whose recovery window hasn't closed.
-	// If you omit this parameter or specify false , deleted clusters aren't listed.
+	// true , the list includes deleted clusters whose recoverableUntil time hasn't
+	// passed. If you omit this parameter or specify false , deleted clusters aren't
+	// listed.
 	IncludeDeleted *bool
 
 	// An optional parameter that specifies the maximum number of results to return.

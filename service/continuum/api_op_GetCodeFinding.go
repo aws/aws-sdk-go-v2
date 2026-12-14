@@ -30,12 +30,12 @@ func (c *Client) GetCodeFinding(ctx context.Context, params *GetCodeFindingInput
 // Specifies the finding to retrieve.
 type GetCodeFindingInput struct {
 
-	// The environment that owns the finding.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// The unique identifier of the finding to retrieve.
+	// The identifier of the finding.
 	//
 	// This member is required.
 	FindingId *string
@@ -62,144 +62,122 @@ func (v *GetCodeFindingInput) SerializeMembers(s smithy.ShapeSerializer) {
 // type-specific members are populated depends on type .
 type GetCodeFindingOutput struct {
 
-	// The timestamp when the finding was ingested.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The environment that owns the finding.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// The ARN of the finding.
+	// The Amazon Resource Name (ARN) of the finding.
 	//
 	// This member is required.
 	FindingArn *string
 
-	// The unique identifier of the finding.
+	// The identifier of the finding.
 	//
 	// This member is required.
 	FindingId *string
 
-	// When the producer reported the finding -- its own clock, which is not
-	// Continuum's ingestion time. createdAt is when Continuum accepted it; these are
-	// genuinely different instants and a reader usually wants this one.
-	//
-	// For CreateCodeFinding, this is the submitted OCSF document's own top-level time
-	// . For findings Continuum's scanner produces, it is the finding's own creation
-	// time.
-	//
-	// Continuum does not validate it for plausibility: a producer's value is echoed
-	// as given, so a timestamp here asserts the unit and format, not that the instant
-	// is genuine.
+	// The reported At.
 	//
 	// This member is required.
 	ReportedAt *time.Time
 
-	// The finding's severity.
+	// The severity.
 	//
 	// This member is required.
 	Severity types.FindingSeverityId
 
-	// The system that produced the finding.
+	// The source.
 	//
 	// This member is required.
 	Source *string
 
-	// The producer's own identifier for the finding.
+	// The identifier of the source Finding.
 	//
 	// This member is required.
 	SourceFindingId *string
 
-	// The current lifecycle status of the finding.
+	// The lifecycle status of a finding as it moves through Continuum's processing
+	// pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is
+	// promoted into a separate Issue (not yet implemented), which owns the subsequent
+	// remediation lifecycle; the finding's own status does not change after that.
 	//
 	// This member is required.
 	Status types.FindingStatus
 
-	// The timestamp when the status last transitioned.
+	// The status Updated At.
 	//
 	// This member is required.
 	StatusUpdatedAt *time.Time
 
-	// The producer's title for the finding.
+	// The title.
 	//
 	// This member is required.
 	Title *string
 
-	// What kind of finding this is. Determines which of the type-specific members
-	// below are populated.
+	// What kind of finding this is, and who produced it.
 	//
 	// This member is required.
 	Type types.FindingType
 
-	// Packages implicated by the finding.
+	// The affected Packages.
 	AffectedPackages []types.AffectedPackage
 
-	// The producer's vulnerability category. Not a stable filter key across finding
-	// types -- see FindingCategory.
+	// The category.
 	Category *string
 
-	// When processing finished, whether by creating an issue or discarding. Absent
-	// while the finding is still in flight.
+	// The completed At.
 	CompletedAt *time.Time
 
-	// The issue Continuum created from this finding.
+	// The identifier of the created Issue.
 	CreatedIssueId *string
 
-	// The CVE this finding reports, for software-composition findings. Both code
-	// types can carry one: a customer document supplies it under
-	// vulnerabilities[].cve, and Continuum's scanner reports CVEs for
-	// dependency-manifest findings.
+	// The identifier of the cve.
 	CveId *string
 
-	// The CVSS base score accompanying cveId , when the producer supplies one, from
-	// 0.0 to 10.0. Not computed by Continuum. The range is enforced server-side, not
-	// by a @range trait -- the smithy-rs server SDK does not support range constraints
-	// on double shapes (smithy-rs#2007).
+	// The cvss Base Score.
 	CvssBaseScore *float64
 
-	// CWE identifiers classifying the finding.
+	// The cwe Ids.
 	CweIds []string
 
-	// The full analysis.
+	// The detailed Description.
 	DetailedDescription *string
 
-	// Why the finding was not escalated. Present only when status is DISCARDED.
+	// Why a finding was not escalated into an issue. Present only when status is
+	// DISCARDED.
 	DiscardReason types.FindingDiscardReason
 
-	// Customer-facing explanation accompanying discardReason .
+	// The discard Reasoning.
 	DiscardReasoning *string
 
-	// The existing issue this finding duplicates. Present only for the DUPLICATE_OF_*
-	// discard reasons.
+	// The identifier of the duplicate Of Issue.
 	DuplicateOfIssueId *string
 
-	// The last line of the affected range, from the document's
-	// affected_code[].end_line.
+	// The end Line.
 	EndLine *int32
 
-	// The file the finding is about.
+	// The file Path.
 	FilePath *string
 
-	// The producer's own classification of the finding (finding_info.types).
+	// The finding Types.
 	FindingTypes []string
 
-	// When the producer first observed the finding (finding_info.first_seen_time).
-	// The producer's own clock, not Continuum's.
+	// The first Seen At.
 	FirstSeenAt *time.Time
 
-	// The 1-indexed line the finding is about. Bounds are enforced server-side rather
-	// than by a constraint trait: a numeric constraint generates a distinct newtype
-	// per enclosing structure, so the same concept would not share a type across the
-	// create input and the read output.
+	// The line Number.
 	LineNumber *int32
 
-	// How to fix the finding.
+	// The mitigation.
 	Mitigation *string
 
-	// MITRE ATT&CK technique identifiers, from the document's
-	// finding_info.attacks[].technique.uid.
+	// The mitre Techniques.
 	MitreTechniques []string
 
 	// May be present when status is NOT_PURSUED: why Continuum did not pursue it.
@@ -207,81 +185,65 @@ type GetCodeFindingOutput struct {
 	// in practice FOCUS_MODE.
 	NotPursuedReason types.NotPursuedReason
 
-	// The OCSF class the document declared. Determines whether posture is populated.
+	// The ocsf Class.
 	OcsfClass types.FindingOcsfClass
 
-	// The OCSF schema version the producer wrote against (metadata.version).
+	// The ocsf Schema Version.
 	OcsfSchemaVersion *string
 
-	// The OWASP Top 10 category, when the producer supplies one.
+	// The owasp Category.
 	OwaspCategory *string
 
 	// The compliance posture, for an Application Security Posture Finding. Absent for
 	// a vulnerability finding.
 	Posture *types.FindingPosture
 
-	// The producing product and vendor (metadata.product).
+	// The product Name.
 	ProductName *string
 
-	// A vulnerability-taxonomy label: the producer's category, sub-category, or OWASP
-	// category. Deliberately unconstrained beyond length -- producers do not share a
-	// taxonomy, so this is NOT a stable filter key across finding types. Use cweIds
-	// when a stable classification is needed.
+	// The product Vendor Name.
 	ProductVendorName *string
 
-	// A vulnerability-taxonomy label: the producer's category, sub-category, or OWASP
-	// category. Deliberately unconstrained beyond length -- producers do not share a
-	// taxonomy, so this is NOT a stable filter key across finding types. Use cweIds
-	// when a stable classification is needed.
+	// The product Version.
 	ProductVersion *string
 
-	// User-controlled inputs that reach the vulnerability.
+	// The relevant Inputs.
 	RelevantInputs []string
 
-	// Remediation references, from the document's
-	// vulnerabilities[].remediation.references.
+	// The remediation References.
 	RemediationReferences []string
 
-	// Resources the document named (resources[]).
+	// The resources.
 	Resources []types.FindingResource
 
-	// The scan that produced the finding, when it came from one. For a finding
-	// Continuum's scanner produced, this is the Continuum scan run (see GetCodeScan).
-	// For a finding submitted with CreateCodeFinding, it is the OCSF document's
-	// metadata.correlation_uid , when that value is a valid ScanRunId. Absent when the
-	// finding did not come from a scan.
+	// The identifier of the scan Run.
 	ScanRunId *string
 
-	// The producer's own status for the finding, and the enum value behind it.
-	// Distinct from status , which is Continuum's lifecycle state -- a producer may
-	// call a finding "New" while Continuum has it SUBMITTED.
+	// The source Status.
 	SourceStatus *string
 
-	// The producer's numeric enum value for sourceStatus .
+	// The identifier of the source Status.
 	SourceStatusId *int32
 
-	// Human-readable context about the current status.
+	// The status Message.
 	StatusMessage *string
 
-	// Steps to reproduce or exploit the finding.
+	// The steps To Reproduce.
 	StepsToReproduce []string
 
-	// A more specific classification within category .
+	// The sub Category.
 	SubCategory *string
 
-	// A one-paragraph description.
+	// The summary.
 	Summary *string
 
 	// The validator's assessment. Absent when no validation ran.
 	Validation *types.FindingValidation
 
-	// Every vulnerability the document reported. A document may report several; the
-	// flat cveId / cvssBaseScore / filePath / lineNumber members above carry the
-	// first one's identity so a caller that only needs "what and where" does not have
-	// to walk this list.
+	// The vulnerabilities.
 	Vulnerabilities []types.FindingVulnerability
 
-	// The vulnerable code fragment.
+	// The vulnerable Code.
 	VulnerableCode *string
 
 	// Metadata pertaining to the operation's result.

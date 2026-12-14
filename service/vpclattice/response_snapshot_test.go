@@ -670,14 +670,15 @@ func TestCheckResponseSnapshot_CreateRule(t *testing.T) {
 
 func TestCheckResponseSnapshot_CreateService(t *testing.T) {
 	want := &CreateServiceOutput{
-		Id:                 ptr.String("__Id__"),
-		Arn:                ptr.String("__Arn__"),
-		Name:               ptr.String("__Name__"),
-		CustomDomainName:   ptr.String("__CustomDomainName__"),
-		CertificateArn:     ptr.String("__CertificateArn__"),
-		Status:             types.ServiceStatus("ACTIVE"),
-		AuthType:           types.AuthType("NONE"),
-		IdleTimeoutSeconds: ptr.Int32(1),
+		Id:                        ptr.String("__Id__"),
+		Arn:                       ptr.String("__Arn__"),
+		Name:                      ptr.String("__Name__"),
+		CustomDomainName:          ptr.String("__CustomDomainName__"),
+		CertificateArn:            ptr.String("__CertificateArn__"),
+		Status:                    types.ServiceStatus("ACTIVE"),
+		AuthType:                  types.AuthType("NONE"),
+		IdleTimeoutSeconds:        ptr.Int32(1),
+		MaxRequestDurationSeconds: ptr.Int32(1),
 		DnsEntry: &types.DnsEntry{
 			DomainName:   ptr.String("__DomainName__"),
 			HostedZoneId: ptr.String("__HostedZoneId__"),
@@ -697,10 +698,11 @@ func TestCheckResponseSnapshot_CreateService(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
-		CustomDomainName:   ptr.String("__CustomDomainName__"),
-		CertificateArn:     ptr.String("__CertificateArn__"),
-		AuthType:           types.AuthType("NONE"),
-		IdleTimeoutSeconds: ptr.Int32(1),
+		CustomDomainName:          ptr.String("__CustomDomainName__"),
+		CertificateArn:            ptr.String("__CertificateArn__"),
+		AuthType:                  types.AuthType("NONE"),
+		IdleTimeoutSeconds:        ptr.Int32(1),
+		MaxRequestDurationSeconds: ptr.Int32(1),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1688,13 +1690,14 @@ func TestCheckResponseSnapshot_GetService(t *testing.T) {
 			DomainName:   ptr.String("__DomainName__"),
 			HostedZoneId: ptr.String("__HostedZoneId__"),
 		},
-		CustomDomainName:   ptr.String("__CustomDomainName__"),
-		CertificateArn:     ptr.String("__CertificateArn__"),
-		Status:             types.ServiceStatus("ACTIVE"),
-		AuthType:           types.AuthType("NONE"),
-		IdleTimeoutSeconds: ptr.Int32(1),
-		FailureCode:        ptr.String("__FailureCode__"),
-		FailureMessage:     ptr.String("__FailureMessage__"),
+		CustomDomainName:          ptr.String("__CustomDomainName__"),
+		CertificateArn:            ptr.String("__CertificateArn__"),
+		Status:                    types.ServiceStatus("ACTIVE"),
+		AuthType:                  types.AuthType("NONE"),
+		IdleTimeoutSeconds:        ptr.Int32(1),
+		MaxRequestDurationSeconds: ptr.Int32(1),
+		FailureCode:               ptr.String("__FailureCode__"),
+		FailureMessage:            ptr.String("__FailureMessage__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetService.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3299,13 +3302,14 @@ func TestCheckResponseSnapshot_UpdateRule(t *testing.T) {
 
 func TestCheckResponseSnapshot_UpdateService(t *testing.T) {
 	want := &UpdateServiceOutput{
-		Id:                 ptr.String("__Id__"),
-		Arn:                ptr.String("__Arn__"),
-		Name:               ptr.String("__Name__"),
-		CustomDomainName:   ptr.String("__CustomDomainName__"),
-		CertificateArn:     ptr.String("__CertificateArn__"),
-		AuthType:           types.AuthType("NONE"),
-		IdleTimeoutSeconds: ptr.Int32(1),
+		Id:                        ptr.String("__Id__"),
+		Arn:                       ptr.String("__Arn__"),
+		Name:                      ptr.String("__Name__"),
+		CustomDomainName:          ptr.String("__CustomDomainName__"),
+		CertificateArn:            ptr.String("__CertificateArn__"),
+		AuthType:                  types.AuthType("NONE"),
+		IdleTimeoutSeconds:        ptr.Int32(1),
+		MaxRequestDurationSeconds: ptr.Int32(1),
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateService.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3316,10 +3320,11 @@ func TestCheckResponseSnapshot_UpdateService(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.UpdateService(context.Background(), &UpdateServiceInput{
-		ServiceIdentifier:  ptr.String("__ServiceIdentifier__"),
-		CertificateArn:     ptr.String("__CertificateArn__"),
-		AuthType:           types.AuthType("NONE"),
-		IdleTimeoutSeconds: ptr.Int32(1),
+		ServiceIdentifier:         ptr.String("__ServiceIdentifier__"),
+		CertificateArn:            ptr.String("__CertificateArn__"),
+		AuthType:                  types.AuthType("NONE"),
+		IdleTimeoutSeconds:        ptr.Int32(1),
+		MaxRequestDurationSeconds: ptr.Int32(1),
 	})
 	if err != nil {
 		t.Fatal(err)

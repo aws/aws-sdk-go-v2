@@ -1,0 +1,5 @@
+POST /v2/create-test-template-version
+
+Content-Type: application/json
+
+{"actions":[{"actionId":"__ActionId__","actionName":"__ActionName__","parameters":{"key0":"__Value__"},"startAfter":["__Member__","__Member__"]},{"actionId":"__ActionId__","actionName":"__ActionName__","parameters":{"key0":"__Value__"},"startAfter":["__Member__","__Member__"]}],"clientToken":"__ClientToken__","evaluationCriteria":"RTO","testTemplateArn":"__TestTemplateArn__","versionDescription":"__VersionDescription__"}

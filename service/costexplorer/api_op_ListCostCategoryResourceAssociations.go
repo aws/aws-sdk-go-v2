@@ -40,7 +40,8 @@ type ListCostCategoryResourceAssociationsInput struct {
 	// The unique identifier for your cost category.
 	CostCategoryArn *string
 
-	//  The number of entries a paginated response contains.
+	//  The number of entries a paginated response contains. The default is 100. To
+	// get the next page of results, use NextToken .
 	MaxResults *int32
 
 	//  The token to retrieve the next set of results. Amazon Web Services provides
@@ -153,7 +154,8 @@ func (c *Client) addOperationListCostCategoryResourceAssociationsMiddlewares(sta
 // ListCostCategoryResourceAssociationsPaginatorOptions is the paginator options
 // for ListCostCategoryResourceAssociations
 type ListCostCategoryResourceAssociationsPaginatorOptions struct {
-	//  The number of entries a paginated response contains.
+	//  The number of entries a paginated response contains. The default is 100. To
+	// get the next page of results, use NextToken .
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

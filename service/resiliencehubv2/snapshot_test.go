@@ -170,6 +170,30 @@ func TestCheckSnapshot_CreateTest(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateTestTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateTestTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateTestTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateTestTemplateVersion(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateTestTemplateVersion(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateTestTemplateVersion")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateUserJourney(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateUserJourney(context.Background(), nil, func(o *Options) {
@@ -283,6 +307,18 @@ func TestCheckSnapshot_DeleteTestSources(t *testing.T) {
 	_, err := svc.DeleteTestSources(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteTestSources")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteTestTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteTestTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteTestTemplate")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -770,6 +806,18 @@ func TestCheckSnapshot_ListTestTemplates(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListTestTemplateVersions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListTestTemplateVersions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListTestTemplateVersions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListUserJourneys(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListUserJourneys(context.Background(), nil, func(o *Options) {
@@ -974,6 +1022,18 @@ func TestCheckSnapshot_UpdateTest(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateTestTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateTestTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateTestTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateUserJourney(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateUserJourney(context.Background(), nil, func(o *Options) {
@@ -1086,6 +1146,30 @@ func TestUpdateSnapshot_CreateTest(t *testing.T) {
 	_, err := svc.CreateTest(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateTest")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateTestTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateTestTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateTestTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateTestTemplateVersion(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateTestTemplateVersion(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateTestTemplateVersion")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1206,6 +1290,18 @@ func TestUpdateSnapshot_DeleteTestSources(t *testing.T) {
 	_, err := svc.DeleteTestSources(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteTestSources")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteTestTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteTestTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteTestTemplate")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1693,6 +1789,18 @@ func TestUpdateSnapshot_ListTestTemplates(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListTestTemplateVersions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListTestTemplateVersions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListTestTemplateVersions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListUserJourneys(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListUserJourneys(context.Background(), nil, func(o *Options) {
@@ -1890,6 +1998,18 @@ func TestUpdateSnapshot_UpdateTest(t *testing.T) {
 	_, err := svc.UpdateTest(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateTest")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateTestTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateTestTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateTestTemplate")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

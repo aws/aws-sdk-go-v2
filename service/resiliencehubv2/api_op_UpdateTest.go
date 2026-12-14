@@ -50,6 +50,16 @@ type UpdateTestInput struct {
 	// The updated stop conditions for the test.
 	StopConditions []types.StopCondition
 
+	// The version of the custom test template to pin the test to. The test takes the
+	// actions, evaluation criteria, and duration of that version. Member accounts can
+	// use only the latest version of a shared test template. You can't change the
+	// version of a test that you created from a recommended test template.
+	//
+	// AWS Resilience Hub checks the test boundary and RTO again for the new version.
+	// If the version can't be used, the operation fails with the message Version N
+	// can't be used for this test , followed by the reason.
+	TestTemplateVersion *string
+
 	noSmithyDocumentSerde
 }
 
@@ -79,6 +89,9 @@ func (v *UpdateTestInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.TestId != nil {
 		s.WriteString(schemas.UpdateTestRequest_testId, *v.TestId)
+	}
+	if v.TestTemplateVersion != nil {
+		s.WriteString(schemas.UpdateTestRequest_testTemplateVersion, *v.TestTemplateVersion)
 	}
 }
 

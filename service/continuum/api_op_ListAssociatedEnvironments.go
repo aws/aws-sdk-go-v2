@@ -32,7 +32,7 @@ func (c *Client) ListAssociatedEnvironments(ctx context.Context, params *ListAss
 // Specifies the Collector whose Environment associations to list.
 type ListAssociatedEnvironmentsInput struct {
 
-	// The unique identifier of the Collector whose associations to list.
+	// The identifier of the collector.
 	//
 	// This member is required.
 	CollectorId *string
@@ -68,10 +68,7 @@ func (v *ListAssociatedEnvironmentsInput) SerializeMembers(s smithy.ShapeSeriali
 // Collector.
 type ListAssociatedEnvironmentsOutput struct {
 
-	// Summaries of the Environments associated with this Collector, ordered by
-	// environmentArn lexicographically ascending. Each summary has the same fields as
-	// a ListEnvironments item but uses an independent model shape. Empty when the
-	// Collector has no associations.
+	// The associated Environments.
 	//
 	// This member is required.
 	AssociatedEnvironments []types.AssociatedEnvironment

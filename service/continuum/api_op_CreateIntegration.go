@@ -12,9 +12,25 @@ import (
 	"time"
 )
 
-// Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda
-// forwards the API Gateway event (customer identity + FAS) to HoFES, which
-// executes this operation.
+// Creates a new integration with an external source provider. Repeating an
+// identical request with the same clientToken returns the original integrationId,
+// integrationArn, and createdAt. Token records are retained for eight hours after
+// success or terminal failure, including after the integration is deleted;
+// replaying a deleted integration's token does not recreate it. An identical
+// request with a retained terminal failure returns the recorded error.
+//
+// Reusing a token with different parameters returns ValidationException. A fresh
+// token starts a new create attempt; if the name is already owned by another
+// integration, ConflictException includes that integration's identifier. An
+// attempt still in progress may return ThrottlingException with retryAfterSeconds
+// set to 1; retry with the same token and identical parameters.
+//
+// GitHub authorization codes are single use. Retry an unresolved attempt with its
+// original token and unchanged parameters first. If the service reports a terminal
+// failure, an expired attempt, or a successful token exchange whose integration
+// could not be saved, restart GitHub authorization with a fresh token and
+// authorization code. The service does not checkpoint provider results for
+// recovery by another request.
 func (c *Client) CreateIntegration(ctx context.Context, params *CreateIntegrationInput, optFns ...func(*Options)) (*CreateIntegrationOutput, error) {
 	if params == nil {
 		params = &CreateIntegrationInput{}
@@ -33,7 +49,7 @@ func (c *Client) CreateIntegration(ctx context.Context, params *CreateIntegratio
 // Specifies the provider configuration and name for the new integration.
 type CreateIntegrationInput struct {
 
-	// Caller-provided name for the new integration. Unique per account.
+	// The name of the resource.
 	//
 	// This member is required.
 	Name *string
@@ -43,16 +59,17 @@ type CreateIntegrationInput struct {
 	// This member is required.
 	ProviderConfiguration types.ProviderConfiguration
 
-	// Optional idempotency token identifying one create attempt within the caller's
-	// account, Region, and operation. The service treats requests with the same token
-	// and identical input as replays of the first attempt.
+	// A unique, case-sensitive identifier that you provide to ensure the idempotency
+	// of the request.
 	ClientToken *string
 
-	// Optional customer managed KMS key ID. If present, Continuum provisions a Miyu
-	// CMK domain on this key and binds the integration's secrets to it.
+	// Identifies a customer managed KMS key. On create, accepts a key ID, key ARN,
+	// alias name, or alias ARN. On read, the service returns the resolved key ARN.
 	KmsKeyId *string
 
-	// Tags to add to the integration when it's created.
+	// The tags on a resource, as a map of tag keys to tag values. A resource carries
+	// at most 50 tags of your own, plus up to 3 aws:cloudformation: tags when a
+	// CloudFormation stack creates it.
 	Tags map[string]string
 
 	noSmithyDocumentSerde
@@ -86,27 +103,29 @@ func (v *CreateIntegrationInput) SerializeMembers(s smithy.ShapeSerializer) {
 // integration. A replay can refer to an integration that has since been deleted.
 type CreateIntegrationOutput struct {
 
-	// Time at which the integration was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// ARN of the created integration.
+	// ARN of a Continuum integration, of the form
+	// arn:{partition}:continuum:{region}:{account}:integrations/{integrationId} .
 	//
 	// This member is required.
 	IntegrationArn *string
 
-	// Unique identifier of the created integration.
+	// Unique identifier of a Continuum integration.
 	//
 	// This member is required.
 	IntegrationId *string
 
-	// Identifier of the customer managed KMS key, in key ARN form, resolved from the
-	// request's kmsKeyId. As in KMS responses, the key ID is returned as the key ARN.
-	// Present only when the request supplied kmsKeyId.
+	// Identifies a customer managed KMS key. On create, accepts a key ID, key ARN,
+	// alias name, or alias ARN. On read, the service returns the resolved key ARN.
 	KmsKeyId *string
 
-	// The tags on the integration.
+	// The tags on a resource, as a map of tag keys to tag values. A resource carries
+	// at most 50 tags of your own, plus up to 3 aws:cloudformation: tags when a
+	// CloudFormation stack creates it.
 	Tags map[string]string
 
 	// Metadata pertaining to the operation's result.

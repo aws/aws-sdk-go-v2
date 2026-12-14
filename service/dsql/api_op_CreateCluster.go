@@ -46,14 +46,8 @@ import (
 //   - Each peer cluster: exact ARN of each specified peer cluster
 //
 // dsql:UpdateClusterRecoveryConfiguration With this permission, you can set the
-// cluster's recovery period. You need this permission in the following cases:
-//
-//   - You create an empty cluster and specify recoveryPeriodInDays .
-//
-//   - You create a cluster from a source and the new cluster's recovery period
-//     isn't 0 (the default). The new cluster's recovery period is the value that you
-//     specify. If you don't specify recoveryPeriodInDays , the new cluster copies
-//     the source cluster's recovery period.
+// cluster's recovery period. You need this permission when you specify
+// recoveryPeriodInDays .
 //
 // Resources: arn:aws:dsql:region:account-id:cluster/*
 //

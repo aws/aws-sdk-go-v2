@@ -2,4 +2,4 @@ POST /scan/sbom
 
 Content-Type: application/json
 
-{"outputFormat":"CYCLONE_DX_1_5","sbom":"__Document__"}
+{"outputFormat":"CYCLONE_DX_1_5","sbom":"__Document__","scanDuplicates":true,"truncated":true,"useVendorAdvisories":true}

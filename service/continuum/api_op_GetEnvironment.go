@@ -30,7 +30,7 @@ func (c *Client) GetEnvironment(ctx context.Context, params *GetEnvironmentInput
 // Specifies the environment to retrieve.
 type GetEnvironmentInput struct {
 
-	// The unique identifier of the environment to retrieve.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
@@ -53,50 +53,51 @@ func (v *GetEnvironmentInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains the current state and configuration of the requested environment.
 type GetEnvironmentOutput struct {
 
-	// Type-specific configuration and state, including code sources, operating
-	// policy, Collector details, and the latest scan.
+	// The configuration.
 	//
 	// This member is required.
 	Configuration *types.EnvironmentConfigurationDetails
 
-	// The timestamp when the environment was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The ARN of the environment.
+	// The Amazon Resource Name (ARN) of the environment.
 	//
 	// This member is required.
 	EnvironmentArn *string
 
-	// The unique identifier of the environment.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// The customer-visible name of the environment.
+	// The name of the resource.
 	//
 	// This member is required.
 	Name *string
 
-	// The current operational status of the environment.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status types.EnvironmentStatus
 
-	// The timestamp when the status last transitioned.
+	// The status Updated At.
 	//
 	// This member is required.
 	StatusUpdatedAt *time.Time
 
-	// The timestamp when the environment's properties were last updated.
+	// The timestamp when the resource was last updated.
 	//
 	// This member is required.
 	UpdatedAt *time.Time
 
-	// Human-readable details about the current status. Present when the status
-	// requires additional context (e.g., failure reason).
+	// The status Message.
 	StatusMessage *string
+
+	// The tags on the environment.
+	Tags map[string]string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -137,6 +138,9 @@ func (v *GetEnvironmentOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StatusUpdatedAt != nil {
 		s.WriteTime(schemas.GetEnvironmentOutput_statusUpdatedAt, *v.StatusUpdatedAt)
 	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.GetEnvironmentOutput_tags, v.Tags)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.GetEnvironmentOutput_updatedAt, *v.UpdatedAt)
 	}
@@ -172,6 +176,8 @@ func (v *GetEnvironmentOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetEnvironmentOutput_statusUpdatedAt:
 			v.StatusUpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.GetEnvironmentOutput_statusUpdatedAt, v.StatusUpdatedAt)
+		case schemas.GetEnvironmentOutput_tags:
+			return deserializeTagMap(d, schemas.GetEnvironmentOutput_tags, &v.Tags)
 		case schemas.GetEnvironmentOutput_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.GetEnvironmentOutput_updatedAt, v.UpdatedAt)

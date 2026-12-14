@@ -126,6 +126,70 @@ func serializeKubernetesClusterRoleUpdate(s smithy.ShapeSerializer, schema *smit
 	}
 }
 
+func serializePentestCaCertificateSource(s smithy.ShapeSerializer, schema *smithy.Schema, v PentestCaCertificateSource) {
+	switch vv := v.(type) {
+	case *PentestCaCertificateSourceMemberInlinePem:
+		s.WriteUnion(schema, schemas.PentestCaCertificateSource_inlinePem)
+		s.WriteString(schemas.PentestCaCertificateSource_inlinePem, vv.Value)
+		s.CloseUnion()
+	case *PentestCaCertificateSourceMemberS3Location:
+		s.WriteUnion(schema, schemas.PentestCaCertificateSource_s3Location)
+		s.WriteString(schemas.PentestCaCertificateSource_s3Location, vv.Value)
+		s.CloseUnion()
+	}
+}
+
+func serializePentestIntegratedResource(s smithy.ShapeSerializer, schema *smithy.Schema, v PentestIntegratedResource) {
+	switch vv := v.(type) {
+	case *PentestIntegratedResourceMemberGithubRepository:
+		s.WriteUnion(schema, schemas.PentestIntegratedResource_githubRepository)
+		s.WriteStruct(schemas.PentestIntegratedResource_githubRepository)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *PentestIntegratedResourceMemberGitlabRepository:
+		s.WriteUnion(schema, schemas.PentestIntegratedResource_gitlabRepository)
+		s.WriteStruct(schemas.PentestIntegratedResource_gitlabRepository)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializePentestIntegratedResourceMetadata(s smithy.ShapeSerializer, schema *smithy.Schema, v PentestIntegratedResourceMetadata) {
+	switch vv := v.(type) {
+	case *PentestIntegratedResourceMetadataMemberGithubRepository:
+		s.WriteUnion(schema, schemas.PentestIntegratedResourceMetadata_githubRepository)
+		s.WriteStruct(schemas.PentestIntegratedResourceMetadata_githubRepository)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *PentestIntegratedResourceMetadataMemberGitlabRepository:
+		s.WriteUnion(schema, schemas.PentestIntegratedResourceMetadata_gitlabRepository)
+		s.WriteStruct(schemas.PentestIntegratedResourceMetadata_gitlabRepository)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializePentestProviderResourceCapabilities(s smithy.ShapeSerializer, schema *smithy.Schema, v PentestProviderResourceCapabilities) {
+	switch vv := v.(type) {
+	case *PentestProviderResourceCapabilitiesMemberGithub:
+		s.WriteUnion(schema, schemas.PentestProviderResourceCapabilities_github)
+		s.WriteStruct(schemas.PentestProviderResourceCapabilities_github)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *PentestProviderResourceCapabilitiesMemberGitlab:
+		s.WriteUnion(schema, schemas.PentestProviderResourceCapabilities_gitlab)
+		s.WriteStruct(schemas.PentestProviderResourceCapabilities_gitlab)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializePolicyListEntry(s smithy.ShapeSerializer, schema *smithy.Schema, v PolicyListEntry) {
 	switch vv := v.(type) {
 	case *PolicyListEntryMemberManagedPolicy:
@@ -301,6 +365,70 @@ func deserializeKubernetesClusterRoleUpdate(d smithy.ShapeDeserializer, s *smith
 			return vv.Deserialize(d)
 		case schemas.KubernetesClusterRoleUpdate_set:
 			vv := &KubernetesClusterRoleUpdateMemberSet{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializePentestCaCertificateSource(d smithy.ShapeDeserializer, s *smithy.Schema, v *PentestCaCertificateSource) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.PentestCaCertificateSource_inlinePem:
+			vv := &PentestCaCertificateSourceMemberInlinePem{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PentestCaCertificateSource_s3Location:
+			vv := &PentestCaCertificateSourceMemberS3Location{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializePentestIntegratedResource(d smithy.ShapeDeserializer, s *smithy.Schema, v *PentestIntegratedResource) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.PentestIntegratedResource_githubRepository:
+			vv := &PentestIntegratedResourceMemberGithubRepository{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PentestIntegratedResource_gitlabRepository:
+			vv := &PentestIntegratedResourceMemberGitlabRepository{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializePentestIntegratedResourceMetadata(d smithy.ShapeDeserializer, s *smithy.Schema, v *PentestIntegratedResourceMetadata) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.PentestIntegratedResourceMetadata_githubRepository:
+			vv := &PentestIntegratedResourceMetadataMemberGithubRepository{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PentestIntegratedResourceMetadata_gitlabRepository:
+			vv := &PentestIntegratedResourceMetadataMemberGitlabRepository{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializePentestProviderResourceCapabilities(d smithy.ShapeDeserializer, s *smithy.Schema, v *PentestProviderResourceCapabilities) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.PentestProviderResourceCapabilities_github:
+			vv := &PentestProviderResourceCapabilitiesMemberGithub{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PentestProviderResourceCapabilities_gitlab:
+			vv := &PentestProviderResourceCapabilitiesMemberGitlab{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -522,6 +650,16 @@ func serializeDecisionEvidencePage(s smithy.ShapeSerializer, schema *smithy.Sche
 	s.CloseList()
 }
 
+func serializeDeletePentestFailureList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DeletePentestFailure) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeDomainNames(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -672,6 +810,478 @@ func serializePackageDecisionSummaryList(s smithy.ShapeSerializer, schema *smith
 	s.CloseList()
 }
 
+func serializePentestActorList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestActor) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestActorMessageList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestActorMessage) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestCategoryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestCategory) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestClientCertificateList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestClientCertificate) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestClientCertificateOriginList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestCodeRemediationTaskDetailsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestCodeRemediationTaskDetails) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestCustomHeaderList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestCustomHeader) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestDiscoveredEndpointList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestDiscoveredEndpoint) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestDocumentList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestDocumentInfo) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestEndpointList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestEndpoint) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestExecutionContextList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestExecutionContext) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestFindingIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestFindingList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestFinding) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestFindingSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestFindingSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestIamRoleArns(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestIntegratedRepositoryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestIntegratedRepository) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestIntegratedResourceInputItemList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestIntegratedResourceInputItem) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestIntegratedResourceSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestIntegratedResourceSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestJobIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestJobList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestJob) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestJobSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestJobSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestLambdaFunctionArns(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Pentest) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestLogGroupArns(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestNetworkTrafficRuleList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestNetworkTrafficRule) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestRiskTypeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestRiskType) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestS3BucketArns(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestSecretArns(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestSecurityGroupArns(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestSkillTypeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestSkillType) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestSourceCodeRepositoryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestSourceCodeRepository) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestStepList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestStep) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestSubnetArns(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestTargetDomainIds(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestTaskIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestTaskList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestTask) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestTaskSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestTaskSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestThreatEvidenceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestThreatEvidenceShape) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestThreatIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestThreatList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestThreat) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestThreatModelRunIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestThreatModelRunList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestThreatModelRun) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestThreatModelRunSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestThreatModelRunSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestThreatSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestThreatSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestTrustedCaCertificateList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestTrustedCaCertificate) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestVerificationScriptEnvVarList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestVerificationScriptEnvVar) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePentestVpcConfigSecurityGroupArns(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestVpcConfigSubnetArns(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializePentestVpcs(s smithy.ShapeSerializer, schema *smithy.Schema, v []PentestVpc) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializePerFindingResults(s smithy.ShapeSerializer, schema *smithy.Schema, v []PerFindingResult) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -738,7 +1348,67 @@ func serializeRuleList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Rule
 	s.CloseList()
 }
 
+func serializeSensitiveThreatTextList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeStrideCategoryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []StrideCategory) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeStringList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeTargetDomainIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeTargetDomainList(s smithy.ShapeSerializer, schema *smithy.Schema, v []TargetDomain) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeTargetDomainSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []TargetDomainSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeUriList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -1147,6 +1817,28 @@ func deserializeDecisionEvidencePage(d smithy.ShapeDeserializer, s *smithy.Schem
 	})
 }
 
+func deserializeDeletePentestFailureList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DeletePentestFailure) error {
+	*v = make([]DeletePentestFailure, 0)
+	var vv DeletePentestFailure
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DeletePentestFailure
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DeletePentestFailure{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeDomainNames(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
 	*v = make([]string, 0)
 	var vv string
@@ -1494,6 +2186,1109 @@ func deserializePackageDecisionSummaryList(d smithy.ShapeDeserializer, s *smithy
 	})
 }
 
+func deserializePentestActorList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestActor) error {
+	*v = make([]PentestActor, 0)
+	var vv PentestActor
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestActor
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestActor{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestActorMessageList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestActorMessage) error {
+	*v = make([]PentestActorMessage, 0)
+	var vv PentestActorMessage
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestActorMessage
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestActorMessage{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestCategoryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestCategory) error {
+	*v = make([]PentestCategory, 0)
+	var vv PentestCategory
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestCategory
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestCategory{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestClientCertificateList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestClientCertificate) error {
+	*v = make([]PentestClientCertificate, 0)
+	var vv PentestClientCertificate
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestClientCertificate
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestClientCertificate{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestClientCertificateOriginList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestCodeRemediationTaskDetailsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestCodeRemediationTaskDetails) error {
+	*v = make([]PentestCodeRemediationTaskDetails, 0)
+	var vv PentestCodeRemediationTaskDetails
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestCodeRemediationTaskDetails
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestCodeRemediationTaskDetails{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestCustomHeaderList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestCustomHeader) error {
+	*v = make([]PentestCustomHeader, 0)
+	var vv PentestCustomHeader
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestCustomHeader
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestCustomHeader{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestDiscoveredEndpointList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestDiscoveredEndpoint) error {
+	*v = make([]PentestDiscoveredEndpoint, 0)
+	var vv PentestDiscoveredEndpoint
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestDiscoveredEndpoint
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestDiscoveredEndpoint{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestDocumentList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestDocumentInfo) error {
+	*v = make([]PentestDocumentInfo, 0)
+	var vv PentestDocumentInfo
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestDocumentInfo
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestDocumentInfo{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestEndpointList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestEndpoint) error {
+	*v = make([]PentestEndpoint, 0)
+	var vv PentestEndpoint
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestEndpoint
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestEndpoint{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestExecutionContextList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestExecutionContext) error {
+	*v = make([]PentestExecutionContext, 0)
+	var vv PentestExecutionContext
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestExecutionContext
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestExecutionContext{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestFindingIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestFindingList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestFinding) error {
+	*v = make([]PentestFinding, 0)
+	var vv PentestFinding
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestFinding
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestFinding{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestFindingSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestFindingSummary) error {
+	*v = make([]PentestFindingSummary, 0)
+	var vv PentestFindingSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestFindingSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestFindingSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestIamRoleArns(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestIntegratedRepositoryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestIntegratedRepository) error {
+	*v = make([]PentestIntegratedRepository, 0)
+	var vv PentestIntegratedRepository
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestIntegratedRepository
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestIntegratedRepository{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestIntegratedResourceInputItemList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestIntegratedResourceInputItem) error {
+	*v = make([]PentestIntegratedResourceInputItem, 0)
+	var vv PentestIntegratedResourceInputItem
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestIntegratedResourceInputItem
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestIntegratedResourceInputItem{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestIntegratedResourceSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestIntegratedResourceSummary) error {
+	*v = make([]PentestIntegratedResourceSummary, 0)
+	var vv PentestIntegratedResourceSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestIntegratedResourceSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestIntegratedResourceSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestJobIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestJobList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestJob) error {
+	*v = make([]PentestJob, 0)
+	var vv PentestJob
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestJob
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestJob{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestJobSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestJobSummary) error {
+	*v = make([]PentestJobSummary, 0)
+	var vv PentestJobSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestJobSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestJobSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestLambdaFunctionArns(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Pentest) error {
+	*v = make([]Pentest, 0)
+	var vv Pentest
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Pentest
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = Pentest{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestLogGroupArns(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestNetworkTrafficRuleList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestNetworkTrafficRule) error {
+	*v = make([]PentestNetworkTrafficRule, 0)
+	var vv PentestNetworkTrafficRule
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestNetworkTrafficRule
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestNetworkTrafficRule{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestRiskTypeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestRiskType) error {
+	*v = make([]PentestRiskType, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestRiskType
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, PentestRiskType(vv))
+		return nil
+	})
+}
+
+func deserializePentestS3BucketArns(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestSecretArns(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestSecurityGroupArns(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestSkillTypeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestSkillType) error {
+	*v = make([]PentestSkillType, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestSkillType
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, PentestSkillType(vv))
+		return nil
+	})
+}
+
+func deserializePentestSourceCodeRepositoryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestSourceCodeRepository) error {
+	*v = make([]PentestSourceCodeRepository, 0)
+	var vv PentestSourceCodeRepository
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestSourceCodeRepository
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestSourceCodeRepository{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestStepList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestStep) error {
+	*v = make([]PentestStep, 0)
+	var vv PentestStep
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestStep
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestStep{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestSubnetArns(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestSummary) error {
+	*v = make([]PentestSummary, 0)
+	var vv PentestSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestTargetDomainIds(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestTaskIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestTaskList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestTask) error {
+	*v = make([]PentestTask, 0)
+	var vv PentestTask
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestTask
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestTask{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestTaskSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestTaskSummary) error {
+	*v = make([]PentestTaskSummary, 0)
+	var vv PentestTaskSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestTaskSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestTaskSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestThreatEvidenceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestThreatEvidenceShape) error {
+	*v = make([]PentestThreatEvidenceShape, 0)
+	var vv PentestThreatEvidenceShape
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestThreatEvidenceShape
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestThreatEvidenceShape{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestThreatIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestThreatList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestThreat) error {
+	*v = make([]PentestThreat, 0)
+	var vv PentestThreat
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestThreat
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestThreat{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestThreatModelRunIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestThreatModelRunList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestThreatModelRun) error {
+	*v = make([]PentestThreatModelRun, 0)
+	var vv PentestThreatModelRun
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestThreatModelRun
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestThreatModelRun{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestThreatModelRunSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestThreatModelRunSummary) error {
+	*v = make([]PentestThreatModelRunSummary, 0)
+	var vv PentestThreatModelRunSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestThreatModelRunSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestThreatModelRunSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestThreatSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestThreatSummary) error {
+	*v = make([]PentestThreatSummary, 0)
+	var vv PentestThreatSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestThreatSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestThreatSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestTrustedCaCertificateList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestTrustedCaCertificate) error {
+	*v = make([]PentestTrustedCaCertificate, 0)
+	var vv PentestTrustedCaCertificate
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestTrustedCaCertificate
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestTrustedCaCertificate{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestVerificationScriptEnvVarList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestVerificationScriptEnvVar) error {
+	*v = make([]PentestVerificationScriptEnvVar, 0)
+	var vv PentestVerificationScriptEnvVar
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestVerificationScriptEnvVar
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestVerificationScriptEnvVar{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestVpcConfigSecurityGroupArns(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestVpcConfigSubnetArns(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePentestVpcs(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PentestVpc) error {
+	*v = make([]PentestVpc, 0)
+	var vv PentestVpc
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PentestVpc
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PentestVpc{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializePerFindingResults(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PerFindingResult) error {
 	*v = make([]PerFindingResult, 0)
 	var vv PerFindingResult
@@ -1646,7 +3441,156 @@ func deserializeRuleList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Rule
 	})
 }
 
+func deserializeSensitiveThreatTextList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeStrideCategoryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]StrideCategory) error {
+	*v = make([]StrideCategory, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero StrideCategory
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, StrideCategory(vv))
+		return nil
+	})
+}
+
+func deserializeStringList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeTagKeyList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeTargetDomainIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeTargetDomainList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]TargetDomain) error {
+	*v = make([]TargetDomain, 0)
+	var vv TargetDomain
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero TargetDomain
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = TargetDomain{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeTargetDomainSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]TargetDomainSummary) error {
+	*v = make([]TargetDomainSummary, 0)
+	var vv TargetDomainSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero TargetDomainSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = TargetDomainSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeUriList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {

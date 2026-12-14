@@ -1156,6 +1156,46 @@ func (SystemEventType) Values() []SystemEventType {
 	}
 }
 
+type TestBoundary string
+
+// Enum values for TestBoundary
+const (
+	TestBoundaryMultiRegion      TestBoundary = "MULTI_REGION"
+	TestBoundaryAvailabilityZone TestBoundary = "AVAILABILITY_ZONE"
+	TestBoundaryRegion           TestBoundary = "REGION"
+)
+
+// Values returns all known values for TestBoundary. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TestBoundary) Values() []TestBoundary {
+	return []TestBoundary{
+		"MULTI_REGION",
+		"AVAILABILITY_ZONE",
+		"REGION",
+	}
+}
+
+type TestEvaluationCriteria string
+
+// Enum values for TestEvaluationCriteria
+const (
+	TestEvaluationCriteriaRto             TestEvaluationCriteria = "RTO"
+	TestEvaluationCriteriaSustainedHealth TestEvaluationCriteria = "SUSTAINED_HEALTH"
+)
+
+// Values returns all known values for TestEvaluationCriteria. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TestEvaluationCriteria) Values() []TestEvaluationCriteria {
+	return []TestEvaluationCriteria{
+		"RTO",
+		"SUSTAINED_HEALTH",
+	}
+}
+
 type TestRunDependencySource string
 
 // Enum values for TestRunDependencySource
@@ -1333,6 +1373,68 @@ func (TestSourceType) Values() []TestSourceType {
 	return []TestSourceType{
 		"SUCCESS_CRITERIA",
 		"OBSERVABILITY",
+	}
+}
+
+type TestTemplateEvaluationCriteria string
+
+// Enum values for TestTemplateEvaluationCriteria
+const (
+	TestTemplateEvaluationCriteriaRto             TestTemplateEvaluationCriteria = "RTO"
+	TestTemplateEvaluationCriteriaSustainedHealth TestTemplateEvaluationCriteria = "SUSTAINED_HEALTH"
+)
+
+// Values returns all known values for TestTemplateEvaluationCriteria. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TestTemplateEvaluationCriteria) Values() []TestTemplateEvaluationCriteria {
+	return []TestTemplateEvaluationCriteria{
+		"RTO",
+		"SUSTAINED_HEALTH",
+	}
+}
+
+type TestTemplateSource string
+
+// Enum values for TestTemplateSource
+const (
+	TestTemplateSourceAws          TestTemplateSource = "AWS"
+	TestTemplateSourceSelf         TestTemplateSource = "SELF"
+	TestTemplateSourceCrossAccount TestTemplateSource = "CROSS_ACCOUNT"
+)
+
+// Values returns all known values for TestTemplateSource. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TestTemplateSource) Values() []TestTemplateSource {
+	return []TestTemplateSource{
+		"AWS",
+		"SELF",
+		"CROSS_ACCOUNT",
+	}
+}
+
+type TestTemplateTestBoundary string
+
+// Enum values for TestTemplateTestBoundary
+const (
+	TestTemplateTestBoundaryMultiRegion      TestTemplateTestBoundary = "MULTI_REGION"
+	TestTemplateTestBoundaryAvailabilityZone TestTemplateTestBoundary = "AVAILABILITY_ZONE"
+	TestTemplateTestBoundaryRegion           TestTemplateTestBoundary = "REGION"
+)
+
+// Values returns all known values for TestTemplateTestBoundary. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TestTemplateTestBoundary) Values() []TestTemplateTestBoundary {
+	return []TestTemplateTestBoundary{
+		"MULTI_REGION",
+		"AVAILABILITY_ZONE",
+		"REGION",
 	}
 }
 

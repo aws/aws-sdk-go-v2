@@ -285,6 +285,7 @@ func TestCheckResponseSnapshot_CreateReport(t *testing.T) {
 	got, err := svc.CreateReport(context.Background(), &CreateReportInput{
 		ServiceArn:  ptr.String("__ServiceArn__"),
 		ReportType:  types.ReportType("FAILURE_MODE"),
+		TestRunId:   ptr.String("__TestRunId__"),
 		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if err != nil {
@@ -671,20 +672,37 @@ func TestCheckResponseSnapshot_CreateSystem(t *testing.T) {
 func TestCheckResponseSnapshot_CreateTest(t *testing.T) {
 	want := &CreateTestOutput{
 		Test: &types.Test{
-			TestId:          ptr.String("__TestId__"),
-			TestTemplateArn: ptr.String("__TestTemplateArn__"),
-			ServiceArn:      ptr.String("__ServiceArn__"),
-			Name:            ptr.String("__Name__"),
+			TestId:              ptr.String("__TestId__"),
+			TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+			TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+			ServiceArn:          ptr.String("__ServiceArn__"),
+			Name:                ptr.String("__Name__"),
 			Actions: []types.TestAction{
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 			},
 			LoggingConfiguration: &types.LoggingConfiguration{
@@ -709,9 +727,12 @@ func TestCheckResponseSnapshot_CreateTest(t *testing.T) {
 					"__Member__",
 				},
 			},
-			TotalTestRuns:      ptr.Int32(1),
-			SuccessfulTestRuns: ptr.Int32(1),
-			CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EvaluationCriteria:   types.TestEvaluationCriteria("RTO"),
+			TestBoundary:         types.TestBoundary("MULTI_REGION"),
+			MaxDurationInMinutes: ptr.Int32(1),
+			TotalTestRuns:        ptr.Int32(1),
+			SuccessfulTestRuns:   ptr.Int32(1),
+			CreationTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateTest.response")
@@ -747,12 +768,244 @@ func TestCheckResponseSnapshot_CreateTest(t *testing.T) {
 				"__Member__",
 			},
 		},
+		TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateTest.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateTestTemplate(t *testing.T) {
+	want := &CreateTestTemplateOutput{
+		TestTemplate: &types.TestTemplate{
+			TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+			Name:               ptr.String("__Name__"),
+			TestBoundary:       types.TestTemplateTestBoundary("MULTI_REGION"),
+			EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+			Description:        ptr.String("__Description__"),
+			VersionDescription: ptr.String("__VersionDescription__"),
+			Parameters: []types.TestTemplateParameter{
+				{
+					Name:         ptr.String("__Name__"),
+					Description:  ptr.String("__Description__"),
+					Type:         types.ParameterType("STRING"),
+					Required:     ptr.Bool(true),
+					DefaultValue: ptr.String("__DefaultValue__"),
+					MaxValues:    ptr.Int32(1),
+				},
+				{
+					Name:         ptr.String("__Name__"),
+					Description:  ptr.String("__Description__"),
+					Type:         types.ParameterType("STRING"),
+					Required:     ptr.Bool(true),
+					DefaultValue: ptr.String("__DefaultValue__"),
+					MaxValues:    ptr.Int32(1),
+				},
+			},
+			Actions: []types.TestAction{
+				{
+					ActionId:     ptr.String("__ActionId__"),
+					Description:  ptr.String("__Description__"),
+					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					ActionId:     ptr.String("__ActionId__"),
+					Description:  ptr.String("__Description__"),
+					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			MaxDurationInMinutes: ptr.Int32(1),
+			Version:              ptr.String("__Version__"),
+			CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			VersionCreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+			SharingEnabled: ptr.Bool(true),
+			OrganizationId: ptr.String("__OrganizationId__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateTestTemplate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateTestTemplate(context.Background(), &CreateTestTemplateInput{
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		TestBoundary:       types.TestTemplateTestBoundary("MULTI_REGION"),
+		EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+		Actions: []types.TestTemplateActionInput{
+			{
+				ActionName: ptr.String("__ActionName__"),
+				ActionId:   ptr.String("__ActionId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+				StartAfter: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				ActionName: ptr.String("__ActionName__"),
+				ActionId:   ptr.String("__ActionId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+				StartAfter: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		SharingEnabled: ptr.Bool(true),
+		ClientToken:    ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateTestTemplate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateTestTemplateVersion(t *testing.T) {
+	want := &CreateTestTemplateVersionOutput{
+		TestTemplate: &types.TestTemplate{
+			TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+			Name:               ptr.String("__Name__"),
+			TestBoundary:       types.TestTemplateTestBoundary("MULTI_REGION"),
+			EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+			Description:        ptr.String("__Description__"),
+			VersionDescription: ptr.String("__VersionDescription__"),
+			Parameters: []types.TestTemplateParameter{
+				{
+					Name:         ptr.String("__Name__"),
+					Description:  ptr.String("__Description__"),
+					Type:         types.ParameterType("STRING"),
+					Required:     ptr.Bool(true),
+					DefaultValue: ptr.String("__DefaultValue__"),
+					MaxValues:    ptr.Int32(1),
+				},
+				{
+					Name:         ptr.String("__Name__"),
+					Description:  ptr.String("__Description__"),
+					Type:         types.ParameterType("STRING"),
+					Required:     ptr.Bool(true),
+					DefaultValue: ptr.String("__DefaultValue__"),
+					MaxValues:    ptr.Int32(1),
+				},
+			},
+			Actions: []types.TestAction{
+				{
+					ActionId:     ptr.String("__ActionId__"),
+					Description:  ptr.String("__Description__"),
+					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					ActionId:     ptr.String("__ActionId__"),
+					Description:  ptr.String("__Description__"),
+					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			MaxDurationInMinutes: ptr.Int32(1),
+			Version:              ptr.String("__Version__"),
+			CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			VersionCreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+			SharingEnabled: ptr.Bool(true),
+			OrganizationId: ptr.String("__OrganizationId__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateTestTemplateVersion.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateTestTemplateVersion(context.Background(), &CreateTestTemplateVersionInput{
+		TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+		EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+		Actions: []types.TestTemplateActionInput{
+			{
+				ActionName: ptr.String("__ActionName__"),
+				ActionId:   ptr.String("__ActionId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+				StartAfter: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				ActionName: ptr.String("__ActionName__"),
+				ActionId:   ptr.String("__ActionId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+				StartAfter: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		VersionDescription: ptr.String("__VersionDescription__"),
+		ClientToken:        ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateTestTemplateVersion.response", err)
 	}
 }
 
@@ -1020,6 +1273,29 @@ func TestCheckResponseSnapshot_DeleteTestSources(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteTestSources.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteTestTemplate(t *testing.T) {
+	want := &DeleteTestTemplateOutput{
+		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteTestTemplate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteTestTemplate(context.Background(), &DeleteTestTemplateInput{
+		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteTestTemplate.response", err)
 	}
 }
 
@@ -1600,20 +1876,37 @@ func TestCheckResponseSnapshot_GetSystem(t *testing.T) {
 func TestCheckResponseSnapshot_GetTest(t *testing.T) {
 	want := &GetTestOutput{
 		Test: &types.Test{
-			TestId:          ptr.String("__TestId__"),
-			TestTemplateArn: ptr.String("__TestTemplateArn__"),
-			ServiceArn:      ptr.String("__ServiceArn__"),
-			Name:            ptr.String("__Name__"),
+			TestId:              ptr.String("__TestId__"),
+			TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+			TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+			ServiceArn:          ptr.String("__ServiceArn__"),
+			Name:                ptr.String("__Name__"),
 			Actions: []types.TestAction{
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 			},
 			LoggingConfiguration: &types.LoggingConfiguration{
@@ -1638,9 +1931,12 @@ func TestCheckResponseSnapshot_GetTest(t *testing.T) {
 					"__Member__",
 				},
 			},
-			TotalTestRuns:      ptr.Int32(1),
-			SuccessfulTestRuns: ptr.Int32(1),
-			CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EvaluationCriteria:   types.TestEvaluationCriteria("RTO"),
+			TestBoundary:         types.TestBoundary("MULTI_REGION"),
+			MaxDurationInMinutes: ptr.Int32(1),
+			TotalTestRuns:        ptr.Int32(1),
+			SuccessfulTestRuns:   ptr.Int32(1),
+			CreationTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetTest.response")
@@ -1689,8 +1985,9 @@ func TestCheckResponseSnapshot_GetTestRun(t *testing.T) {
 					"__Member__",
 				},
 			},
-			ErrorMessage: ptr.String("__ErrorMessage__"),
-			ReasonCode:   types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
+			MaxDurationInMinutes: ptr.Int32(1),
+			ErrorMessage:         ptr.String("__ErrorMessage__"),
+			ReasonCode:           types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
 			StopConditions: []types.StopCondition{
 				{
 					Source: types.StopConditionSource("aws:cloudwatch:alarm"),
@@ -1706,8 +2003,9 @@ func TestCheckResponseSnapshot_GetTestRun(t *testing.T) {
 				CloudWatchLogGroupArn: ptr.String("__CloudWatchLogGroupArn__"),
 				LogSchemaVersion:      ptr.String("__LogSchemaVersion__"),
 			},
-			RoleName:        ptr.String("__RoleName__"),
-			TestTemplateArn: ptr.String("__TestTemplateArn__"),
+			RoleName:            ptr.String("__RoleName__"),
+			TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+			TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
 			ReportConfiguration: &types.TestRunReportConfiguration{
 				ReportOutput: []types.ReportOutputConfiguration{
 					&types.ReportOutputConfigurationMemberS3{
@@ -1852,9 +2150,12 @@ func TestCheckResponseSnapshot_GetTestRun(t *testing.T) {
 func TestCheckResponseSnapshot_GetTestTemplate(t *testing.T) {
 	want := &GetTestTemplateOutput{
 		TestTemplate: &types.TestTemplate{
-			TestTemplateArn: ptr.String("__TestTemplateArn__"),
-			Name:            ptr.String("__Name__"),
-			Description:     ptr.String("__Description__"),
+			TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+			Name:               ptr.String("__Name__"),
+			TestBoundary:       types.TestTemplateTestBoundary("MULTI_REGION"),
+			EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+			Description:        ptr.String("__Description__"),
+			VersionDescription: ptr.String("__VersionDescription__"),
 			Parameters: []types.TestTemplateParameter{
 				{
 					Name:         ptr.String("__Name__"),
@@ -1878,13 +2179,39 @@ func TestCheckResponseSnapshot_GetTestTemplate(t *testing.T) {
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 			},
+			MaxDurationInMinutes: ptr.Int32(1),
+			Version:              ptr.String("__Version__"),
+			CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			VersionCreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+			SharingEnabled: ptr.Bool(true),
+			OrganizationId: ptr.String("__OrganizationId__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetTestTemplate.response")
@@ -1896,7 +2223,8 @@ func TestCheckResponseSnapshot_GetTestTemplate(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.GetTestTemplate(context.Background(), &GetTestTemplateInput{
-		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+		TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+		TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3675,26 +4003,28 @@ func TestCheckResponseSnapshot_ListTestRuns(t *testing.T) {
 	want := &ListTestRunsOutput{
 		TestRuns: []types.TestRunSummary{
 			{
-				TestRunId:        ptr.String("__TestRunId__"),
-				Status:           types.TestRunStatus("INITIALIZING"),
-				StartedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				TestTemplateArn:  ptr.String("__TestTemplateArn__"),
-				ServiceArn:       ptr.String("__ServiceArn__"),
-				ErrorMessage:     ptr.String("__ErrorMessage__"),
-				ReasonCode:       types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
-				AccountTargeting: types.AccountTargeting("SINGLE_ACCOUNT"),
+				TestRunId:           ptr.String("__TestRunId__"),
+				Status:              types.TestRunStatus("INITIALIZING"),
+				StartedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+				TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+				ServiceArn:          ptr.String("__ServiceArn__"),
+				ErrorMessage:        ptr.String("__ErrorMessage__"),
+				ReasonCode:          types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
+				AccountTargeting:    types.AccountTargeting("SINGLE_ACCOUNT"),
 			},
 			{
-				TestRunId:        ptr.String("__TestRunId__"),
-				Status:           types.TestRunStatus("INITIALIZING"),
-				StartedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				TestTemplateArn:  ptr.String("__TestTemplateArn__"),
-				ServiceArn:       ptr.String("__ServiceArn__"),
-				ErrorMessage:     ptr.String("__ErrorMessage__"),
-				ReasonCode:       types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
-				AccountTargeting: types.AccountTargeting("SINGLE_ACCOUNT"),
+				TestRunId:           ptr.String("__TestRunId__"),
+				Status:              types.TestRunStatus("INITIALIZING"),
+				StartedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+				TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+				ServiceArn:          ptr.String("__ServiceArn__"),
+				ErrorMessage:        ptr.String("__ErrorMessage__"),
+				ReasonCode:          types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
+				AccountTargeting:    types.AccountTargeting("SINGLE_ACCOUNT"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3768,6 +4098,49 @@ func TestCheckResponseSnapshot_ListTestSources(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListTestTemplateVersions(t *testing.T) {
+	want := &ListTestTemplateVersionsOutput{
+		TestTemplateVersions: []types.TestTemplateVersionSummary{
+			{
+				TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+				Name:               ptr.String("__Name__"),
+				Description:        ptr.String("__Description__"),
+				VersionDescription: ptr.String("__VersionDescription__"),
+				VersionCreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Version:            ptr.String("__Version__"),
+			},
+			{
+				TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+				Name:               ptr.String("__Name__"),
+				Description:        ptr.String("__Description__"),
+				VersionDescription: ptr.String("__VersionDescription__"),
+				VersionCreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Version:            ptr.String("__Version__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListTestTemplateVersions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListTestTemplateVersions(context.Background(), &ListTestTemplateVersionsInput{
+		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+		MaxResults:      ptr.Int32(1),
+		NextToken:       ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListTestTemplateVersions.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListTestTemplates(t *testing.T) {
 	want := &ListTestTemplatesOutput{
 		TestTemplates: []types.TestTemplateSummary{
@@ -3775,11 +4148,23 @@ func TestCheckResponseSnapshot_ListTestTemplates(t *testing.T) {
 				TestTemplateArn: ptr.String("__TestTemplateArn__"),
 				Name:            ptr.String("__Name__"),
 				Description:     ptr.String("__Description__"),
+				TestBoundary:    types.TestTemplateTestBoundary("MULTI_REGION"),
+				LatestVersion:   ptr.String("__LatestVersion__"),
+				Source:          types.TestTemplateSource("AWS"),
+				CreatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SharingEnabled:  ptr.Bool(true),
+				OrganizationId:  ptr.String("__OrganizationId__"),
 			},
 			{
 				TestTemplateArn: ptr.String("__TestTemplateArn__"),
 				Name:            ptr.String("__Name__"),
 				Description:     ptr.String("__Description__"),
+				TestBoundary:    types.TestTemplateTestBoundary("MULTI_REGION"),
+				LatestVersion:   ptr.String("__LatestVersion__"),
+				Source:          types.TestTemplateSource("AWS"),
+				CreatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SharingEnabled:  ptr.Bool(true),
+				OrganizationId:  ptr.String("__OrganizationId__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3793,6 +4178,7 @@ func TestCheckResponseSnapshot_ListTestTemplates(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListTestTemplates(context.Background(), &ListTestTemplatesInput{
+		Source:     types.TestTemplateSource("AWS"),
 		MaxResults: ptr.Int32(1),
 		NextToken:  ptr.String("__NextToken__"),
 	})
@@ -3808,20 +4194,22 @@ func TestCheckResponseSnapshot_ListTests(t *testing.T) {
 	want := &ListTestsOutput{
 		Tests: []types.TestSummary{
 			{
-				TestId:             ptr.String("__TestId__"),
-				TestTemplateArn:    ptr.String("__TestTemplateArn__"),
-				ServiceArn:         ptr.String("__ServiceArn__"),
-				TotalTestRuns:      ptr.Int32(1),
-				SuccessfulTestRuns: ptr.Int32(1),
-				CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TestId:              ptr.String("__TestId__"),
+				TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+				TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+				ServiceArn:          ptr.String("__ServiceArn__"),
+				TotalTestRuns:       ptr.Int32(1),
+				SuccessfulTestRuns:  ptr.Int32(1),
+				CreationTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
-				TestId:             ptr.String("__TestId__"),
-				TestTemplateArn:    ptr.String("__TestTemplateArn__"),
-				ServiceArn:         ptr.String("__ServiceArn__"),
-				TotalTestRuns:      ptr.Int32(1),
-				SuccessfulTestRuns: ptr.Int32(1),
-				CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TestId:              ptr.String("__TestId__"),
+				TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+				TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+				ServiceArn:          ptr.String("__ServiceArn__"),
+				TotalTestRuns:       ptr.Int32(1),
+				SuccessfulTestRuns:  ptr.Int32(1),
+				CreationTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -4718,20 +5106,37 @@ func TestCheckResponseSnapshot_UpdateSystem(t *testing.T) {
 func TestCheckResponseSnapshot_UpdateTest(t *testing.T) {
 	want := &UpdateTestOutput{
 		Test: &types.Test{
-			TestId:          ptr.String("__TestId__"),
-			TestTemplateArn: ptr.String("__TestTemplateArn__"),
-			ServiceArn:      ptr.String("__ServiceArn__"),
-			Name:            ptr.String("__Name__"),
+			TestId:              ptr.String("__TestId__"),
+			TestTemplateArn:     ptr.String("__TestTemplateArn__"),
+			TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
+			ServiceArn:          ptr.String("__ServiceArn__"),
+			Name:                ptr.String("__Name__"),
 			Actions: []types.TestAction{
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 				{
 					ActionId:     ptr.String("__ActionId__"),
 					Description:  ptr.String("__Description__"),
 					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
 				},
 			},
 			LoggingConfiguration: &types.LoggingConfiguration{
@@ -4756,9 +5161,12 @@ func TestCheckResponseSnapshot_UpdateTest(t *testing.T) {
 					"__Member__",
 				},
 			},
-			TotalTestRuns:      ptr.Int32(1),
-			SuccessfulTestRuns: ptr.Int32(1),
-			CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EvaluationCriteria:   types.TestEvaluationCriteria("RTO"),
+			TestBoundary:         types.TestBoundary("MULTI_REGION"),
+			MaxDurationInMinutes: ptr.Int32(1),
+			TotalTestRuns:        ptr.Int32(1),
+			SuccessfulTestRuns:   ptr.Int32(1),
+			CreationTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateTest.response")
@@ -4794,12 +5202,101 @@ func TestCheckResponseSnapshot_UpdateTest(t *testing.T) {
 				"__Member__",
 			},
 		},
+		TestTemplateVersion: ptr.String("__TestTemplateVersion__"),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateTest.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateTestTemplate(t *testing.T) {
+	want := &UpdateTestTemplateOutput{
+		TestTemplate: &types.TestTemplate{
+			TestTemplateArn:    ptr.String("__TestTemplateArn__"),
+			Name:               ptr.String("__Name__"),
+			TestBoundary:       types.TestTemplateTestBoundary("MULTI_REGION"),
+			EvaluationCriteria: types.TestTemplateEvaluationCriteria("RTO"),
+			Description:        ptr.String("__Description__"),
+			VersionDescription: ptr.String("__VersionDescription__"),
+			Parameters: []types.TestTemplateParameter{
+				{
+					Name:         ptr.String("__Name__"),
+					Description:  ptr.String("__Description__"),
+					Type:         types.ParameterType("STRING"),
+					Required:     ptr.Bool(true),
+					DefaultValue: ptr.String("__DefaultValue__"),
+					MaxValues:    ptr.Int32(1),
+				},
+				{
+					Name:         ptr.String("__Name__"),
+					Description:  ptr.String("__Description__"),
+					Type:         types.ParameterType("STRING"),
+					Required:     ptr.Bool(true),
+					DefaultValue: ptr.String("__DefaultValue__"),
+					MaxValues:    ptr.Int32(1),
+				},
+			},
+			Actions: []types.TestAction{
+				{
+					ActionId:     ptr.String("__ActionId__"),
+					Description:  ptr.String("__Description__"),
+					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					ActionId:     ptr.String("__ActionId__"),
+					Description:  ptr.String("__Description__"),
+					ResourceType: ptr.String("__ResourceType__"),
+					ActionName:   ptr.String("__ActionName__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+					StartAfter: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			MaxDurationInMinutes: ptr.Int32(1),
+			Version:              ptr.String("__Version__"),
+			CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			VersionCreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+			SharingEnabled: ptr.Bool(true),
+			OrganizationId: ptr.String("__OrganizationId__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateTestTemplate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateTestTemplate(context.Background(), &UpdateTestTemplateInput{
+		TestTemplateArn: ptr.String("__TestTemplateArn__"),
+		Description:     ptr.String("__Description__"),
+		SharingEnabled:  ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateTestTemplate.response", err)
 	}
 }
 
@@ -5000,6 +5497,7 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 	_, opErr := svc.CreateReport(context.Background(), &CreateReportInput{
 		ServiceArn:  ptr.String("__ServiceArn__"),
 		ReportType:  types.ReportType("FAILURE_MODE"),
+		TestRunId:   ptr.String("__TestRunId__"),
 		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {

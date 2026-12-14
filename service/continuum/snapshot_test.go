@@ -74,6 +74,102 @@ func TestCheckSnapshot_AssociateCollector(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_BatchDeletePentests(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchDeletePentests(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchDeletePentests")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetPentestFindings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetPentestFindings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetPentestFindings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetPentestJobs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetPentestJobs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetPentestJobs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetPentestJobTasks(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetPentestJobTasks(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetPentestJobTasks")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetPentests(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetPentests(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetPentests")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetPentestThreatModelRuns(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetPentestThreatModelRuns(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetPentestThreatModelRuns")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetPentestThreats(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetPentestThreats(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetPentestThreats")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_BatchGetTargetDomains(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetTargetDomains(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetTargetDomains")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateCodeFinding(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateCodeFinding(context.Background(), nil, func(o *Options) {
@@ -146,6 +242,18 @@ func TestCheckSnapshot_CreatePackageDecision(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreatePentest(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreatePentest(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreatePentest")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateSupplyChainPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateSupplyChainPolicy(context.Background(), nil, func(o *Options) {
@@ -163,6 +271,18 @@ func TestCheckSnapshot_CreateSupplyChainPolicyException(t *testing.T) {
 	_, err := svc.CreateSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateSupplyChainPolicyException")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateTargetDomain(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateTargetDomain(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateTargetDomain")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -223,6 +343,18 @@ func TestCheckSnapshot_DeleteSupplyChainPolicyException(t *testing.T) {
 	_, err := svc.DeleteSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteSupplyChainPolicyException")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteTargetDomain(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteTargetDomain(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteTargetDomain")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -542,6 +674,114 @@ func TestCheckSnapshot_ListPackageDecisions(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListPentestActorMessages(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestActorMessages(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPentestActorMessages")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListPentestDiscoveredEndpoints(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestDiscoveredEndpoints(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPentestDiscoveredEndpoints")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListPentestFindings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestFindings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPentestFindings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListPentestIntegratedResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestIntegratedResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPentestIntegratedResources")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListPentestJobs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestJobs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPentestJobs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListPentestJobTasks(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestJobTasks(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPentestJobTasks")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListPentests(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentests(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPentests")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListPentestThreatModelRuns(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestThreatModelRuns(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPentestThreatModelRuns")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListPentestThreats(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestThreats(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPentestThreats")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListSupplyChainPolicies(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListSupplyChainPolicies(context.Background(), nil, func(o *Options) {
@@ -578,6 +818,18 @@ func TestCheckSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListTargetDomains(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListTargetDomains(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListTargetDomains")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutResourcePolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutResourcePolicy(context.Background(), nil, func(o *Options) {
@@ -595,6 +847,66 @@ func TestCheckSnapshot_StartIntegrationAuthorization(t *testing.T) {
 	_, err := svc.StartIntegrationAuthorization(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "StartIntegrationAuthorization")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StartPentestCodeRemediation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartPentestCodeRemediation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartPentestCodeRemediation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StartPentestJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartPentestJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartPentestJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StartPentestThreatModelRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartPentestThreatModelRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartPentestThreatModelRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StopPentestJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StopPentestJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StopPentestJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StopPentestThreatModelRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StopPentestThreatModelRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StopPentestThreatModelRun")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -662,6 +974,42 @@ func TestCheckSnapshot_UpdateIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdatePentest(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdatePentest(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdatePentest")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdatePentestFinding(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdatePentestFinding(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdatePentestFinding")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdatePentestIntegratedResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdatePentestIntegratedResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdatePentestIntegratedResources")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateSupplyChainPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateSupplyChainPolicy(context.Background(), nil, func(o *Options) {
@@ -685,11 +1033,131 @@ func TestCheckSnapshot_UpdateSupplyChainPolicyException(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestCheckSnapshot_UpdateTargetDomain(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateTargetDomain(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateTargetDomain")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_VerifyTargetDomain(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.VerifyTargetDomain(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "VerifyTargetDomain")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
 func TestUpdateSnapshot_AssociateCollector(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssociateCollector(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AssociateCollector")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchDeletePentests(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchDeletePentests(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchDeletePentests")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetPentestFindings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetPentestFindings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetPentestFindings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetPentestJobs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetPentestJobs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetPentestJobs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetPentestJobTasks(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetPentestJobTasks(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetPentestJobTasks")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetPentests(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetPentests(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetPentests")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetPentestThreatModelRuns(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetPentestThreatModelRuns(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetPentestThreatModelRuns")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetPentestThreats(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetPentestThreats(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetPentestThreats")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetTargetDomains(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetTargetDomains(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetTargetDomains")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -769,6 +1237,18 @@ func TestUpdateSnapshot_CreatePackageDecision(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreatePentest(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreatePentest(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreatePentest")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateSupplyChainPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateSupplyChainPolicy(context.Background(), nil, func(o *Options) {
@@ -786,6 +1266,18 @@ func TestUpdateSnapshot_CreateSupplyChainPolicyException(t *testing.T) {
 	_, err := svc.CreateSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateSupplyChainPolicyException")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateTargetDomain(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateTargetDomain(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateTargetDomain")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -846,6 +1338,18 @@ func TestUpdateSnapshot_DeleteSupplyChainPolicyException(t *testing.T) {
 	_, err := svc.DeleteSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteSupplyChainPolicyException")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteTargetDomain(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteTargetDomain(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteTargetDomain")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1165,6 +1669,114 @@ func TestUpdateSnapshot_ListPackageDecisions(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListPentestActorMessages(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestActorMessages(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPentestActorMessages")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListPentestDiscoveredEndpoints(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestDiscoveredEndpoints(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPentestDiscoveredEndpoints")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListPentestFindings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestFindings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPentestFindings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListPentestIntegratedResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestIntegratedResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPentestIntegratedResources")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListPentestJobs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestJobs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPentestJobs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListPentestJobTasks(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestJobTasks(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPentestJobTasks")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListPentests(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentests(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPentests")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListPentestThreatModelRuns(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestThreatModelRuns(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPentestThreatModelRuns")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListPentestThreats(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPentestThreats(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPentestThreats")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListSupplyChainPolicies(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListSupplyChainPolicies(context.Background(), nil, func(o *Options) {
@@ -1201,6 +1813,18 @@ func TestUpdateSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListTargetDomains(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListTargetDomains(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListTargetDomains")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PutResourcePolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutResourcePolicy(context.Background(), nil, func(o *Options) {
@@ -1218,6 +1842,66 @@ func TestUpdateSnapshot_StartIntegrationAuthorization(t *testing.T) {
 	_, err := svc.StartIntegrationAuthorization(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "StartIntegrationAuthorization")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StartPentestCodeRemediation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartPentestCodeRemediation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartPentestCodeRemediation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StartPentestJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartPentestJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartPentestJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StartPentestThreatModelRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartPentestThreatModelRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartPentestThreatModelRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StopPentestJob(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StopPentestJob(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StopPentestJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StopPentestThreatModelRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StopPentestThreatModelRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StopPentestThreatModelRun")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1285,6 +1969,42 @@ func TestUpdateSnapshot_UpdateIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_UpdatePentest(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdatePentest(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdatePentest")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdatePentestFinding(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdatePentestFinding(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdatePentestFinding")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdatePentestIntegratedResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdatePentestIntegratedResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdatePentestIntegratedResources")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_UpdateSupplyChainPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateSupplyChainPolicy(context.Background(), nil, func(o *Options) {
@@ -1302,6 +2022,30 @@ func TestUpdateSnapshot_UpdateSupplyChainPolicyException(t *testing.T) {
 	_, err := svc.UpdateSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateSupplyChainPolicyException")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateTargetDomain(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateTargetDomain(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateTargetDomain")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_VerifyTargetDomain(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.VerifyTargetDomain(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "VerifyTargetDomain")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

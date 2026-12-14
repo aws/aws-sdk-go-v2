@@ -70,6 +70,10 @@ type GetRunTaskOutput struct {
 	// The S3 URI of the cache location.
 	CacheS3Uri *string
 
+	// Configuration details for the task. Present only for tasks of runs that use VPC
+	// networking.
+	Configuration *types.ConfigurationDetails
+
 	// The task's CPU usage.
 	Cpus *int32
 
@@ -96,6 +100,9 @@ type GetRunTaskOutput struct {
 
 	// The task's name.
 	Name *string
+
+	// Configuration for task networking behavior.
+	NetworkingMode types.NetworkingMode
 
 	// The task's start time.
 	StartTime *time.Time
@@ -134,6 +141,11 @@ func (v *GetRunTaskOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CacheS3Uri != nil {
 		s.WriteString(schemas.GetRunTaskResponse_cacheS3Uri, *v.CacheS3Uri)
 	}
+	if v.Configuration != nil {
+		s.WriteStruct(schemas.GetRunTaskResponse_configuration)
+		v.Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Cpus != nil {
 		s.WriteInt32(schemas.GetRunTaskResponse_cpus, *v.Cpus)
 	}
@@ -163,6 +175,9 @@ func (v *GetRunTaskOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.GetRunTaskResponse_name, *v.Name)
 	}
+	if v.NetworkingMode != "" {
+		s.WriteString(schemas.GetRunTaskResponse_networkingMode, string(v.NetworkingMode))
+	}
 	if v.StartTime != nil {
 		s.WriteTime(schemas.GetRunTaskResponse_startTime, *v.StartTime)
 	}
@@ -191,6 +206,9 @@ func (v *GetRunTaskOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetRunTaskResponse_cacheS3Uri:
 			v.CacheS3Uri = new(string)
 			return d.ReadString(schemas.GetRunTaskResponse_cacheS3Uri, v.CacheS3Uri)
+		case schemas.GetRunTaskResponse_configuration:
+			v.Configuration = &types.ConfigurationDetails{}
+			return v.Configuration.Deserialize(d)
 		case schemas.GetRunTaskResponse_cpus:
 			v.Cpus = new(int32)
 			return d.ReadInt32(schemas.GetRunTaskResponse_cpus, v.Cpus)
@@ -218,6 +236,13 @@ func (v *GetRunTaskOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetRunTaskResponse_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.GetRunTaskResponse_name, v.Name)
+		case schemas.GetRunTaskResponse_networkingMode:
+			var ev string
+			if err := d.ReadString(schemas.GetRunTaskResponse_networkingMode, &ev); err != nil {
+				return err
+			}
+			v.NetworkingMode = types.NetworkingMode(ev)
+			return nil
 		case schemas.GetRunTaskResponse_startTime:
 			v.StartTime = new(time.Time)
 			return d.ReadTime(schemas.GetRunTaskResponse_startTime, v.StartTime)

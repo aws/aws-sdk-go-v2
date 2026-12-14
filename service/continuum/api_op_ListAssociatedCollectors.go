@@ -35,7 +35,7 @@ func (c *Client) ListAssociatedCollectors(ctx context.Context, params *ListAssoc
 // Specifies the Environment whose Collector associations to list.
 type ListAssociatedCollectorsInput struct {
 
-	// The unique identifier of the Environment whose associations to list.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
@@ -70,10 +70,7 @@ func (v *ListAssociatedCollectorsInput) SerializeMembers(s smithy.ShapeSerialize
 // Contains one page of the Collectors associated with the requested Environment.
 type ListAssociatedCollectorsOutput struct {
 
-	// The Collectors associated with this Environment, ordered by collectorId
-	// ascending. Empty when the Environment has no associations, and also when every
-	// association on the page predates Continuum persisting the ARN — the page is
-	// still advanced by nextToken in that case.
+	// The associated Collectors.
 	//
 	// This member is required.
 	AssociatedCollectors []types.AssociatedCollector

@@ -11,11 +11,10 @@ import (
 	"time"
 )
 
-// Starts an OAuth authorization for a new Continuum integration. Returns a
-// server-stored OAuth state nonce and the PKCE code challenge for the matching
-// code verifier HoFES retains. The caller sends the state and code challenge to
-// the provider's authorize endpoint; CreateIntegration redeems the authorization
-// code with the matching state.
+// Starts an OAuth authorization for a new integration and returns the values the
+// caller sends to the provider's authorization endpoint. The authorization belongs
+// to the calling AWS account, can be redeemed once by CreateIntegration from that
+// same account, and expires after ten minutes.
 func (c *Client) StartIntegrationAuthorization(ctx context.Context, params *StartIntegrationAuthorizationInput, optFns ...func(*Options)) (*StartIntegrationAuthorizationOutput, error) {
 	if params == nil {
 		params = &StartIntegrationAuthorizationInput{}
@@ -40,8 +39,7 @@ type StartIntegrationAuthorizationInput struct {
 	// This member is required.
 	ProviderType types.IntegrationAuthorizationProviderType
 
-	// Optional name the resulting integration will be created with. When set, the
-	// service pre-reserves the name against the forwarded customer account.
+	// The name of the resource.
 	Name *string
 
 	noSmithyDocumentSerde
@@ -70,7 +68,7 @@ type StartIntegrationAuthorizationOutput struct {
 	// This member is required.
 	CodeChallenge *string
 
-	// PKCE challenge method to send as the OAuth code_challenge_method parameter.
+	// The code Challenge Method.
 	//
 	// This member is required.
 	CodeChallengeMethod types.OAuthCodeChallengeMethod
@@ -81,9 +79,8 @@ type StartIntegrationAuthorizationOutput struct {
 	// This member is required.
 	ExpiresAt *time.Time
 
-	// Opaque value to send as the OAuth state parameter. Pass the value the provider
-	// returns in its callback to CreateIntegration as
-	// providerConfiguration.github.authorization.state .
+	// An opaque OAuth state value that binds the authorization callback to the
+	// request that started it.
 	//
 	// This member is required.
 	State *string

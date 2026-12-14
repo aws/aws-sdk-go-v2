@@ -43,19 +43,30 @@ func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
 }
 
 var eVuzu,
+	enPVi,
+	e8vqs,
+	e7wKY,
+	e2ukO,
+	eMpzQ,
+	eRG8Q,
+	e2L0v,
+	eAKFT,
 	eedx8,
 	eoK6O,
 	ecySr,
 	erm17,
 	esuGd,
 	e8eb0,
+	edM0s,
 	edgjk,
 	ewK5X,
+	etPYk,
 	ef2lR,
 	e6PRf,
 	eTmWI,
 	eJXJH,
 	ejoYm,
+	eaBSF,
 	e7tos,
 	eDo1V,
 	e98sY,
@@ -82,18 +93,38 @@ var eVuzu,
 	enuhj,
 	eOdIE,
 	e8Okz,
+	eOqhA,
+	ezFoL,
+	eB0Hj,
+	e6zLA,
+	eGZIf,
+	eXE99,
+	eQY70,
+	e9Byo,
+	ekMHi,
 	eOSbH,
 	eLhGD,
 	eM9Sf,
+	ef9BJ,
 	eoTjO,
 	enBpv,
+	eZB7P,
+	eaxFS,
+	e6HmG,
+	eU6Zk,
+	e59pB,
 	eTF9d,
 	edZFM,
 	e9Wjw,
 	eAwjC,
 	eRArM,
+	eD40o,
+	eJCBE,
+	eu5Vz,
 	euH7e,
 	efSch,
+	eVuEk,
+	eQn4g,
 	eCZG0,
 	erhKV, eeVOu,
 	elhOB,
@@ -144,7 +175,7 @@ var eVuzu,
 	emEkd,
 	erXRE, eXdI4,
 	exmXU, eAi37, eMz8r,
-	ePfEQ, eXcuD,
+	ePfEQ, eXcuD, e0b3B,
 	eMG7H,
 	eyvWv,
 	e2GkB, ebhXe,
@@ -154,6 +185,8 @@ var eVuzu,
 	e9A5e, eUNl0,
 	e8Abz,
 	ez8GC, eSkRn, ezE7C, eO42b,
+	ewdvg, ea5ND, e9xxW,
+	eYo1t, eajkC,
 	eir6D, eZleH, efpu9, ePT6U, esLFJ,
 	ecUs0, ehq5k, e9mNx, eHM9O,
 	eeFKW,
@@ -167,11 +200,12 @@ var eVuzu,
 	e36IH, eytXw, ezdEP, eKBZT,
 	evlIr,
 	ejACA, eeaX7,
+	evt2M, ePPYt, eJywC, eZF78,
 	e8uZh,
 	eVCnp, ehSLD, e41Sj, e9yAE,
 	epmZy,
 	e0Bf4, eTzUw, eV2Bc, e8Tt5, eaYKK, eIKRN,
-	e9e7x, evOm9,
+	e9e7x, evOm9, eSX3h,
 	eRgdw,
 	ebzcf, esKGN,
 	e5KXl, emKPA, euTXJ, erv7L, ePUi6, e5vFf,
@@ -316,6 +350,161 @@ var eVuzu,
 	eBBZ5, eLMbq, esQTk,
 	egisR, e2N2o, e0dzL, ePsYY, eLPrq,
 	easH6, eqaN7, et67P, e0M6M,
+	eJesF, eU7tg, eM43N, eoaZa, eI8nm, e7cYz, esZe9, eLpMi, eaLSF, eqNV4, eXDoT, edECy, exJOe, eDRC4, eW2YW, eCcru, exOop,
+	e0z4g, enlZ1, en1Sp, eGcel, eiwXq, etWAE, eFAFo,
+	etERH, e5ya4,
+	ebzTU, ecks4, eYQJ3, enJpn, ed7io,
+	e3vA7, ek5k3,
+	eM6oz, eoxf2, emwtp, eg1XC, eVsuk, ecAGa, eBaWq, edX1W,
+	euYhI, ef5pr, ektPn,
+	eBvgw, e4OYE, e3NoC, e9zX1,
+	ekjOa, exGpn, e6OwR, e2WhA, eQ2FP, eeEhb, eQi0b,
+	eEhZh,
+	eD7Jx, en7Fo, eDb7Q,
+	eQNDz, esXEn, eRuEK,
+	e9o4A, eM0sr,
+	eIFQl, eZaNk, eCara,
+	eOm3a, ef5Lo, edcQQ, e1R3a,
+	eQwQO, eqRSK,
+	eD3NC,
+	evQOR, e6mKl,
+	eD8ot, ePLyg, ealsL,
+	em85e, egg0Y, enUqE, e6Tqq, eOrb9, eBkeN,
+	eNquz, eRtNZ, erY1H,
+	eaLX5, e9PZp, em0Zh, esnx1,
+	esEFt, eVnms, e5lFf, eDA2M, eYP1j, eJorp, enEAN,
+	eNG38, eFEmM,
+	e9GEr, eRkOk, eATpl, eMZ1C,
+	eFIvZ, eoVof, eMQMM, ehCE1, eyz1T, eQoGK,
+	eYcjL, eTEcW, e4jnv, e6inC,
+	eeDB8, e1WUy, e6QS3,
+	exAvq, eDtIH, eNi35, eWjD7, eMwfA,
+	eekT9, eqagD, emh95,
+	ezCif, eVGut,
+	eVKLJ, eGMHd, eCCA7, e6w6o, e2wH2, eNkIh, eUtQP, elkse,
+	erEE8, eAEpK,
+	eqUpe, e2XPw,
+	edqs0, eO50i,
+	eGrx7, epnUP,
+	eh7uM, exNLL,
+	ef1AP, e1XpI, eBbWk, emNjN,
+	eMNd0, erjqq, eBle6,
+	eamlG, etr9h, ee0Rr, e7DZW,
+	ekc4t, eCG9j,
+	eWowT, e8eFC, eXeop, efFdY, ebwg5, eCFlm, eJt22, eeM79, eYLRH, eEZ9A, e1iNa, eOEAK, ephFg, emmPf, eDGrn, e2XAD, eUuNr, esMuW, ejHPH, eFIzL, ezv2Z, en1Pt, eNaDt, eMBWf, eWgy7, eoF93,
+	eINdS, e4UN4,
+	eGCCZ, epuX8,
+	eeMfu, eluP2, ehUBl, eInge, eT2AR,
+	ehoV9, ePEhQ, eQJAL, efxVO, eniZk, eomzh, eZwju, e4ZfX, efqmu, e0jHB, edbAm, e5XVa, eqJ2z,
+	eN3Ip, eWS3h,
+	e7sfy, eaevx, eQ3o5, eA4gA, exvSp, eCAAz,
+	erqy0,
+	eSBil,
+	ekn4X, eDtk7, edZu9, efK9W, eUFKb, ePrT6, e09Uy,
+	erPwj, efCw0, e0mGK, e75Jt,
+	e40hW, eziHr,
+	ez9DA,
+	eL3TA,
+	e7RAf, eU9DN, extSj, eZwr4, eE2OZ, ezuJk, ewjqA,
+	eUgIw, eyGqi, eGBeH, eZg3u,
+	eg1td, eI0K4,
+	e5PeI,
+	eSV3P, emvCw,
+	eAxNE, e4y5Z,
+	e0akz,
+	e2JxS, eDluR, erdfI, eeeAI,
+	eqz5O, eSQYX,
+	eSjME, e2B04, eYQ1t,
+	eVIgy, e9vZA, eRIRH,
+	eX7TS, eZeIn,
+	e5tBA, efMRh, e83r4,
+	epsue, enaKs, e13D7, eZMPD,
+	eXzUj, ecCLR,
+	eqOrZ,
+	eyDQR, ezjBJ, eb3US, eQ17x, efcYk, eZUMO, eQi3x, eQlmN, eCM2d, eVs9O, egFMu, erH9b, eyk1F, eMgJ4, ebL8p, eX7tU, erNb1, eXfT4, epBMO, eLPYO, ejnua, ewule, eXU64, e0CpY, eDOba, elDE6, ePoik, epmq0, eFdH4, eyd8w,
+	eVZu9, e7BHK,
+	eG1Qx, eArlQ,
+	ePmaC, eAc8V, em7sd, eK7PK, eVQe3, eQ7bB,
+	eQWlQ, e5ERb, ezNE3, e1UIE, eMMf8, ejcnm, eRmkH, e6FgY,
+	e79cH, ed3aO,
+	eHvSV, elMog, eIUkU,
+	eUihB,
+	e3qSm, eaPK2,
+	eh0la, el2Dc,
+	eqEwo,
+	eXtSu, e3r8o,
+	eEt1j, eB6AM, eOj9G,
+	e374p, eDUZK,
+	e8vyt, ereoF, eH4DI,
+	e3Be6, eqE4L, eMIKS, eEAaV,
+	e3I7V, e00UB, ejq07,
+	eOt2d, e1Y7J,
+	ewqYj, eMH3B,
+	eNTCq, e3vjg, eKqcV,
+	eqx2A,
+	e1g5P, eK1sP, ehvxu,
+	e9BZr, e80ba,
+	ec8Js, eAuTL, eZXf1, edXqT, eH2N8, eOTXA, egpIT,
+	ePV1t, eIxUO, e52LK, emDy6, eqU4N, ergvt, expEy, elpIz, eMzsw, ewOBl, ehnfX, eKYKh, err7c, eQ08L, e6eLx, eedWp, eGKCm, euwlf, eOlEj, eZ110, edcsE, edfro, eD9B8, e2Wly, edQzv, e4gbX, epAw4, ePB8T, etmrL,
+	eGjBt, e2U3w,
+	efrNy,
+	eJavv, epphy,
+	ep23S,
+	etGMW, eAGc4,
+	ejaqX,
+	eDkTH, eb0Ny,
+	e0NpG,
+	ewmBB, ecHL1, eECO1,
+	eL7Q8, eT6lV,
+	ezPin, e6Pbz,
+	etftA, egIrf,
+	emfc4, eGYLi, eMUED, eAv6B, eeZYD,
+	efNBr, e1q9P,
+	efJsK, eUHeG, eTWIe, esQaj, e94tB,
+	eyrcJ, e5wwt, eAgew, eeS3W, e6smD, e34B6,
+	eboq7,
+	ekmSY, e2y9u,
+	eOfP7, ecRPq, eckMF, eApAf, e72uQ, eC7fv,
+	eq89L, eEZEA,
+	epBZO,
+	efRIB, ej4iI,
+	etMSj, eH5yV, embsD, ekMm5, ejg7Z, ed5hn, eAXVQ, e5lJQ, eCy2p, etLRt, etqk4, emCGl, eUxgV, eE14S,
+	ey59x, eJL5B, eCJuj, ezBJD, eKdeX, ej0So,
+	eUd9u, eEWP1,
+	eBKiB, eXYZR,
+	efcqw, e1ZGa, e7rV3, ewmqx, eoimx, eAXs6, ebvxM, ea2tk, eByeX, eeefD, e3vYM,
+	e1LSn, ekV3b,
+	eCIbk, eT2wg, ehw9w, edc2t, eInXQ, e3xEc, eEBz5, empfj, eXb2H, eGEXE, eIO3E, euxWF, e9G5g, eRbG7, eW1Hx, eQgiN, e5wjl, eU7qc, eSr85,
+	eapgk, eZYHj, eICkK,
+	eoUdT, eQlEW, eWfDb,
+	ekTpT, e1WNz,
+	ezmy0, e8Fgr, eoY3r,
+	eT0RU, etmeG,
+	ecXnq, evu8y,
+	e5ZFg, eoVoC, ejMef, eeLMO,
+	e88wp, eHxEf, e10xs, edcxo, edOBB, eKNRv, eCeL2, eEgxB, e1Ruu, eVSnQ, e03vs, edLlb, eIxt9, ekDsJ, eJqxo,
+	ewGCy, engm4,
+	eVRkO, er2Gg,
+	eLN9V, eoM3d, e6B8K, evXB8, eDd65, eKatR, erzI0, e0HW4,
+	es8D5, eaQPp,
+	eLmlB, eAJxF, eJ6gM, e1ZDT, eUIRZ, eVV2q,
+	eZA9a, eVwwl, eNMgD, ex3Ig,
+	e5gOg, e4LaC, euCfs, eAQhi, evDZe, eSwI3, ewLhg, ekT5r, eUoxl, e1XXI, eIsRo,
+	eqf58, eS3ix,
+	e8noM, ehN6d,
+	efqkZ, eKMnE,
+	e2m8V, eM4Zv, efEXQ, eNjFU, eTMwG,
+	e9sLh, e5t8Y, eRlBy,
+	erSHf, enkef,
+	eQLgV, enzji, eJWld, ejwX5,
+	eQDmT,
+	eBMQu, eJlGg, esAKn, epDeo,
+	erHBa,
+	ejEoX, e3SnC,
+	ePrDD,
+	evuTg, eCrVq,
+	eRFyc,
+	eJyCi, eaMgD,
 	ezeQd, eBVxk, e4ljT, eSdh8, eEpcz, euSnf, exWTn,
 	eNg2D, eNtX2,
 	eE8uE,
@@ -338,6 +527,7 @@ var eVuzu,
 	eyxXF, efXgX, eDNrr,
 	e0P95, eJUkA, eSG5I, eGjHF,
 	epP3j, e1DPT, eRCyq, e1WIl,
+	eCVQC,
 	ePv6m, evNni, eciXV, eqYIh, egdd8,
 	egoDn, eiwd6,
 	eISqb,
@@ -364,6 +554,29 @@ var eVuzu,
 	ejasx,
 	ej2aU,
 	epgoW, etxyh, eaBDZ, e4B2Y, eFEmB, e3GIi, eh1Pp, e0A4v,
+	eeTWE,
+	eD0h6,
+	e3MQf,
+	eobij,
+	edp6z,
+	e1RPu,
+	eGxCr,
+	es6W0,
+	eoO8z,
+	eJW4I,
+	eX13m,
+	eP0Aq,
+	eVYag,
+	ewTmS,
+	evq9h,
+	e1frm,
+	ewkzP,
+	en1F6,
+	eNniF,
+	ewRsI,
+	e5Mwk,
+	eokEt, eKpJd,
+	eCAPL,
 	eIfy4,
 	e0a0b, eqpX5, eIfFT, ecihz,
 	eCAM9, eK3Tq, esrqO, eLZbD, e6Q3T,
@@ -386,6 +599,9 @@ var eVuzu,
 	eRKoY, e1Fti, ei9gB, e2I0z,
 	eSYfq, ew635, emj3F, eGmJb, eDCTr,
 	erfFU,
+	eMn17, eNsMo, enNJO, eGhc8, e46LR, eLVBg, ezVwo,
+	eNyRt, eS1nl,
+	e8AwC, eC1Gl,
 	euk51, eYLX2, e2tEZ, eLPxY,
 	eqMd4, efo1B, e2CRh, eYPwI, ev6gC, eRi6y, ec0VJ,
 	ekdOV, e1JcA, ediKU,
@@ -394,11 +610,23 @@ var eVuzu,
 	eB7IJ, euv5f,
 	e3suJ, eKVhH, eC7qN,
 	eH8rv,
+	eaMwP, ejk4L, ehHtT, eDiWA, evaaM, eImxo, e1zdU, eOlvS,
+	efA0O, emChO,
+	eRnFO, eJn74, ehLqr, e6ZSe,
+	eVyL7, e25UL, eqVD5,
+	eLll4,
+	eTqh5, e0qyP,
+	eXmqL, e0oJ6,
+	eLWXA, eIhr5, eRMx9, eRXGs, e01fS,
+	eWDct, emgHZ, etkWr, eMsKQ,
+	ebKpt, ezdoq,
+	eG5iy, eOkPR, eKXAt, e81Nw,
 	eOkKV, eJb8b,
 	eSr8I, eK19T, ecTU9,
-	eWw3H, enKrf,
+	eWw3H, enKrf, e2pgB,
 	enxzh, eslJB,
 	evR1Z, eIhsy, ezOWh,
+	eohZY, eZuVM,
 	e5SHI,
 	eHADv, ewuQr, ePY73, egAhH, e0RNE,
 	eUOMZ,
@@ -442,27 +670,49 @@ var eVuzu,
 	eMW2W, eqJrK, emseW, e61ap, eObF5, egT1Y, e9V87, e6lwi,
 	emuUL, eaMGt, ebEL8, ei5sp, eLKCV,
 	eMV2u, egal6, evV2j, eEcpm,
+	ec2gq, erwWG, ecuY9,
+	eh8Ww, eYxjC, ef86g,
+	esQpu, e1Zol, eKAfh,
+	esBKC, eWtKh, e548v,
+	e5UsH, eYsKa, eRXPN,
+	edAd0, ebnBK, es5ve,
+	e6bMy, eraxv, eO7HW,
+	eacFT, eumJI, eSuM3,
+	eEZi9, eK34E, eIbiY,
+	eZ3i5, erfu8, ejVlX,
+	eZqCm, eynWP, eQIfl,
+	eK9Xq, eCPtS, edp0w,
+	ewAWh, ez6Nd, eIxWU,
+	exyW9, edcpn, eVeil,
+	eIDLi, eKiYu,
+	e3Mtf, eampm, eupvQ,
 	eh1nR, eZhQH, eaLqF, eqHgi,
 	efH5D, eFsIX, evNdw, eAwus, eEh73, e5yGg,
 	e6PF0, emu5M, eblYS,
 	eShbl, ejHEU,
-	e0fRb, e99QM, ekVE6, eEE8y,
-	eORPC, eWlN1, ehXq3, ewk8J, eUTqe, e7JF6,
-	euLiS, eS2cy, eHztb,
-	e4o7l, eQrD7, eazGp, eSTzy, eYJuh,
+	e0fRb, e99QM, ekVE6, eEE8y, eWw08,
+	eORPC, eWlN1, ehXq3, ewk8J, eUTqe, e7JF6, eRybk,
+	euLiS, eS2cy, eHztb, ez00p,
+	e4o7l, eQrD7, eazGp, eSTzy, eYJuh, eTcyp,
 	e7qYe, exjoh, eGZSS, eYdJK, e4V0e, eYk9a,
 	eR50q, ekDyH, eZXz9, ehMsa, eBJv1, eSPWR,
 	eXz0P, e9h9y, exy7k,
 	e8CuK, eCmRs, eh4CX, eCBke, e9S0O, evcPU, e2t5M,
+	eGLrN, e8kQu, elbGt, eeUz3, eenLx, er1WC, eP04C, eiVZN, ermEU, emYn2, eGbCq, ecVwM, e0FCD, epoeA,
+	eV7Ry, eoJQm, eHV6i, e7tpT, eN8tK, eQUgM, esN7t, eOfgg, eeTNS, eaEwk, eslsw, er3vg,
 	ereY6, eSYoH, esVWE, ej9DT,
 	eWn0s, ekU4X, e7YQK, e9kaX, efyko, edI6H, eb2qu, e4DoH,
 	e22XS, eeUrh, e1oBW, ePeqq,
 	eAUP5, emUcF, eKvcl, euHGc, e6BYQ, eSjz9, eyPeP,
+	erNAt, enlDE, eOHHu, e23W5,
+	efoxj, egRTp, eDvfx, em7YI, efvtJ, eyXx0, eTbro, eAshU,
 	eUM6h, euJ7N,
 	e6Hjs, eSrXI,
 	e8Qfs, ehGMV,
 	eoJK7, esyte,
 	eJtIh, ekmMm,
+	epdXx, esiZi,
+	eUUTM, eZNR3,
 	ePqlJ, eNevj, eun4f,
 	ezbCQ, enaSW, eN1k9,
 	eFbEo, eyE18, eqWWd, ePENh, eCQv5, eKnL4, ekgOB, e0FPn, ek3WL, eqUTS, eIJzq, eq7WJ, ebzeE, eoC79, eSBJN, eTR92, ecnzU, eYzrX, eWnIA, eq56g, e1rPs, eGnU2, ewFSB, eY2va, epPEp, e7SBF, e2UmM, eWys3, e2cJ1, eEsNY, e8xO4, eoPhB, ePzvh, eT2jV, eXA3p, eikBP, eSffQ, eVTi0, etZm6, ezTgM, ebGir, eRcYW, eqeov, eikun, e0UNf, eiHDp, enRDP, exPG9, el26W, eW3I9, eYWX5, eyyJV,
@@ -475,9 +725,9 @@ var eVuzu,
 	euLAA, eMO8d, eiqTF, eypLp,
 	eRtnH,
 	ebtlc, eTZhD,
-	efMW7, eryML, epugZ, euxlc, ew7N0, eXPJa, eOZYd, eidyj, eFWag,
+	efMW7, eryML, epugZ, euxlc, ew7N0, eXPJa, eOZYd, eidyj, eFWag, eLY6n,
 	eS9JU, er3QR,
-	ekP21, eQEqW, eoedN, eKeOb, eNiGw, eyFNB, exh6T, efqdu, eF8SX, eLxBE,
+	ekP21, eQEqW, eoedN, eKeOb, eNiGw, eyFNB, exh6T, efqdu, eF8SX, eLxBE, e0syo,
 	e5SHu, eChcK,
 	eTgq1, eeEq9, eh5ew, eDlSr, efB3T, eWoat, eelgr, eUo13, epkL7, enKcp,
 	eUnpB, eAY5v,
@@ -514,16 +764,46 @@ var eVuzu,
 	e9eGW, eqfX1, egjNs,
 	erPAr, ei3uk, ep7WL, eaZKs, elqrF,
 	e8yRB, etVOz, evRq1,
+	eplXq, eRsvw, eUxrc, eMYAj, euCAy, efKkg,
+	eSpgc, eqKFB, efIy2,
+	eAlnl, eyYoF, eMvCu, e1RPV, eRQoQ, ejbcL,
+	ezXXr, elHi7, ewoXs,
+	eCvFl, eaBK6, efchq, eITm2, evEdp, eF1Bb, eqt2r, ev3qb, eOOlg, eVfRY,
+	ejJym, er2yN, erLOm,
+	eTGBl, eDrug, esxY3, eVsNg, ekrrW, eXMpt,
+	eyyGA, eEoLf, el7yJ,
+	ekloX, euilk, eIxPO, ewcEB, evgue, erzGR,
+	eh2di, eZh0U, emgQq,
+	ePXi1, ePu7t, eG7u9, eO2uy, eXfG3, eyg83, ePJXI,
+	eJV67, eWbyW, ev0Fn,
+	essOT, e5rPb, ej6Lp, e0lHT,
+	eV3so, eP90g, edOUo,
+	e1cgq, eJFbr, enhYw, eU8Am, eO2l2,
+	e6u9J, epMO2, eontL,
+	eGbs8, ejYIy, eEp38, egYLM, ee1Tk,
+	eVjVM, eAOVG, eMeBY,
 	eSWSu, e0Ist, eTL8r, edtHz,
 	elrgH, eLKhT, eToPg,
 	e52er, e0lZL, e7ivq,
 	eINpV, evbx0, eIEVa,
 	eICp0, ebcjk,
 	e1Zyj, e1hHY,
+	eho5Q, e9Iv5, ea3gD,
+	es6pn, e83l6, e2Rmi,
 	ecZFH, eJjEa, e4CHA, efThV,
 	e6Gts, eBKv0, efkLd, eVxXa,
 	eOroO, ewF6n, eTcYX,
 	ehrYQ, ejH2E, eQE9r, eNo0l, eYwnM,
+	eQhrP, eVuDr, eDmtG, eHTeD,
+	eKcNA,
+	eYQmm, e6AJM, enEgs, eZPNV, eJeQ5,
+	eeGA3, eY5Xk, e33sT, enK8R, eXr1V, el25g, eW5tk, e8SS2,
+	e8JaS, eO1Ht, e2jLB,
+	e2E26, evreC, eAV7q, eBJAs, eUadS, ewWLU, ecFtx, eNxmP,
+	e6T3Q, e1zFb, e1urF,
+	eOhzS,
+	elItu, eKrj2, eDKw0,
+	eMcPS,
 	eC116, esAPj, eYvO8,
 	eSplO,
 	esgWv, era5Z, etH3x,
@@ -534,25 +814,46 @@ var eVuzu,
 	ePg7Y, elvaB, eJJWY, ekjFf, eGTcu, eWXel, eA6x9, eoiPx, e9eOy,
 	eAKuk, elnHy, eULSI,
 	eWgs0, ebj8e, eYL0p, eMhxf, eduvk, ekDeY, eB4BV, excXj,
+	eBV2z, e3epo, esRDy, eD5Ug, e7LXW, eY61d, eFZNS, e6mQb, eiGtn, eUWx3, eW7FG, eMlbt,
+	ejVdr,
+	emJRU, eoW94, ePZ4F, eRX8R, efC77, em0yM, ej7yh, eWvfL, eerpE, evb7l, e4XNk, eDDGp, e8jgG, e3iZv, eZqxl,
+	egCFl, eidcK, ez8P1, ekeae,
+	eEvUR,
+	ewsOD, eidbU, ePGD6, evn9r, eTXa5, eC4BL, eB4zy, eyB3I, el20p, eV33s, eunbE, eIiZo,
 	ejbRl, eXQvC, eDEg5,
 	eFb4S, edNRM, e4rYd, emHEq, eKP77, ecNzT, eAXLO,
 	enVPu, eUaDB, e9s6f,
-	eLGCv, eJYcN, etYcc, eDzIN, eaX7P, e6ZF1 smithy.SchemaExtensions
+	eLGCv, eJYcN, etYcc, eDzIN, eaX7P, e6ZF1,
+	e3Llw, euQhf, ehoyd,
+	ej8eF, eoaoG, edxOn, ehH8G, eeY0V, epwrg, eLYRC, eHYqD,
+	eqGGV, eJkwR,
+	eQxye, ewiqe, ewACy, em7o7, eBMK2, erml8, ewZGo, e4677 smithy.SchemaExtensions
 
 var iVuzu = n("AssociateCollector")
+var inPVi = n("BatchDeletePentests")
+var i8vqs = n("BatchGetPentestFindings")
+var i7wKY = n("BatchGetPentestJobs")
+var i2ukO = n("BatchGetPentestJobTasks")
+var iMpzQ = n("BatchGetPentests")
+var iRG8Q = n("BatchGetPentestThreatModelRuns")
+var i2L0v = n("BatchGetPentestThreats")
+var iAKFT = n("BatchGetTargetDomains")
 var iedx8 = n("CreateCodeFinding")
 var ioK6O = n("CreateCodeScan")
 var icySr = n("CreateCollector")
 var irm17 = n("CreateEnvironment")
 var isuGd = n("CreateIntegration")
 var i8eb0 = n("CreatePackageDecision")
+var idM0s = n("CreatePentest")
 var idgjk = n("CreateSupplyChainPolicy")
 var iwK5X = n("CreateSupplyChainPolicyException")
+var itPYk = n("CreateTargetDomain")
 var if2lR = n("DeleteCollector")
 var i6PRf = n("DeleteEnvironment")
 var iTmWI = n("DeleteIntegration")
 var iJXJH = n("DeleteSupplyChainPolicy")
 var ijoYm = n("DeleteSupplyChainPolicyException")
+var iaBSF = n("DeleteTargetDomain")
 var i7tos = n("DisassociateCollector")
 var iDo1V = n("GetCodeFinding")
 var i98sY = n("GetCodeIssue")
@@ -579,18 +880,38 @@ var iBdxD = n("ListDecisionEvidence")
 var inuhj = n("ListEnvironments")
 var iOdIE = n("ListIntegrations")
 var i8Okz = n("ListPackageDecisions")
+var iOqhA = n("ListPentestActorMessages")
+var izFoL = n("ListPentestDiscoveredEndpoints")
+var iB0Hj = n("ListPentestFindings")
+var i6zLA = n("ListPentestIntegratedResources")
+var iGZIf = n("ListPentestJobs")
+var iXE99 = n("ListPentestJobTasks")
+var iQY70 = n("ListPentests")
+var i9Byo = n("ListPentestThreatModelRuns")
+var ikMHi = n("ListPentestThreats")
 var iOSbH = n("ListSupplyChainPolicies")
 var iLhGD = n("ListSupplyChainPolicyExceptions")
 var iM9Sf = n("ListTagsForResource")
+var if9BJ = n("ListTargetDomains")
 var ioTjO = n("PutResourcePolicy")
 var inBpv = n("StartIntegrationAuthorization")
+var iZB7P = n("StartPentestCodeRemediation")
+var iaxFS = n("StartPentestJob")
+var i6HmG = n("StartPentestThreatModelRun")
+var iU6Zk = n("StopPentestJob")
+var i59pB = n("StopPentestThreatModelRun")
 var iTF9d = n("TagResource")
 var idZFM = n("UntagResource")
 var i9Wjw = n("UpdateCollector")
 var iAwjC = n("UpdateEnvironment")
 var iRArM = n("UpdateIntegration")
+var iD40o = n("UpdatePentest")
+var iJCBE = n("UpdatePentestFinding")
+var iu5Vz = n("UpdatePentestIntegratedResources")
 var iuH7e = n("UpdateSupplyChainPolicy")
 var ifSch = n("UpdateSupplyChainPolicyException")
+var iVuEk = n("UpdateTargetDomain")
+var iQn4g = n("VerifyTargetDomain")
 var iCZG0 = n("Continuum")
 var irhKV = n("AccessDeniedException")
 var ilhOB = n("AdvisoryUrl")
@@ -651,6 +972,8 @@ var ipim2 = n("DecisionEvidence")
 var i9A5e = n("DecisionEvidencePage")
 var i8Abz = n("DecisionId")
 var iz8GC = n("DecisionReason")
+var iwdvg = n("DeletePentestFailure")
+var iYo1t = n("DeletePentestFailureList")
 var iir6D = n("DeliveredChangeRequest")
 var icUs0 = n("DeliveredChangeRequestState")
 var ieFKW = n("DeliveryGitCommitSha")
@@ -664,6 +987,7 @@ var iXSVe = n("DenyWhen")
 var i36IH = n("DestinationTarget")
 var ivlIr = n("DomainName")
 var ijACA = n("DomainNames")
+var ivt2M = n("DomainVerificationMethod")
 var i8uZh = n("Ecosystem")
 var iVCnp = n("EnforcementMode")
 var ipmZy = n("EnvironmentArn")
@@ -813,6 +1137,161 @@ var iU7xX = n("PatchBody")
 var iBBZ5 = n("PatchCreationPolicy")
 var igisR = n("PatchDelivery")
 var iasH6 = n("PatchFormat")
+var iJesF = n("Pentest")
+var i0z4g = n("PentestActor")
+var itERH = n("PentestActorList")
+var ibzTU = n("PentestActorMessage")
+var i3vA7 = n("PentestActorMessageList")
+var iM6oz = n("PentestAssets")
+var iuYhI = n("PentestAuthentication")
+var iBvgw = n("PentestAuthenticationProviderType")
+var ikjOa = n("PentestAwsResources")
+var iEhZh = n("PentestCaCertificatePem")
+var iD7Jx = n("PentestCaCertificateSource")
+var iQNDz = n("PentestCategory")
+var i9o4A = n("PentestCategoryList")
+var iIFQl = n("PentestCleanUpStrategy")
+var iOm3a = n("PentestClientCertificate")
+var iQwQO = n("PentestClientCertificateList")
+var iD3NC = n("PentestClientCertificateName")
+var ivQOR = n("PentestClientCertificateOriginList")
+var iD8ot = n("PentestCloudWatchLog")
+var im85e = n("PentestCodeRemediationJobStatus")
+var iNquz = n("PentestCodeRemediationStrategy")
+var iaLX5 = n("PentestCodeRemediationTask")
+var isEFt = n("PentestCodeRemediationTaskDetails")
+var iNG38 = n("PentestCodeRemediationTaskDetailsList")
+var i9GEr = n("PentestCodeRemediationTaskStatus")
+var iFIvZ = n("PentestConfidenceLevel")
+var iYcjL = n("PentestConfigurationDetails")
+var ieDB8 = n("PentestConfigurationInput")
+var ixAvq = n("PentestContextType")
+var iekT9 = n("PentestCustomHeader")
+var izCif = n("PentestCustomHeaderList")
+var iVKLJ = n("PentestDiscoveredEndpoint")
+var irEE8 = n("PentestDiscoveredEndpointList")
+var iqUpe = n("PentestDocumentInfo")
+var idqs0 = n("PentestDocumentList")
+var iGrx7 = n("PentestEndpoint")
+var ih7uM = n("PentestEndpointList")
+var if1AP = n("PentestErrorCode")
+var iMNd0 = n("PentestErrorInformation")
+var iamlG = n("PentestExecutionContext")
+var ikc4t = n("PentestExecutionContextList")
+var iWowT = n("PentestFinding")
+var iINdS = n("PentestFindingIdList")
+var iGCCZ = n("PentestFindingList")
+var ieMfu = n("PentestFindingStatus")
+var ihoV9 = n("PentestFindingSummary")
+var iN3Ip = n("PentestFindingSummaryList")
+var i7sfy = n("PentestFindingValidationStatus")
+var irqy0 = n("PentestGitHubBranch")
+var iSBil = n("PentestGitHubOwner")
+var ikn4X = n("PentestGitHubRepositoryMetadata")
+var irPwj = n("PentestGitHubRepositoryResource")
+var i40hW = n("PentestGitHubResourceCapabilities")
+var iz9DA = n("PentestGitLabBranch")
+var iL3TA = n("PentestGitLabNamespace")
+var i7RAf = n("PentestGitLabRepositoryMetadata")
+var iUgIw = n("PentestGitLabRepositoryResource")
+var ig1td = n("PentestGitLabResourceCapabilities")
+var i5PeI = n("PentestIamRoleArn")
+var iSV3P = n("PentestIamRoleArns")
+var iAxNE = n("PentestIdList")
+var i0akz = n("PentestInstanceUrl")
+var i2JxS = n("PentestIntegratedRepository")
+var iqz5O = n("PentestIntegratedRepositoryList")
+var iSjME = n("PentestIntegratedResource")
+var iVIgy = n("PentestIntegratedResourceInputItem")
+var iX7TS = n("PentestIntegratedResourceInputItemList")
+var i5tBA = n("PentestIntegratedResourceMetadata")
+var ipsue = n("PentestIntegratedResourceSummary")
+var iXzUj = n("PentestIntegratedResourceSummaryList")
+var iqOrZ = n("PentestIntegrationId")
+var iyDQR = n("PentestJob")
+var iVZu9 = n("PentestJobIdList")
+var iG1Qx = n("PentestJobList")
+var iPmaC = n("PentestJobStatus")
+var iQWlQ = n("PentestJobSummary")
+var i79cH = n("PentestJobSummaryList")
+var iHvSV = n("PentestJobType")
+var iUihB = n("PentestLambdaFunctionArn")
+var i3qSm = n("PentestLambdaFunctionArns")
+var ih0la = n("PentestList")
+var iqEwo = n("PentestLogGroupArn")
+var iXtSu = n("PentestLogGroupArns")
+var iEt1j = n("PentestLogLocation")
+var i374p = n("PentestLogType")
+var i8vyt = n("PentestNetworkTrafficConfig")
+var i3Be6 = n("PentestNetworkTrafficRule")
+var i3I7V = n("PentestNetworkTrafficRuleEffect")
+var iOt2d = n("PentestNetworkTrafficRuleList")
+var iwqYj = n("PentestNetworkTrafficRuleType")
+var iNTCq = n("PentestProviderResourceCapabilities")
+var iqx2A = n("PentestProviderResourceId")
+var i1g5P = n("PentestRepositoryAccessType")
+var i9BZr = n("PentestResourceType")
+var ic8Js = n("PentestRiskLevel")
+var iPV1t = n("PentestRiskType")
+var iGjBt = n("PentestRiskTypeList")
+var ifrNy = n("PentestS3BucketArn")
+var iJavv = n("PentestS3BucketArns")
+var ip23S = n("PentestSecretArn")
+var itGMW = n("PentestSecretArns")
+var ijaqX = n("PentestSecurityGroupArn")
+var iDkTH = n("PentestSecurityGroupArns")
+var i0NpG = n("PentestServiceRole")
+var iwmBB = n("PentestSkillType")
+var iL7Q8 = n("PentestSkillTypeList")
+var izPin = n("PentestSourceCodeRepository")
+var itftA = n("PentestSourceCodeRepositoryList")
+var imfc4 = n("PentestStep")
+var ifNBr = n("PentestStepList")
+var ifJsK = n("PentestStepName")
+var iyrcJ = n("PentestStepStatus")
+var iboq7 = n("PentestSubnetArn")
+var ikmSY = n("PentestSubnetArns")
+var iOfP7 = n("PentestSummary")
+var iq89L = n("PentestSummaryList")
+var ipBZO = n("PentestTargetDomainId")
+var ifRIB = n("PentestTargetDomainIds")
+var itMSj = n("PentestTask")
+var iy59x = n("PentestTaskExecutionStatus")
+var iUd9u = n("PentestTaskIdList")
+var iBKiB = n("PentestTaskList")
+var ifcqw = n("PentestTaskSummary")
+var i1LSn = n("PentestTaskSummaryList")
+var iCIbk = n("PentestThreat")
+var iapgk = n("PentestThreatActor")
+var ioUdT = n("PentestThreatAnchorShape")
+var ikTpT = n("PentestThreatEvidenceList")
+var izmy0 = n("PentestThreatEvidenceShape")
+var iT0RU = n("PentestThreatIdList")
+var icXnq = n("PentestThreatList")
+var i5ZFg = n("PentestThreatModelingStrategy")
+var i88wp = n("PentestThreatModelRun")
+var iwGCy = n("PentestThreatModelRunIdList")
+var iVRkO = n("PentestThreatModelRunList")
+var iLN9V = n("PentestThreatModelRunSummary")
+var is8D5 = n("PentestThreatModelRunSummaryList")
+var iLmlB = n("PentestThreatSeverity")
+var iZA9a = n("PentestThreatStatus")
+var i5gOg = n("PentestThreatSummary")
+var iqf58 = n("PentestThreatSummaryList")
+var i8noM = n("PentestTrustedCaCertificate")
+var ifqkZ = n("PentestTrustedCaCertificateList")
+var i2m8V = n("PentestVerificationScript")
+var i9sLh = n("PentestVerificationScriptEnvVar")
+var irSHf = n("PentestVerificationScriptEnvVarList")
+var iQLgV = n("PentestVpc")
+var iQDmT = n("PentestVpcArn")
+var iBMQu = n("PentestVpcConfig")
+var irHBa = n("PentestVpcConfigSecurityGroupArn")
+var ijEoX = n("PentestVpcConfigSecurityGroupArns")
+var iPrDD = n("PentestVpcConfigSubnetArn")
+var ivuTg = n("PentestVpcConfigSubnetArns")
+var iRFyc = n("PentestVpcConfigVpcArn")
+var iJyCi = n("PentestVpcs")
 var izeQd = n("PerFindingResult")
 var iNg2D = n("PerFindingResults")
 var iE8uE = n("PolicyArn")
@@ -835,6 +1314,7 @@ var io5qm = n("PrevalidationSignals")
 var iyxXF = n("PrevalidationSignalsBody")
 var i0P95 = n("ProviderConfiguration")
 var ipP3j = n("ProviderDetails")
+var iCVQC = n("ProviderResourceName")
 var iPv6m = n("ReasoningStep")
 var igoDn = n("ReasoningSteps")
 var iISqb = n("RedirectUrl")
@@ -861,6 +1341,29 @@ var iDGSy = n("ScanOrigin")
 var ijasx = n("ScanRunFailureMessage")
 var ij2aU = n("ScanRunId")
 var ipgoW = n("ScanStatus")
+var ieTWE = n("SensitiveAlignmentRationale")
+var iD0h6 = n("SensitiveAuthenticationValue")
+var i3MQf = n("SensitiveCodeDiffLink")
+var iobij = n("SensitiveCustomerNote")
+var idp6z = n("SensitiveEmailAddress")
+var i1RPu = n("SensitiveEndpointEvidence")
+var iGxCr = n("SensitiveEnvironmentVariableValue")
+var is6W0 = n("SensitiveExecutionContext")
+var ioO8z = n("SensitiveExploitCode")
+var iJW4I = n("SensitiveFindingReasoning")
+var iX13m = n("SensitiveHeaderValue")
+var iP0Aq = n("SensitiveJobOverview")
+var iVYag = n("SensitiveMessageBody")
+var iwTmS = n("SensitiveMessageSender")
+var ivq9h = n("SensitiveMessageSubject")
+var i1frm = n("SensitiveRemediationCode")
+var iwkzP = n("SensitiveScriptInstructions")
+var in1F6 = n("SensitiveScriptUrl")
+var iNniF = n("SensitiveSystemOverview")
+var iwRsI = n("SensitiveTaskDescription")
+var i5Mwk = n("SensitiveThreatText")
+var iokEt = n("SensitiveThreatTextList")
+var iCAPL = n("SensitiveVulnerabilityDescription")
 var iIfy4 = n("ServicePrincipal")
 var i0a0b = n("ServiceQuotaExceededException")
 var iCAM9 = n("Signal")
@@ -883,6 +1386,9 @@ var iZjBp = n("SignalStrength")
 var iRKoY = n("SignalTargetValue")
 var iSYfq = n("SignalTargetValueDimension")
 var irfFU = n("SourceFindingId")
+var iMn17 = n("StrideCategory")
+var iNyRt = n("StrideCategoryList")
+var i8AwC = n("StringList")
 var iuk51 = n("SupplyChainPolicy")
 var iqMd4 = n("SupplyChainPolicyException")
 var ikdOV = n("SupplyChainPolicyType")
@@ -891,11 +1397,23 @@ var inU9A = n("TagKey")
 var iB7IJ = n("TagKeyList")
 var i3suJ = n("TagMap")
 var iH8rv = n("TagValue")
+var iaMwP = n("TargetDomain")
+var ifA0O = n("TargetDomainDnsRecordType")
+var iRnFO = n("TargetDomainDnsVerification")
+var iVyL7 = n("TargetDomainHttpVerification")
+var iLll4 = n("TargetDomainId")
+var iTqh5 = n("TargetDomainIdList")
+var iXmqL = n("TargetDomainList")
+var iLWXA = n("TargetDomainStatus")
+var iWDct = n("TargetDomainSummary")
+var ibKpt = n("TargetDomainSummaryList")
+var iG5iy = n("TargetDomainVerificationDetails")
 var iOkKV = n("ThrottlingException")
 var iSr8I = n("UpdateCodeConfiguration")
 var iWw3H = n("UpdateEnvironmentConfiguration")
 var inxzh = n("UpdateProviderConfiguration")
 var ivR1Z = n("UpdateS3Configuration")
+var iohZY = n("UriList")
 var i5SHI = n("ValidationConfidence")
 var iHADv = n("ValidationConfidenceTier")
 var iUOMZ = n("ValidationDiagramNodeId")
@@ -939,6 +1457,22 @@ var i5J5J = n("VulnerabilityIdList")
 var iMW2W = n("VulnerabilitySeverity")
 var imuUL = n("AssociateCollectorInput")
 var iMV2u = n("AssociateCollectorOutput")
+var ic2gq = n("BatchDeletePentestsInput")
+var ih8Ww = n("BatchDeletePentestsOutput")
+var isQpu = n("BatchGetPentestFindingsInput")
+var isBKC = n("BatchGetPentestFindingsOutput")
+var i5UsH = n("BatchGetPentestJobsInput")
+var idAd0 = n("BatchGetPentestJobsOutput")
+var i6bMy = n("BatchGetPentestJobTasksInput")
+var iacFT = n("BatchGetPentestJobTasksOutput")
+var iEZi9 = n("BatchGetPentestsInput")
+var iZ3i5 = n("BatchGetPentestsOutput")
+var iZqCm = n("BatchGetPentestThreatModelRunsInput")
+var iK9Xq = n("BatchGetPentestThreatModelRunsOutput")
+var iwAWh = n("BatchGetPentestThreatsInput")
+var ixyW9 = n("BatchGetPentestThreatsOutput")
+var iIDLi = n("BatchGetTargetDomainsInput")
+var i3Mtf = n("BatchGetTargetDomainsOutput")
 var ih1nR = n("CreateCodeFindingInput")
 var ifH5D = n("CreateCodeFindingOutput")
 var i6PF0 = n("CreateCodeScanInput")
@@ -951,15 +1485,21 @@ var i7qYe = n("CreateIntegrationInput")
 var iR50q = n("CreateIntegrationOutput")
 var iXz0P = n("CreatePackageDecisionRequest")
 var i8CuK = n("CreatePackageDecisionResponse")
+var iGLrN = n("CreatePentestInput")
+var iV7Ry = n("CreatePentestOutput")
 var ireY6 = n("CreateSupplyChainPolicyExceptionRequest")
 var iWn0s = n("CreateSupplyChainPolicyExceptionResponse")
 var i22XS = n("CreateSupplyChainPolicyRequest")
 var iAUP5 = n("CreateSupplyChainPolicyResponse")
+var irNAt = n("CreateTargetDomainInput")
+var ifoxj = n("CreateTargetDomainOutput")
 var iUM6h = n("DeleteCollectorInput")
 var i6Hjs = n("DeleteEnvironmentInput")
 var i8Qfs = n("DeleteIntegrationInput")
 var ioJK7 = n("DeleteSupplyChainPolicyExceptionRequest")
 var iJtIh = n("DeleteSupplyChainPolicyRequest")
+var ipdXx = n("DeleteTargetDomainInput")
+var iUUTM = n("DeleteTargetDomainOutput")
 var iPqlJ = n("DisassociateCollectorInput")
 var izbCQ = n("GetCodeFindingInput")
 var iFbEo = n("GetCodeFindingOutput")
@@ -1011,16 +1551,46 @@ var iWTgj = n("ListIntegrationsInput")
 var i9eGW = n("ListIntegrationsOutput")
 var irPAr = n("ListPackageDecisionsRequest")
 var i8yRB = n("ListPackageDecisionsResponse")
+var iplXq = n("ListPentestActorMessagesInput")
+var iSpgc = n("ListPentestActorMessagesOutput")
+var iAlnl = n("ListPentestDiscoveredEndpointsInput")
+var izXXr = n("ListPentestDiscoveredEndpointsOutput")
+var iCvFl = n("ListPentestFindingsInput")
+var ijJym = n("ListPentestFindingsOutput")
+var iTGBl = n("ListPentestIntegratedResourcesInput")
+var iyyGA = n("ListPentestIntegratedResourcesOutput")
+var ikloX = n("ListPentestJobsInput")
+var ih2di = n("ListPentestJobsOutput")
+var iPXi1 = n("ListPentestJobTasksInput")
+var iJV67 = n("ListPentestJobTasksOutput")
+var issOT = n("ListPentestsInput")
+var iV3so = n("ListPentestsOutput")
+var i1cgq = n("ListPentestThreatModelRunsInput")
+var i6u9J = n("ListPentestThreatModelRunsOutput")
+var iGbs8 = n("ListPentestThreatsInput")
+var iVjVM = n("ListPentestThreatsOutput")
 var iSWSu = n("ListSupplyChainPoliciesRequest")
 var ilrgH = n("ListSupplyChainPoliciesResponse")
 var i52er = n("ListSupplyChainPolicyExceptionsRequest")
 var iINpV = n("ListSupplyChainPolicyExceptionsResponse")
 var iICp0 = n("ListTagsForResourceInput")
 var i1Zyj = n("ListTagsForResourceOutput")
+var iho5Q = n("ListTargetDomainsInput")
+var is6pn = n("ListTargetDomainsOutput")
 var icZFH = n("PutResourcePolicyInput")
 var i6Gts = n("PutResourcePolicyOutput")
 var iOroO = n("StartIntegrationAuthorizationInput")
 var ihrYQ = n("StartIntegrationAuthorizationOutput")
+var iQhrP = n("StartPentestCodeRemediationInput")
+var iKcNA = n("StartPentestCodeRemediationOutput")
+var iYQmm = n("StartPentestJobInput")
+var ieGA3 = n("StartPentestJobOutput")
+var i8JaS = n("StartPentestThreatModelRunInput")
+var i2E26 = n("StartPentestThreatModelRunOutput")
+var i6T3Q = n("StopPentestJobInput")
+var iOhzS = n("StopPentestJobOutput")
+var ilItu = n("StopPentestThreatModelRunInput")
+var iMcPS = n("StopPentestThreatModelRunOutput")
 var iC116 = n("TagResourceInput")
 var iSplO = n("TagResourceOutput")
 var isgWv = n("UntagResourceInput")
@@ -1031,10 +1601,20 @@ var idUbk = n("UpdateEnvironmentInput")
 var iPg7Y = n("UpdateEnvironmentOutput")
 var iAKuk = n("UpdateIntegrationInput")
 var iWgs0 = n("UpdateIntegrationOutput")
+var iBV2z = n("UpdatePentestFindingInput")
+var ijVdr = n("UpdatePentestFindingOutput")
+var imJRU = n("UpdatePentestInput")
+var igCFl = n("UpdatePentestIntegratedResourcesInput")
+var iEvUR = n("UpdatePentestIntegratedResourcesOutput")
+var iwsOD = n("UpdatePentestOutput")
 var ijbRl = n("UpdateSupplyChainPolicyExceptionRequest")
 var iFb4S = n("UpdateSupplyChainPolicyExceptionResponse")
 var inVPu = n("UpdateSupplyChainPolicyRequest")
 var iLGCv = n("UpdateSupplyChainPolicyResponse")
+var i3Llw = n("UpdateTargetDomainInput")
+var ij8eF = n("UpdateTargetDomainOutput")
+var iqGGV = n("VerifyTargetDomainInput")
+var iQxye = n("VerifyTargetDomainOutput")
 var pString = p("String")
 var pUnit = p("Unit")
 var pTimestamp = p("Timestamp")
@@ -1048,180 +1628,289 @@ var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method:
 	URI:  "/environments/{environmentId}/collectors",
 	Code: 201}}, DirectMask: 0x2}
 var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/environments/{environmentId}/code-findings",
-	Code: 201}}, DirectMask: 0x2}
+	URI:  "/pentests:batch-delete",
+	Code: 200}}, DirectMask: 0x2}
 var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/environments/{environmentId}/code-scans",
-	Code: 201}}, DirectMask: 0x2}
+	URI:  "/pentest-findings:batch-get",
+	Code: 200}}, DirectMask: 0x2}
 var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/collectors",
-	Code: 201}}, DirectMask: 0x2}
+	URI:  "/pentest-jobs:batch-get",
+	Code: 200}}, DirectMask: 0x2}
 var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/environments",
-	Code: 201}}, DirectMask: 0x2}
+	URI:  "/pentest-job-tasks:batch-get",
+	Code: 200}}, DirectMask: 0x2}
 var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/integrations",
-	Code: 201}}, DirectMask: 0x2}
+	URI:  "/pentests:batch-get",
+	Code: 200}}, DirectMask: 0x2}
 var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/supplychain/package-decisions",
+	URI:  "/pentest-threat-model-runs:batch-get",
 	Code: 200}}, DirectMask: 0x2}
 var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/supplychain/policies",
+	URI:  "/pentest-threats:batch-get",
 	Code: 200}}, DirectMask: 0x2}
 var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/supplychain/policy-exceptions",
+	URI:  "/target-domains:batch-get",
 	Code: 200}}, DirectMask: 0x2}
-var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/collectors/{collectorId}",
-	Code: 204}}, DirectMask: 0x2}
-var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/environments/{environmentId}",
-	Code: 204}}, DirectMask: 0x2}
-var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/integrations/{integrationId}",
-	Code: 204}}, DirectMask: 0x2}
-var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/supplychain/policies/{id}",
-	Code: 204}}, DirectMask: 0x2}
-var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/supplychain/policy-exceptions/{id}",
-	Code: 204}}, DirectMask: 0x2}
-var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/environments/{environmentId}/collectors/disassociate",
-	Code: 204}}, DirectMask: 0x2}
-var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{environmentId}/code-findings/{findingId}",
-	Code: 200}}, DirectMask: 0x2}
-var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{environmentId}/code-issues/{issueId}",
-	Code: 200}}, DirectMask: 0x2}
-var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{environmentId}/code-issues/{issueId}/artifacts/{artifactId}",
-	Code: 200}}, DirectMask: 0x2}
-var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{environmentId}/code-scans/{scanRunId}",
-	Code: 200}}, DirectMask: 0x2}
-var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collectors/{collectorId}",
-	Code: 200}}, DirectMask: 0x2}
-var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collectors/{collectorId}/data-access-authorization",
-	Code: 200}}, DirectMask: 0x2}
-var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{environmentId}",
-	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/integrations/{integrationId}",
-	Code: 200}}, DirectMask: 0x2}
-var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/supplychain/package-decisions/{decisionId}",
-	Code: 200}}, DirectMask: 0x2}
-var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resourcepolicy",
-	Code: 200}}, DirectMask: 0x2}
-var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/supplychain/managed-policies/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/supplychain/policies/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/supplychain/policy-exceptions/{id}",
-	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/supplychain/vulnerabilities/{vulnerabilityId}",
-	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{environmentId}/collectors",
-	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collectors/{collectorId}/environments",
-	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/environments/{environmentId}/code-findings",
-	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{environmentId}/code-issues/{issueId}/artifacts",
-	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{environmentId}/code-issues",
-	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	Code: 201}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/environments/{environmentId}/code-scans",
-	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	Code: 201}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/collectors",
-	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/supplychain/package-decisions/{decisionId}/evidence",
-	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	Code: 201}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/environments",
-	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	Code: 201}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/integrations",
-	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	Code: 201}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/supplychain/package-decisions",
 	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/pentests",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/supplychain/policies",
 	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/supplychain/policy-exceptions",
 	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/target-domains",
 	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/resourcepolicy",
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/collectors/{collectorId}",
+	Code: 204}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/environments/{environmentId}",
+	Code: 204}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/integrations/{integrationId}",
+	Code: 204}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/supplychain/policies/{id}",
+	Code: 204}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/supplychain/policy-exceptions/{id}",
+	Code: 204}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/target-domains/{targetDomainId}",
 	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/integration-authorizations",
-	Code: 201}}, DirectMask: 0x2}
-var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/environments/{environmentId}/collectors/disassociate",
 	Code: 204}}, DirectMask: 0x2}
-var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 204}}, DirectMask: 0x2}
-var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{environmentId}/code-findings/{findingId}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{environmentId}/code-issues/{issueId}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{environmentId}/code-issues/{issueId}/artifacts/{artifactId}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{environmentId}/code-scans/{scanRunId}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/collectors/{collectorId}",
 	Code: 200}}, DirectMask: 0x2}
-var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collectors/{collectorId}/data-access-authorization",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/environments/{environmentId}",
 	Code: 200}}, DirectMask: 0x2}
-var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/integrations/{integrationId}",
 	Code: 200}}, DirectMask: 0x2}
-var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/package-decisions/{decisionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resourcepolicy",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/managed-policies/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/supplychain/policies/{id}",
 	Code: 200}}, DirectMask: 0x2}
-var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/supplychain/policy-exceptions/{id}",
 	Code: 200}}, DirectMask: 0x2}
-var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
-var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t62 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t64 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "k8ClusterRole"}}, DirectMask: 0x1}
-var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accountId"}}, DirectMask: 0x10}
-var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "environmentArn"}}, DirectMask: 0x10}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}}, DirectMask: 0x10}
-var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "artifactType"}}, DirectMask: 0x10}
-var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "completedAfter"}}, DirectMask: 0x10}
-var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "completedBefore"}}, DirectMask: 0x10}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyType"}}, DirectMask: 0x10}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/vulnerabilities/{vulnerabilityId}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{environmentId}/collectors",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collectors/{collectorId}/environments",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{environmentId}/code-findings",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{environmentId}/code-issues/{issueId}/artifacts",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{environmentId}/code-issues",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{environmentId}/code-scans",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collectors",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/package-decisions/{decisionId}/evidence",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/integrations",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/package-decisions",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/pentests/{pentestId}/actor-messages",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/pentest-discovered-endpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/pentest-findings",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/pentest-integrated-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/pentest-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/pentest-jobs/{pentestJobId}/tasks",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/pentests",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/pentest-threat-model-runs",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/pentest-threats",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/policies",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/policy-exceptions",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/target-domains",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/resourcepolicy",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/integration-authorizations",
+	Code: 201}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/pentest-code-remediations",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/pentests/{pentestId}/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/pentests/{pentestId}/threat-model-runs",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/pentest-jobs/{pentestJobId}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/pentest-threat-model-runs/{pentestThreatModelRunId}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/collectors/{collectorId}",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/environments/{environmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/integrations/{integrationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/pentests/{pentestId}",
+	Code: 200}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/pentest-findings/{findingId}",
+	Code: 200}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/pentest-integrated-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/supplychain/policies/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/supplychain/policy-exceptions/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/target-domains/{targetDomainId}",
+	Code: 200}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/target-domains/verify",
+	Code: 200}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t93 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "k8ClusterRole"}}, DirectMask: 0x1}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accountId"}}, DirectMask: 0x10}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "environmentArn"}}, DirectMask: 0x10}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}}, DirectMask: 0x10}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "artifactType"}}, DirectMask: 0x10}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "completedAfter"}}, DirectMask: 0x10}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "completedBefore"}}, DirectMask: 0x10}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "environmentId"}}, DirectMask: 0x10}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "actorIdentifier"}}, DirectMask: 0x10}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pentestJobId"}}, DirectMask: 0x10}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "prefix"}}, DirectMask: 0x10}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "riskLevel"}}, DirectMask: 0x10}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "confidence"}}, DirectMask: 0x10}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "riskType"}}, DirectMask: 0x10}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "integrationId"}}, DirectMask: 0x10}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pentestId"}}, DirectMask: 0x10}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "jobType"}}, DirectMask: 0x10}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "stepName"}}, DirectMask: 0x10}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "categoryName"}}, DirectMask: 0x10}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "pentestThreatModelRunId"}}, DirectMask: 0x10}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyType"}}, DirectMask: 0x10}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
 
 var mrhKV = l(&seVOu)
 var mLLMN = l(&sN88R)
@@ -1253,12 +1942,14 @@ var mCwGC = l(&sD4mX)
 var mrZbi = l(&svuKq, &smGT2, &s5iN6, &s6yAi)
 var mrXRE = l(&sXdI4)
 var mxmXU = l(&sAi37, &sMz8r)
-var mPfEQ = l(&sXcuD)
+var mPfEQ = l(&sXcuD, &s0b3B)
 var m2GkB = l(&sbhXe)
 var mCLWL = l(&sUZvP)
 var mpim2 = l(&srE4j, &sZYPB, &sK5Rb)
 var m9A5e = l(&sUNl0)
 var mz8GC = l(&sSkRn, &szE7C, &sO42b)
+var mwdvg = l(&sa5ND, &s9xxW)
+var mYo1t = l(&sajkC)
 var mir6D = l(&sZleH, &sfpu9, &sPT6U, &ssLFJ)
 var mcUs0 = l(&shq5k, &s9mNx, &sHM9O)
 var mnfW3 = lh(&hnfW3, &sn1rF, &sU9yQ, &s7RBP, &sxuKE, &sUJOa, &sRojy, &sIeAp, &smNkO, &s1ypo, &sBLtt, &s2kzz, &so9Oh, &sXKOx, &smCFd, &swyH1, &sm13o, &sApGq, &saaZ7, &sa5lz, &swksT, &sRCil, &sfxKj, &smbRE, &sYzzV, &sIREZ, &sKGbO, &sT4vl, &suP1k, &sEh6j, &sQLEO, &s3xJm, &sEx22, &sxvLX, &sbPz4, &sZikG, &sVzzN, &sTYdY, &sgTob, &sBYFF, &sAkfe, &sJmO3, &sJYtC, &sJwgx, &spKh8, &s20ot, &sTnXo, &sQ1G0, &sXLQ5, &sU2G1, &sedAc, &sGoPJ, &sQ0Pj, &sIDTQ, &sm285, &soI18, &sDGFa, &sFMNs, &sDfoH, &s9CgW, &sewsU, &si1vQ, &s8EKF, &sbElV, &si9WQ, &s6SP0, &scjmd, &samiu, &sYeYk, &snzxg, &sJItp, &sYEwI, &sZYtW, &sfPHS, &s0puN, &sViVv, &sdrg3, &sJqsk, &sxfTP, &sdC80, &stBal, &soEwa, &s2Xc0, &sMJJ5, &seDAP, &sZR3Z, &sSyHI, &szdk5, &soCb1, &sbhhf, &saH8v, &s8h20, &skjJV, &sVy50, &syQFY, &sUNkb, &sXVNb, &siSXD)
@@ -1266,9 +1957,10 @@ var mFh5V = l(&sPhsI, &sldoA, &sZtUv, &sEDIK, &s3LbY)
 var mXSVe = l(&s8PtZ)
 var m36IH = l(&sytXw, &szdEP, &sKBZT)
 var mjACA = l(&seaX7)
+var mvt2M = l(&sPPYt, &sJywC, &sZF78)
 var mVCnp = l(&shSLD, &s41Sj, &s9yAE)
 var m0Bf4 = l(&sTzUw, &sV2Bc, &s8Tt5, &saYKK, &sIKRN)
-var m9e7x = l(&svOm9)
+var m9e7x = l(&svOm9, &sSX3h)
 var mbzcf = l(&ssKGN)
 var m5KXl = l(&smKPA, &suTXJ, &srv7L, &sPUi6, &s5vFf)
 var m4Etu = l(&sUP1L)
@@ -1353,6 +2045,139 @@ var mU7xX = l(&sYAxC, &syQ6P, &sR6kP, &szFrR, &se5uu, &s3PmV)
 var mBBZ5 = l(&sLMbq, &ssQTk)
 var mgisR = l(&s2N2o, &s0dzL, &sPsYY, &sLPrq)
 var masH6 = l(&sqaN7, &st67P, &s0M6M)
+var mJesF = lh(&hJesF, &sU7tg, &sM43N, &soaZa, &sI8nm, &s7cYz, &ssZe9, &sLpMi, &saLSF, &sqNV4, &sXDoT, &sdECy, &sxJOe, &sDRC4, &sW2YW, &sCcru, &sxOop)
+var m0z4g = l(&snlZ1, &sn1Sp, &sGcel, &siwXq, &stWAE, &sFAFo)
+var mtERH = l(&s5ya4)
+var mbzTU = l(&scks4, &sYQJ3, &snJpn, &sd7io)
+var m3vA7 = l(&sk5k3)
+var mM6oz = l(&soxf2, &smwtp, &sg1XC, &sVsuk, &scAGa, &sBaWq, &sdX1W)
+var muYhI = l(&sf5pr, &sktPn)
+var mBvgw = l(&s4OYE, &s3NoC, &s9zX1)
+var mkjOa = l(&sxGpn, &s6OwR, &s2WhA, &sQ2FP, &seEhb, &sQi0b)
+var mD7Jx = l(&sn7Fo, &sDb7Q)
+var mQNDz = l(&ssXEn, &sRuEK)
+var m9o4A = l(&sM0sr)
+var mIFQl = l(&sZaNk, &sCara)
+var mOm3a = l(&sf5Lo, &sdcQQ, &s1R3a)
+var mQwQO = l(&sqRSK)
+var mvQOR = l(&s6mKl)
+var mD8ot = l(&sPLyg, &salsL)
+var mm85e = l(&sgg0Y, &snUqE, &s6Tqq, &sOrb9, &sBkeN)
+var mNquz = l(&sRtNZ, &srY1H)
+var maLX5 = l(&s9PZp, &sm0Zh, &ssnx1)
+var msEFt = l(&sVnms, &s5lFf, &sDA2M, &sYP1j, &sJorp, &snEAN)
+var mNG38 = l(&sFEmM)
+var m9GEr = l(&sRkOk, &sATpl, &sMZ1C)
+var mFIvZ = l(&soVof, &sMQMM, &shCE1, &syz1T, &sQoGK)
+var mYcjL = l(&sTEcW, &s4jnv, &s6inC)
+var meDB8 = l(&s1WUy, &s6QS3)
+var mxAvq = l(&sDtIH, &sNi35, &sWjD7, &sMwfA)
+var mekT9 = l(&sqagD, &smh95)
+var mzCif = l(&sVGut)
+var mVKLJ = l(&sGMHd, &sCCA7, &s6w6o, &s2wH2, &sNkIh, &sUtQP, &slkse)
+var mrEE8 = l(&sAEpK)
+var mqUpe = l(&s2XPw)
+var mdqs0 = l(&sO50i)
+var mGrx7 = l(&spnUP)
+var mh7uM = l(&sxNLL)
+var mf1AP = l(&s1XpI, &sBbWk, &smNjN)
+var mMNd0 = l(&srjqq, &sBle6)
+var mamlG = l(&str9h, &se0Rr, &s7DZW)
+var mkc4t = l(&sCG9j)
+var mWowT = lh(&hWowT, &s8eFC, &sXeop, &sfFdY, &sbwg5, &sCFlm, &sJt22, &seM79, &sYLRH, &sEZ9A, &s1iNa, &sOEAK, &sphFg, &smmPf, &sDGrn, &s2XAD, &sUuNr, &ssMuW, &sjHPH, &sFIzL, &szv2Z, &sn1Pt, &sNaDt, &sMBWf, &sWgy7, &soF93)
+var mINdS = l(&s4UN4)
+var mGCCZ = l(&spuX8)
+var meMfu = l(&sluP2, &shUBl, &sInge, &sT2AR)
+var mhoV9 = lh(&hhoV9, &sPEhQ, &sQJAL, &sfxVO, &sniZk, &somzh, &sZwju, &s4ZfX, &sfqmu, &s0jHB, &sdbAm, &s5XVa, &sqJ2z)
+var mN3Ip = l(&sWS3h)
+var m7sfy = l(&saevx, &sQ3o5, &sA4gA, &sxvSp, &sCAAz)
+var mkn4X = l(&sDtk7, &sdZu9, &sfK9W, &sUFKb, &sPrT6, &s09Uy)
+var mrPwj = l(&sfCw0, &s0mGK, &s75Jt)
+var m40hW = l(&sziHr)
+var m7RAf = l(&sU9DN, &sxtSj, &sZwr4, &sE2OZ, &szuJk, &swjqA)
+var mUgIw = l(&syGqi, &sGBeH, &sZg3u)
+var mg1td = l(&sI0K4)
+var mSV3P = l(&smvCw)
+var mAxNE = l(&s4y5Z)
+var m2JxS = l(&sDluR, &srdfI, &seeAI)
+var mqz5O = l(&sSQYX)
+var mSjME = l(&s2B04, &sYQ1t)
+var mVIgy = l(&s9vZA, &sRIRH)
+var mX7TS = l(&sZeIn)
+var m5tBA = l(&sfMRh, &s83r4)
+var mpsue = l(&snaKs, &s13D7, &sZMPD)
+var mXzUj = l(&scCLR)
+var myDQR = lh(&hyDQR, &szjBJ, &sb3US, &sQ17x, &sfcYk, &sZUMO, &sQi3x, &sQlmN, &sCM2d, &sVs9O, &sgFMu, &srH9b, &syk1F, &sMgJ4, &sbL8p, &sX7tU, &srNb1, &sXfT4, &spBMO, &sLPYO, &sjnua, &swule, &sXU64, &s0CpY, &sDOba, &slDE6, &sPoik, &spmq0, &sFdH4, &syd8w)
+var mVZu9 = l(&s7BHK)
+var mG1Qx = l(&sArlQ)
+var mPmaC = l(&sAc8V, &sm7sd, &sK7PK, &sVQe3, &sQ7bB)
+var mQWlQ = l(&s5ERb, &szNE3, &s1UIE, &sMMf8, &sjcnm, &sRmkH, &s6FgY)
+var m79cH = l(&sd3aO)
+var mHvSV = l(&slMog, &sIUkU)
+var m3qSm = l(&saPK2)
+var mh0la = l(&sl2Dc)
+var mXtSu = l(&s3r8o)
+var mEt1j = l(&sB6AM, &sOj9G)
+var m374p = l(&sDUZK)
+var m8vyt = l(&sreoF, &sH4DI)
+var m3Be6 = l(&sqE4L, &sMIKS, &sEAaV)
+var m3I7V = l(&s00UB, &sjq07)
+var mOt2d = l(&s1Y7J)
+var mwqYj = l(&sMH3B)
+var mNTCq = l(&s3vjg, &sKqcV)
+var m1g5P = l(&sK1sP, &shvxu)
+var m9BZr = l(&s80ba)
+var mc8Js = l(&sAuTL, &sZXf1, &sdXqT, &sH2N8, &sOTXA, &sgpIT)
+var mPV1t = lh(&hPV1t, &sIxUO, &s52LK, &smDy6, &sqU4N, &srgvt, &sxpEy, &slpIz, &sMzsw, &swOBl, &shnfX, &sKYKh, &srr7c, &sQ08L, &s6eLx, &sedWp, &sGKCm, &suwlf, &sOlEj, &sZ110, &sdcsE, &sdfro, &sD9B8, &s2Wly, &sdQzv, &s4gbX, &spAw4, &sPB8T, &stmrL)
+var mGjBt = l(&s2U3w)
+var mJavv = l(&spphy)
+var mtGMW = l(&sAGc4)
+var mDkTH = l(&sb0Ny)
+var mwmBB = l(&scHL1, &sECO1)
+var mL7Q8 = l(&sT6lV)
+var mzPin = l(&s6Pbz)
+var mtftA = l(&sgIrf)
+var mmfc4 = l(&sGYLi, &sMUED, &sAv6B, &seZYD)
+var mfNBr = l(&s1q9P)
+var mfJsK = l(&sUHeG, &sTWIe, &ssQaj, &s94tB)
+var myrcJ = l(&s5wwt, &sAgew, &seS3W, &s6smD, &s34B6)
+var mkmSY = l(&s2y9u)
+var mOfP7 = l(&scRPq, &sckMF, &sApAf, &s72uQ, &sC7fv)
+var mq89L = l(&sEZEA)
+var mfRIB = l(&sj4iI)
+var mtMSj = lh(&htMSj, &sH5yV, &smbsD, &skMm5, &sjg7Z, &sd5hn, &sAXVQ, &s5lJQ, &sCy2p, &stLRt, &stqk4, &smCGl, &sUxgV, &sE14S)
+var my59x = l(&sJL5B, &sCJuj, &szBJD, &sKdeX, &sj0So)
+var mUd9u = l(&sEWP1)
+var mBKiB = l(&sXYZR)
+var mfcqw = lh(&hfcqw, &s1ZGa, &s7rV3, &swmqx, &soimx, &sAXs6, &sbvxM, &sa2tk, &sByeX, &seefD, &s3vYM)
+var m1LSn = l(&skV3b)
+var mCIbk = lh(&hCIbk, &sT2wg, &shw9w, &sdc2t, &sInXQ, &s3xEc, &sEBz5, &smpfj, &sXb2H, &sGEXE, &sIO3E, &suxWF, &s9G5g, &sRbG7, &sW1Hx, &sQgiN, &s5wjl, &sU7qc, &sSr85)
+var mapgk = l(&sZYHj, &sICkK)
+var moUdT = l(&sQlEW, &sWfDb)
+var mkTpT = l(&s1WNz)
+var mzmy0 = l(&s8Fgr, &soY3r)
+var mT0RU = l(&stmeG)
+var mcXnq = l(&svu8y)
+var m5ZFg = l(&soVoC, &sjMef, &seLMO)
+var m88wp = lh(&h88wp, &sHxEf, &s10xs, &sdcxo, &sdOBB, &sKNRv, &sCeL2, &sEgxB, &s1Ruu, &sVSnQ, &s03vs, &sdLlb, &sIxt9, &skDsJ, &sJqxo)
+var mwGCy = l(&sngm4)
+var mVRkO = l(&sr2Gg)
+var mLN9V = l(&soM3d, &s6B8K, &svXB8, &sDd65, &sKatR, &srzI0, &s0HW4)
+var ms8D5 = l(&saQPp)
+var mLmlB = l(&sAJxF, &sJ6gM, &s1ZDT, &sUIRZ, &sVV2q)
+var mZA9a = l(&sVwwl, &sNMgD, &sx3Ig)
+var m5gOg = lh(&h5gOg, &s4LaC, &suCfs, &sAQhi, &svDZe, &sSwI3, &swLhg, &skT5r, &sUoxl, &s1XXI, &sIsRo)
+var mqf58 = l(&sS3ix)
+var m8noM = l(&shN6d)
+var mfqkZ = l(&sKMnE)
+var m2m8V = l(&sM4Zv, &sfEXQ, &sNjFU, &sTMwG)
+var m9sLh = l(&s5t8Y, &sRlBy)
+var mrSHf = l(&snkef)
+var mQLgV = l(&snzji, &sJWld, &sjwX5)
+var mBMQu = l(&sJlGg, &ssAKn, &spDeo)
+var mjEoX = l(&s3SnC)
+var mvuTg = l(&sCrVq)
+var mJyCi = l(&saMgD)
 var mzeQd = l(&sBVxk, &s4ljT, &sSdh8, &sEpcz, &suSnf, &sxWTn)
 var mNg2D = l(&sNtX2)
 var myxSL = l(&stRKU, &sKRMH)
@@ -1381,6 +2206,7 @@ var mjPEF = l(&swLP9, &s6jQv, &sedCz)
 var mXHD4 = l(&sY8Ku, &s37FE, &snCwO, &shlDd, &sX2qt)
 var mDGSy = l(&s2BM4, &sFFP1)
 var mpgoW = l(&stxyh, &saBDZ, &s4B2Y, &sFEmB, &s3GIi, &sh1Pp, &s0A4v)
+var mokEt = l(&sKpJd)
 var m0a0b = l(&sqpX5, &sIfFT, &scihz)
 var mCAM9 = l(&sK3Tq, &ssrqO, &sLZbD, &s6Q3T)
 var m6o6O = l(&sYsrG, &svVVI, &sodT5)
@@ -1401,16 +2227,30 @@ var mC37v = l(&sjMpX, &sr63f, &sI24v, &sTW1E)
 var mZjBp = l(&sZYsR, &sf5DK, &spIQR, &s9TIi)
 var mRKoY = l(&s1Fti, &si9gB, &s2I0z)
 var mSYfq = l(&sw635, &smj3F, &sGmJb, &sDCTr)
+var mMn17 = l(&sNsMo, &snNJO, &sGhc8, &s46LR, &sLVBg, &szVwo)
+var mNyRt = l(&sS1nl)
+var m8AwC = l(&sC1Gl)
 var muk51 = l(&sYLX2, &s2tEZ, &sLPxY)
 var mqMd4 = l(&sfo1B, &s2CRh, &sYPwI, &sv6gC, &sRi6y, &sc0VJ)
 var mkdOV = l(&s1JcA, &sdiKU)
 var mB7IJ = l(&suv5f)
 var m3suJ = l(&sKVhH, &sC7qN)
+var maMwP = l(&sjk4L, &shHtT, &sDiWA, &svaaM, &sImxo, &s1zdU, &sOlvS)
+var mfA0O = l(&smChO)
+var mRnFO = l(&sJn74, &shLqr, &s6ZSe)
+var mVyL7 = l(&s25UL, &sqVD5)
+var mTqh5 = l(&s0qyP)
+var mXmqL = l(&s0oJ6)
+var mLWXA = l(&sIhr5, &sRMx9, &sRXGs, &s01fS)
+var mWDct = l(&smgHZ, &stkWr, &sMsKQ)
+var mbKpt = l(&szdoq)
+var mG5iy = l(&sOkPR, &sKXAt, &s81Nw)
 var mOkKV = l(&sJb8b)
 var mSr8I = l(&sK19T, &scTU9)
-var mWw3H = l(&snKrf)
+var mWw3H = l(&snKrf, &s2pgB)
 var mnxzh = l(&sslJB)
 var mvR1Z = l(&sIhsy, &szOWh)
+var mohZY = l(&sZuVM)
 var mHADv = l(&swuQr, &sPY73, &sgAhH, &s0RNE)
 var mmCaf = l(&slIj6, &snCPa, &s6A7f, &sTtqa, &s1VwS, &spsBd, &sV9S5, &sS7SP)
 var mOfYK = l(&sCVAt, &sgzqr)
@@ -1436,27 +2276,49 @@ var m5J5J = l(&sb2Um)
 var mMW2W = l(&sqJrK, &smseW, &s61ap, &sObF5, &sgT1Y, &s9V87, &s6lwi)
 var mmuUL = l(&saMGt, &sbEL8, &si5sp, &sLKCV)
 var mMV2u = l(&sgal6, &svV2j, &sEcpm)
+var mc2gq = l(&srwWG, &scuY9)
+var mh8Ww = l(&sYxjC, &sf86g)
+var msQpu = l(&s1Zol, &sKAfh)
+var msBKC = l(&sWtKh, &s548v)
+var m5UsH = l(&sYsKa, &sRXPN)
+var mdAd0 = l(&sbnBK, &ss5ve)
+var m6bMy = l(&sraxv, &sO7HW)
+var macFT = l(&sumJI, &sSuM3)
+var mEZi9 = l(&sK34E, &sIbiY)
+var mZ3i5 = l(&srfu8, &sjVlX)
+var mZqCm = l(&synWP, &sQIfl)
+var mK9Xq = l(&sCPtS, &sdp0w)
+var mwAWh = l(&sz6Nd, &sIxWU)
+var mxyW9 = l(&sdcpn, &sVeil)
+var mIDLi = l(&sKiYu)
+var m3Mtf = l(&sampm, &supvQ)
 var mh1nR = l(&sZhQH, &saLqF, &sqHgi)
 var mfH5D = l(&sFsIX, &svNdw, &sAwus, &sEh73, &s5yGg)
 var m6PF0 = l(&smu5M, &sblYS)
 var mShbl = l(&sjHEU)
-var m0fRb = l(&s99QM, &skVE6, &sEE8y)
-var mORPC = l(&sWlN1, &shXq3, &swk8J, &sUTqe, &s7JF6)
-var muLiS = l(&sS2cy, &sHztb)
-var m4o7l = l(&sQrD7, &sazGp, &sSTzy, &sYJuh)
+var m0fRb = l(&s99QM, &skVE6, &sEE8y, &sWw08)
+var mORPC = l(&sWlN1, &shXq3, &swk8J, &sUTqe, &s7JF6, &sRybk)
+var muLiS = l(&sS2cy, &sHztb, &sz00p)
+var m4o7l = l(&sQrD7, &sazGp, &sSTzy, &sYJuh, &sTcyp)
 var m7qYe = l(&sxjoh, &sGZSS, &sYdJK, &s4V0e, &sYk9a)
 var mR50q = l(&skDyH, &sZXz9, &shMsa, &sBJv1, &sSPWR)
 var mXz0P = l(&s9h9y, &sxy7k)
 var m8CuK = l(&sCmRs, &sh4CX, &sCBke, &s9S0O, &svcPU, &s2t5M)
+var mGLrN = lh(&hGLrN, &s8kQu, &slbGt, &seUz3, &senLx, &sr1WC, &sP04C, &siVZN, &srmEU, &smYn2, &sGbCq, &scVwM, &s0FCD, &spoeA)
+var mV7Ry = lh(&hV7Ry, &soJQm, &sHV6i, &s7tpT, &sN8tK, &sQUgM, &ssN7t, &sOfgg, &seTNS, &saEwk, &sslsw, &sr3vg)
 var mreY6 = l(&sSYoH, &ssVWE, &sj9DT)
 var mWn0s = l(&skU4X, &s7YQK, &s9kaX, &sfyko, &sdI6H, &sb2qu, &s4DoH)
 var m22XS = l(&seUrh, &s1oBW, &sPeqq)
 var mAUP5 = l(&smUcF, &sKvcl, &suHGc, &s6BYQ, &sSjz9, &syPeP)
+var mrNAt = l(&snlDE, &sOHHu, &s23W5)
+var mfoxj = l(&sgRTp, &sDvfx, &sm7YI, &sfvtJ, &syXx0, &sTbro, &sAshU)
 var mUM6h = l(&suJ7N)
 var m6Hjs = l(&sSrXI)
 var m8Qfs = l(&shGMV)
 var moJK7 = l(&ssyte)
 var mJtIh = l(&skmMm)
+var mpdXx = l(&ssiZi)
+var mUUTM = l(&sZNR3)
 var mPqlJ = l(&sNevj, &sun4f)
 var mzbCQ = l(&snaSW, &sN1k9)
 var mFbEo = lh(&hFbEo, &syE18, &sqWWd, &sPENh, &sCQv5, &sKnL4, &skgOB, &s0FPn, &sk3WL, &sqUTS, &sIJzq, &sq7WJ, &sbzeE, &soC79, &sSBJN, &sTR92, &scnzU, &sYzrX, &sWnIA, &sq56g, &s1rPs, &sGnU2, &swFSB, &sY2va, &spPEp, &s7SBF, &s2UmM, &sWys3, &s2cJ1, &sEsNY, &s8xO4, &soPhB, &sPzvh, &sT2jV, &sXA3p, &sikBP, &sSffQ, &sVTi0, &stZm6, &szTgM, &sbGir, &sRcYW, &sqeov, &sikun, &s0UNf, &siHDp, &snRDP, &sxPG9, &sl26W, &sW3I9, &sYWX5, &syyJV)
@@ -1468,9 +2330,9 @@ var moUCN = l(&spuJA, &s2OZ1)
 var mon0r = l(&ss5IP)
 var muLAA = l(&sMO8d, &siqTF, &sypLp)
 var mbtlc = l(&sTZhD)
-var mfMW7 = l(&sryML, &spugZ, &suxlc, &sw7N0, &sXPJa, &sOZYd, &sidyj, &sFWag)
+var mfMW7 = lh(&hfMW7, &sryML, &spugZ, &suxlc, &sw7N0, &sXPJa, &sOZYd, &sidyj, &sFWag, &sLY6n)
 var mS9JU = l(&sr3QR)
-var mkP21 = lh(&hkP21, &sQEqW, &soedN, &sKeOb, &sNiGw, &syFNB, &sxh6T, &sfqdu, &sF8SX, &sLxBE)
+var mkP21 = lh(&hkP21, &sQEqW, &soedN, &sKeOb, &sNiGw, &syFNB, &sxh6T, &sfqdu, &sF8SX, &sLxBE, &s0syo)
 var m5SHu = l(&sChcK)
 var mTgq1 = lh(&hTgq1, &seEq9, &sh5ew, &sDlSr, &sfB3T, &sWoat, &selgr, &sUo13, &spkL7, &snKcp)
 var mUnpB = l(&sAY5v)
@@ -1506,16 +2368,43 @@ var mWTgj = l(&sXKKP, &sWIU5)
 var m9eGW = l(&sqfX1, &sgjNs)
 var mrPAr = l(&si3uk, &sp7WL, &saZKs, &slqrF)
 var m8yRB = l(&stVOz, &svRq1)
+var mplXq = l(&sRsvw, &sUxrc, &sMYAj, &suCAy, &sfKkg)
+var mSpgc = l(&sqKFB, &sfIy2)
+var mAlnl = l(&syYoF, &sMvCu, &s1RPV, &sRQoQ, &sjbcL)
+var mzXXr = l(&slHi7, &swoXs)
+var mCvFl = lh(&hCvFl, &saBK6, &sfchq, &sITm2, &svEdp, &sF1Bb, &sqt2r, &sv3qb, &sOOlg, &sVfRY)
+var mjJym = l(&sr2yN, &srLOm)
+var mTGBl = l(&sDrug, &ssxY3, &sVsNg, &skrrW, &sXMpt)
+var myyGA = l(&sEoLf, &sl7yJ)
+var mkloX = l(&suilk, &sIxPO, &swcEB, &svgue, &srzGR)
+var mh2di = l(&sZh0U, &smgQq)
+var mPXi1 = l(&sPu7t, &sG7u9, &sO2uy, &sXfG3, &syg83, &sPJXI)
+var mJV67 = l(&sWbyW, &sv0Fn)
+var mssOT = l(&s5rPb, &sj6Lp, &s0lHT)
+var mV3so = l(&sP90g, &sdOUo)
+var m1cgq = l(&sJFbr, &snhYw, &sU8Am, &sO2l2)
+var m6u9J = l(&spMO2, &sontL)
+var mGbs8 = l(&sjYIy, &sEp38, &sgYLM, &se1Tk)
+var mVjVM = l(&sAOVG, &sMeBY)
 var mSWSu = l(&s0Ist, &sTL8r, &sdtHz)
 var mlrgH = l(&sLKhT, &sToPg)
 var m52er = l(&s0lZL, &s7ivq)
 var mINpV = l(&svbx0, &sIEVa)
 var mICp0 = l(&sbcjk)
 var m1Zyj = l(&s1hHY)
+var mho5Q = l(&s9Iv5, &sa3gD)
+var ms6pn = l(&s83l6, &s2Rmi)
 var mcZFH = l(&sJjEa, &s4CHA, &sfThV)
 var m6Gts = l(&sBKv0, &sfkLd, &sVxXa)
 var mOroO = l(&swF6n, &sTcYX)
 var mhrYQ = l(&sjH2E, &sQE9r, &sNo0l, &sYwnM)
+var mQhrP = l(&sVuDr, &sDmtG, &sHTeD)
+var mYQmm = l(&s6AJM, &snEgs, &sZPNV, &sJeQ5)
+var meGA3 = l(&sY5Xk, &s33sT, &snK8R, &sXr1V, &sl25g, &sW5tk, &s8SS2)
+var m8JaS = l(&sO1Ht, &s2jLB)
+var m2E26 = l(&svreC, &sAV7q, &sBJAs, &sUadS, &swWLU, &scFtx, &sNxmP)
+var m6T3Q = l(&s1zFb, &s1urF)
+var mlItu = l(&sKrj2, &sDKw0)
 var mC116 = l(&ssAPj, &sYvO8)
 var msgWv = l(&sra5Z, &stH3x)
 var m5Ph3 = l(&sDVr2, &s3Xdf, &ssTcx)
@@ -1524,10 +2413,18 @@ var mdUbk = l(&sv58u, &svxQW, &smqGt)
 var mPg7Y = l(&slvaB, &sJJWY, &skjFf, &sGTcu, &sWXel, &sA6x9, &soiPx, &s9eOy)
 var mAKuk = l(&slnHy, &sULSI)
 var mWgs0 = l(&sbj8e, &sYL0p, &sMhxf, &sduvk, &skDeY, &sB4BV, &sxcXj)
+var mBV2z = lh(&hBV2z, &s3epo, &ssRDy, &sD5Ug, &s7LXW, &sY61d, &sFZNS, &s6mQb, &siGtn, &sUWx3, &sW7FG, &sMlbt)
+var mmJRU = lh(&hmJRU, &soW94, &sPZ4F, &sRX8R, &sfC77, &sm0yM, &sj7yh, &sWvfL, &serpE, &svb7l, &s4XNk, &sDDGp, &s8jgG, &s3iZv, &sZqxl)
+var mgCFl = l(&sidcK, &sz8P1, &skeae)
+var mwsOD = lh(&hwsOD, &sidbU, &sPGD6, &svn9r, &sTXa5, &sC4BL, &sB4zy, &syB3I, &sl20p, &sV33s, &sunbE, &sIiZo)
 var mjbRl = l(&sXQvC, &sDEg5)
 var mFb4S = l(&sdNRM, &s4rYd, &smHEq, &sKP77, &scNzT, &sAXLO)
 var mnVPu = l(&sUaDB, &s9s6f)
 var mLGCv = l(&sJYcN, &stYcc, &sDzIN, &saX7P, &s6ZF1)
+var m3Llw = l(&suQhf, &shoyd)
+var mj8eF = l(&soaoG, &sdxOn, &shH8G, &seY0V, &spwrg, &sLYRC, &sHYqD)
+var mqGGV = l(&sJkwR)
+var mQxye = l(&swiqe, &swACy, &sm7o7, &sBMK2, &srml8, &swZGo, &s4677)
 
 var hnfW3 = smithy.MemberHash{Seed: 11511, Slots: []uint16{
 	0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 86, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 42,
@@ -1574,6 +2471,50 @@ var hnwxr = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	0, 0, 3, 1, 0, 0, 0, 6, 9, 0, 0, 11, 0, 5, 12, 2, 0, 0, 4, 0, 10, 0, 0, 0,
 	8, 0, 7, 0, 0, 0, 0, 0,
 }}
+var hJesF = smithy.MemberHash{Seed: 434, Slots: []uint16{
+	0, 0, 0, 15, 0, 0, 0, 0, 4, 6, 13, 0, 0, 14, 0, 5, 12, 0, 0, 0, 2, 8, 10, 0,
+	1, 16, 11, 9, 0, 0, 7, 3,
+}}
+var hWowT = smithy.MemberHash{Seed: 197, Slots: []uint16{
+	0, 16, 0, 0, 0, 0, 0, 6, 22, 0, 0, 0, 8, 13, 24, 0, 5, 10, 0, 0, 0, 18, 21, 0,
+	0, 0, 0, 0, 15, 0, 25, 0, 1, 0, 4, 0, 2, 0, 0, 17, 19, 23, 12, 0, 0, 0, 20, 0,
+	14, 0, 0, 0, 0, 0, 11, 0, 9, 0, 0, 0, 3, 7, 0, 0,
+}}
+var hhoV9 = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	11, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 1, 6, 0, 0, 0, 9, 3, 0, 0, 0, 0, 0,
+	5, 10, 0, 2, 7, 0, 8, 12,
+}}
+var hyDQR = smithy.MemberHash{Seed: 140, Slots: []uint16{
+	0, 0, 22, 0, 21, 0, 0, 17, 0, 0, 0, 0, 0, 18, 9, 0, 0, 0, 0, 0, 0, 5, 0, 29,
+	4, 0, 0, 16, 0, 10, 7, 0, 0, 0, 24, 1, 2, 0, 0, 0, 8, 28, 0, 0, 0, 13, 15, 0,
+	26, 6, 0, 0, 0, 12, 25, 23, 27, 0, 20, 3, 11, 14, 19, 0,
+}}
+var hPV1t = smithy.MemberHash{Seed: 962, Slots: []uint16{
+	0, 0, 0, 12, 0, 2, 0, 0, 0, 18, 0, 0, 24, 8, 0, 0, 15, 13, 22, 0, 14, 7, 0, 25,
+	17, 5, 0, 20, 0, 3, 0, 0, 0, 27, 0, 0, 28, 0, 4, 0, 0, 10, 16, 0, 0, 0, 9, 0,
+	26, 19, 23, 0, 0, 0, 0, 1, 0, 21, 6, 0, 0, 0, 11, 0,
+}}
+var htMSj = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 8, 5, 0, 0, 0, 0, 6, 3, 0, 0, 9, 4, 0, 10, 1, 0, 11, 0, 0, 0, 0, 0, 0,
+	13, 0, 7, 2, 0, 12, 0, 0,
+}}
+var hfcqw = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	10, 1, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 6, 9, 0, 7, 5, 8, 0,
+	0, 0, 3, 0, 0, 0, 0, 0,
+}}
+var hCIbk = smithy.MemberHash{Seed: 16, Slots: []uint16{
+	0, 7, 0, 0, 0, 8, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 14, 15, 0, 0, 12, 0, 10, 0,
+	0, 0, 0, 1, 3, 0, 9, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0,
+	0, 6, 18, 0, 0, 0, 0, 0, 13, 16, 0, 5, 0, 0, 2, 0,
+}}
+var h88wp = smithy.MemberHash{Seed: 86, Slots: []uint16{
+	8, 0, 0, 0, 0, 5, 0, 0, 3, 0, 4, 11, 0, 0, 0, 9, 10, 6, 0, 14, 1, 0, 0, 2,
+	7, 0, 0, 13, 12, 0, 0, 0,
+}}
+var h5gOg = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 2, 0, 0, 0, 10, 0, 1, 0, 0, 8, 0, 0, 0, 6, 5, 0, 0, 7, 0, 3, 4, 0,
+	0, 9, 0, 0, 0, 0, 0, 0,
+}}
 var h90c9 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	2, 1, 0, 8, 0, 0, 3, 0, 0, 9, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0,
 	7, 0, 0, 0, 0, 5, 0, 0,
@@ -1581,6 +2522,14 @@ var h90c9 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 var hrrk2 = smithy.MemberHash{Seed: 18, Slots: []uint16{
 	3, 5, 0, 0, 7, 0, 2, 0, 0, 0, 0, 0, 0, 12, 0, 9, 0, 0, 6, 0, 0, 4, 0, 0,
 	0, 10, 11, 0, 8, 0, 1, 0,
+}}
+var hGLrN = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 0, 0, 13, 0, 0, 1, 0, 2, 0, 0, 9, 0, 0, 10, 0, 0, 12, 11, 0, 0, 5, 0, 8,
+	0, 7, 4, 0, 0, 6, 0, 3,
+}}
+var hV7Ry = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	7, 0, 0, 3, 8, 5, 0, 0, 9, 4, 11, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 6, 0,
+	0, 2, 0, 0, 0, 0, 0, 0,
 }}
 var hFbEo = smithy.MemberHash{Seed: 29039, Slots: []uint16{
 	0, 23, 0, 0, 0, 0, 0, 0, 5, 29, 0, 0, 0, 0, 14, 0, 0, 0, 0, 43, 51, 0, 32, 41,
@@ -1595,69 +2544,120 @@ var hUnSX = smithy.MemberHash{Seed: 6, Slots: []uint16{
 	12, 0, 11, 0, 0, 0, 0, 0, 0, 7, 0, 1, 0, 0, 0, 10, 13, 0, 0, 15, 0, 6, 16, 0,
 	0, 0, 5, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 0,
 }}
+var hfMW7 = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	9, 0, 0, 2, 0, 0, 3, 4, 0, 0, 0, 7, 0, 0, 8, 0, 0, 0, 0, 0, 0, 5, 0, 0,
+	0, 1, 6, 0, 0, 0, 0, 0,
+}}
 var hkP21 = smithy.MemberHash{Seed: 3, Slots: []uint16{
-	0, 0, 0, 0, 0, 3, 2, 0, 9, 0, 5, 0, 0, 4, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0,
+	0, 0, 0, 0, 0, 3, 2, 0, 9, 0, 5, 0, 0, 4, 0, 0, 10, 0, 0, 0, 6, 0, 0, 0,
 	0, 0, 7, 0, 0, 0, 1, 8,
 }}
 var hTgq1 = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 6, 9, 0, 3, 0, 2, 7, 0, 0, 8, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4,
 	0, 0, 0, 0, 0, 5, 0, 0,
 }}
+var hCvFl = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 9, 7, 0, 8, 0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 2, 0, 6, 0,
+	0, 0, 0, 4, 0, 0, 0, 0,
+}}
+var hBV2z = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 8, 0, 0, 6, 0, 2, 0, 0, 0, 0, 1, 11, 5, 0, 0, 3, 0, 10, 0, 4, 0,
+	7, 0, 0, 0, 0, 9, 0, 0,
+}}
+var hmJRU = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 0, 0, 14, 0, 0, 2, 0, 3, 0, 0, 10, 0, 1, 11, 0, 0, 13, 12, 0, 0, 6, 0, 9,
+	0, 8, 5, 0, 0, 7, 0, 4,
+}}
+var hwsOD = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	7, 0, 0, 3, 9, 5, 0, 0, 8, 4, 11, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 6, 0,
+	0, 2, 0, 0, 0, 0, 0, 0,
+}}
 
 var sVuzu = s(&iVuzu, nil, &t1, kO, &eVuzu)
-var sedx8 = s(&iedx8, nil, &t2, kO, &eedx8)
-var soK6O = s(&ioK6O, nil, &t3, kO, &eoK6O)
-var scySr = s(&icySr, nil, &t4, kO, &ecySr)
-var srm17 = s(&irm17, nil, &t5, kO, &erm17)
-var ssuGd = s(&isuGd, nil, &t6, kO, &esuGd)
-var s8eb0 = s(&i8eb0, nil, &t7, kO, &e8eb0)
-var sdgjk = s(&idgjk, nil, &t8, kO, &edgjk)
-var swK5X = s(&iwK5X, nil, &t9, kO, &ewK5X)
-var sf2lR = s(&if2lR, nil, &t10, kO, &ef2lR)
-var s6PRf = s(&i6PRf, nil, &t11, kO, &e6PRf)
-var sTmWI = s(&iTmWI, nil, &t12, kO, &eTmWI)
-var sJXJH = s(&iJXJH, nil, &t13, kO, &eJXJH)
-var sjoYm = s(&ijoYm, nil, &t14, kO, &ejoYm)
-var s7tos = s(&i7tos, nil, &t15, kO, &e7tos)
-var sDo1V = s(&iDo1V, nil, &t16, kO, &eDo1V)
-var s98sY = s(&i98sY, nil, &t17, kO, &e98sY)
-var sdsg2 = s(&idsg2, nil, &t18, kO, &edsg2)
-var sQnaA = s(&iQnaA, nil, &t19, kO, &eQnaA)
-var s1kLm = s(&i1kLm, nil, &t20, kO, &e1kLm)
-var swQpe = s(&iwQpe, nil, &t21, kO, &ewQpe)
-var s8Qmn = s(&i8Qmn, nil, &t22, kO, &e8Qmn)
-var sDp6c = s(&iDp6c, nil, &t23, kO, &eDp6c)
-var sm30x = s(&im30x, nil, &t24, kO, &em30x)
-var sbnaL = s(&ibnaL, nil, &t25, kO, &ebnaL)
-var sp11J = s(&ip11J, nil, &t26, kO, &ep11J)
-var s2k2n = s(&i2k2n, nil, &t27, kO, &e2k2n)
-var sOSo9 = s(&iOSo9, nil, &t28, kO, &eOSo9)
-var sPbTO = s(&iPbTO, nil, &t29, kO, &ePbTO)
-var sQo8S = s(&iQo8S, nil, &t30, kO, &eQo8S)
-var sdsJC = s(&idsJC, nil, &t31, kO, &edsJC)
-var s9QMV = s(&i9QMV, nil, &t32, kO, &e9QMV)
-var soCLp = s(&ioCLp, nil, &t33, kO, &eoCLp)
-var sruFo = s(&iruFo, nil, &t34, kO, &eruFo)
-var svL9v = s(&ivL9v, nil, &t35, kO, &evL9v)
-var saBl1 = s(&iaBl1, nil, &t36, kO, &eaBl1)
-var sBdxD = s(&iBdxD, nil, &t37, kO, &eBdxD)
-var snuhj = s(&inuhj, nil, &t38, kO, &enuhj)
-var sOdIE = s(&iOdIE, nil, &t39, kO, &eOdIE)
-var s8Okz = s(&i8Okz, nil, &t40, kO, &e8Okz)
-var sOSbH = s(&iOSbH, nil, &t41, kO, &eOSbH)
-var sLhGD = s(&iLhGD, nil, &t42, kO, &eLhGD)
-var sM9Sf = s(&iM9Sf, nil, &t43, kO, &eM9Sf)
-var soTjO = s(&ioTjO, nil, &t44, kO, &eoTjO)
-var snBpv = s(&inBpv, nil, &t45, kO, &enBpv)
-var sTF9d = s(&iTF9d, nil, &t46, kO, &eTF9d)
-var sdZFM = s(&idZFM, nil, &t47, kO, &edZFM)
-var s9Wjw = s(&i9Wjw, nil, &t48, kO, &e9Wjw)
-var sAwjC = s(&iAwjC, nil, &t49, kO, &eAwjC)
-var sRArM = s(&iRArM, nil, &t50, kO, &eRArM)
-var suH7e = s(&iuH7e, nil, &t51, kO, &euH7e)
-var sfSch = s(&ifSch, nil, &t52, kO, &efSch)
+var snPVi = s(&inPVi, nil, &t2, kO, &enPVi)
+var s8vqs = s(&i8vqs, nil, &t3, kO, &e8vqs)
+var s7wKY = s(&i7wKY, nil, &t4, kO, &e7wKY)
+var s2ukO = s(&i2ukO, nil, &t5, kO, &e2ukO)
+var sMpzQ = s(&iMpzQ, nil, &t6, kO, &eMpzQ)
+var sRG8Q = s(&iRG8Q, nil, &t7, kO, &eRG8Q)
+var s2L0v = s(&i2L0v, nil, &t8, kO, &e2L0v)
+var sAKFT = s(&iAKFT, nil, &t9, kO, &eAKFT)
+var sedx8 = s(&iedx8, nil, &t10, kO, &eedx8)
+var soK6O = s(&ioK6O, nil, &t11, kO, &eoK6O)
+var scySr = s(&icySr, nil, &t12, kO, &ecySr)
+var srm17 = s(&irm17, nil, &t13, kO, &erm17)
+var ssuGd = s(&isuGd, nil, &t14, kO, &esuGd)
+var s8eb0 = s(&i8eb0, nil, &t15, kO, &e8eb0)
+var sdM0s = s(&idM0s, nil, &t16, kO, &edM0s)
+var sdgjk = s(&idgjk, nil, &t17, kO, &edgjk)
+var swK5X = s(&iwK5X, nil, &t18, kO, &ewK5X)
+var stPYk = s(&itPYk, nil, &t19, kO, &etPYk)
+var sf2lR = s(&if2lR, nil, &t20, kO, &ef2lR)
+var s6PRf = s(&i6PRf, nil, &t21, kO, &e6PRf)
+var sTmWI = s(&iTmWI, nil, &t22, kO, &eTmWI)
+var sJXJH = s(&iJXJH, nil, &t23, kO, &eJXJH)
+var sjoYm = s(&ijoYm, nil, &t24, kO, &ejoYm)
+var saBSF = s(&iaBSF, nil, &t25, kO, &eaBSF)
+var s7tos = s(&i7tos, nil, &t26, kO, &e7tos)
+var sDo1V = s(&iDo1V, nil, &t27, kO, &eDo1V)
+var s98sY = s(&i98sY, nil, &t28, kO, &e98sY)
+var sdsg2 = s(&idsg2, nil, &t29, kO, &edsg2)
+var sQnaA = s(&iQnaA, nil, &t30, kO, &eQnaA)
+var s1kLm = s(&i1kLm, nil, &t31, kO, &e1kLm)
+var swQpe = s(&iwQpe, nil, &t32, kO, &ewQpe)
+var s8Qmn = s(&i8Qmn, nil, &t33, kO, &e8Qmn)
+var sDp6c = s(&iDp6c, nil, &t34, kO, &eDp6c)
+var sm30x = s(&im30x, nil, &t35, kO, &em30x)
+var sbnaL = s(&ibnaL, nil, &t36, kO, &ebnaL)
+var sp11J = s(&ip11J, nil, &t37, kO, &ep11J)
+var s2k2n = s(&i2k2n, nil, &t38, kO, &e2k2n)
+var sOSo9 = s(&iOSo9, nil, &t39, kO, &eOSo9)
+var sPbTO = s(&iPbTO, nil, &t40, kO, &ePbTO)
+var sQo8S = s(&iQo8S, nil, &t41, kO, &eQo8S)
+var sdsJC = s(&idsJC, nil, &t42, kO, &edsJC)
+var s9QMV = s(&i9QMV, nil, &t43, kO, &e9QMV)
+var soCLp = s(&ioCLp, nil, &t44, kO, &eoCLp)
+var sruFo = s(&iruFo, nil, &t45, kO, &eruFo)
+var svL9v = s(&ivL9v, nil, &t46, kO, &evL9v)
+var saBl1 = s(&iaBl1, nil, &t47, kO, &eaBl1)
+var sBdxD = s(&iBdxD, nil, &t48, kO, &eBdxD)
+var snuhj = s(&inuhj, nil, &t49, kO, &enuhj)
+var sOdIE = s(&iOdIE, nil, &t50, kO, &eOdIE)
+var s8Okz = s(&i8Okz, nil, &t51, kO, &e8Okz)
+var sOqhA = s(&iOqhA, nil, &t52, kO, &eOqhA)
+var szFoL = s(&izFoL, nil, &t53, kO, &ezFoL)
+var sB0Hj = s(&iB0Hj, nil, &t54, kO, &eB0Hj)
+var s6zLA = s(&i6zLA, nil, &t55, kO, &e6zLA)
+var sGZIf = s(&iGZIf, nil, &t56, kO, &eGZIf)
+var sXE99 = s(&iXE99, nil, &t57, kO, &eXE99)
+var sQY70 = s(&iQY70, nil, &t58, kO, &eQY70)
+var s9Byo = s(&i9Byo, nil, &t59, kO, &e9Byo)
+var skMHi = s(&ikMHi, nil, &t60, kO, &ekMHi)
+var sOSbH = s(&iOSbH, nil, &t61, kO, &eOSbH)
+var sLhGD = s(&iLhGD, nil, &t62, kO, &eLhGD)
+var sM9Sf = s(&iM9Sf, nil, &t63, kO, &eM9Sf)
+var sf9BJ = s(&if9BJ, nil, &t64, kO, &ef9BJ)
+var soTjO = s(&ioTjO, nil, &t65, kO, &eoTjO)
+var snBpv = s(&inBpv, nil, &t66, kO, &enBpv)
+var sZB7P = s(&iZB7P, nil, &t67, kO, &eZB7P)
+var saxFS = s(&iaxFS, nil, &t68, kO, &eaxFS)
+var s6HmG = s(&i6HmG, nil, &t69, kO, &e6HmG)
+var sU6Zk = s(&iU6Zk, nil, &t70, kO, &eU6Zk)
+var s59pB = s(&i59pB, nil, &t71, kO, &e59pB)
+var sTF9d = s(&iTF9d, nil, &t72, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t73, kO, &edZFM)
+var s9Wjw = s(&i9Wjw, nil, &t74, kO, &e9Wjw)
+var sAwjC = s(&iAwjC, nil, &t75, kO, &eAwjC)
+var sRArM = s(&iRArM, nil, &t76, kO, &eRArM)
+var sD40o = s(&iD40o, nil, &t77, kO, &eD40o)
+var sJCBE = s(&iJCBE, nil, &t78, kO, &eJCBE)
+var su5Vz = s(&iu5Vz, nil, &t79, kO, &eu5Vz)
+var suH7e = s(&iuH7e, nil, &t80, kO, &euH7e)
+var sfSch = s(&ifSch, nil, &t81, kO, &efSch)
+var sVuEk = s(&iVuEk, nil, &t82, kO, &eVuEk)
+var sQn4g = s(&iQn4g, nil, &t83, kO, &eQn4g)
 var sCZG0 = s(&iCZG0, nil, nil, kV, &eCZG0)
-var srhKV = s(&irhKV, &mrhKV, &t53, kT, &erhKV)
+var srhKV = s(&irhKV, &mrhKV, &t84, kT, &erhKV)
 var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
 var slhOB = s(&ilhOB, nil, nil, ks, &elhOB)
 var sLLMN = s(&iLLMN, &mLLMN, nil, kL, &eLLMN)
@@ -1696,7 +2696,7 @@ var sMvaZ = f("environmentId", &iRgdw, nil, nil, ks, &eMvaZ)
 var sdZZP = f("environmentArn", &ipmZy, nil, nil, ks, &edZZP)
 var scRMA = f("name", &iGJ2L, nil, nil, ks, &ecRMA)
 var suO6O = f("status", &iNfkR, &mNfkR, nil, ke, &euO6O)
-var sEudi = f("createdAt", &pTimestamp, nil, &t54, kt, &eEudi)
+var sEudi = f("createdAt", &pTimestamp, nil, &t85, kt, &eEudi)
 var sRyCv = s(&iRyCv, &mRyCv, nil, kL, &eRyCv)
 var s9YGT = f("member", &i7sSi, &m7sSi, nil, kT, &e9YGT)
 var sGPhk = s(&iGPhk, nil, nil, ks, &eGPhk)
@@ -1704,7 +2704,7 @@ var skf16 = s(&ikf16, nil, nil, ks, &ekf16)
 var sESJH = s(&iESJH, nil, nil, ks, &eESJH)
 var sbKUv = s(&ibKUv, &mbKUv, nil, kL, &ebKUv)
 var s0chq = f("member", &iESJH, nil, nil, ks, &e0chq)
-var s0Iw5 = s(&i0Iw5, nil, &t55, ks, &e0Iw5)
+var s0Iw5 = s(&i0Iw5, nil, &t86, ks, &e0Iw5)
 var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
 var ssIwh = s(&isIwh, nil, nil, ks, &esIwh)
 var sgtdN = s(&igtdN, nil, nil, ks, &egtdN)
@@ -1724,8 +2724,8 @@ var sbyuK = s(&ibyuK, &mbyuK, nil, kT, &ebyuK)
 var sBLei = f("scanRunId", &ij2aU, nil, nil, ks, &eBLei)
 var s1wmq = f("status", &ipgoW, &mpgoW, nil, ke, &e1wmq)
 var sNirm = f("origin", &iDGSy, &mDGSy, nil, ke, &eNirm)
-var saQIO = f("createdAt", &pTimestamp, nil, &t54, kt, &eaQIO)
-var sQUmk = f("completedAt", &pTimestamp, nil, &t54, kt, &eQUmk)
+var saQIO = f("createdAt", &pTimestamp, nil, &t85, kt, &eaQIO)
+var sQUmk = f("completedAt", &pTimestamp, nil, &t85, kt, &eQUmk)
 var shos6 = f("failureMessage", &ijasx, nil, nil, ks, &ehos6)
 var shdv5 = f("failureStage", &iXHD4, &mXHD4, nil, ke, &ehdv5)
 var s3D1G = s(&i3D1G, &m3D1G, nil, kL, &e3D1G)
@@ -1734,8 +2734,8 @@ var sCIC2 = s(&iCIC2, &mCIC2, nil, kT, &eCIC2)
 var sOumP = f("scanRunId", &ij2aU, nil, nil, ks, &eOumP)
 var sey1c = f("status", &ipgoW, &mpgoW, nil, ke, &eey1c)
 var s6ZKQ = f("origin", &iDGSy, &mDGSy, nil, ke, &e6ZKQ)
-var s2mur = f("createdAt", &pTimestamp, nil, &t54, kt, &e2mur)
-var sNI2S = f("completedAt", &pTimestamp, nil, &t54, kt, &eNI2S)
+var s2mur = f("createdAt", &pTimestamp, nil, &t85, kt, &e2mur)
+var sNI2S = f("completedAt", &pTimestamp, nil, &t85, kt, &eNI2S)
 var sYG8A = f("failureMessage", &ijasx, nil, nil, ks, &eYG8A)
 var szlBS = f("failureStage", &iXHD4, &mXHD4, nil, ke, &ezlBS)
 var svPM3 = s(&ivPM3, nil, nil, ks, &evPM3)
@@ -1754,7 +2754,7 @@ var sgr3C = f("collectorId", &icWLi, nil, nil, ks, &egr3C)
 var s2JxV = f("collectorArn", &ivPM3, nil, nil, ks, &e2JxV)
 var sjKms = f("type", &igdu1, &mgdu1, nil, ke, &ejKms)
 var sIG13 = f("status", &iBsGC, &mBsGC, nil, ke, &eIG13)
-var s949S = f("createdAt", &pTimestamp, nil, &t54, kt, &e949S)
+var s949S = f("createdAt", &pTimestamp, nil, &t85, kt, &e949S)
 var sgdu1 = s(&igdu1, &mgdu1, nil, ke, &egdu1)
 var sVOLL = f("AWS_COLLECTOR", &pUnit, nil, nil, kT, &eVOLL)
 var srMfe = s(&irMfe, &mrMfe, nil, kT, &erMfe)
@@ -1772,13 +2772,14 @@ var smGT2 = f("severity", &i4aYG, &m4aYG, nil, ke, &emGT2)
 var s5iN6 = f("stringValue", &ihWPG, nil, nil, ks, &e5iN6)
 var s6yAi = f("stringSet", &iCwGC, &mCwGC, nil, kL, &e6yAi)
 var smEkd = s(&imEkd, nil, nil, ks, &emEkd)
-var srXRE = s(&irXRE, &mrXRE, &t56, kT, &erXRE)
+var srXRE = s(&irXRE, &mrXRE, &t87, kT, &erXRE)
 var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
 var sxmXU = s(&ixmXU, &mxmXU, nil, kT, &exmXU)
 var sAi37 = f("sourceConfiguration", &i3Q5b, &m3Q5b, nil, kT, &eAi37)
 var sMz8r = f("environmentConfiguration", &i0Bf4, &m0Bf4, nil, kT, &eMz8r)
 var sPfEQ = s(&iPfEQ, &mPfEQ, nil, kT, &ePfEQ)
 var sXcuD = f("codeConfiguration", &ixmXU, &mxmXU, nil, kT, &eXcuD)
+var s0b3B = f("pentestConfiguration", &ieDB8, &meDB8, nil, kT, &e0b3B)
 var sMG7H = s(&iMG7H, nil, nil, ks, &eMG7H)
 var syvWv = s(&iyvWv, nil, nil, ks, &eyvWv)
 var s2GkB = s(&i2GkB, &m2GkB, nil, kL, &e2GkB)
@@ -1797,11 +2798,16 @@ var sz8GC = s(&iz8GC, &mz8GC, nil, ke, &ez8GC)
 var sSkRn = f("NO_DENY_MATCH", &pUnit, nil, nil, kT, &eSkRn)
 var szE7C = f("MALICIOUS_PACKAGE", &pUnit, nil, nil, kT, &ezE7C)
 var sO42b = f("POLICY_RULE_MATCHED", &pUnit, nil, nil, kT, &eO42b)
+var swdvg = s(&iwdvg, &mwdvg, nil, kT, &ewdvg)
+var sa5ND = f("pentestId", &pString, nil, nil, ks, &ea5ND)
+var s9xxW = f("reason", &pString, nil, nil, ks, &e9xxW)
+var sYo1t = s(&iYo1t, &mYo1t, nil, kL, &eYo1t)
+var sajkC = f("member", &iwdvg, &mwdvg, nil, kT, &eajkC)
 var sir6D = s(&iir6D, &mir6D, nil, kT, &eir6D)
 var sZleH = f("state", &icUs0, &mcUs0, nil, ke, &eZleH)
-var sfpu9 = f("mergedAt", &pTimestamp, nil, &t54, kt, &efpu9)
-var sPT6U = f("closedAt", &pTimestamp, nil, &t54, kt, &ePT6U)
-var ssLFJ = f("checkedAt", &pTimestamp, nil, &t54, kt, &esLFJ)
+var sfpu9 = f("mergedAt", &pTimestamp, nil, &t85, kt, &efpu9)
+var sPT6U = f("closedAt", &pTimestamp, nil, &t85, kt, &ePT6U)
+var ssLFJ = f("checkedAt", &pTimestamp, nil, &t85, kt, &esLFJ)
 var scUs0 = s(&icUs0, &mcUs0, nil, ke, &ecUs0)
 var shq5k = f("OPEN", &pUnit, nil, nil, kT, &ehq5k)
 var s9mNx = f("MERGED", &pUnit, nil, nil, kT, &e9mNx)
@@ -1924,6 +2930,10 @@ var sKBZT = f("gitlab", &iuOlk, &muOlk, nil, kT, &eKBZT)
 var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
 var sjACA = s(&ijACA, &mjACA, nil, kL, &ejACA)
 var seaX7 = f("member", &ivlIr, nil, nil, ks, &eeaX7)
+var svt2M = s(&ivt2M, &mvt2M, nil, ke, &evt2M)
+var sPPYt = f("DNS_TXT", &pUnit, nil, nil, kT, &ePPYt)
+var sJywC = f("HTTP_ROUTE", &pUnit, nil, nil, kT, &eJywC)
+var sZF78 = f("PRIVATE_VPC", &pUnit, nil, nil, kT, &eZF78)
 var s8uZh = s(&i8uZh, nil, nil, ks, &e8uZh)
 var sVCnp = s(&iVCnp, &mVCnp, nil, ke, &eVCnp)
 var shSLD = f("NONE", &pUnit, nil, nil, kT, &ehSLD)
@@ -1938,6 +2948,7 @@ var saYKK = f("focusMode", &iSZq0, &mSZq0, nil, ke, &eaYKK)
 var sIKRN = f("issueBudget", &iB3On, &mB3On, nil, kT, &eIKRN)
 var s9e7x = s(&i9e7x, &m9e7x, nil, kT, &e9e7x)
 var svOm9 = f("codeConfiguration", &iYPHN, &mYPHN, nil, kT, &evOm9)
+var sSX3h = f("pentestConfiguration", &iYcjL, &mYcjL, nil, kT, &eSX3h)
 var sRgdw = s(&iRgdw, nil, nil, ks, &eRgdw)
 var sbzcf = s(&ibzcf, &mbzcf, nil, kL, &ebzcf)
 var ssKGN = f("member", &i5KXl, &m5KXl, nil, kT, &esKGN)
@@ -1946,7 +2957,7 @@ var smKPA = f("environmentId", &iRgdw, nil, nil, ks, &emKPA)
 var suTXJ = f("environmentArn", &ipmZy, nil, nil, ks, &euTXJ)
 var srv7L = f("name", &iGJ2L, nil, nil, ks, &erv7L)
 var sPUi6 = f("status", &iNfkR, &mNfkR, nil, ke, &ePUi6)
-var s5vFf = f("createdAt", &pTimestamp, nil, &t54, kt, &e5vFf)
+var s5vFf = f("createdAt", &pTimestamp, nil, &t85, kt, &e5vFf)
 var sGJ2L = s(&iGJ2L, nil, nil, ks, &eGJ2L)
 var s4Etu = s(&i4Etu, &m4Etu, nil, kT, &e4Etu)
 var sUP1L = f("allowedDomains", &ijACA, &mjACA, nil, kL, &eUP1L)
@@ -2085,17 +3096,17 @@ var sKcxf = f("findingArn", &iVhff, nil, nil, ks, &eKcxf)
 var sCQ0i = f("environmentId", &iRgdw, nil, nil, ks, &eCQ0i)
 var siPqi = f("source", &iHx82, nil, nil, ks, &eiPqi)
 var sCTG7 = f("sourceFindingId", &irfFU, nil, nil, ks, &eCTG7)
-var sk5R0 = f("reportedAt", &pTimestamp, nil, &t54, kt, &ek5R0)
+var sk5R0 = f("reportedAt", &pTimestamp, nil, &t85, kt, &ek5R0)
 var ssvg8 = f("status", &iAqDN, &mAqDN, nil, ke, &esvg8)
-var s0pDP = f("statusUpdatedAt", &pTimestamp, nil, &t54, kt, &e0pDP)
-var sqrob = f("createdAt", &pTimestamp, nil, &t54, kt, &eqrob)
+var s0pDP = f("statusUpdatedAt", &pTimestamp, nil, &t85, kt, &e0pDP)
+var sqrob = f("createdAt", &pTimestamp, nil, &t85, kt, &eqrob)
 var sVUQt = f("scanRunId", &ij2aU, nil, nil, ks, &eVUQt)
 var sBlSi = f("statusMessage", &i4jvp, nil, nil, ks, &eBlSi)
 var s2vcO = f("discardReason", &isFcH, &msFcH, nil, ke, &e2vcO)
 var sM4FK = f("discardReasoning", &i4jvp, nil, nil, ks, &eM4FK)
 var sNU20 = f("duplicateOfIssueId", &iDvEl, nil, nil, ks, &eNU20)
 var slgxO = f("createdIssueId", &iDvEl, nil, nil, ks, &elgxO)
-var slng4 = f("completedAt", &pTimestamp, nil, &t54, kt, &elng4)
+var slng4 = f("completedAt", &pTimestamp, nil, &t85, kt, &elng4)
 var sYpIg = f("type", &id2yu, &md2yu, nil, ke, &eYpIg)
 var sAnki = f("title", &i781V, nil, nil, ks, &eAnki)
 var sJDQv = f("severity", &izd9L, &mzd9L, nil, ke, &eJDQv)
@@ -2153,9 +3164,9 @@ var sSZq0 = s(&iSZq0, &mSZq0, nil, ke, &eSZq0)
 var suWCA = f("COMPREHENSIVE", &pUnit, nil, nil, kT, &euWCA)
 var sZnYA = f("FOCUSED", &pUnit, nil, nil, kT, &eZnYA)
 var s31Su = s(&i31Su, &m31Su, nil, kT, &e31Su)
-var sirBm = f("authorizationCode", &i0Iw5, nil, &t57, ks, &eirBm)
-var sy8V6 = f("state", &iGW7L, nil, &t57, ks, &ey8V6)
-var s3nSQ = f("redirectUrl", &iISqb, nil, &t57, ks, &e3nSQ)
+var sirBm = f("authorizationCode", &i0Iw5, nil, &t88, ks, &eirBm)
+var sy8V6 = f("state", &iGW7L, nil, &t88, ks, &ey8V6)
+var s3nSQ = f("redirectUrl", &iISqb, nil, &t88, ks, &e3nSQ)
 var sWY0h = s(&iWY0h, &mWY0h, nil, kT, &eWY0h)
 var sfrIJ = f("authorization", &i31Su, &m31Su, nil, kT, &efrIJ)
 var sQzLi = f("organizationName", &iH6FM, nil, nil, ks, &eQzLi)
@@ -2167,18 +3178,18 @@ var s81K1 = f("owner", &iZwaD, nil, nil, ks, &e81K1)
 var se8Td = f("repository", &iZwaD, nil, nil, ks, &ee8Td)
 var shE3y = f("pullRequestNumber", &iKdEC, nil, nil, kl, &ehE3y)
 var swMTe = f("headSha", &ieFKW, nil, nil, ks, &ewMTe)
-var sGJcu = s(&iGJcu, nil, &t55, ks, &eGJcu)
+var sGJcu = s(&iGJcu, nil, &t86, ks, &eGJcu)
 var suoAB = s(&iuoAB, &muoAB, nil, kT, &euoAB)
 var sVNFF = f("instanceUrl", &iQO1v, nil, nil, ks, &eVNFF)
 var sOAtz = f("targetType", &iq0ns, &mq0ns, nil, ke, &eOAtz)
 var sIRuV = f("targetPath", &iQw0k, nil, nil, ks, &eIRuV)
-var sf90s = f("accessToken", &iGJcu, nil, &t57, ks, &ef90s)
+var sf90s = f("accessToken", &iGJcu, nil, &t88, ks, &ef90s)
 var setNk = s(&ietNk, &metNk, nil, kT, &eetNk)
 var suTT0 = f("instanceUrl", &iQO1v, nil, nil, ks, &euTT0)
 var sv7e9 = f("targetType", &iq0ns, &mq0ns, nil, ke, &ev7e9)
 var sXka0 = f("targetPath", &iQw0k, nil, nil, ks, &eXka0)
 var s6Ixx = f("tokenRotation", &ifbL4, &mfbL4, nil, ke, &e6Ixx)
-var sHVeN = f("expiresAt", &pTimestamp, nil, &t54, kt, &eHVeN)
+var sHVeN = f("expiresAt", &pTimestamp, nil, &t85, kt, &eHVeN)
 var sQO1v = s(&iQO1v, nil, nil, ks, &eQO1v)
 var s22mg = s(&i22mg, nil, nil, ks, &e22mg)
 var suOlk = s(&iuOlk, &muOlk, nil, kT, &euOlk)
@@ -2206,7 +3217,7 @@ var s8Mtm = s(&i8Mtm, nil, nil, ks, &e8Mtm)
 var sDPdd = s(&iDPdd, nil, nil, ks, &eDPdd)
 var sOMjA = s(&iOMjA, nil, nil, ks, &eOMjA)
 var spRbE = s(&ipRbE, nil, nil, ks, &epRbE)
-var sdHao = s(&idHao, nil, &t55, ks, &edHao)
+var sdHao = s(&idHao, nil, &t86, ks, &edHao)
 var skREK = s(&ikREK, nil, nil, ks, &ekREK)
 var scpoE = s(&icpoE, &mcpoE, nil, kL, &ecpoE)
 var sN3YR = f("member", &irx9L, &mrx9L, nil, kT, &eN3YR)
@@ -2216,14 +3227,14 @@ var s6PUH = f("integrationArn", &izFPX, nil, nil, ks, &e6PUH)
 var soJFo = f("name", &iOMjA, nil, nil, ks, &eoJFo)
 var sJh9W = f("integrationType", &isLIZ, &msLIZ, nil, ke, &eJh9W)
 var s3mns = f("providerDetails", &ipP3j, &mpP3j, nil, kU, &e3mns)
-var sQHeX = f("createdAt", &pTimestamp, nil, &t54, kt, &eQHeX)
-var s8OP6 = f("updatedAt", &pTimestamp, nil, &t54, kt, &e8OP6)
+var sQHeX = f("createdAt", &pTimestamp, nil, &t85, kt, &eQHeX)
+var s8OP6 = f("updatedAt", &pTimestamp, nil, &t85, kt, &e8OP6)
 var smVVP = f("kmsKeyId", &iKbe2, nil, nil, ks, &emVVP)
 var ssLIZ = s(&isLIZ, &msLIZ, nil, ke, &esLIZ)
 var sSbb0 = f("GITHUB", &pUnit, nil, nil, kT, &eSbb0)
 var sUNxK = f("GITLAB", &pUnit, nil, nil, kT, &eUNxK)
 var sUIHJ = f("S3", &pUnit, nil, nil, kT, &eUIHJ)
-var sw1MU = s(&iw1MU, &mw1MU, &t58, kT, &ew1MU)
+var sw1MU = s(&iw1MU, &mw1MU, &t89, kT, &ew1MU)
 var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
 var se111 = s(&ie111, nil, nil, ks, &ee111)
 var s7Nmz = s(&i7Nmz, &m7Nmz, nil, kU, &e7Nmz)
@@ -2240,7 +3251,7 @@ var stY3w = f("artifactType", &iAaQ5, &mAaQ5, nil, ke, &etY3w)
 var s6mUV = f("mediaType", &iFY0v, nil, nil, ks, &e6mUV)
 var sHEPE = f("producer", &iRwum, &mRwum, nil, kT, &eHEPE)
 var sDc1K = f("contentSizeBytes", &pLong, nil, nil, kl, &eDc1K)
-var seVQv = f("createdAt", &pTimestamp, nil, &t54, kt, &eeVQv)
+var seVQv = f("createdAt", &pTimestamp, nil, &t85, kt, &eeVQv)
 var sFY0v = s(&iFY0v, nil, nil, ks, &eFY0v)
 var sWGCa = s(&iWGCa, nil, nil, ks, &eWGCa)
 var sRwum = s(&iRwum, &mRwum, nil, kT, &eRwum)
@@ -2309,17 +3320,17 @@ var sW25r = f("status", &iwX9C, &mwX9C, nil, ke, &eW25r)
 var s3hyY = f("phase", &ixaMP, &mxaMP, nil, ke, &e3hyY)
 var sVVeq = f("statusReason", &itgjT, &mtgjT, nil, ke, &eVVeq)
 var sYtwm = f("statusMessage", &iBv1b, nil, nil, ks, &eYtwm)
-var sV5Vs = f("statusUpdatedAt", &pTimestamp, nil, &t54, kt, &eV5Vs)
-var sv9mf = f("createdAt", &pTimestamp, nil, &t54, kt, &ev9mf)
-var sWvAh = f("updatedAt", &pTimestamp, nil, &t54, kt, &eWvAh)
+var sV5Vs = f("statusUpdatedAt", &pTimestamp, nil, &t85, kt, &eV5Vs)
+var sv9mf = f("createdAt", &pTimestamp, nil, &t85, kt, &ev9mf)
+var sWvAh = f("updatedAt", &pTimestamp, nil, &t85, kt, &eWvAh)
 var sUAM2 = s(&iUAM2, nil, nil, ks, &eUAM2)
 var s9EPr = s(&i9EPr, nil, nil, ks, &e9EPr)
 var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
-var sU03I = s(&iU03I, nil, &t55, ks, &eU03I)
+var sU03I = s(&iU03I, nil, &t86, ks, &eU03I)
 var sWvMy = s(&iWvMy, nil, nil, ks, &eWvMy)
 var sR0EU = s(&iR0EU, &mR0EU, nil, kT, &eR0EU)
 var s6dRt = f("roleArn", &iWvMy, nil, nil, ks, &e6dRt)
-var s4mvw = f("externalId", &iU03I, nil, &t57, ks, &e4mvw)
+var s4mvw = f("externalId", &iU03I, nil, &t88, ks, &e4mvw)
 var sQzmp = s(&iQzmp, &mQzmp, nil, kU, &eQzmp)
 var s0NwZ = f("set", &iR0EU, &mR0EU, nil, kT, &e0NwZ)
 var s1yP1 = f("remove", &itktv, nil, nil, kT, &e1yP1)
@@ -2343,7 +3354,7 @@ var sKoKM = f("ISSUE_BUDGET", &pUnit, nil, nil, kT, &eKoKM)
 var s0UGF = s(&i0UGF, nil, nil, ks, &e0UGF)
 var smHUB = s(&imHUB, &mmHUB, nil, ke, &emHUB)
 var sjhco = f("S256", &pUnit, nil, nil, kT, &ejhco)
-var sGW7L = s(&iGW7L, nil, &t55, ks, &eGW7L)
+var sGW7L = s(&iGW7L, nil, &t86, ks, &eGW7L)
 var sTQcV = s(&iTQcV, &mTQcV, nil, ke, &eTQcV)
 var sQCjo = f("MATCHES", &pUnit, nil, nil, kT, &eQCjo)
 var shA6y = f("AT_LEAST", &pUnit, nil, nil, kT, &ehA6y)
@@ -2356,8 +3367,8 @@ var s83lX = f("ALLOW", &pUnit, nil, nil, kT, &e83lX)
 var sHHgh = f("DENY", &pUnit, nil, nil, kT, &eHHgh)
 var seap6 = s(&ieap6, &meap6, nil, kT, &eeap6)
 var sg3Lm = f("decisionId", &i8Abz, nil, nil, ks, &eg3Lm)
-var sleQY = f("evaluatedAt", &pTimestamp, nil, &t54, kt, &eleQY)
-var sPxmL = f("completedAt", &pTimestamp, nil, &t54, kt, &ePxmL)
+var sleQY = f("evaluatedAt", &pTimestamp, nil, &t85, kt, &eleQY)
+var sPxmL = f("completedAt", &pTimestamp, nil, &t85, kt, &ePxmL)
 var swDJJ = f("canonicalPurl", &ivtSs, nil, nil, ks, &ewDJJ)
 var sWfwk = f("evaluatedAction", &ibx9d, &mbx9d, nil, ke, &eWfwk)
 var sRBhQ = f("enforcementAction", &ibx9d, &mbx9d, nil, ke, &eRBhQ)
@@ -2388,12 +3399,624 @@ var ssQTk = f("DISABLED", &pUnit, nil, nil, kT, &esQTk)
 var sgisR = s(&igisR, &mgisR, nil, kT, &egisR)
 var s2N2o = f("status", &iFh5V, &mFh5V, nil, ke, &e2N2o)
 var s0dzL = f("target", &i36IH, &m36IH, nil, kU, &e0dzL)
-var sPsYY = f("updatedAt", &pTimestamp, nil, &t54, kt, &ePsYY)
+var sPsYY = f("updatedAt", &pTimestamp, nil, &t85, kt, &ePsYY)
 var sLPrq = f("changeRequest", &iir6D, &mir6D, nil, kT, &eLPrq)
 var sasH6 = s(&iasH6, &masH6, nil, ke, &easH6)
 var sqaN7 = f("GIT_MAILBOX_PATCH", &pUnit, nil, nil, kT, &eqaN7)
 var st67P = f("GIT_BINARY_DIFF", &pUnit, nil, nil, kT, &et67P)
 var s0M6M = f("GIT_DIFF", &pUnit, nil, nil, kT, &e0M6M)
+var sJesF = s(&iJesF, &mJesF, nil, kT, &eJesF)
+var sU7tg = f("pentestId", &pString, nil, nil, ks, &eU7tg)
+var sM43N = f("title", &pString, nil, nil, ks, &eM43N)
+var soaZa = f("createdAt", &pTimestamp, nil, &t85, kt, &eoaZa)
+var sI8nm = f("updatedAt", &pTimestamp, nil, &t85, kt, &eI8nm)
+var s7cYz = f("assets", &iM6oz, &mM6oz, nil, kT, &e7cYz)
+var ssZe9 = f("excludeRiskTypes", &iGjBt, &mGjBt, nil, kL, &esZe9)
+var sLpMi = f("serviceRole", &i0NpG, nil, nil, ks, &eLpMi)
+var saLSF = f("logConfig", &iD8ot, &mD8ot, nil, kT, &eaLSF)
+var sqNV4 = f("vpcConfig", &iBMQu, &mBMQu, nil, kT, &eqNV4)
+var sXDoT = f("environmentId", &pString, nil, nil, ks, &eXDoT)
+var sdECy = f("networkTrafficConfig", &i8vyt, &m8vyt, nil, kT, &edECy)
+var sxJOe = f("codeRemediationStrategy", &iNquz, &mNquz, nil, ke, &exJOe)
+var sDRC4 = f("threatModelingStrategy", &i5ZFg, &m5ZFg, nil, ke, &eDRC4)
+var sW2YW = f("cleanUpStrategy", &iIFQl, &mIFQl, nil, ke, &eW2YW)
+var sCcru = f("disableManagedSkills", &iL7Q8, &mL7Q8, nil, kL, &eCcru)
+var sxOop = f("maxTaskHours", &pDouble, nil, nil, kx, &exOop)
+var s0z4g = s(&i0z4g, &m0z4g, nil, kT, &e0z4g)
+var snlZ1 = f("identifier", &pString, nil, nil, ks, &enlZ1)
+var sn1Sp = f("uris", &iohZY, &mohZY, nil, kL, &en1Sp)
+var sGcel = f("authentication", &iuYhI, &muYhI, nil, kT, &eGcel)
+var siwXq = f("description", &pString, nil, nil, ks, &eiwXq)
+var stWAE = f("enableEmailMfa", &pBoolean, nil, nil, kz, &etWAE)
+var sFAFo = f("mfaForwardingAddress", &idp6z, nil, &t88, ks, &eFAFo)
+var stERH = s(&itERH, &mtERH, nil, kL, &etERH)
+var s5ya4 = f("member", &i0z4g, &m0z4g, nil, kT, &e5ya4)
+var sbzTU = s(&ibzTU, &mbzTU, nil, kT, &ebzTU)
+var scks4 = f("sender", &iwTmS, nil, &t88, ks, &ecks4)
+var sYQJ3 = f("subject", &ivq9h, nil, &t88, ks, &eYQJ3)
+var snJpn = f("body", &iVYag, nil, &t88, ks, &enJpn)
+var sd7io = f("receivedAt", &pTimestamp, nil, &t85, kt, &ed7io)
+var s3vA7 = s(&i3vA7, &m3vA7, nil, kL, &e3vA7)
+var sk5k3 = f("member", &ibzTU, &mbzTU, nil, kT, &ek5k3)
+var sM6oz = s(&iM6oz, &mM6oz, nil, kT, &eM6oz)
+var soxf2 = f("endpoints", &ih7uM, &mh7uM, nil, kL, &eoxf2)
+var smwtp = f("actors", &itERH, &mtERH, nil, kL, &emwtp)
+var sg1XC = f("documents", &idqs0, &mdqs0, nil, kL, &eg1XC)
+var sVsuk = f("sourceCode", &itftA, &mtftA, nil, kL, &eVsuk)
+var scAGa = f("integratedRepositories", &iqz5O, &mqz5O, nil, kL, &ecAGa)
+var sBaWq = f("trustedCaCertificates", &ifqkZ, &mfqkZ, nil, kL, &eBaWq)
+var sdX1W = f("clientCertificates", &iQwQO, &mQwQO, nil, kL, &edX1W)
+var suYhI = s(&iuYhI, &muYhI, nil, kT, &euYhI)
+var sf5pr = f("providerType", &iBvgw, &mBvgw, nil, ke, &ef5pr)
+var sktPn = f("value", &iD0h6, nil, &t88, ks, &ektPn)
+var sBvgw = s(&iBvgw, &mBvgw, nil, ke, &eBvgw)
+var s4OYE = f("SECRETS_MANAGER", &pUnit, nil, nil, kT, &e4OYE)
+var s3NoC = f("AWS_LAMBDA", &pUnit, nil, nil, kT, &e3NoC)
+var s9zX1 = f("AWS_IAM_ROLE", &pUnit, nil, nil, kT, &e9zX1)
+var skjOa = s(&ikjOa, &mkjOa, nil, kT, &ekjOa)
+var sxGpn = f("vpcs", &iJyCi, &mJyCi, nil, kL, &exGpn)
+var s6OwR = f("logGroups", &iXtSu, &mXtSu, nil, kL, &e6OwR)
+var s2WhA = f("s3Buckets", &iJavv, &mJavv, nil, kL, &e2WhA)
+var sQ2FP = f("secretArns", &itGMW, &mtGMW, nil, kL, &eQ2FP)
+var seEhb = f("lambdaFunctionArns", &i3qSm, &m3qSm, nil, kL, &eeEhb)
+var sQi0b = f("iamRoles", &iSV3P, &mSV3P, nil, kL, &eQi0b)
+var sEhZh = s(&iEhZh, nil, &t86, ks, &eEhZh)
+var sD7Jx = s(&iD7Jx, &mD7Jx, nil, kU, &eD7Jx)
+var sn7Fo = f("inlinePem", &iEhZh, nil, &t88, ks, &en7Fo)
+var sDb7Q = f("s3Location", &pString, nil, nil, ks, &eDb7Q)
+var sQNDz = s(&iQNDz, &mQNDz, nil, kT, &eQNDz)
+var ssXEn = f("name", &pString, nil, nil, ks, &esXEn)
+var sRuEK = f("isPrimary", &pBoolean, nil, nil, kz, &eRuEK)
+var s9o4A = s(&i9o4A, &m9o4A, nil, kL, &e9o4A)
+var sM0sr = f("member", &iQNDz, &mQNDz, nil, kT, &eM0sr)
+var sIFQl = s(&iIFQl, &mIFQl, nil, ke, &eIFQl)
+var sZaNk = f("BEST_EFFORT_DELETE", &pUnit, nil, nil, kT, &eZaNk)
+var sCara = f("RETAIN_ALL", &pUnit, nil, nil, kT, &eCara)
+var sOm3a = s(&iOm3a, &mOm3a, nil, kT, &eOm3a)
+var sf5Lo = f("name", &iD3NC, nil, nil, ks, &ef5Lo)
+var sdcQQ = f("secretArn", &pString, nil, nil, ks, &edcQQ)
+var s1R3a = f("origins", &ivQOR, &mvQOR, nil, kL, &e1R3a)
+var sQwQO = s(&iQwQO, &mQwQO, nil, kL, &eQwQO)
+var sqRSK = f("member", &iOm3a, &mOm3a, nil, kT, &eqRSK)
+var sD3NC = s(&iD3NC, nil, nil, ks, &eD3NC)
+var svQOR = s(&ivQOR, &mvQOR, nil, kL, &evQOR)
+var s6mKl = f("member", &pString, nil, nil, ks, &e6mKl)
+var sD8ot = s(&iD8ot, &mD8ot, nil, kT, &eD8ot)
+var sPLyg = f("logGroup", &pString, nil, nil, ks, &ePLyg)
+var salsL = f("logStream", &pString, nil, nil, ks, &ealsL)
+var sm85e = s(&im85e, &mm85e, nil, ke, &em85e)
+var sgg0Y = f("IN_PROGRESS", &pUnit, nil, nil, kT, &egg0Y)
+var snUqE = f("COMPLETED", &pUnit, nil, nil, kT, &enUqE)
+var s6Tqq = f("FAILED", &pUnit, nil, nil, kT, &e6Tqq)
+var sOrb9 = f("NO_CHANGE_REQUIRED", &pUnit, nil, nil, kT, &eOrb9)
+var sBkeN = f("UNKNOWN", &pUnit, nil, nil, kT, &eBkeN)
+var sNquz = s(&iNquz, &mNquz, nil, ke, &eNquz)
+var sRtNZ = f("AUTOMATIC", &pUnit, nil, nil, kT, &eRtNZ)
+var srY1H = f("DISABLED", &pUnit, nil, nil, kT, &erY1H)
+var saLX5 = s(&iaLX5, &maLX5, nil, kT, &eaLX5)
+var s9PZp = f("status", &i9GEr, &m9GEr, nil, ke, &e9PZp)
+var sm0Zh = f("statusReason", &pString, nil, nil, ks, &em0Zh)
+var ssnx1 = f("taskDetails", &iNG38, &mNG38, nil, kL, &esnx1)
+var ssEFt = s(&isEFt, &msEFt, nil, kT, &esEFt)
+var sVnms = f("repoName", &pString, nil, nil, ks, &eVnms)
+var s5lFf = f("codeDiffLink", &i3MQf, nil, &t88, ks, &e5lFf)
+var sDA2M = f("pullRequestLink", &pString, nil, nil, ks, &eDA2M)
+var sYP1j = f("status", &im85e, &mm85e, nil, ke, &eYP1j)
+var sJorp = f("statusCode", &pString, nil, nil, ks, &eJorp)
+var snEAN = f("statusReason", &pString, nil, nil, ks, &enEAN)
+var sNG38 = s(&iNG38, &mNG38, nil, kL, &eNG38)
+var sFEmM = f("member", &isEFt, &msEFt, nil, kT, &eFEmM)
+var s9GEr = s(&i9GEr, &m9GEr, nil, ke, &e9GEr)
+var sRkOk = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eRkOk)
+var sATpl = f("COMPLETED", &pUnit, nil, nil, kT, &eATpl)
+var sMZ1C = f("FAILED", &pUnit, nil, nil, kT, &eMZ1C)
+var sFIvZ = s(&iFIvZ, &mFIvZ, nil, ke, &eFIvZ)
+var soVof = f("LOW", &pUnit, nil, nil, kT, &eoVof)
+var sMQMM = f("MEDIUM", &pUnit, nil, nil, kT, &eMQMM)
+var shCE1 = f("HIGH", &pUnit, nil, nil, kT, &ehCE1)
+var syz1T = f("UNCONFIRMED", &pUnit, nil, nil, kT, &eyz1T)
+var sQoGK = f("FALSE_POSITIVE", &pUnit, nil, nil, kT, &eQoGK)
+var sYcjL = s(&iYcjL, &mYcjL, nil, kT, &eYcjL)
+var sTEcW = f("awsResources", &ikjOa, &mkjOa, nil, kT, &eTEcW)
+var s4jnv = f("targetDomainIds", &ifRIB, &mfRIB, nil, kL, &e4jnv)
+var s6inC = f("updatedAt", &pTimestamp, nil, &t85, kt, &e6inC)
+var seDB8 = s(&ieDB8, &meDB8, nil, kT, &eeDB8)
+var s1WUy = f("awsResources", &ikjOa, &mkjOa, nil, kT, &e1WUy)
+var s6QS3 = f("targetDomainIds", &ifRIB, &mfRIB, nil, kL, &e6QS3)
+var sxAvq = s(&ixAvq, &mxAvq, nil, ke, &exAvq)
+var sDtIH = f("ERROR", &pUnit, nil, nil, kT, &eDtIH)
+var sNi35 = f("CLIENT_ERROR", &pUnit, nil, nil, kT, &eNi35)
+var sWjD7 = f("WARNING", &pUnit, nil, nil, kT, &eWjD7)
+var sMwfA = f("INFO", &pUnit, nil, nil, kT, &eMwfA)
+var sekT9 = s(&iekT9, &mekT9, nil, kT, &eekT9)
+var sqagD = f("name", &pString, nil, nil, ks, &eqagD)
+var smh95 = f("value", &iX13m, nil, &t88, ks, &emh95)
+var szCif = s(&izCif, &mzCif, nil, kL, &ezCif)
+var sVGut = f("member", &iekT9, &mekT9, nil, kT, &eVGut)
+var sVKLJ = s(&iVKLJ, &mVKLJ, nil, kT, &eVKLJ)
+var sGMHd = f("uri", &pString, nil, nil, ks, &eGMHd)
+var sCCA7 = f("pentestJobId", &pString, nil, nil, ks, &eCCA7)
+var s6w6o = f("taskId", &pString, nil, nil, ks, &e6w6o)
+var s2wH2 = f("environmentId", &pString, nil, nil, ks, &e2wH2)
+var sNkIh = f("evidence", &i1RPu, nil, &t88, ks, &eNkIh)
+var sUtQP = f("operation", &pString, nil, nil, ks, &eUtQP)
+var slkse = f("description", &pString, nil, nil, ks, &elkse)
+var srEE8 = s(&irEE8, &mrEE8, nil, kL, &erEE8)
+var sAEpK = f("member", &iVKLJ, &mVKLJ, nil, kT, &eAEpK)
+var sqUpe = s(&iqUpe, &mqUpe, nil, kT, &eqUpe)
+var s2XPw = f("s3Location", &pString, nil, nil, ks, &e2XPw)
+var sdqs0 = s(&idqs0, &mdqs0, nil, kL, &edqs0)
+var sO50i = f("member", &iqUpe, &mqUpe, nil, kT, &eO50i)
+var sGrx7 = s(&iGrx7, &mGrx7, nil, kT, &eGrx7)
+var spnUP = f("uri", &pString, nil, nil, ks, &epnUP)
+var sh7uM = s(&ih7uM, &mh7uM, nil, kL, &eh7uM)
+var sxNLL = f("member", &iGrx7, &mGrx7, nil, kT, &exNLL)
+var sf1AP = s(&if1AP, &mf1AP, nil, ke, &ef1AP)
+var s1XpI = f("CLIENT_ERROR", &pUnit, nil, nil, kT, &e1XpI)
+var sBbWk = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eBbWk)
+var smNjN = f("STOPPED_BY_USER", &pUnit, nil, nil, kT, &emNjN)
+var sMNd0 = s(&iMNd0, &mMNd0, nil, kT, &eMNd0)
+var srjqq = f("code", &if1AP, &mf1AP, nil, ke, &erjqq)
+var sBle6 = f("message", &pString, nil, nil, ks, &eBle6)
+var samlG = s(&iamlG, &mamlG, nil, kT, &eamlG)
+var str9h = f("contextType", &ixAvq, &mxAvq, nil, ke, &etr9h)
+var se0Rr = f("context", &is6W0, nil, &t88, ks, &ee0Rr)
+var s7DZW = f("timestamp", &pTimestamp, nil, &t85, kt, &e7DZW)
+var skc4t = s(&ikc4t, &mkc4t, nil, kL, &ekc4t)
+var sCG9j = f("member", &iamlG, &mamlG, nil, kT, &eCG9j)
+var sWowT = s(&iWowT, &mWowT, nil, kT, &eWowT)
+var s8eFC = f("environmentId", &pString, nil, nil, ks, &e8eFC)
+var sXeop = f("findingId", &pString, nil, nil, ks, &eXeop)
+var sfFdY = f("pentestId", &pString, nil, nil, ks, &efFdY)
+var sbwg5 = f("pentestJobId", &pString, nil, nil, ks, &ebwg5)
+var sCFlm = f("taskId", &pString, nil, nil, ks, &eCFlm)
+var sJt22 = f("name", &pString, nil, nil, ks, &eJt22)
+var seM79 = f("description", &iCAPL, nil, &t88, ks, &eeM79)
+var sYLRH = f("status", &ieMfu, &meMfu, nil, ke, &eYLRH)
+var sEZ9A = f("riskType", &pString, nil, nil, ks, &eEZ9A)
+var s1iNa = f("riskLevel", &ic8Js, &mc8Js, nil, ke, &e1iNa)
+var sOEAK = f("riskScore", &pString, nil, nil, ks, &eOEAK)
+var sphFg = f("reasoning", &iJW4I, nil, &t88, ks, &ephFg)
+var smmPf = f("confidence", &iFIvZ, &mFIvZ, nil, ke, &emmPf)
+var sDGrn = f("attackScript", &ioO8z, nil, &t88, ks, &eDGrn)
+var s2XAD = f("codeRemediationTask", &iaLX5, &maLX5, nil, kT, &e2XAD)
+var sUuNr = f("lastUpdatedBy", &pString, nil, nil, ks, &eUuNr)
+var ssMuW = f("createdAt", &pTimestamp, nil, &t85, kt, &esMuW)
+var sjHPH = f("updatedAt", &pTimestamp, nil, &t85, kt, &ejHPH)
+var sFIzL = f("remediationCode", &i1frm, nil, &t88, ks, &eFIzL)
+var szv2Z = f("customerNote", &iobij, nil, &t88, ks, &ezv2Z)
+var sn1Pt = f("verificationScript", &i2m8V, &m2m8V, nil, kT, &en1Pt)
+var sNaDt = f("validationStatus", &i7sfy, &m7sfy, nil, ke, &eNaDt)
+var sMBWf = f("alignmentRationale", &ieTWE, nil, &t88, ks, &eMBWf)
+var sWgy7 = f("originalFindingId", &pString, nil, nil, ks, &eWgy7)
+var soF93 = f("revalidationJobIds", &i8AwC, &m8AwC, nil, kL, &eoF93)
+var sINdS = s(&iINdS, &mINdS, nil, kL, &eINdS)
+var s4UN4 = f("member", &pString, nil, nil, ks, &e4UN4)
+var sGCCZ = s(&iGCCZ, &mGCCZ, nil, kL, &eGCCZ)
+var spuX8 = f("member", &iWowT, &mWowT, nil, kT, &epuX8)
+var seMfu = s(&ieMfu, &meMfu, nil, ke, &eeMfu)
+var sluP2 = f("ACTIVE", &pUnit, nil, nil, kT, &eluP2)
+var shUBl = f("RESOLVED", &pUnit, nil, nil, kT, &ehUBl)
+var sInge = f("ACCEPTED", &pUnit, nil, nil, kT, &eInge)
+var sT2AR = f("FALSE_POSITIVE", &pUnit, nil, nil, kT, &eT2AR)
+var shoV9 = s(&ihoV9, &mhoV9, nil, kT, &ehoV9)
+var sPEhQ = f("findingId", &pString, nil, nil, ks, &ePEhQ)
+var sQJAL = f("environmentId", &pString, nil, nil, ks, &eQJAL)
+var sfxVO = f("pentestId", &pString, nil, nil, ks, &efxVO)
+var sniZk = f("pentestJobId", &pString, nil, nil, ks, &eniZk)
+var somzh = f("name", &pString, nil, nil, ks, &eomzh)
+var sZwju = f("status", &ieMfu, &meMfu, nil, ke, &eZwju)
+var s4ZfX = f("riskType", &pString, nil, nil, ks, &e4ZfX)
+var sfqmu = f("riskLevel", &ic8Js, &mc8Js, nil, ke, &efqmu)
+var s0jHB = f("confidence", &iFIvZ, &mFIvZ, nil, ke, &e0jHB)
+var sdbAm = f("createdAt", &pTimestamp, nil, &t85, kt, &edbAm)
+var s5XVa = f("updatedAt", &pTimestamp, nil, &t85, kt, &e5XVa)
+var sqJ2z = f("validationStatus", &i7sfy, &m7sfy, nil, ke, &eqJ2z)
+var sN3Ip = s(&iN3Ip, &mN3Ip, nil, kL, &eN3Ip)
+var sWS3h = f("member", &ihoV9, &mhoV9, nil, kT, &eWS3h)
+var s7sfy = s(&i7sfy, &m7sfy, nil, ke, &e7sfy)
+var saevx = f("CONFIRMED", &pUnit, nil, nil, kT, &eaevx)
+var sQ3o5 = f("NOT_REPRODUCED", &pUnit, nil, nil, kT, &eQ3o5)
+var sA4gA = f("VALIDATION_FAILED", &pUnit, nil, nil, kT, &eA4gA)
+var sxvSp = f("VALIDATING", &pUnit, nil, nil, kT, &exvSp)
+var sCAAz = f("NOT_VALIDATED", &pUnit, nil, nil, kT, &eCAAz)
+var srqy0 = s(&irqy0, nil, nil, ks, &erqy0)
+var sSBil = s(&iSBil, nil, nil, ks, &eSBil)
+var skn4X = s(&ikn4X, &mkn4X, nil, kT, &ekn4X)
+var sDtk7 = f("name", &iCVQC, nil, nil, ks, &eDtk7)
+var sdZu9 = f("providerResourceId", &iqx2A, nil, nil, ks, &edZu9)
+var sfK9W = f("owner", &iSBil, nil, nil, ks, &efK9W)
+var sUFKb = f("reference", &irqy0, nil, nil, ks, &eUFKb)
+var sPrT6 = f("instanceUrl", &i0akz, nil, nil, ks, &ePrT6)
+var s09Uy = f("accessType", &i1g5P, &m1g5P, nil, ke, &e09Uy)
+var srPwj = s(&irPwj, &mrPwj, nil, kT, &erPwj)
+var sfCw0 = f("name", &iCVQC, nil, nil, ks, &efCw0)
+var s0mGK = f("providerResourceId", &iqx2A, nil, nil, ks, &e0mGK)
+var s75Jt = f("owner", &iSBil, nil, nil, ks, &e75Jt)
+var s40hW = s(&i40hW, &m40hW, nil, kT, &e40hW)
+var sziHr = f("remediateCode", &pBoolean, nil, nil, kz, &eziHr)
+var sz9DA = s(&iz9DA, nil, nil, ks, &ez9DA)
+var sL3TA = s(&iL3TA, nil, nil, ks, &eL3TA)
+var s7RAf = s(&i7RAf, &m7RAf, nil, kT, &e7RAf)
+var sU9DN = f("name", &iCVQC, nil, nil, ks, &eU9DN)
+var sxtSj = f("providerResourceId", &iqx2A, nil, nil, ks, &extSj)
+var sZwr4 = f("namespace", &iL3TA, nil, nil, ks, &eZwr4)
+var sE2OZ = f("reference", &iz9DA, nil, nil, ks, &eE2OZ)
+var szuJk = f("instanceUrl", &i0akz, nil, nil, ks, &ezuJk)
+var swjqA = f("accessType", &i1g5P, &m1g5P, nil, ke, &ewjqA)
+var sUgIw = s(&iUgIw, &mUgIw, nil, kT, &eUgIw)
+var syGqi = f("name", &iCVQC, nil, nil, ks, &eyGqi)
+var sGBeH = f("providerResourceId", &iqx2A, nil, nil, ks, &eGBeH)
+var sZg3u = f("namespace", &iL3TA, nil, nil, ks, &eZg3u)
+var sg1td = s(&ig1td, &mg1td, nil, kT, &eg1td)
+var sI0K4 = f("remediateCode", &pBoolean, nil, nil, kz, &eI0K4)
+var s5PeI = s(&i5PeI, nil, nil, ks, &e5PeI)
+var sSV3P = s(&iSV3P, &mSV3P, nil, kL, &eSV3P)
+var smvCw = f("member", &i5PeI, nil, nil, ks, &emvCw)
+var sAxNE = s(&iAxNE, &mAxNE, nil, kL, &eAxNE)
+var s4y5Z = f("member", &pString, nil, nil, ks, &e4y5Z)
+var s0akz = s(&i0akz, nil, nil, ks, &e0akz)
+var s2JxS = s(&i2JxS, &m2JxS, nil, kT, &e2JxS)
+var sDluR = f("integrationId", &pString, nil, nil, ks, &eDluR)
+var srdfI = f("providerResourceId", &iqx2A, nil, nil, ks, &erdfI)
+var seeAI = f("branch", &pString, nil, nil, ks, &eeeAI)
+var sqz5O = s(&iqz5O, &mqz5O, nil, kL, &eqz5O)
+var sSQYX = f("member", &i2JxS, &m2JxS, nil, kT, &eSQYX)
+var sSjME = s(&iSjME, &mSjME, nil, kU, &eSjME)
+var s2B04 = f("githubRepository", &irPwj, &mrPwj, nil, kT, &e2B04)
+var sYQ1t = f("gitlabRepository", &iUgIw, &mUgIw, nil, kT, &eYQ1t)
+var sVIgy = s(&iVIgy, &mVIgy, nil, kT, &eVIgy)
+var s9vZA = f("resource", &iSjME, &mSjME, nil, kU, &e9vZA)
+var sRIRH = f("capabilities", &iNTCq, &mNTCq, nil, kU, &eRIRH)
+var sX7TS = s(&iX7TS, &mX7TS, nil, kL, &eX7TS)
+var sZeIn = f("member", &iVIgy, &mVIgy, nil, kT, &eZeIn)
+var s5tBA = s(&i5tBA, &m5tBA, nil, kU, &e5tBA)
+var sfMRh = f("githubRepository", &ikn4X, &mkn4X, nil, kT, &efMRh)
+var s83r4 = f("gitlabRepository", &i7RAf, &m7RAf, nil, kT, &e83r4)
+var spsue = s(&ipsue, &mpsue, nil, kT, &epsue)
+var snaKs = f("integrationId", &iqOrZ, nil, nil, ks, &enaKs)
+var s13D7 = f("resource", &i5tBA, &m5tBA, nil, kU, &e13D7)
+var sZMPD = f("capabilities", &iNTCq, &mNTCq, nil, kU, &eZMPD)
+var sXzUj = s(&iXzUj, &mXzUj, nil, kL, &eXzUj)
+var scCLR = f("member", &ipsue, &mpsue, nil, kT, &ecCLR)
+var sqOrZ = s(&iqOrZ, nil, nil, ks, &eqOrZ)
+var syDQR = s(&iyDQR, &myDQR, nil, kT, &eyDQR)
+var szjBJ = f("endpoints", &ih7uM, &mh7uM, nil, kL, &ezjBJ)
+var sb3US = f("actors", &itERH, &mtERH, nil, kL, &eb3US)
+var sQ17x = f("documents", &idqs0, &mdqs0, nil, kL, &eQ17x)
+var sfcYk = f("sourceCode", &itftA, &mtftA, nil, kL, &efcYk)
+var sZUMO = f("executionContext", &ikc4t, &mkc4t, nil, kL, &eZUMO)
+var sQi3x = f("trustedCaCertificates", &ifqkZ, &mfqkZ, nil, kL, &eQi3x)
+var sQlmN = f("clientCertificates", &iQwQO, &mQwQO, nil, kL, &eQlmN)
+var sCM2d = f("steps", &ifNBr, &mfNBr, nil, kL, &eCM2d)
+var sVs9O = f("pentestJobId", &pString, nil, nil, ks, &eVs9O)
+var sgFMu = f("pentestId", &pString, nil, nil, ks, &egFMu)
+var srH9b = f("status", &iPmaC, &mPmaC, nil, ke, &erH9b)
+var syk1F = f("createdAt", &pTimestamp, nil, &t85, kt, &eyk1F)
+var sMgJ4 = f("updatedAt", &pTimestamp, nil, &t85, kt, &eMgJ4)
+var sbL8p = f("title", &pString, nil, nil, ks, &ebL8p)
+var sX7tU = f("excludeRiskTypes", &iGjBt, &mGjBt, nil, kL, &eX7tU)
+var srNb1 = f("serviceRole", &i0NpG, nil, nil, ks, &erNb1)
+var sXfT4 = f("logConfig", &iD8ot, &mD8ot, nil, kT, &eXfT4)
+var spBMO = f("vpcConfig", &iBMQu, &mBMQu, nil, kT, &epBMO)
+var sLPYO = f("networkTrafficConfig", &i8vyt, &m8vyt, nil, kT, &eLPYO)
+var sjnua = f("overview", &iP0Aq, nil, &t88, ks, &ejnua)
+var swule = f("errorInformation", &iMNd0, &mMNd0, nil, kT, &ewule)
+var sXU64 = f("integratedRepositories", &iqz5O, &mqz5O, nil, kL, &eXU64)
+var s0CpY = f("codeRemediationStrategy", &iNquz, &mNquz, nil, ke, &e0CpY)
+var sDOba = f("cleanUpStrategy", &iIFQl, &mIFQl, nil, ke, &eDOba)
+var slDE6 = f("maxTaskHours", &pDouble, nil, nil, kx, &elDE6)
+var sPoik = f("disableManagedSkills", &iL7Q8, &mL7Q8, nil, kL, &ePoik)
+var spmq0 = f("jobType", &iHvSV, &mHvSV, nil, ke, &epmq0)
+var sFdH4 = f("selectedFindingIds", &i8AwC, &m8AwC, nil, kL, &eFdH4)
+var syd8w = f("pentestThreatModelRunId", &pString, nil, nil, ks, &eyd8w)
+var sVZu9 = s(&iVZu9, &mVZu9, nil, kL, &eVZu9)
+var s7BHK = f("member", &pString, nil, nil, ks, &e7BHK)
+var sG1Qx = s(&iG1Qx, &mG1Qx, nil, kL, &eG1Qx)
+var sArlQ = f("member", &iyDQR, &myDQR, nil, kT, &eArlQ)
+var sPmaC = s(&iPmaC, &mPmaC, nil, ke, &ePmaC)
+var sAc8V = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eAc8V)
+var sm7sd = f("STOPPING", &pUnit, nil, nil, kT, &em7sd)
+var sK7PK = f("STOPPED", &pUnit, nil, nil, kT, &eK7PK)
+var sVQe3 = f("FAILED", &pUnit, nil, nil, kT, &eVQe3)
+var sQ7bB = f("COMPLETED", &pUnit, nil, nil, kT, &eQ7bB)
+var sQWlQ = s(&iQWlQ, &mQWlQ, nil, kT, &eQWlQ)
+var s5ERb = f("pentestJobId", &pString, nil, nil, ks, &e5ERb)
+var szNE3 = f("pentestId", &pString, nil, nil, ks, &ezNE3)
+var s1UIE = f("title", &pString, nil, nil, ks, &e1UIE)
+var sMMf8 = f("status", &iPmaC, &mPmaC, nil, ke, &eMMf8)
+var sjcnm = f("createdAt", &pTimestamp, nil, &t85, kt, &ejcnm)
+var sRmkH = f("updatedAt", &pTimestamp, nil, &t85, kt, &eRmkH)
+var s6FgY = f("jobType", &iHvSV, &mHvSV, nil, ke, &e6FgY)
+var s79cH = s(&i79cH, &m79cH, nil, kL, &e79cH)
+var sd3aO = f("member", &iQWlQ, &mQWlQ, nil, kT, &ed3aO)
+var sHvSV = s(&iHvSV, &mHvSV, nil, ke, &eHvSV)
+var slMog = f("FULL", &pUnit, nil, nil, kT, &elMog)
+var sIUkU = f("REVALIDATION", &pUnit, nil, nil, kT, &eIUkU)
+var sUihB = s(&iUihB, nil, nil, ks, &eUihB)
+var s3qSm = s(&i3qSm, &m3qSm, nil, kL, &e3qSm)
+var saPK2 = f("member", &iUihB, nil, nil, ks, &eaPK2)
+var sh0la = s(&ih0la, &mh0la, nil, kL, &eh0la)
+var sl2Dc = f("member", &iJesF, &mJesF, nil, kT, &el2Dc)
+var sqEwo = s(&iqEwo, nil, nil, ks, &eqEwo)
+var sXtSu = s(&iXtSu, &mXtSu, nil, kL, &eXtSu)
+var s3r8o = f("member", &iqEwo, nil, nil, ks, &e3r8o)
+var sEt1j = s(&iEt1j, &mEt1j, nil, kT, &eEt1j)
+var sB6AM = f("logType", &i374p, &m374p, nil, ke, &eB6AM)
+var sOj9G = f("cloudWatchLog", &iD8ot, &mD8ot, nil, kT, &eOj9G)
+var s374p = s(&i374p, &m374p, nil, ke, &e374p)
+var sDUZK = f("CLOUDWATCH", &pUnit, nil, nil, kT, &eDUZK)
+var s8vyt = s(&i8vyt, &m8vyt, nil, kT, &e8vyt)
+var sreoF = f("rules", &iOt2d, &mOt2d, nil, kL, &ereoF)
+var sH4DI = f("customHeaders", &izCif, &mzCif, nil, kL, &eH4DI)
+var s3Be6 = s(&i3Be6, &m3Be6, nil, kT, &e3Be6)
+var sqE4L = f("effect", &i3I7V, &m3I7V, nil, ke, &eqE4L)
+var sMIKS = f("pattern", &pString, nil, nil, ks, &eMIKS)
+var sEAaV = f("networkTrafficRuleType", &iwqYj, &mwqYj, nil, ke, &eEAaV)
+var s3I7V = s(&i3I7V, &m3I7V, nil, ke, &e3I7V)
+var s00UB = f("ALLOW", &pUnit, nil, nil, kT, &e00UB)
+var sjq07 = f("DENY", &pUnit, nil, nil, kT, &ejq07)
+var sOt2d = s(&iOt2d, &mOt2d, nil, kL, &eOt2d)
+var s1Y7J = f("member", &i3Be6, &m3Be6, nil, kT, &e1Y7J)
+var swqYj = s(&iwqYj, &mwqYj, nil, ke, &ewqYj)
+var sMH3B = f("URL", &pUnit, nil, nil, kT, &eMH3B)
+var sNTCq = s(&iNTCq, &mNTCq, nil, kU, &eNTCq)
+var s3vjg = f("github", &i40hW, &m40hW, nil, kT, &e3vjg)
+var sKqcV = f("gitlab", &ig1td, &mg1td, nil, kT, &eKqcV)
+var sqx2A = s(&iqx2A, nil, nil, ks, &eqx2A)
+var s1g5P = s(&i1g5P, &m1g5P, nil, ke, &e1g5P)
+var sK1sP = f("PRIVATE", &pUnit, nil, nil, kT, &eK1sP)
+var shvxu = f("PUBLIC", &pUnit, nil, nil, kT, &ehvxu)
+var s9BZr = s(&i9BZr, &m9BZr, nil, ke, &e9BZr)
+var s80ba = f("CODE_REPOSITORY", &pUnit, nil, nil, kT, &e80ba)
+var sc8Js = s(&ic8Js, &mc8Js, nil, ke, &ec8Js)
+var sAuTL = f("LOW", &pUnit, nil, nil, kT, &eAuTL)
+var sZXf1 = f("MEDIUM", &pUnit, nil, nil, kT, &eZXf1)
+var sdXqT = f("HIGH", &pUnit, nil, nil, kT, &edXqT)
+var sH2N8 = f("CRITICAL", &pUnit, nil, nil, kT, &eH2N8)
+var sOTXA = f("INFORMATIONAL", &pUnit, nil, nil, kT, &eOTXA)
+var sgpIT = f("UNKNOWN", &pUnit, nil, nil, kT, &egpIT)
+var sPV1t = s(&iPV1t, &mPV1t, nil, ke, &ePV1t)
+var sIxUO = f("CROSS_SITE_SCRIPTING", &pUnit, nil, nil, kT, &eIxUO)
+var s52LK = f("DEFAULT_CREDENTIALS", &pUnit, nil, nil, kT, &e52LK)
+var smDy6 = f("INSECURE_DIRECT_OBJECT_REFERENCE", &pUnit, nil, nil, kT, &emDy6)
+var sqU4N = f("PRIVILEGE_ESCALATION", &pUnit, nil, nil, kT, &eqU4N)
+var srgvt = f("SERVER_SIDE_TEMPLATE_INJECTION", &pUnit, nil, nil, kT, &ergvt)
+var sxpEy = f("COMMAND_INJECTION", &pUnit, nil, nil, kT, &expEy)
+var slpIz = f("CODE_INJECTION", &pUnit, nil, nil, kT, &elpIz)
+var sMzsw = f("SQL_INJECTION", &pUnit, nil, nil, kT, &eMzsw)
+var swOBl = f("ARBITRARY_FILE_UPLOAD", &pUnit, nil, nil, kT, &ewOBl)
+var shnfX = f("INSECURE_DESERIALIZATION", &pUnit, nil, nil, kT, &ehnfX)
+var sKYKh = f("LOCAL_FILE_INCLUSION", &pUnit, nil, nil, kT, &eKYKh)
+var srr7c = f("INFORMATION_DISCLOSURE", &pUnit, nil, nil, kT, &err7c)
+var sQ08L = f("PATH_TRAVERSAL", &pUnit, nil, nil, kT, &eQ08L)
+var s6eLx = f("SERVER_SIDE_REQUEST_FORGERY", &pUnit, nil, nil, kT, &e6eLx)
+var sedWp = f("JSON_WEB_TOKEN_VULNERABILITIES", &pUnit, nil, nil, kT, &eedWp)
+var sGKCm = f("XML_EXTERNAL_ENTITY", &pUnit, nil, nil, kT, &eGKCm)
+var suwlf = f("FILE_DELETION", &pUnit, nil, nil, kT, &euwlf)
+var sOlEj = f("OTHER", &pUnit, nil, nil, kT, &eOlEj)
+var sZ110 = f("GRAPHQL_VULNERABILITIES", &pUnit, nil, nil, kT, &eZ110)
+var sdcsE = f("BUSINESS_LOGIC_VULNERABILITIES", &pUnit, nil, nil, kT, &edcsE)
+var sdfro = f("CRYPTOGRAPHIC_VULNERABILITIES", &pUnit, nil, nil, kT, &edfro)
+var sD9B8 = f("DENIAL_OF_SERVICE", &pUnit, nil, nil, kT, &eD9B8)
+var s2Wly = f("FILE_ACCESS", &pUnit, nil, nil, kT, &e2Wly)
+var sdQzv = f("FILE_CREATION", &pUnit, nil, nil, kT, &edQzv)
+var s4gbX = f("DATABASE_MODIFICATION", &pUnit, nil, nil, kT, &e4gbX)
+var spAw4 = f("DATABASE_ACCESS", &pUnit, nil, nil, kT, &epAw4)
+var sPB8T = f("OUTBOUND_SERVICE_REQUEST", &pUnit, nil, nil, kT, &ePB8T)
+var stmrL = f("UNKNOWN", &pUnit, nil, nil, kT, &etmrL)
+var sGjBt = s(&iGjBt, &mGjBt, nil, kL, &eGjBt)
+var s2U3w = f("member", &iPV1t, &mPV1t, nil, ke, &e2U3w)
+var sfrNy = s(&ifrNy, nil, nil, ks, &efrNy)
+var sJavv = s(&iJavv, &mJavv, nil, kL, &eJavv)
+var spphy = f("member", &ifrNy, nil, nil, ks, &epphy)
+var sp23S = s(&ip23S, nil, nil, ks, &ep23S)
+var stGMW = s(&itGMW, &mtGMW, nil, kL, &etGMW)
+var sAGc4 = f("member", &ip23S, nil, nil, ks, &eAGc4)
+var sjaqX = s(&ijaqX, nil, nil, ks, &ejaqX)
+var sDkTH = s(&iDkTH, &mDkTH, nil, kL, &eDkTH)
+var sb0Ny = f("member", &ijaqX, nil, nil, ks, &eb0Ny)
+var s0NpG = s(&i0NpG, nil, nil, ks, &e0NpG)
+var swmBB = s(&iwmBB, &mwmBB, nil, ke, &ewmBB)
+var scHL1 = f("FINDING_PERSONALIZATION", &pUnit, nil, nil, kT, &ecHL1)
+var sECO1 = f("LOGIN_OPTIMIZATION", &pUnit, nil, nil, kT, &eECO1)
+var sL7Q8 = s(&iL7Q8, &mL7Q8, nil, kL, &eL7Q8)
+var sT6lV = f("member", &iwmBB, &mwmBB, nil, ke, &eT6lV)
+var szPin = s(&izPin, &mzPin, nil, kT, &ezPin)
+var s6Pbz = f("s3Location", &pString, nil, nil, ks, &e6Pbz)
+var stftA = s(&itftA, &mtftA, nil, kL, &etftA)
+var sgIrf = f("member", &izPin, &mzPin, nil, kT, &egIrf)
+var smfc4 = s(&imfc4, &mmfc4, nil, kT, &emfc4)
+var sGYLi = f("name", &ifJsK, &mfJsK, nil, ke, &eGYLi)
+var sMUED = f("status", &iyrcJ, &myrcJ, nil, ke, &eMUED)
+var sAv6B = f("createdAt", &pTimestamp, nil, &t85, kt, &eAv6B)
+var seZYD = f("updatedAt", &pTimestamp, nil, &t85, kt, &eeZYD)
+var sfNBr = s(&ifNBr, &mfNBr, nil, kL, &efNBr)
+var s1q9P = f("member", &imfc4, &mmfc4, nil, kT, &e1q9P)
+var sfJsK = s(&ifJsK, &mfJsK, nil, ke, &efJsK)
+var sUHeG = f("PREFLIGHT", &pUnit, nil, nil, kT, &eUHeG)
+var sTWIe = f("STATIC_ANALYSIS", &pUnit, nil, nil, kT, &eTWIe)
+var ssQaj = f("PENTEST", &pUnit, nil, nil, kT, &esQaj)
+var s94tB = f("FINALIZING", &pUnit, nil, nil, kT, &e94tB)
+var syrcJ = s(&iyrcJ, &myrcJ, nil, ke, &eyrcJ)
+var s5wwt = f("NOT_STARTED", &pUnit, nil, nil, kT, &e5wwt)
+var sAgew = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eAgew)
+var seS3W = f("COMPLETED", &pUnit, nil, nil, kT, &eeS3W)
+var s6smD = f("FAILED", &pUnit, nil, nil, kT, &e6smD)
+var s34B6 = f("STOPPED", &pUnit, nil, nil, kT, &e34B6)
+var sboq7 = s(&iboq7, nil, nil, ks, &eboq7)
+var skmSY = s(&ikmSY, &mkmSY, nil, kL, &ekmSY)
+var s2y9u = f("member", &iboq7, nil, nil, ks, &e2y9u)
+var sOfP7 = s(&iOfP7, &mOfP7, nil, kT, &eOfP7)
+var scRPq = f("pentestId", &pString, nil, nil, ks, &ecRPq)
+var sckMF = f("environmentId", &pString, nil, nil, ks, &eckMF)
+var sApAf = f("title", &pString, nil, nil, ks, &eApAf)
+var s72uQ = f("createdAt", &pTimestamp, nil, &t85, kt, &e72uQ)
+var sC7fv = f("updatedAt", &pTimestamp, nil, &t85, kt, &eC7fv)
+var sq89L = s(&iq89L, &mq89L, nil, kL, &eq89L)
+var sEZEA = f("member", &iOfP7, &mOfP7, nil, kT, &eEZEA)
+var spBZO = s(&ipBZO, nil, nil, ks, &epBZO)
+var sfRIB = s(&ifRIB, &mfRIB, nil, kL, &efRIB)
+var sj4iI = f("member", &ipBZO, nil, nil, ks, &ej4iI)
+var stMSj = s(&itMSj, &mtMSj, nil, kT, &etMSj)
+var sH5yV = f("categories", &i9o4A, &m9o4A, nil, kL, &eH5yV)
+var smbsD = f("taskId", &pString, nil, nil, ks, &embsD)
+var skMm5 = f("environmentId", &pString, nil, nil, ks, &ekMm5)
+var sjg7Z = f("pentestId", &pString, nil, nil, ks, &ejg7Z)
+var sd5hn = f("pentestJobId", &pString, nil, nil, ks, &ed5hn)
+var sAXVQ = f("title", &pString, nil, nil, ks, &eAXVQ)
+var s5lJQ = f("description", &iwRsI, nil, &t88, ks, &e5lJQ)
+var sCy2p = f("riskType", &iPV1t, &mPV1t, nil, ke, &eCy2p)
+var stLRt = f("createdAt", &pTimestamp, nil, &t85, kt, &etLRt)
+var stqk4 = f("updatedAt", &pTimestamp, nil, &t85, kt, &etqk4)
+var smCGl = f("executionStatus", &iy59x, &my59x, nil, ke, &emCGl)
+var sUxgV = f("logsLocation", &iEt1j, &mEt1j, nil, kT, &eUxgV)
+var sE14S = f("taskHours", &pDouble, nil, nil, kx, &eE14S)
+var sy59x = s(&iy59x, &my59x, nil, ke, &ey59x)
+var sJL5B = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eJL5B)
+var sCJuj = f("ABORTED", &pUnit, nil, nil, kT, &eCJuj)
+var szBJD = f("COMPLETED", &pUnit, nil, nil, kT, &ezBJD)
+var sKdeX = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eKdeX)
+var sj0So = f("FAILED", &pUnit, nil, nil, kT, &ej0So)
+var sUd9u = s(&iUd9u, &mUd9u, nil, kL, &eUd9u)
+var sEWP1 = f("member", &pString, nil, nil, ks, &eEWP1)
+var sBKiB = s(&iBKiB, &mBKiB, nil, kL, &eBKiB)
+var sXYZR = f("member", &itMSj, &mtMSj, nil, kT, &eXYZR)
+var sfcqw = s(&ifcqw, &mfcqw, nil, kT, &efcqw)
+var s1ZGa = f("taskId", &pString, nil, nil, ks, &e1ZGa)
+var s7rV3 = f("pentestId", &pString, nil, nil, ks, &e7rV3)
+var swmqx = f("pentestJobId", &pString, nil, nil, ks, &ewmqx)
+var soimx = f("environmentId", &pString, nil, nil, ks, &eoimx)
+var sAXs6 = f("title", &pString, nil, nil, ks, &eAXs6)
+var sbvxM = f("riskType", &iPV1t, &mPV1t, nil, ke, &ebvxM)
+var sa2tk = f("executionStatus", &iy59x, &my59x, nil, ke, &ea2tk)
+var sByeX = f("createdAt", &pTimestamp, nil, &t85, kt, &eByeX)
+var seefD = f("updatedAt", &pTimestamp, nil, &t85, kt, &eeefD)
+var s3vYM = f("taskHours", &pDouble, nil, nil, kx, &e3vYM)
+var s1LSn = s(&i1LSn, &m1LSn, nil, kL, &e1LSn)
+var skV3b = f("member", &ifcqw, &mfcqw, nil, kT, &ekV3b)
+var sCIbk = s(&iCIbk, &mCIbk, nil, kT, &eCIbk)
+var sT2wg = f("threatId", &pString, nil, nil, ks, &eT2wg)
+var shw9w = f("pentestThreatModelRunId", &pString, nil, nil, ks, &ehw9w)
+var sdc2t = f("title", &pString, nil, nil, ks, &edc2t)
+var sInXQ = f("statement", &i5Mwk, nil, &t88, ks, &eInXQ)
+var s3xEc = f("severity", &iLmlB, &mLmlB, nil, ke, &e3xEc)
+var sEBz5 = f("status", &iZA9a, &mZA9a, nil, ke, &eEBz5)
+var smpfj = f("threatSource", &i5Mwk, nil, &t88, ks, &empfj)
+var sXb2H = f("prerequisites", &i5Mwk, nil, &t88, ks, &eXb2H)
+var sGEXE = f("threatAction", &i5Mwk, nil, &t88, ks, &eGEXE)
+var sIO3E = f("threatImpact", &i5Mwk, nil, &t88, ks, &eIO3E)
+var suxWF = f("impactedAssets", &iokEt, &mokEt, &t88, kL, &euxWF)
+var s9G5g = f("anchor", &ioUdT, &moUdT, nil, kT, &e9G5g)
+var sRbG7 = f("evidence", &ikTpT, &mkTpT, nil, kL, &eRbG7)
+var sW1Hx = f("stride", &iNyRt, &mNyRt, nil, kL, &eW1Hx)
+var sQgiN = f("recommendation", &i5Mwk, nil, &t88, ks, &eQgiN)
+var s5wjl = f("createdBy", &iapgk, &mapgk, nil, ke, &e5wjl)
+var sU7qc = f("createdAt", &pTimestamp, nil, &t85, kt, &eU7qc)
+var sSr85 = f("updatedAt", &pTimestamp, nil, &t85, kt, &eSr85)
+var sapgk = s(&iapgk, &mapgk, nil, ke, &eapgk)
+var sZYHj = f("CUSTOMER", &pUnit, nil, nil, kT, &eZYHj)
+var sICkK = f("AGENT", &pUnit, nil, nil, kT, &eICkK)
+var soUdT = s(&ioUdT, &moUdT, nil, kT, &eoUdT)
+var sQlEW = f("kind", &pString, nil, nil, ks, &eQlEW)
+var sWfDb = f("id", &pString, nil, nil, ks, &eWfDb)
+var skTpT = s(&ikTpT, &mkTpT, nil, kL, &ekTpT)
+var s1WNz = f("member", &izmy0, &mzmy0, nil, kT, &e1WNz)
+var szmy0 = s(&izmy0, &mzmy0, nil, kT, &ezmy0)
+var s8Fgr = f("packageId", &pString, nil, nil, ks, &e8Fgr)
+var soY3r = f("path", &i5Mwk, nil, &t88, ks, &eoY3r)
+var sT0RU = s(&iT0RU, &mT0RU, nil, kL, &eT0RU)
+var stmeG = f("member", &pString, nil, nil, ks, &etmeG)
+var scXnq = s(&icXnq, &mcXnq, nil, kL, &ecXnq)
+var svu8y = f("member", &iCIbk, &mCIbk, nil, kT, &evu8y)
+var s5ZFg = s(&i5ZFg, &m5ZFg, nil, ke, &e5ZFg)
+var soVoC = f("DISABLED", &pUnit, nil, nil, kT, &eoVoC)
+var sjMef = f("ONCE", &pUnit, nil, nil, kT, &ejMef)
+var seLMO = f("EVERY_RUN", &pUnit, nil, nil, kT, &eeLMO)
+var s88wp = s(&i88wp, &m88wp, nil, kT, &e88wp)
+var sHxEf = f("pentestThreatModelRunId", &pString, nil, nil, ks, &eHxEf)
+var s10xs = f("pentestId", &pString, nil, nil, ks, &e10xs)
+var sdcxo = f("environmentId", &pString, nil, nil, ks, &edcxo)
+var sdOBB = f("title", &pString, nil, nil, ks, &edOBB)
+var sKNRv = f("status", &iPmaC, &mPmaC, nil, ke, &eKNRv)
+var sCeL2 = f("createdAt", &pTimestamp, nil, &t85, kt, &eCeL2)
+var sEgxB = f("updatedAt", &pTimestamp, nil, &t85, kt, &eEgxB)
+var s1Ruu = f("executionStartTime", &pTimestamp, nil, &t85, kt, &e1Ruu)
+var sVSnQ = f("executionEndTime", &pTimestamp, nil, &t85, kt, &eVSnQ)
+var s03vs = f("sourceCode", &itftA, &mtftA, nil, kL, &e03vs)
+var sdLlb = f("integratedRepositories", &iqz5O, &mqz5O, nil, kL, &edLlb)
+var sIxt9 = f("documents", &idqs0, &mdqs0, nil, kL, &eIxt9)
+var skDsJ = f("errorInformation", &iMNd0, &mMNd0, nil, kT, &ekDsJ)
+var sJqxo = f("systemOverview", &iNniF, nil, &t88, ks, &eJqxo)
+var swGCy = s(&iwGCy, &mwGCy, nil, kL, &ewGCy)
+var sngm4 = f("member", &pString, nil, nil, ks, &engm4)
+var sVRkO = s(&iVRkO, &mVRkO, nil, kL, &eVRkO)
+var sr2Gg = f("member", &i88wp, &m88wp, nil, kT, &er2Gg)
+var sLN9V = s(&iLN9V, &mLN9V, nil, kT, &eLN9V)
+var soM3d = f("pentestThreatModelRunId", &pString, nil, nil, ks, &eoM3d)
+var s6B8K = f("pentestId", &pString, nil, nil, ks, &e6B8K)
+var svXB8 = f("environmentId", &pString, nil, nil, ks, &evXB8)
+var sDd65 = f("title", &pString, nil, nil, ks, &eDd65)
+var sKatR = f("status", &iPmaC, &mPmaC, nil, ke, &eKatR)
+var srzI0 = f("createdAt", &pTimestamp, nil, &t85, kt, &erzI0)
+var s0HW4 = f("updatedAt", &pTimestamp, nil, &t85, kt, &e0HW4)
+var ss8D5 = s(&is8D5, &ms8D5, nil, kL, &es8D5)
+var saQPp = f("member", &iLN9V, &mLN9V, nil, kT, &eaQPp)
+var sLmlB = s(&iLmlB, &mLmlB, nil, ke, &eLmlB)
+var sAJxF = f("CRITICAL", &pUnit, nil, nil, kT, &eAJxF)
+var sJ6gM = f("HIGH", &pUnit, nil, nil, kT, &eJ6gM)
+var s1ZDT = f("MEDIUM", &pUnit, nil, nil, kT, &e1ZDT)
+var sUIRZ = f("LOW", &pUnit, nil, nil, kT, &eUIRZ)
+var sVV2q = f("INFO", &pUnit, nil, nil, kT, &eVV2q)
+var sZA9a = s(&iZA9a, &mZA9a, nil, ke, &eZA9a)
+var sVwwl = f("OPEN", &pUnit, nil, nil, kT, &eVwwl)
+var sNMgD = f("RESOLVED", &pUnit, nil, nil, kT, &eNMgD)
+var sx3Ig = f("DISMISSED", &pUnit, nil, nil, kT, &ex3Ig)
+var s5gOg = s(&i5gOg, &m5gOg, nil, kT, &e5gOg)
+var s4LaC = f("threatId", &pString, nil, nil, ks, &e4LaC)
+var suCfs = f("pentestThreatModelRunId", &pString, nil, nil, ks, &euCfs)
+var sAQhi = f("title", &pString, nil, nil, ks, &eAQhi)
+var svDZe = f("statement", &i5Mwk, nil, &t88, ks, &evDZe)
+var sSwI3 = f("severity", &iLmlB, &mLmlB, nil, ke, &eSwI3)
+var swLhg = f("status", &iZA9a, &mZA9a, nil, ke, &ewLhg)
+var skT5r = f("stride", &iNyRt, &mNyRt, nil, kL, &ekT5r)
+var sUoxl = f("createdBy", &iapgk, &mapgk, nil, ke, &eUoxl)
+var s1XXI = f("createdAt", &pTimestamp, nil, &t85, kt, &e1XXI)
+var sIsRo = f("updatedAt", &pTimestamp, nil, &t85, kt, &eIsRo)
+var sqf58 = s(&iqf58, &mqf58, nil, kL, &eqf58)
+var sS3ix = f("member", &i5gOg, &m5gOg, nil, kT, &eS3ix)
+var s8noM = s(&i8noM, &m8noM, &t86, kT, &e8noM)
+var shN6d = f("source", &iD7Jx, &mD7Jx, nil, kU, &ehN6d)
+var sfqkZ = s(&ifqkZ, &mfqkZ, nil, kL, &efqkZ)
+var sKMnE = f("member", &i8noM, &m8noM, &t88, kT, &eKMnE)
+var s2m8V = s(&i2m8V, &m2m8V, nil, kT, &e2m8V)
+var sM4Zv = f("scriptType", &pString, nil, nil, ks, &eM4Zv)
+var sfEXQ = f("scriptUrl", &in1F6, nil, &t88, ks, &efEXQ)
+var sNjFU = f("instructions", &iwkzP, nil, &t88, ks, &eNjFU)
+var sTMwG = f("envVars", &irSHf, &mrSHf, nil, kL, &eTMwG)
+var s9sLh = s(&i9sLh, &m9sLh, nil, kT, &e9sLh)
+var s5t8Y = f("name", &pString, nil, nil, ks, &e5t8Y)
+var sRlBy = f("value", &iGxCr, nil, &t88, ks, &eRlBy)
+var srSHf = s(&irSHf, &mrSHf, nil, kL, &erSHf)
+var snkef = f("member", &i9sLh, &m9sLh, nil, kT, &enkef)
+var sQLgV = s(&iQLgV, &mQLgV, nil, kT, &eQLgV)
+var snzji = f("vpcArn", &iQDmT, nil, nil, ks, &enzji)
+var sJWld = f("securityGroupArns", &iDkTH, &mDkTH, nil, kL, &eJWld)
+var sjwX5 = f("subnetArns", &ikmSY, &mkmSY, nil, kL, &ejwX5)
+var sQDmT = s(&iQDmT, nil, nil, ks, &eQDmT)
+var sBMQu = s(&iBMQu, &mBMQu, nil, kT, &eBMQu)
+var sJlGg = f("vpcArn", &iRFyc, nil, nil, ks, &eJlGg)
+var ssAKn = f("securityGroupArns", &ijEoX, &mjEoX, nil, kL, &esAKn)
+var spDeo = f("subnetArns", &ivuTg, &mvuTg, nil, kL, &epDeo)
+var srHBa = s(&irHBa, nil, nil, ks, &erHBa)
+var sjEoX = s(&ijEoX, &mjEoX, nil, kL, &ejEoX)
+var s3SnC = f("member", &irHBa, nil, nil, ks, &e3SnC)
+var sPrDD = s(&iPrDD, nil, nil, ks, &ePrDD)
+var svuTg = s(&ivuTg, &mvuTg, nil, kL, &evuTg)
+var sCrVq = f("member", &iPrDD, nil, nil, ks, &eCrVq)
+var sRFyc = s(&iRFyc, nil, nil, ks, &eRFyc)
+var sJyCi = s(&iJyCi, &mJyCi, nil, kL, &eJyCi)
+var saMgD = f("member", &iQLgV, &mQLgV, nil, kT, &eaMgD)
 var szeQd = s(&izeQd, &mzeQd, nil, kT, &ezeQd)
 var sBVxk = f("findingId", &iELjV, nil, nil, ks, &eBVxk)
 var s4ljT = f("exploitable", &izjQY, &mzjQY, nil, ke, &e4ljT)
@@ -2421,9 +4044,9 @@ var sxF8y = f("name", &if78B, nil, nil, ks, &exF8y)
 var sXs5r = f("policyArn", &iOr6w, nil, nil, ks, &eXs5r)
 var srzNK = f("ruleIds", &inRrK, &mnRrK, nil, kL, &erzNK)
 var svzxG = f("status", &iTEPV, &mTEPV, nil, ke, &evzxG)
-var sy79H = f("expiresAt", &pTimestamp, nil, &t54, kt, &ey79H)
-var sKNoW = f("createdAt", &pTimestamp, nil, &t54, kt, &eKNoW)
-var syfC3 = f("updatedAt", &pTimestamp, nil, &t54, kt, &eyfC3)
+var sy79H = f("expiresAt", &pTimestamp, nil, &t85, kt, &ey79H)
+var sKNoW = f("createdAt", &pTimestamp, nil, &t85, kt, &eKNoW)
+var syfC3 = f("updatedAt", &pTimestamp, nil, &t85, kt, &eyfC3)
 var sbkV6 = s(&ibkV6, &mbkV6, nil, kL, &ebkV6)
 var svDJJ = f("member", &i90c9, &m90c9, nil, kT, &evDJJ)
 var sIkLb = s(&iIkLb, nil, nil, ks, &eIkLb)
@@ -2443,8 +4066,8 @@ var stGmg = f("id", &iIkLb, nil, nil, ks, &etGmg)
 var s48j0 = f("policyType", &ikdOV, &mkdOV, nil, ke, &e48j0)
 var sslxf = f("arn", &iE8uE, nil, nil, ks, &eslxf)
 var skxc9 = f("name", &i6xO3, nil, nil, ks, &ekxc9)
-var suTHN = f("createdAt", &pTimestamp, nil, &t54, kt, &euTHN)
-var sVs0d = f("updatedAt", &pTimestamp, nil, &t54, kt, &eVs0d)
+var suTHN = f("createdAt", &pTimestamp, nil, &t85, kt, &euTHN)
+var sVs0d = f("updatedAt", &pTimestamp, nil, &t85, kt, &eVs0d)
 var srrk2 = s(&irrk2, &mrrk2, nil, kT, &errk2)
 var sEzH5 = f("subjectRef", &ipMiA, nil, nil, ks, &eEzH5)
 var sYCoi = f("dimension", &i6HDf, &m6HDf, nil, ke, &eYCoi)
@@ -2471,6 +4094,7 @@ var spP3j = s(&ipP3j, &mpP3j, nil, kU, &epP3j)
 var s1DPT = f("github", &iju74, &mju74, nil, kT, &e1DPT)
 var sRCyq = f("gitlab", &ietNk, &metNk, nil, kT, &eRCyq)
 var s1WIl = f("s3", &iJQpW, &mJQpW, nil, kT, &e1WIl)
+var sCVQC = s(&iCVQC, nil, nil, ks, &eCVQC)
 var sPv6m = s(&iPv6m, &mPv6m, nil, kT, &ePv6m)
 var svNni = f("step", &pInteger, nil, nil, ki, &evNni)
 var sciXV = f("claim", &iMFUx, nil, nil, ks, &eciXV)
@@ -2478,7 +4102,7 @@ var sqYIh = f("source", &ipMiA, nil, nil, ks, &eqYIh)
 var sgdd8 = f("confidence", &i5SHI, nil, nil, kx, &egdd8)
 var sgoDn = s(&igoDn, &mgoDn, nil, kL, &egoDn)
 var siwd6 = f("member", &iPv6m, &mPv6m, nil, kT, &eiwd6)
-var sISqb = s(&iISqb, nil, &t55, ks, &eISqb)
+var sISqb = s(&iISqb, nil, &t86, ks, &eISqb)
 var sFcVR = s(&iFcVR, &mFcVR, nil, kT, &eFcVR)
 var s6VMo = f("patch", &ito0u, nil, nil, ks, &e6VMo)
 var s8S4o = f("format", &iasH6, &masH6, nil, ke, &e8S4o)
@@ -2487,10 +4111,10 @@ var sjGeT = f("patchSha256", &iqaaD, nil, nil, ks, &ejGeT)
 var stktv = s(&itktv, nil, nil, kT, &etktv)
 var se4xM = s(&ie4xM, nil, nil, ks, &ee4xM)
 var s0SVp = s(&i0SVp, nil, nil, ks, &e0SVp)
-var svunP = s(&ivunP, &mvunP, &t59, kT, &evunP)
+var svunP = s(&ivunP, &mvunP, &t90, kT, &evunP)
 var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
-var sShUz = s(&iShUz, nil, &t55, ks, &eShUz)
-var sWjNt = s(&iWjNt, nil, &t55, ks, &eWjNt)
+var sShUz = s(&iShUz, nil, &t86, ks, &eShUz)
+var sWjNt = s(&iWjNt, nil, &t86, ks, &eWjNt)
 var s1ZF5 = s(&i1ZF5, nil, nil, ks, &e1ZF5)
 var s3pk4 = s(&i3pk4, nil, nil, ks, &e3pk4)
 var sBU3s = s(&iBU3s, &mBU3s, nil, kT, &eBU3s)
@@ -2505,7 +4129,7 @@ var sQnRI = f("member", &iBU3s, &mBU3s, nil, kT, &eQnRI)
 var sMRnk = s(&iMRnk, &mMRnk, nil, kT, &eMRnk)
 var sMu0a = f("bucket", &ipRbE, nil, nil, ks, &eMu0a)
 var smEhr = f("roleArn", &ikREK, nil, nil, ks, &emEhr)
-var sXijY = f("externalId", &idHao, nil, &t57, ks, &eXijY)
+var sXijY = f("externalId", &idHao, nil, &t88, ks, &eXijY)
 var sJQpW = s(&iJQpW, &mJQpW, nil, kT, &eJQpW)
 var sY5Ao = f("bucket", &ipRbE, nil, nil, ks, &eY5Ao)
 var slHa7 = f("roleArn", &ikREK, nil, nil, ks, &elHa7)
@@ -2534,8 +4158,32 @@ var sFEmB = f("WAITING_FOR_SCAN", &pUnit, nil, nil, kT, &eFEmB)
 var s3GIi = f("SCANNING", &pUnit, nil, nil, kT, &e3GIi)
 var sh1Pp = f("SUCCEEDED", &pUnit, nil, nil, kT, &eh1Pp)
 var s0A4v = f("FAILED", &pUnit, nil, nil, kT, &e0A4v)
+var seTWE = s(&ieTWE, nil, &t86, ks, &eeTWE)
+var sD0h6 = s(&iD0h6, nil, &t86, ks, &eD0h6)
+var s3MQf = s(&i3MQf, nil, &t86, ks, &e3MQf)
+var sobij = s(&iobij, nil, &t86, ks, &eobij)
+var sdp6z = s(&idp6z, nil, &t86, ks, &edp6z)
+var s1RPu = s(&i1RPu, nil, &t86, ks, &e1RPu)
+var sGxCr = s(&iGxCr, nil, &t86, ks, &eGxCr)
+var ss6W0 = s(&is6W0, nil, &t86, ks, &es6W0)
+var soO8z = s(&ioO8z, nil, &t86, ks, &eoO8z)
+var sJW4I = s(&iJW4I, nil, &t86, ks, &eJW4I)
+var sX13m = s(&iX13m, nil, &t86, ks, &eX13m)
+var sP0Aq = s(&iP0Aq, nil, &t86, ks, &eP0Aq)
+var sVYag = s(&iVYag, nil, &t86, ks, &eVYag)
+var swTmS = s(&iwTmS, nil, &t86, ks, &ewTmS)
+var svq9h = s(&ivq9h, nil, &t86, ks, &evq9h)
+var s1frm = s(&i1frm, nil, &t86, ks, &e1frm)
+var swkzP = s(&iwkzP, nil, &t86, ks, &ewkzP)
+var sn1F6 = s(&in1F6, nil, &t86, ks, &en1F6)
+var sNniF = s(&iNniF, nil, &t86, ks, &eNniF)
+var swRsI = s(&iwRsI, nil, &t86, ks, &ewRsI)
+var s5Mwk = s(&i5Mwk, nil, &t86, ks, &e5Mwk)
+var sokEt = s(&iokEt, &mokEt, &t86, kL, &eokEt)
+var sKpJd = f("member", &pString, nil, nil, ks, &eKpJd)
+var sCAPL = s(&iCAPL, nil, &t86, ks, &eCAPL)
 var sIfy4 = s(&iIfy4, nil, nil, ks, &eIfy4)
-var s0a0b = s(&i0a0b, &m0a0b, &t60, kT, &e0a0b)
+var s0a0b = s(&i0a0b, &m0a0b, &t91, kT, &e0a0b)
 var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
 var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
 var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
@@ -2636,6 +4284,17 @@ var smj3F = f("basis", &i8iaF, &m8iaF, nil, ke, &emj3F)
 var sGmJb = f("reason", &iMFUx, nil, nil, ks, &eGmJb)
 var sDCTr = f("missingInfo", &iMFUx, nil, nil, ks, &eDCTr)
 var srfFU = s(&irfFU, nil, nil, ks, &erfFU)
+var sMn17 = s(&iMn17, &mMn17, nil, ke, &eMn17)
+var sNsMo = f("SPOOFING", &pUnit, nil, nil, kT, &eNsMo)
+var snNJO = f("TAMPERING", &pUnit, nil, nil, kT, &enNJO)
+var sGhc8 = f("REPUDIATION", &pUnit, nil, nil, kT, &eGhc8)
+var s46LR = f("INFORMATION_DISCLOSURE", &pUnit, nil, nil, kT, &e46LR)
+var sLVBg = f("DENIAL_OF_SERVICE", &pUnit, nil, nil, kT, &eLVBg)
+var szVwo = f("ELEVATION_OF_PRIVILEGE", &pUnit, nil, nil, kT, &ezVwo)
+var sNyRt = s(&iNyRt, &mNyRt, nil, kL, &eNyRt)
+var sS1nl = f("member", &iMn17, &mMn17, nil, ke, &eS1nl)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
 var suk51 = s(&iuk51, &muk51, nil, kT, &euk51)
 var sYLX2 = f("name", &i6xO3, nil, nil, ks, &eYLX2)
 var s2tEZ = f("description", &iRw9t, nil, nil, ks, &e2tEZ)
@@ -2646,7 +4305,7 @@ var s2CRh = f("policyArn", &iOr6w, nil, nil, ks, &e2CRh)
 var sYPwI = f("ruleIds", &inRrK, &mnRrK, nil, kL, &eYPwI)
 var sv6gC = f("package", &iarVr, &marVr, nil, kT, &ev6gC)
 var sRi6y = f("justification", &i9EPr, nil, nil, ks, &eRi6y)
-var sc0VJ = f("expiresAt", &pTimestamp, nil, &t54, kt, &ec0VJ)
+var sc0VJ = f("expiresAt", &pTimestamp, nil, &t85, kt, &ec0VJ)
 var skdOV = s(&ikdOV, &mkdOV, nil, ke, &ekdOV)
 var s1JcA = f("CUSTOMER_MANAGED", &pUnit, nil, nil, kT, &e1JcA)
 var sdiKU = f("SERVICE_MANAGED", &pUnit, nil, nil, kT, &ediKU)
@@ -2658,18 +4317,58 @@ var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
 var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
 var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
 var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
-var sOkKV = s(&iOkKV, &mOkKV, &t61, kT, &eOkKV)
+var saMwP = s(&iaMwP, &maMwP, nil, kT, &eaMwP)
+var sjk4L = f("targetDomainId", &iLll4, nil, nil, ks, &ejk4L)
+var shHtT = f("domainName", &pString, nil, nil, ks, &ehHtT)
+var sDiWA = f("createdAt", &pTimestamp, nil, &t85, kt, &eDiWA)
+var svaaM = f("verifiedAt", &pTimestamp, nil, &t85, kt, &evaaM)
+var sImxo = f("verificationStatus", &iLWXA, &mLWXA, nil, ke, &eImxo)
+var s1zdU = f("verificationStatusReason", &pString, nil, nil, ks, &e1zdU)
+var sOlvS = f("verificationDetails", &iG5iy, &mG5iy, nil, kT, &eOlvS)
+var sfA0O = s(&ifA0O, &mfA0O, nil, ke, &efA0O)
+var smChO = f("TXT", &pUnit, nil, nil, kT, &emChO)
+var sRnFO = s(&iRnFO, &mRnFO, nil, kT, &eRnFO)
+var sJn74 = f("token", &pString, nil, nil, ks, &eJn74)
+var shLqr = f("dnsRecordName", &pString, nil, nil, ks, &ehLqr)
+var s6ZSe = f("dnsRecordType", &ifA0O, &mfA0O, nil, ke, &e6ZSe)
+var sVyL7 = s(&iVyL7, &mVyL7, nil, kT, &eVyL7)
+var s25UL = f("token", &pString, nil, nil, ks, &e25UL)
+var sqVD5 = f("routePath", &pString, nil, nil, ks, &eqVD5)
+var sLll4 = s(&iLll4, nil, nil, ks, &eLll4)
+var sTqh5 = s(&iTqh5, &mTqh5, nil, kL, &eTqh5)
+var s0qyP = f("member", &pString, nil, nil, ks, &e0qyP)
+var sXmqL = s(&iXmqL, &mXmqL, nil, kL, &eXmqL)
+var s0oJ6 = f("member", &iaMwP, &maMwP, nil, kT, &e0oJ6)
+var sLWXA = s(&iLWXA, &mLWXA, nil, ke, &eLWXA)
+var sIhr5 = f("PENDING", &pUnit, nil, nil, kT, &eIhr5)
+var sRMx9 = f("VERIFIED", &pUnit, nil, nil, kT, &eRMx9)
+var sRXGs = f("FAILED", &pUnit, nil, nil, kT, &eRXGs)
+var s01fS = f("UNREACHABLE", &pUnit, nil, nil, kT, &e01fS)
+var sWDct = s(&iWDct, &mWDct, nil, kT, &eWDct)
+var smgHZ = f("targetDomainId", &iLll4, nil, nil, ks, &emgHZ)
+var stkWr = f("domainName", &pString, nil, nil, ks, &etkWr)
+var sMsKQ = f("verificationStatus", &iLWXA, &mLWXA, nil, ke, &eMsKQ)
+var sbKpt = s(&ibKpt, &mbKpt, nil, kL, &ebKpt)
+var szdoq = f("member", &iWDct, &mWDct, nil, kT, &ezdoq)
+var sG5iy = s(&iG5iy, &mG5iy, nil, kT, &eG5iy)
+var sOkPR = f("method", &ivt2M, &mvt2M, nil, ke, &eOkPR)
+var sKXAt = f("dnsTxt", &iRnFO, &mRnFO, nil, kT, &eKXAt)
+var s81Nw = f("httpRoute", &iVyL7, &mVyL7, nil, kT, &e81Nw)
+var sOkKV = s(&iOkKV, &mOkKV, &t92, kT, &eOkKV)
 var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
 var sSr8I = s(&iSr8I, &mSr8I, nil, kT, &eSr8I)
 var sK19T = f("sourceConfiguration", &i3Q5b, &m3Q5b, nil, kT, &eK19T)
 var scTU9 = f("environmentConfiguration", &i0Bf4, &m0Bf4, nil, kT, &ecTU9)
 var sWw3H = s(&iWw3H, &mWw3H, nil, kT, &eWw3H)
 var snKrf = f("codeConfiguration", &iSr8I, &mSr8I, nil, kT, &enKrf)
+var s2pgB = f("pentestConfiguration", &ieDB8, &meDB8, nil, kT, &e2pgB)
 var snxzh = s(&inxzh, &mnxzh, nil, kU, &enxzh)
 var sslJB = f("s3", &ivR1Z, &mvR1Z, nil, kT, &eslJB)
 var svR1Z = s(&ivR1Z, &mvR1Z, nil, kT, &evR1Z)
 var sIhsy = f("roleArn", &ikREK, nil, nil, ks, &eIhsy)
-var szOWh = f("externalId", &idHao, nil, &t57, ks, &ezOWh)
+var szOWh = f("externalId", &idHao, nil, &t88, ks, &ezOWh)
+var sohZY = s(&iohZY, &mohZY, nil, kL, &eohZY)
+var sZuVM = f("member", &pString, nil, nil, ks, &eZuVM)
 var s5SHI = s(&i5SHI, nil, nil, kx, &e5SHI)
 var sHADv = s(&iHADv, &mHADv, nil, ke, &eHADv)
 var swuQr = f("SOURCE_READ", &pUnit, nil, nil, kT, &ewuQr)
@@ -2686,7 +4385,7 @@ var s1VwS = f("exploitArtifact", &ibFT2, &mbFT2, nil, kT, &e1VwS)
 var spsBd = f("executedProof", &iqqKm, &mqqKm, nil, kT, &epsBd)
 var sV9S5 = f("sourceAnalysis", &iOe2v, &mOe2v, nil, kT, &eV9S5)
 var sS7SP = f("perFindingResults", &iNg2D, &mNg2D, nil, kL, &eS7SP)
-var sOfYK = s(&iOfYK, &mOfYK, &t62, kT, &eOfYK)
+var sOfYK = s(&iOfYK, &mOfYK, &t93, kT, &eOfYK)
 var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
 var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
 var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
@@ -2789,7 +4488,7 @@ var sgT1Y = f("INFO", &pUnit, nil, nil, kT, &egT1Y)
 var s9V87 = f("NONE", &pUnit, nil, nil, kT, &e9V87)
 var s6lwi = f("UNKNOWN", &pUnit, nil, nil, kT, &e6lwi)
 var smuUL = s(&imuUL, &mmuUL, nil, kT, &emuUL)
-var saMGt = f("environmentId", &iRgdw, nil, &t63, ks, &eaMGt)
+var saMGt = f("environmentId", &iRgdw, nil, &t94, ks, &eaMGt)
 var sbEL8 = f("clientToken", &iGPhk, nil, nil, ks, &ebEL8)
 var si5sp = f("collectorArn", &ikf16, nil, nil, ks, &ei5sp)
 var sLKCV = f("collectorDataAccessRoleArn", &iTOIh, nil, nil, ks, &eLKCV)
@@ -2797,8 +4496,55 @@ var sMV2u = s(&iMV2u, &mMV2u, nil, kT, &eMV2u)
 var sgal6 = f("environmentId", &iRgdw, nil, nil, ks, &egal6)
 var svV2j = f("environmentArn", &ipmZy, nil, nil, ks, &evV2j)
 var sEcpm = f("associatedCollector", &i4OQx, &m4OQx, nil, kT, &eEcpm)
+var sc2gq = s(&ic2gq, &mc2gq, nil, kT, &ec2gq)
+var srwWG = f("pentestIds", &iAxNE, &mAxNE, nil, kL, &erwWG)
+var scuY9 = f("environmentId", &pString, nil, nil, ks, &ecuY9)
+var sh8Ww = s(&ih8Ww, &mh8Ww, nil, kT, &eh8Ww)
+var sYxjC = f("deleted", &ih0la, &mh0la, nil, kL, &eYxjC)
+var sf86g = f("failed", &iYo1t, &mYo1t, nil, kL, &ef86g)
+var ssQpu = s(&isQpu, &msQpu, nil, kT, &esQpu)
+var s1Zol = f("environmentId", &pString, nil, nil, ks, &e1Zol)
+var sKAfh = f("findingIds", &iINdS, &mINdS, nil, kL, &eKAfh)
+var ssBKC = s(&isBKC, &msBKC, nil, kT, &esBKC)
+var sWtKh = f("findings", &iGCCZ, &mGCCZ, nil, kL, &eWtKh)
+var s548v = f("notFound", &iINdS, &mINdS, nil, kL, &e548v)
+var s5UsH = s(&i5UsH, &m5UsH, nil, kT, &e5UsH)
+var sYsKa = f("pentestJobIds", &iVZu9, &mVZu9, nil, kL, &eYsKa)
+var sRXPN = f("environmentId", &pString, nil, nil, ks, &eRXPN)
+var sdAd0 = s(&idAd0, &mdAd0, nil, kT, &edAd0)
+var sbnBK = f("pentestJobs", &iG1Qx, &mG1Qx, nil, kL, &ebnBK)
+var ss5ve = f("notFound", &iVZu9, &mVZu9, nil, kL, &es5ve)
+var s6bMy = s(&i6bMy, &m6bMy, nil, kT, &e6bMy)
+var sraxv = f("environmentId", &pString, nil, nil, ks, &eraxv)
+var sO7HW = f("taskIds", &iUd9u, &mUd9u, nil, kL, &eO7HW)
+var sacFT = s(&iacFT, &macFT, nil, kT, &eacFT)
+var sumJI = f("tasks", &iBKiB, &mBKiB, nil, kL, &eumJI)
+var sSuM3 = f("notFound", &iUd9u, &mUd9u, nil, kL, &eSuM3)
+var sEZi9 = s(&iEZi9, &mEZi9, nil, kT, &eEZi9)
+var sK34E = f("pentestIds", &iAxNE, &mAxNE, nil, kL, &eK34E)
+var sIbiY = f("environmentId", &pString, nil, nil, ks, &eIbiY)
+var sZ3i5 = s(&iZ3i5, &mZ3i5, nil, kT, &eZ3i5)
+var srfu8 = f("pentests", &ih0la, &mh0la, nil, kL, &erfu8)
+var sjVlX = f("notFound", &iAxNE, &mAxNE, nil, kL, &ejVlX)
+var sZqCm = s(&iZqCm, &mZqCm, nil, kT, &eZqCm)
+var synWP = f("pentestThreatModelRunIds", &iwGCy, &mwGCy, nil, kL, &eynWP)
+var sQIfl = f("environmentId", &pString, nil, nil, ks, &eQIfl)
+var sK9Xq = s(&iK9Xq, &mK9Xq, nil, kT, &eK9Xq)
+var sCPtS = f("pentestThreatModelRuns", &iVRkO, &mVRkO, nil, kL, &eCPtS)
+var sdp0w = f("notFound", &iwGCy, &mwGCy, nil, kL, &edp0w)
+var swAWh = s(&iwAWh, &mwAWh, nil, kT, &ewAWh)
+var sz6Nd = f("threatIds", &iT0RU, &mT0RU, nil, kL, &ez6Nd)
+var sIxWU = f("environmentId", &pString, nil, nil, ks, &eIxWU)
+var sxyW9 = s(&ixyW9, &mxyW9, nil, kT, &exyW9)
+var sdcpn = f("threats", &icXnq, &mcXnq, nil, kL, &edcpn)
+var sVeil = f("notFound", &iT0RU, &mT0RU, nil, kL, &eVeil)
+var sIDLi = s(&iIDLi, &mIDLi, nil, kT, &eIDLi)
+var sKiYu = f("targetDomainIds", &iTqh5, &mTqh5, nil, kL, &eKiYu)
+var s3Mtf = s(&i3Mtf, &m3Mtf, nil, kT, &e3Mtf)
+var sampm = f("targetDomains", &iXmqL, &mXmqL, nil, kL, &eampm)
+var supvQ = f("notFound", &iTqh5, &mTqh5, nil, kL, &eupvQ)
 var sh1nR = s(&ih1nR, &mh1nR, nil, kT, &eh1nR)
-var sZhQH = f("environmentId", &iRgdw, nil, &t63, ks, &eZhQH)
+var sZhQH = f("environmentId", &iRgdw, nil, &t94, ks, &eZhQH)
 var saLqF = f("ocsfDocument", &pDocument, nil, nil, kd, &eaLqF)
 var sqHgi = f("clientToken", &iKNGs, nil, nil, ks, &eqHgi)
 var sfH5D = s(&ifH5D, &mfH5D, nil, kT, &efH5D)
@@ -2806,30 +4552,34 @@ var sFsIX = f("findingId", &iELjV, nil, nil, ks, &eFsIX)
 var svNdw = f("findingArn", &iVhff, nil, nil, ks, &evNdw)
 var sAwus = f("title", &i781V, nil, nil, ks, &eAwus)
 var sEh73 = f("status", &iAqDN, &mAqDN, nil, ke, &eEh73)
-var s5yGg = f("createdAt", &pTimestamp, nil, &t54, kt, &e5yGg)
+var s5yGg = f("createdAt", &pTimestamp, nil, &t85, kt, &e5yGg)
 var s6PF0 = s(&i6PF0, &m6PF0, nil, kT, &e6PF0)
-var smu5M = f("environmentId", &iRgdw, nil, &t63, ks, &emu5M)
+var smu5M = f("environmentId", &iRgdw, nil, &t94, ks, &emu5M)
 var sblYS = f("clientToken", &ii9Nq, nil, nil, ks, &eblYS)
 var sShbl = s(&iShbl, &mShbl, nil, kT, &eShbl)
 var sjHEU = f("scan", &iCIC2, &mCIC2, nil, kT, &ejHEU)
 var s0fRb = s(&i0fRb, &m0fRb, nil, kT, &e0fRb)
 var s99QM = f("type", &igdu1, &mgdu1, nil, ke, &e99QM)
-var skVE6 = f("kubernetesClusterRole", &iR0EU, &mR0EU, &t64, kT, &ekVE6)
+var skVE6 = f("kubernetesClusterRole", &iR0EU, &mR0EU, &t95, kT, &ekVE6)
 var sEE8y = f("clientToken", &i3mZM, nil, nil, ks, &eEE8y)
+var sWw08 = f("tags", &i3suJ, &m3suJ, nil, kM, &eWw08)
 var sORPC = s(&iORPC, &mORPC, nil, kT, &eORPC)
 var sWlN1 = f("collectorId", &icWLi, nil, nil, ks, &eWlN1)
 var shXq3 = f("collectorArn", &ivPM3, nil, nil, ks, &ehXq3)
 var swk8J = f("type", &igdu1, &mgdu1, nil, ke, &ewk8J)
 var sUTqe = f("status", &iBsGC, &mBsGC, nil, ke, &eUTqe)
-var s7JF6 = f("createdAt", &pTimestamp, nil, &t54, kt, &e7JF6)
+var s7JF6 = f("createdAt", &pTimestamp, nil, &t85, kt, &e7JF6)
+var sRybk = f("tags", &i3suJ, &m3suJ, nil, kM, &eRybk)
 var suLiS = s(&iuLiS, &muLiS, nil, kT, &euLiS)
 var sS2cy = f("name", &iGJ2L, nil, nil, ks, &eS2cy)
 var sHztb = f("configuration", &iPfEQ, &mPfEQ, nil, kT, &eHztb)
+var sz00p = f("tags", &i3suJ, &m3suJ, nil, kM, &ez00p)
 var s4o7l = s(&i4o7l, &m4o7l, nil, kT, &e4o7l)
 var sQrD7 = f("environmentId", &iRgdw, nil, nil, ks, &eQrD7)
 var sazGp = f("environmentArn", &ipmZy, nil, nil, ks, &eazGp)
 var sSTzy = f("status", &iNfkR, &mNfkR, nil, ke, &eSTzy)
-var sYJuh = f("createdAt", &pTimestamp, nil, &t54, kt, &eYJuh)
+var sYJuh = f("createdAt", &pTimestamp, nil, &t85, kt, &eYJuh)
+var sTcyp = f("tags", &i3suJ, &m3suJ, nil, kM, &eTcyp)
 var s7qYe = s(&i7qYe, &m7qYe, nil, kT, &e7qYe)
 var sxjoh = f("clientToken", &i8Mtm, nil, nil, ks, &exjoh)
 var sGZSS = f("name", &iOMjA, nil, nil, ks, &eGZSS)
@@ -2839,7 +4589,7 @@ var sYk9a = f("tags", &i3suJ, &m3suJ, nil, kM, &eYk9a)
 var sR50q = s(&iR50q, &mR50q, nil, kT, &eR50q)
 var skDyH = f("integrationId", &iDPdd, nil, nil, ks, &ekDyH)
 var sZXz9 = f("integrationArn", &izFPX, nil, nil, ks, &eZXz9)
-var shMsa = f("createdAt", &pTimestamp, nil, &t54, kt, &ehMsa)
+var shMsa = f("createdAt", &pTimestamp, nil, &t85, kt, &ehMsa)
 var sBJv1 = f("kmsKeyId", &iKbe2, nil, nil, ks, &eBJv1)
 var sSPWR = f("tags", &i3suJ, &m3suJ, nil, kM, &eSPWR)
 var sXz0P = s(&iXz0P, &mXz0P, nil, kT, &eXz0P)
@@ -2852,6 +4602,32 @@ var sCBke = f("evaluatedAction", &ibx9d, &mbx9d, nil, ke, &eCBke)
 var s9S0O = f("enforcementAction", &ibx9d, &mbx9d, nil, ke, &e9S0O)
 var svcPU = f("enforcementMode", &iVCnp, &mVCnp, nil, ke, &evcPU)
 var s2t5M = f("reason", &iz8GC, &mz8GC, nil, ke, &e2t5M)
+var sGLrN = s(&iGLrN, &mGLrN, nil, kT, &eGLrN)
+var s8kQu = f("title", &pString, nil, nil, ks, &e8kQu)
+var slbGt = f("assets", &iM6oz, &mM6oz, nil, kT, &elbGt)
+var seUz3 = f("excludeRiskTypes", &iGjBt, &mGjBt, nil, kL, &eeUz3)
+var senLx = f("serviceRole", &i0NpG, nil, nil, ks, &eenLx)
+var sr1WC = f("logConfig", &iD8ot, &mD8ot, nil, kT, &er1WC)
+var sP04C = f("environmentId", &pString, nil, nil, ks, &eP04C)
+var siVZN = f("networkTrafficConfig", &i8vyt, &m8vyt, nil, kT, &eiVZN)
+var srmEU = f("codeRemediationStrategy", &iNquz, &mNquz, nil, ke, &ermEU)
+var smYn2 = f("threatModelingStrategy", &i5ZFg, &m5ZFg, nil, ke, &emYn2)
+var sGbCq = f("cleanUpStrategy", &iIFQl, &mIFQl, nil, ke, &eGbCq)
+var scVwM = f("disableManagedSkills", &iL7Q8, &mL7Q8, nil, kL, &ecVwM)
+var s0FCD = f("vpcConfig", &iBMQu, &mBMQu, nil, kT, &e0FCD)
+var spoeA = f("maxTaskHours", &pDouble, nil, nil, kx, &epoeA)
+var sV7Ry = s(&iV7Ry, &mV7Ry, nil, kT, &eV7Ry)
+var soJQm = f("pentestId", &pString, nil, nil, ks, &eoJQm)
+var sHV6i = f("title", &pString, nil, nil, ks, &eHV6i)
+var s7tpT = f("createdAt", &pTimestamp, nil, &t85, kt, &e7tpT)
+var sN8tK = f("updatedAt", &pTimestamp, nil, &t85, kt, &eN8tK)
+var sQUgM = f("assets", &iM6oz, &mM6oz, nil, kT, &eQUgM)
+var ssN7t = f("excludeRiskTypes", &iGjBt, &mGjBt, nil, kL, &esN7t)
+var sOfgg = f("logConfig", &iD8ot, &mD8ot, nil, kT, &eOfgg)
+var seTNS = f("serviceRole", &i0NpG, nil, nil, ks, &eeTNS)
+var saEwk = f("environmentId", &pString, nil, nil, ks, &eaEwk)
+var sslsw = f("cleanUpStrategy", &iIFQl, &mIFQl, nil, ke, &eslsw)
+var sr3vg = f("maxTaskHours", &pDouble, nil, nil, kx, &er3vg)
 var sreY6 = s(&ireY6, &mreY6, nil, kT, &ereY6)
 var sSYoH = f("exception", &iqMd4, &mqMd4, nil, kT, &eSYoH)
 var ssVWE = f("tags", &i3suJ, &m3suJ, nil, kM, &esVWE)
@@ -2861,8 +4637,8 @@ var skU4X = f("id", &iXbXR, nil, nil, ks, &ekU4X)
 var s7YQK = f("arn", &iCvUo, nil, nil, ks, &e7YQK)
 var s9kaX = f("exception", &iqMd4, &mqMd4, nil, kT, &e9kaX)
 var sfyko = f("status", &iTEPV, &mTEPV, nil, ke, &efyko)
-var sdI6H = f("createdAt", &pTimestamp, nil, &t54, kt, &edI6H)
-var sb2qu = f("updatedAt", &pTimestamp, nil, &t54, kt, &eb2qu)
+var sdI6H = f("createdAt", &pTimestamp, nil, &t85, kt, &edI6H)
+var sb2qu = f("updatedAt", &pTimestamp, nil, &t85, kt, &eb2qu)
 var s4DoH = f("tags", &i3suJ, &m3suJ, nil, kM, &e4DoH)
 var s22XS = s(&i22XS, &m22XS, nil, kT, &e22XS)
 var seUrh = f("policy", &iuk51, &muk51, nil, kT, &eeUrh)
@@ -2872,25 +4648,41 @@ var sAUP5 = s(&iAUP5, &mAUP5, nil, kT, &eAUP5)
 var smUcF = f("id", &iIkLb, nil, nil, ks, &emUcF)
 var sKvcl = f("arn", &iE8uE, nil, nil, ks, &eKvcl)
 var suHGc = f("policy", &iuk51, &muk51, nil, kT, &euHGc)
-var s6BYQ = f("createdAt", &pTimestamp, nil, &t54, kt, &e6BYQ)
-var sSjz9 = f("updatedAt", &pTimestamp, nil, &t54, kt, &eSjz9)
+var s6BYQ = f("createdAt", &pTimestamp, nil, &t85, kt, &e6BYQ)
+var sSjz9 = f("updatedAt", &pTimestamp, nil, &t85, kt, &eSjz9)
 var syPeP = f("tags", &i3suJ, &m3suJ, nil, kM, &eyPeP)
+var srNAt = s(&irNAt, &mrNAt, nil, kT, &erNAt)
+var snlDE = f("targetDomainName", &pString, nil, nil, ks, &enlDE)
+var sOHHu = f("verificationMethod", &ivt2M, &mvt2M, nil, ke, &eOHHu)
+var s23W5 = f("tags", &i3suJ, &m3suJ, nil, kM, &e23W5)
+var sfoxj = s(&ifoxj, &mfoxj, nil, kT, &efoxj)
+var sgRTp = f("targetDomainId", &iLll4, nil, nil, ks, &egRTp)
+var sDvfx = f("domainName", &pString, nil, nil, ks, &eDvfx)
+var sm7YI = f("verificationStatus", &iLWXA, &mLWXA, nil, ke, &em7YI)
+var sfvtJ = f("verificationStatusReason", &pString, nil, nil, ks, &efvtJ)
+var syXx0 = f("verificationDetails", &iG5iy, &mG5iy, nil, kT, &eyXx0)
+var sTbro = f("createdAt", &pTimestamp, nil, &t85, kt, &eTbro)
+var sAshU = f("verifiedAt", &pTimestamp, nil, &t85, kt, &eAshU)
 var sUM6h = s(&iUM6h, &mUM6h, nil, kT, &eUM6h)
-var suJ7N = f("collectorId", &icWLi, nil, &t63, ks, &euJ7N)
+var suJ7N = f("collectorId", &icWLi, nil, &t94, ks, &euJ7N)
 var s6Hjs = s(&i6Hjs, &m6Hjs, nil, kT, &e6Hjs)
-var sSrXI = f("environmentId", &iRgdw, nil, &t63, ks, &eSrXI)
+var sSrXI = f("environmentId", &iRgdw, nil, &t94, ks, &eSrXI)
 var s8Qfs = s(&i8Qfs, &m8Qfs, nil, kT, &e8Qfs)
-var shGMV = f("integrationId", &iDPdd, nil, &t63, ks, &ehGMV)
+var shGMV = f("integrationId", &iDPdd, nil, &t94, ks, &ehGMV)
 var soJK7 = s(&ioJK7, &moJK7, nil, kT, &eoJK7)
-var ssyte = f("id", &iXbXR, nil, &t63, ks, &esyte)
+var ssyte = f("id", &iXbXR, nil, &t94, ks, &esyte)
 var sJtIh = s(&iJtIh, &mJtIh, nil, kT, &eJtIh)
-var skmMm = f("id", &iIkLb, nil, &t63, ks, &ekmMm)
+var skmMm = f("id", &iIkLb, nil, &t94, ks, &ekmMm)
+var spdXx = s(&ipdXx, &mpdXx, nil, kT, &epdXx)
+var ssiZi = f("targetDomainId", &iLll4, nil, &t94, ks, &esiZi)
+var sUUTM = s(&iUUTM, &mUUTM, nil, kT, &eUUTM)
+var sZNR3 = f("targetDomainId", &iLll4, nil, nil, ks, &eZNR3)
 var sPqlJ = s(&iPqlJ, &mPqlJ, nil, kT, &ePqlJ)
-var sNevj = f("environmentId", &iRgdw, nil, &t63, ks, &eNevj)
+var sNevj = f("environmentId", &iRgdw, nil, &t94, ks, &eNevj)
 var sun4f = f("collectorArn", &ikf16, nil, nil, ks, &eun4f)
 var szbCQ = s(&izbCQ, &mzbCQ, nil, kT, &ezbCQ)
-var snaSW = f("environmentId", &iRgdw, nil, &t63, ks, &enaSW)
-var sN1k9 = f("findingId", &iELjV, nil, &t63, ks, &eN1k9)
+var snaSW = f("environmentId", &iRgdw, nil, &t94, ks, &enaSW)
+var sN1k9 = f("findingId", &iELjV, nil, &t94, ks, &eN1k9)
 var sFbEo = s(&iFbEo, &mFbEo, nil, kT, &eFbEo)
 var syE18 = f("type", &id2yu, &md2yu, nil, ke, &eyE18)
 var sqWWd = f("title", &i781V, nil, nil, ks, &eqWWd)
@@ -2921,7 +4713,7 @@ var s2UmM = f("productVendorName", &iC5Lg, nil, nil, ks, &e2UmM)
 var sWys3 = f("productVersion", &iC5Lg, nil, nil, ks, &eWys3)
 var s2cJ1 = f("sourceStatus", &iC5Lg, nil, nil, ks, &e2cJ1)
 var sEsNY = f("sourceStatusId", &pInteger, nil, nil, ki, &eEsNY)
-var s8xO4 = f("firstSeenAt", &pTimestamp, nil, &t54, kt, &e8xO4)
+var s8xO4 = f("firstSeenAt", &pTimestamp, nil, &t85, kt, &e8xO4)
 var soPhB = f("findingTypes", &inz0a, &mnz0a, nil, kL, &eoPhB)
 var sPzvh = f("vulnerabilities", &iUx1J, &mUx1J, nil, kL, &ePzvh)
 var sT2jV = f("resources", &ipvV8, &mpvV8, nil, kL, &eT2jV)
@@ -2931,22 +4723,22 @@ var sSffQ = f("findingArn", &iVhff, nil, nil, ks, &eSffQ)
 var sVTi0 = f("environmentId", &iRgdw, nil, nil, ks, &eVTi0)
 var stZm6 = f("source", &iHx82, nil, nil, ks, &etZm6)
 var szTgM = f("sourceFindingId", &irfFU, nil, nil, ks, &ezTgM)
-var sbGir = f("reportedAt", &pTimestamp, nil, &t54, kt, &ebGir)
+var sbGir = f("reportedAt", &pTimestamp, nil, &t85, kt, &ebGir)
 var sRcYW = f("status", &iAqDN, &mAqDN, nil, ke, &eRcYW)
-var sqeov = f("statusUpdatedAt", &pTimestamp, nil, &t54, kt, &eqeov)
-var sikun = f("createdAt", &pTimestamp, nil, &t54, kt, &eikun)
+var sqeov = f("statusUpdatedAt", &pTimestamp, nil, &t85, kt, &eqeov)
+var sikun = f("createdAt", &pTimestamp, nil, &t85, kt, &eikun)
 var s0UNf = f("scanRunId", &ij2aU, nil, nil, ks, &e0UNf)
 var siHDp = f("statusMessage", &i4jvp, nil, nil, ks, &eiHDp)
 var snRDP = f("discardReason", &isFcH, &msFcH, nil, ke, &enRDP)
 var sxPG9 = f("discardReasoning", &i4jvp, nil, nil, ks, &exPG9)
 var sl26W = f("duplicateOfIssueId", &iDvEl, nil, nil, ks, &el26W)
 var sW3I9 = f("createdIssueId", &iDvEl, nil, nil, ks, &eW3I9)
-var sYWX5 = f("completedAt", &pTimestamp, nil, &t54, kt, &eYWX5)
+var sYWX5 = f("completedAt", &pTimestamp, nil, &t85, kt, &eYWX5)
 var syyJV = f("notPursuedReason", &iqLg8, &mqLg8, nil, ke, &eyyJV)
 var sdT5c = s(&idT5c, &mdT5c, nil, kT, &edT5c)
-var sT35H = f("environmentId", &iRgdw, nil, &t63, ks, &eT35H)
-var stvXX = f("issueId", &iDvEl, nil, &t63, ks, &etvXX)
-var s4C8K = f("artifactId", &iaL4Y, nil, &t63, ks, &e4C8K)
+var sT35H = f("environmentId", &iRgdw, nil, &t94, ks, &eT35H)
+var stvXX = f("issueId", &iDvEl, nil, &t94, ks, &etvXX)
+var s4C8K = f("artifactId", &iaL4Y, nil, &t94, ks, &e4C8K)
 var svCgs = s(&ivCgs, &mvCgs, nil, kT, &evCgs)
 var ss6I0 = f("artifactId", &iaL4Y, nil, nil, ks, &es6I0)
 var sQ0q4 = f("artifactType", &iAaQ5, &mAaQ5, nil, ke, &eQ0q4)
@@ -2954,10 +4746,10 @@ var sBtXm = f("mediaType", &iFY0v, nil, nil, ks, &eBtXm)
 var sjVq6 = f("body", &i7Nmz, &m7Nmz, nil, kU, &ejVq6)
 var smoTg = f("metadata", &pDocument, nil, nil, kd, &emoTg)
 var snAG9 = f("producer", &iRwum, &mRwum, nil, kT, &enAG9)
-var sBAFw = f("createdAt", &pTimestamp, nil, &t54, kt, &eBAFw)
+var sBAFw = f("createdAt", &pTimestamp, nil, &t85, kt, &eBAFw)
 var spgF8 = s(&ipgF8, &mpgF8, nil, kT, &epgF8)
-var s38VE = f("environmentId", &iRgdw, nil, &t63, ks, &e38VE)
-var swGMu = f("issueId", &iDvEl, nil, &t63, ks, &ewGMu)
+var s38VE = f("environmentId", &iRgdw, nil, &t94, ks, &e38VE)
+var swGMu = f("issueId", &iDvEl, nil, &t94, ks, &ewGMu)
 var sUnSX = s(&iUnSX, &mUnSX, nil, kT, &eUnSX)
 var sFq7T = f("issueId", &iDvEl, nil, nil, ks, &eFq7T)
 var sV4Zz = f("issueArn", &ie111, nil, nil, ks, &eV4Zz)
@@ -2972,101 +4764,103 @@ var sS9DO = f("status", &iwX9C, &mwX9C, nil, ke, &eS9DO)
 var sKvRp = f("phase", &ixaMP, &mxaMP, nil, ke, &eKvRp)
 var sAYuZ = f("statusReason", &itgjT, &mtgjT, nil, ke, &eAYuZ)
 var sP7N6 = f("statusMessage", &iBv1b, nil, nil, ks, &eP7N6)
-var slLq8 = f("statusUpdatedAt", &pTimestamp, nil, &t54, kt, &elLq8)
-var shLXD = f("createdAt", &pTimestamp, nil, &t54, kt, &ehLXD)
-var sdQQk = f("updatedAt", &pTimestamp, nil, &t54, kt, &edQQk)
+var slLq8 = f("statusUpdatedAt", &pTimestamp, nil, &t85, kt, &elLq8)
+var shLXD = f("createdAt", &pTimestamp, nil, &t85, kt, &ehLXD)
+var sdQQk = f("updatedAt", &pTimestamp, nil, &t85, kt, &edQQk)
 var sKeBr = f("evidenceAvailability", &iejmP, &mejmP, nil, ke, &eKeBr)
 var sz799 = f("patchDelivery", &idU1p, &mdU1p, nil, kT, &ez799)
 var soUCN = s(&ioUCN, &moUCN, nil, kT, &eoUCN)
-var spuJA = f("environmentId", &iRgdw, nil, &t63, ks, &epuJA)
-var s2OZ1 = f("scanRunId", &ij2aU, nil, &t63, ks, &e2OZ1)
+var spuJA = f("environmentId", &iRgdw, nil, &t94, ks, &epuJA)
+var s2OZ1 = f("scanRunId", &ij2aU, nil, &t94, ks, &e2OZ1)
 var son0r = s(&ion0r, &mon0r, nil, kT, &eon0r)
 var ss5IP = f("scan", &ibyuK, &mbyuK, nil, kT, &es5IP)
 var suLAA = s(&iuLAA, &muLAA, nil, kT, &euLAA)
-var sMO8d = f("accountId", &i4vtH, nil, &t65, ks, &eMO8d)
-var siqTF = f("collectorId", &icWLi, nil, &t63, ks, &eiqTF)
-var sypLp = f("environmentArn", &ipmZy, nil, &t66, ks, &eypLp)
+var sMO8d = f("accountId", &i4vtH, nil, &t96, ks, &eMO8d)
+var siqTF = f("collectorId", &icWLi, nil, &t94, ks, &eiqTF)
+var sypLp = f("environmentArn", &ipmZy, nil, &t97, ks, &eypLp)
 var sRtnH = s(&iRtnH, nil, nil, kT, &eRtnH)
 var sbtlc = s(&ibtlc, &mbtlc, nil, kT, &ebtlc)
-var sTZhD = f("collectorId", &icWLi, nil, &t63, ks, &eTZhD)
+var sTZhD = f("collectorId", &icWLi, nil, &t94, ks, &eTZhD)
 var sfMW7 = s(&ifMW7, &mfMW7, nil, kT, &efMW7)
 var sryML = f("collectorId", &icWLi, nil, nil, ks, &eryML)
 var spugZ = f("collectorArn", &ivPM3, nil, nil, ks, &epugZ)
 var suxlc = f("type", &igdu1, &mgdu1, nil, ke, &euxlc)
 var sw7N0 = f("status", &iBsGC, &mBsGC, nil, ke, &ew7N0)
 var sXPJa = f("configRecorderArn", &imEkd, nil, nil, ks, &eXPJa)
-var sOZYd = f("kubernetesClusterRoleArn", &iWvMy, nil, &t64, ks, &eOZYd)
-var sidyj = f("createdAt", &pTimestamp, nil, &t54, kt, &eidyj)
-var sFWag = f("updatedAt", &pTimestamp, nil, &t54, kt, &eFWag)
+var sOZYd = f("kubernetesClusterRoleArn", &iWvMy, nil, &t95, ks, &eOZYd)
+var sidyj = f("createdAt", &pTimestamp, nil, &t85, kt, &eidyj)
+var sFWag = f("updatedAt", &pTimestamp, nil, &t85, kt, &eFWag)
+var sLY6n = f("tags", &i3suJ, &m3suJ, nil, kM, &eLY6n)
 var sS9JU = s(&iS9JU, &mS9JU, nil, kT, &eS9JU)
-var sr3QR = f("environmentId", &iRgdw, nil, &t63, ks, &er3QR)
+var sr3QR = f("environmentId", &iRgdw, nil, &t94, ks, &er3QR)
 var skP21 = s(&ikP21, &mkP21, nil, kT, &ekP21)
 var sQEqW = f("environmentId", &iRgdw, nil, nil, ks, &eQEqW)
 var soedN = f("environmentArn", &ipmZy, nil, nil, ks, &eoedN)
 var sKeOb = f("name", &iGJ2L, nil, nil, ks, &eKeOb)
 var sNiGw = f("status", &iNfkR, &mNfkR, nil, ke, &eNiGw)
 var syFNB = f("statusMessage", &iEQFj, nil, nil, ks, &eyFNB)
-var sxh6T = f("statusUpdatedAt", &pTimestamp, nil, &t54, kt, &exh6T)
-var sfqdu = f("createdAt", &pTimestamp, nil, &t54, kt, &efqdu)
-var sF8SX = f("updatedAt", &pTimestamp, nil, &t54, kt, &eF8SX)
+var sxh6T = f("statusUpdatedAt", &pTimestamp, nil, &t85, kt, &exh6T)
+var sfqdu = f("createdAt", &pTimestamp, nil, &t85, kt, &efqdu)
+var sF8SX = f("updatedAt", &pTimestamp, nil, &t85, kt, &eF8SX)
 var sLxBE = f("configuration", &i9e7x, &m9e7x, nil, kT, &eLxBE)
+var s0syo = f("tags", &i3suJ, &m3suJ, nil, kM, &e0syo)
 var s5SHu = s(&i5SHu, &m5SHu, nil, kT, &e5SHu)
-var sChcK = f("integrationId", &iDPdd, nil, &t63, ks, &eChcK)
+var sChcK = f("integrationId", &iDPdd, nil, &t94, ks, &eChcK)
 var sTgq1 = s(&iTgq1, &mTgq1, nil, kT, &eTgq1)
 var seEq9 = f("integrationId", &iDPdd, nil, nil, ks, &eeEq9)
 var sh5ew = f("integrationArn", &izFPX, nil, nil, ks, &eh5ew)
 var sDlSr = f("name", &iOMjA, nil, nil, ks, &eDlSr)
 var sfB3T = f("integrationType", &isLIZ, &msLIZ, nil, ke, &efB3T)
 var sWoat = f("providerDetails", &ipP3j, &mpP3j, nil, kU, &eWoat)
-var selgr = f("createdAt", &pTimestamp, nil, &t54, kt, &eelgr)
-var sUo13 = f("updatedAt", &pTimestamp, nil, &t54, kt, &eUo13)
+var selgr = f("createdAt", &pTimestamp, nil, &t85, kt, &eelgr)
+var sUo13 = f("updatedAt", &pTimestamp, nil, &t85, kt, &eUo13)
 var spkL7 = f("kmsKeyId", &iKbe2, nil, nil, ks, &epkL7)
 var snKcp = f("tags", &i3suJ, &m3suJ, nil, kM, &enKcp)
 var sUnpB = s(&iUnpB, &mUnpB, nil, kT, &eUnpB)
-var sAY5v = f("decisionId", &i8Abz, nil, &t63, ks, &eAY5v)
+var sAY5v = f("decisionId", &i8Abz, nil, &t94, ks, &eAY5v)
 var sz94U = s(&iz94U, &mz94U, nil, kT, &ez94U)
 var sTrQI = f("decisionId", &i8Abz, nil, nil, ks, &eTrQI)
-var s6t9O = f("evaluatedAt", &pTimestamp, nil, &t54, kt, &e6t9O)
-var sAFWJ = f("completedAt", &pTimestamp, nil, &t54, kt, &eAFWJ)
+var s6t9O = f("evaluatedAt", &pTimestamp, nil, &t85, kt, &e6t9O)
+var sAFWJ = f("completedAt", &pTimestamp, nil, &t85, kt, &eAFWJ)
 var sD16l = f("canonicalPurl", &ivtSs, nil, nil, ks, &eD16l)
 var sGD3w = f("evaluatedAction", &ibx9d, &mbx9d, nil, ke, &eGD3w)
 var sBzBA = f("enforcementAction", &ibx9d, &mbx9d, nil, ke, &eBzBA)
 var sbfiW = f("enforcementMode", &iVCnp, &mVCnp, nil, ke, &ebfiW)
 var somgB = f("reason", &iz8GC, &mz8GC, nil, ke, &eomgB)
 var s186K = s(&i186K, &m186K, nil, kT, &e186K)
-var soOEM = f("arn", &i3pk4, nil, &t67, ks, &eoOEM)
+var soOEM = f("arn", &i3pk4, nil, &t98, ks, &eoOEM)
 var s119K = s(&i119K, &m119K, nil, kT, &e119K)
 var sgApX = f("arn", &i3pk4, nil, nil, ks, &egApX)
-var snMLQ = f("policy", &iShUz, nil, &t57, ks, &enMLQ)
+var snMLQ = f("policy", &iShUz, nil, &t88, ks, &enMLQ)
 var sa80F = f("revisionId", &i1ZF5, nil, nil, ks, &ea80F)
 var sCfSQ = s(&iCfSQ, &mCfSQ, nil, kT, &eCfSQ)
-var sBp4H = f("id", &i6Nms, nil, &t63, ks, &eBp4H)
+var sBp4H = f("id", &i6Nms, nil, &t94, ks, &eBp4H)
 var sxZwn = s(&ixZwn, &mxZwn, nil, kT, &exZwn)
 var sJuOj = f("id", &i6Nms, nil, nil, ks, &eJuOj)
 var sBhdF = f("arn", &iRbd7, nil, nil, ks, &eBhdF)
 var sPca3 = f("managedBy", &iIfy4, nil, nil, ks, &ePca3)
 var sNdtM = f("policy", &iuk51, &muk51, nil, kT, &eNdtM)
 var sobGl = s(&iobGl, &mobGl, nil, kT, &eobGl)
-var sANfP = f("id", &iXbXR, nil, &t63, ks, &eANfP)
+var sANfP = f("id", &iXbXR, nil, &t94, ks, &eANfP)
 var s7GF4 = s(&i7GF4, &m7GF4, nil, kT, &e7GF4)
 var sW3JR = f("id", &iXbXR, nil, nil, ks, &eW3JR)
 var sCSg1 = f("arn", &iCvUo, nil, nil, ks, &eCSg1)
 var skJXX = f("exception", &iqMd4, &mqMd4, nil, kT, &ekJXX)
 var sX704 = f("status", &iTEPV, &mTEPV, nil, ke, &eX704)
-var sXsjf = f("createdAt", &pTimestamp, nil, &t54, kt, &eXsjf)
-var srb2T = f("updatedAt", &pTimestamp, nil, &t54, kt, &erb2T)
+var sXsjf = f("createdAt", &pTimestamp, nil, &t85, kt, &eXsjf)
+var srb2T = f("updatedAt", &pTimestamp, nil, &t85, kt, &erb2T)
 var so8fJ = f("tags", &i3suJ, &m3suJ, nil, kM, &eo8fJ)
 var sffAl = s(&iffAl, &mffAl, nil, kT, &effAl)
-var su3M7 = f("id", &iIkLb, nil, &t63, ks, &eu3M7)
+var su3M7 = f("id", &iIkLb, nil, &t94, ks, &eu3M7)
 var sMOGe = s(&iMOGe, &mMOGe, nil, kT, &eMOGe)
 var sSU6a = f("id", &iIkLb, nil, nil, ks, &eSU6a)
 var stfJ3 = f("arn", &iE8uE, nil, nil, ks, &etfJ3)
 var sTGeA = f("policy", &iuk51, &muk51, nil, kT, &eTGeA)
-var selnU = f("createdAt", &pTimestamp, nil, &t54, kt, &eelnU)
-var soeMg = f("updatedAt", &pTimestamp, nil, &t54, kt, &eoeMg)
+var selnU = f("createdAt", &pTimestamp, nil, &t85, kt, &eelnU)
+var soeMg = f("updatedAt", &pTimestamp, nil, &t85, kt, &eoeMg)
 var sydSm = f("tags", &i3suJ, &m3suJ, nil, kM, &eydSm)
 var sOeqt = s(&iOeqt, &mOeqt, nil, kT, &eOeqt)
-var s5ZlL = f("vulnerabilityId", &i7G24, nil, &t63, ks, &e5ZlL)
+var s5ZlL = f("vulnerabilityId", &i7G24, nil, &t94, ks, &e5ZlL)
 var sB2tT = s(&iB2tT, &mB2tT, nil, kT, &eB2tT)
 var sv4iq = f("id", &i7G24, nil, nil, ks, &ev4iq)
 var suHhk = f("malicious", &pBoolean, nil, nil, kz, &euHhk)
@@ -3076,46 +4870,46 @@ var sjHxi = f("description", &iSgqR, nil, nil, ks, &ejHxi)
 var sE3QH = f("cwes", &iCLWL, &mCLWL, nil, kL, &eE3QH)
 var sSUc8 = f("advisoryUrls", &iLLMN, &mLLMN, nil, kL, &eSUc8)
 var stwYY = s(&itwYY, &mtwYY, nil, kT, &etwYY)
-var sXe6m = f("environmentId", &iRgdw, nil, &t63, ks, &eXe6m)
-var seU3R = f("maxResults", &iXYwW, nil, &t68, ki, &eeU3R)
-var sb8vZ = f("nextToken", &iEW8R, nil, &t69, ks, &eb8vZ)
+var sXe6m = f("environmentId", &iRgdw, nil, &t94, ks, &eXe6m)
+var seU3R = f("maxResults", &iXYwW, nil, &t99, ki, &eeU3R)
+var sb8vZ = f("nextToken", &iEW8R, nil, &t100, ks, &eb8vZ)
 var sCiA0 = s(&iCiA0, &mCiA0, nil, kT, &eCiA0)
 var srs2M = f("associatedCollectors", &ip4Pg, &mp4Pg, nil, kL, &ers2M)
 var s2gsB = f("nextToken", &iEW8R, nil, nil, ks, &e2gsB)
 var s65QX = s(&i65QX, &m65QX, nil, kT, &e65QX)
-var sPC9J = f("collectorId", &icWLi, nil, &t63, ks, &ePC9J)
-var s5c2K = f("maxResults", &iXYwW, nil, &t68, ki, &e5c2K)
-var sFWYv = f("nextToken", &iEW8R, nil, &t69, ks, &eFWYv)
+var sPC9J = f("collectorId", &icWLi, nil, &t94, ks, &ePC9J)
+var s5c2K = f("maxResults", &iXYwW, nil, &t99, ki, &e5c2K)
+var sFWYv = f("nextToken", &iEW8R, nil, &t100, ks, &eFWYv)
 var soYPU = s(&ioYPU, &moYPU, nil, kT, &eoYPU)
 var slaFh = f("associatedEnvironments", &iRyCv, &mRyCv, nil, kL, &elaFh)
 var slnMw = f("nextToken", &iEW8R, nil, nil, ks, &elnMw)
 var sICEW = s(&iICEW, &mICEW, nil, kT, &eICEW)
-var sMRe6 = f("environmentId", &iRgdw, nil, &t63, ks, &eMRe6)
-var seX55 = f("maxResults", &iXYwW, nil, &t68, ki, &eeX55)
-var soAye = f("nextToken", &iEW8R, nil, &t69, ks, &eoAye)
+var sMRe6 = f("environmentId", &iRgdw, nil, &t94, ks, &eMRe6)
+var seX55 = f("maxResults", &iXYwW, nil, &t99, ki, &eeX55)
+var soAye = f("nextToken", &iEW8R, nil, &t100, ks, &eoAye)
 var sySfs = s(&iySfs, &mySfs, nil, kT, &eySfs)
 var sWTng = f("items", &i17O8, &m17O8, nil, kL, &eWTng)
 var sfMzl = f("nextToken", &iEW8R, nil, nil, ks, &efMzl)
 var sNQfP = s(&iNQfP, &mNQfP, nil, kT, &eNQfP)
-var sQCai = f("environmentId", &iRgdw, nil, &t63, ks, &eQCai)
-var sM42t = f("issueId", &iDvEl, nil, &t63, ks, &eM42t)
-var sK0hA = f("artifactType", &iAaQ5, &mAaQ5, &t70, ke, &eK0hA)
-var sg4RF = f("maxResults", &iXYwW, nil, &t68, ki, &eg4RF)
-var scz3U = f("nextToken", &iEW8R, nil, &t69, ks, &ecz3U)
+var sQCai = f("environmentId", &iRgdw, nil, &t94, ks, &eQCai)
+var sM42t = f("issueId", &iDvEl, nil, &t94, ks, &eM42t)
+var sK0hA = f("artifactType", &iAaQ5, &mAaQ5, &t101, ke, &eK0hA)
+var sg4RF = f("maxResults", &iXYwW, nil, &t99, ki, &eg4RF)
+var scz3U = f("nextToken", &iEW8R, nil, &t100, ks, &ecz3U)
 var sDreJ = s(&iDreJ, &mDreJ, nil, kT, &eDreJ)
 var sQIue = f("items", &iFlec, &mFlec, nil, kL, &eQIue)
 var sGZ1M = f("nextToken", &iEW8R, nil, nil, ks, &eGZ1M)
 var saKs9 = s(&iaKs9, &maKs9, nil, kT, &eaKs9)
-var svLfy = f("environmentId", &iRgdw, nil, &t63, ks, &evLfy)
-var sPzZq = f("maxResults", &iXYwW, nil, &t68, ki, &ePzZq)
-var sghKG = f("nextToken", &iEW8R, nil, &t69, ks, &eghKG)
+var svLfy = f("environmentId", &iRgdw, nil, &t94, ks, &evLfy)
+var sPzZq = f("maxResults", &iXYwW, nil, &t99, ki, &ePzZq)
+var sghKG = f("nextToken", &iEW8R, nil, &t100, ks, &eghKG)
 var sWTB0 = s(&iWTB0, &mWTB0, nil, kT, &eWTB0)
 var sG3gM = f("items", &izvEk, &mzvEk, nil, kL, &eG3gM)
 var s9sN3 = f("nextToken", &iEW8R, nil, nil, ks, &e9sN3)
 var sgY9k = s(&igY9k, &mgY9k, nil, kT, &egY9k)
-var snvnb = f("environmentId", &iRgdw, nil, &t63, ks, &envnb)
-var sy3E0 = f("maxResults", &iXYwW, nil, &t68, ki, &ey3E0)
-var s9WaI = f("nextToken", &iEW8R, nil, &t69, ks, &e9WaI)
+var snvnb = f("environmentId", &iRgdw, nil, &t94, ks, &envnb)
+var sy3E0 = f("maxResults", &iXYwW, nil, &t99, ki, &ey3E0)
+var s9WaI = f("nextToken", &iEW8R, nil, &t100, ks, &e9WaI)
 var sfb2U = s(&ifb2U, &mfb2U, nil, kT, &efb2U)
 var smqNx = f("scans", &i3D1G, &m3D1G, nil, kL, &emqNx)
 var sVCoo = f("nextToken", &iEW8R, nil, nil, ks, &eVCoo)
@@ -3123,88 +4917,213 @@ var s0Wbe = s(&i0Wbe, nil, nil, kT, &e0Wbe)
 var sBhgY = s(&iBhgY, &mBhgY, nil, kT, &eBhgY)
 var s5Crk = f("items", &iyTIy, &myTIy, nil, kL, &e5Crk)
 var sxhfJ = s(&ixhfJ, &mxhfJ, nil, kT, &exhfJ)
-var snM1M = f("decisionId", &i8Abz, nil, &t63, ks, &enM1M)
-var s5lCW = f("maxResults", &pInteger, nil, &t68, ki, &e5lCW)
-var sWtwC = f("nextToken", &iEW8R, nil, &t69, ks, &eWtwC)
+var snM1M = f("decisionId", &i8Abz, nil, &t94, ks, &enM1M)
+var s5lCW = f("maxResults", &pInteger, nil, &t99, ki, &e5lCW)
+var sWtwC = f("nextToken", &iEW8R, nil, &t100, ks, &eWtwC)
 var sO36d = s(&iO36d, &mO36d, nil, kT, &eO36d)
 var s6BU5 = f("evidence", &i9A5e, &m9A5e, nil, kL, &e6BU5)
 var senWA = f("nextToken", &iEW8R, nil, nil, ks, &eenWA)
 var sTNUz = s(&iTNUz, &mTNUz, nil, kT, &eTNUz)
-var s9Xqw = f("maxResults", &iXYwW, nil, &t68, ki, &e9Xqw)
-var sVbn4 = f("nextToken", &iEW8R, nil, &t69, ks, &eVbn4)
+var s9Xqw = f("maxResults", &iXYwW, nil, &t99, ki, &e9Xqw)
+var sVbn4 = f("nextToken", &iEW8R, nil, &t100, ks, &eVbn4)
 var so0uC = s(&io0uC, &mo0uC, nil, kT, &eo0uC)
 var sbtFO = f("items", &ibzcf, &mbzcf, nil, kL, &ebtFO)
 var sJCFB = f("nextToken", &iEW8R, nil, nil, ks, &eJCFB)
 var sWTgj = s(&iWTgj, &mWTgj, nil, kT, &eWTgj)
-var sXKKP = f("maxResults", &iXYwW, nil, &t68, ki, &eXKKP)
-var sWIU5 = f("nextToken", &iEW8R, nil, &t69, ks, &eWIU5)
+var sXKKP = f("maxResults", &iXYwW, nil, &t99, ki, &eXKKP)
+var sWIU5 = f("nextToken", &iEW8R, nil, &t100, ks, &eWIU5)
 var s9eGW = s(&i9eGW, &m9eGW, nil, kT, &e9eGW)
 var sqfX1 = f("items", &icpoE, &mcpoE, nil, kL, &eqfX1)
 var sgjNs = f("nextToken", &iEW8R, nil, nil, ks, &egjNs)
 var srPAr = s(&irPAr, &mrPAr, nil, kT, &erPAr)
-var si3uk = f("completedAfter", &pTimestamp, nil, &t71, kt, &ei3uk)
-var sp7WL = f("completedBefore", &pTimestamp, nil, &t72, kt, &ep7WL)
-var saZKs = f("maxResults", &pInteger, nil, &t68, ki, &eaZKs)
-var slqrF = f("nextToken", &iEW8R, nil, &t69, ks, &elqrF)
+var si3uk = f("completedAfter", &pTimestamp, nil, &t102, kt, &ei3uk)
+var sp7WL = f("completedBefore", &pTimestamp, nil, &t103, kt, &ep7WL)
+var saZKs = f("maxResults", &pInteger, nil, &t99, ki, &eaZKs)
+var slqrF = f("nextToken", &iEW8R, nil, &t100, ks, &elqrF)
 var s8yRB = s(&i8yRB, &m8yRB, nil, kT, &e8yRB)
 var stVOz = f("decisions", &id6zy, &md6zy, nil, kL, &etVOz)
 var svRq1 = f("nextToken", &iEW8R, nil, nil, ks, &evRq1)
+var splXq = s(&iplXq, &mplXq, nil, kT, &eplXq)
+var sRsvw = f("environmentId", &pString, nil, &t104, ks, &eRsvw)
+var sUxrc = f("pentestId", &pString, nil, &t94, ks, &eUxrc)
+var sMYAj = f("actorIdentifier", &pString, nil, &t105, ks, &eMYAj)
+var suCAy = f("maxResults", &iXYwW, nil, &t99, ki, &euCAy)
+var sfKkg = f("nextToken", &iEW8R, nil, &t100, ks, &efKkg)
+var sSpgc = s(&iSpgc, &mSpgc, nil, kT, &eSpgc)
+var sqKFB = f("messages", &i3vA7, &m3vA7, nil, kL, &eqKFB)
+var sfIy2 = f("nextToken", &iEW8R, nil, nil, ks, &efIy2)
+var sAlnl = s(&iAlnl, &mAlnl, nil, kT, &eAlnl)
+var syYoF = f("maxResults", &iXYwW, nil, &t99, ki, &eyYoF)
+var sMvCu = f("pentestJobId", &pString, nil, &t106, ks, &eMvCu)
+var s1RPV = f("environmentId", &pString, nil, &t104, ks, &e1RPV)
+var sRQoQ = f("prefix", &pString, nil, &t107, ks, &eRQoQ)
+var sjbcL = f("nextToken", &iEW8R, nil, &t100, ks, &ejbcL)
+var szXXr = s(&izXXr, &mzXXr, nil, kT, &ezXXr)
+var slHi7 = f("discoveredEndpoints", &irEE8, &mrEE8, nil, kL, &elHi7)
+var swoXs = f("nextToken", &iEW8R, nil, nil, ks, &ewoXs)
+var sCvFl = s(&iCvFl, &mCvFl, nil, kT, &eCvFl)
+var saBK6 = f("maxResults", &iXYwW, nil, &t99, ki, &eaBK6)
+var sfchq = f("pentestJobId", &pString, nil, &t106, ks, &efchq)
+var sITm2 = f("environmentId", &pString, nil, &t104, ks, &eITm2)
+var svEdp = f("nextToken", &iEW8R, nil, &t100, ks, &evEdp)
+var sF1Bb = f("riskLevel", &ic8Js, &mc8Js, &t108, ke, &eF1Bb)
+var sqt2r = f("status", &ieMfu, &meMfu, &t109, ke, &eqt2r)
+var sv3qb = f("confidence", &iFIvZ, &mFIvZ, &t110, ke, &ev3qb)
+var sOOlg = f("name", &pString, nil, &t111, ks, &eOOlg)
+var sVfRY = f("riskType", &pString, nil, &t112, ks, &eVfRY)
+var sjJym = s(&ijJym, &mjJym, nil, kT, &ejJym)
+var sr2yN = f("findingsSummaries", &iN3Ip, &mN3Ip, nil, kL, &er2yN)
+var srLOm = f("nextToken", &iEW8R, nil, nil, ks, &erLOm)
+var sTGBl = s(&iTGBl, &mTGBl, nil, kT, &eTGBl)
+var sDrug = f("environmentId", &pString, nil, &t104, ks, &eDrug)
+var ssxY3 = f("integrationId", &iqOrZ, nil, &t113, ks, &esxY3)
+var sVsNg = f("resourceType", &i9BZr, &m9BZr, &t114, ke, &eVsNg)
+var skrrW = f("nextToken", &iEW8R, nil, &t100, ks, &ekrrW)
+var sXMpt = f("maxResults", &iXYwW, nil, &t99, ki, &eXMpt)
+var syyGA = s(&iyyGA, &myyGA, nil, kT, &eyyGA)
+var sEoLf = f("integratedResourceSummaries", &iXzUj, &mXzUj, nil, kL, &eEoLf)
+var sl7yJ = f("nextToken", &iEW8R, nil, nil, ks, &el7yJ)
+var skloX = s(&ikloX, &mkloX, nil, kT, &ekloX)
+var suilk = f("maxResults", &iXYwW, nil, &t99, ki, &euilk)
+var sIxPO = f("pentestId", &pString, nil, &t115, ks, &eIxPO)
+var swcEB = f("environmentId", &pString, nil, &t104, ks, &ewcEB)
+var svgue = f("nextToken", &iEW8R, nil, &t100, ks, &evgue)
+var srzGR = f("jobType", &iHvSV, &mHvSV, &t116, ke, &erzGR)
+var sh2di = s(&ih2di, &mh2di, nil, kT, &eh2di)
+var sZh0U = f("pentestJobSummaries", &i79cH, &m79cH, nil, kL, &eZh0U)
+var smgQq = f("nextToken", &iEW8R, nil, nil, ks, &emgQq)
+var sPXi1 = s(&iPXi1, &mPXi1, nil, kT, &ePXi1)
+var sPu7t = f("environmentId", &pString, nil, &t104, ks, &ePu7t)
+var sG7u9 = f("maxResults", &iXYwW, nil, &t99, ki, &eG7u9)
+var sO2uy = f("pentestJobId", &pString, nil, &t94, ks, &eO2uy)
+var sXfG3 = f("stepName", &ifJsK, &mfJsK, &t117, ke, &eXfG3)
+var syg83 = f("categoryName", &pString, nil, &t118, ks, &eyg83)
+var sPJXI = f("nextToken", &iEW8R, nil, &t100, ks, &ePJXI)
+var sJV67 = s(&iJV67, &mJV67, nil, kT, &eJV67)
+var sWbyW = f("taskSummaries", &i1LSn, &m1LSn, nil, kL, &eWbyW)
+var sv0Fn = f("nextToken", &iEW8R, nil, nil, ks, &ev0Fn)
+var sssOT = s(&issOT, &mssOT, nil, kT, &essOT)
+var s5rPb = f("maxResults", &iXYwW, nil, &t99, ki, &e5rPb)
+var sj6Lp = f("nextToken", &iEW8R, nil, &t100, ks, &ej6Lp)
+var s0lHT = f("environmentId", &pString, nil, &t104, ks, &e0lHT)
+var sV3so = s(&iV3so, &mV3so, nil, kT, &eV3so)
+var sP90g = f("pentestSummaries", &iq89L, &mq89L, nil, kL, &eP90g)
+var sdOUo = f("nextToken", &iEW8R, nil, nil, ks, &edOUo)
+var s1cgq = s(&i1cgq, &m1cgq, nil, kT, &e1cgq)
+var sJFbr = f("pentestId", &pString, nil, &t115, ks, &eJFbr)
+var snhYw = f("environmentId", &pString, nil, &t104, ks, &enhYw)
+var sU8Am = f("maxResults", &iXYwW, nil, &t99, ki, &eU8Am)
+var sO2l2 = f("nextToken", &iEW8R, nil, &t100, ks, &eO2l2)
+var s6u9J = s(&i6u9J, &m6u9J, nil, kT, &e6u9J)
+var spMO2 = f("pentestThreatModelRunSummaries", &is8D5, &ms8D5, nil, kL, &epMO2)
+var sontL = f("nextToken", &iEW8R, nil, nil, ks, &eontL)
+var sGbs8 = s(&iGbs8, &mGbs8, nil, kT, &eGbs8)
+var sjYIy = f("pentestThreatModelRunId", &pString, nil, &t119, ks, &ejYIy)
+var sEp38 = f("environmentId", &pString, nil, &t104, ks, &eEp38)
+var sgYLM = f("nextToken", &iEW8R, nil, &t100, ks, &egYLM)
+var se1Tk = f("maxResults", &iXYwW, nil, &t99, ki, &ee1Tk)
+var sVjVM = s(&iVjVM, &mVjVM, nil, kT, &eVjVM)
+var sAOVG = f("threats", &iqf58, &mqf58, nil, kL, &eAOVG)
+var sMeBY = f("nextToken", &iEW8R, nil, nil, ks, &eMeBY)
 var sSWSu = s(&iSWSu, &mSWSu, nil, kT, &eSWSu)
-var s0Ist = f("policyType", &ikdOV, &mkdOV, &t73, ke, &e0Ist)
-var sTL8r = f("maxResults", &pInteger, nil, &t68, ki, &eTL8r)
-var sdtHz = f("nextToken", &iEW8R, nil, &t69, ks, &edtHz)
+var s0Ist = f("policyType", &ikdOV, &mkdOV, &t120, ke, &e0Ist)
+var sTL8r = f("maxResults", &pInteger, nil, &t99, ki, &eTL8r)
+var sdtHz = f("nextToken", &iEW8R, nil, &t100, ks, &edtHz)
 var slrgH = s(&ilrgH, &mlrgH, nil, kT, &elrgH)
 var sLKhT = f("policies", &ilqUU, &mlqUU, nil, kL, &eLKhT)
 var sToPg = f("nextToken", &iEW8R, nil, nil, ks, &eToPg)
 var s52er = s(&i52er, &m52er, nil, kT, &e52er)
-var s0lZL = f("maxResults", &pInteger, nil, &t68, ki, &e0lZL)
-var s7ivq = f("nextToken", &iEW8R, nil, &t69, ks, &e7ivq)
+var s0lZL = f("maxResults", &pInteger, nil, &t99, ki, &e0lZL)
+var s7ivq = f("nextToken", &iEW8R, nil, &t100, ks, &e7ivq)
 var sINpV = s(&iINpV, &mINpV, nil, kT, &eINpV)
 var svbx0 = f("exceptions", &ibkV6, &mbkV6, nil, kL, &evbx0)
 var sIEVa = f("nextToken", &iEW8R, nil, nil, ks, &eIEVa)
 var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
-var sbcjk = f("resourceArn", &ivEEy, nil, &t63, ks, &ebcjk)
+var sbcjk = f("resourceArn", &ivEEy, nil, &t94, ks, &ebcjk)
 var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
 var s1hHY = f("tags", &i3suJ, &m3suJ, nil, kM, &e1hHY)
+var sho5Q = s(&iho5Q, &mho5Q, nil, kT, &eho5Q)
+var s9Iv5 = f("nextToken", &iEW8R, nil, &t100, ks, &e9Iv5)
+var sa3gD = f("maxResults", &iXYwW, nil, &t99, ki, &ea3gD)
+var ss6pn = s(&is6pn, &ms6pn, nil, kT, &es6pn)
+var s83l6 = f("targetDomainSummaries", &ibKpt, &mbKpt, nil, kL, &e83l6)
+var s2Rmi = f("nextToken", &iEW8R, nil, nil, ks, &e2Rmi)
 var scZFH = s(&icZFH, &mcZFH, nil, kT, &ecZFH)
 var sJjEa = f("arn", &i3pk4, nil, nil, ks, &eJjEa)
-var s4CHA = f("policy", &iWjNt, nil, &t57, ks, &e4CHA)
+var s4CHA = f("policy", &iWjNt, nil, &t88, ks, &e4CHA)
 var sfThV = f("expectedRevisionId", &i1ZF5, nil, nil, ks, &efThV)
 var s6Gts = s(&i6Gts, &m6Gts, nil, kT, &e6Gts)
 var sBKv0 = f("arn", &i3pk4, nil, nil, ks, &eBKv0)
-var sfkLd = f("policy", &iShUz, nil, &t57, ks, &efkLd)
+var sfkLd = f("policy", &iShUz, nil, &t88, ks, &efkLd)
 var sVxXa = f("revisionId", &i1ZF5, nil, nil, ks, &eVxXa)
 var sOroO = s(&iOroO, &mOroO, nil, kT, &eOroO)
 var swF6n = f("providerType", &i0ogy, &m0ogy, nil, ke, &ewF6n)
 var sTcYX = f("name", &iOMjA, nil, nil, ks, &eTcYX)
 var shrYQ = s(&ihrYQ, &mhrYQ, nil, kT, &ehrYQ)
-var sjH2E = f("state", &iGW7L, nil, &t57, ks, &ejH2E)
+var sjH2E = f("state", &iGW7L, nil, &t88, ks, &ejH2E)
 var sQE9r = f("codeChallenge", &i0UGF, nil, nil, ks, &eQE9r)
 var sNo0l = f("codeChallengeMethod", &imHUB, &mmHUB, nil, ke, &eNo0l)
-var sYwnM = f("expiresAt", &pTimestamp, nil, &t54, kt, &eYwnM)
+var sYwnM = f("expiresAt", &pTimestamp, nil, &t85, kt, &eYwnM)
+var sQhrP = s(&iQhrP, &mQhrP, nil, kT, &eQhrP)
+var sVuDr = f("environmentId", &pString, nil, nil, ks, &eVuDr)
+var sDmtG = f("pentestJobId", &pString, nil, nil, ks, &eDmtG)
+var sHTeD = f("findingIds", &iINdS, &mINdS, nil, kL, &eHTeD)
+var sKcNA = s(&iKcNA, nil, nil, kT, &eKcNA)
+var sYQmm = s(&iYQmm, &mYQmm, nil, kT, &eYQmm)
+var s6AJM = f("environmentId", &pString, nil, nil, ks, &e6AJM)
+var snEgs = f("pentestId", &pString, nil, &t94, ks, &enEgs)
+var sZPNV = f("jobType", &iHvSV, &mHvSV, nil, ke, &eZPNV)
+var sJeQ5 = f("selectedFindingIds", &i8AwC, &m8AwC, nil, kL, &eJeQ5)
+var seGA3 = s(&ieGA3, &meGA3, nil, kT, &eeGA3)
+var sY5Xk = f("title", &pString, nil, nil, ks, &eY5Xk)
+var s33sT = f("status", &iPmaC, &mPmaC, nil, ke, &e33sT)
+var snK8R = f("createdAt", &pTimestamp, nil, &t85, kt, &enK8R)
+var sXr1V = f("updatedAt", &pTimestamp, nil, &t85, kt, &eXr1V)
+var sl25g = f("pentestId", &pString, nil, nil, ks, &el25g)
+var sW5tk = f("pentestJobId", &pString, nil, nil, ks, &eW5tk)
+var s8SS2 = f("environmentId", &pString, nil, nil, ks, &e8SS2)
+var s8JaS = s(&i8JaS, &m8JaS, nil, kT, &e8JaS)
+var sO1Ht = f("environmentId", &pString, nil, nil, ks, &eO1Ht)
+var s2jLB = f("pentestId", &pString, nil, &t94, ks, &e2jLB)
+var s2E26 = s(&i2E26, &m2E26, nil, kT, &e2E26)
+var svreC = f("pentestThreatModelRunId", &pString, nil, nil, ks, &evreC)
+var sAV7q = f("pentestId", &pString, nil, nil, ks, &eAV7q)
+var sBJAs = f("environmentId", &pString, nil, nil, ks, &eBJAs)
+var sUadS = f("title", &pString, nil, nil, ks, &eUadS)
+var swWLU = f("status", &iPmaC, &mPmaC, nil, ke, &ewWLU)
+var scFtx = f("createdAt", &pTimestamp, nil, &t85, kt, &ecFtx)
+var sNxmP = f("updatedAt", &pTimestamp, nil, &t85, kt, &eNxmP)
+var s6T3Q = s(&i6T3Q, &m6T3Q, nil, kT, &e6T3Q)
+var s1zFb = f("environmentId", &pString, nil, nil, ks, &e1zFb)
+var s1urF = f("pentestJobId", &pString, nil, &t94, ks, &e1urF)
+var sOhzS = s(&iOhzS, nil, nil, kT, &eOhzS)
+var slItu = s(&ilItu, &mlItu, nil, kT, &elItu)
+var sKrj2 = f("environmentId", &pString, nil, nil, ks, &eKrj2)
+var sDKw0 = f("pentestThreatModelRunId", &pString, nil, &t94, ks, &eDKw0)
+var sMcPS = s(&iMcPS, nil, nil, kT, &eMcPS)
 var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
-var ssAPj = f("resourceArn", &ivEEy, nil, &t63, ks, &esAPj)
+var ssAPj = f("resourceArn", &ivEEy, nil, &t94, ks, &esAPj)
 var sYvO8 = f("tags", &i3suJ, &m3suJ, nil, kM, &eYvO8)
 var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
 var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
-var sra5Z = f("resourceArn", &ivEEy, nil, &t63, ks, &era5Z)
-var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t74, kL, &etH3x)
+var sra5Z = f("resourceArn", &ivEEy, nil, &t94, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t121, kL, &etH3x)
 var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
 var s5Ph3 = s(&i5Ph3, &m5Ph3, nil, kT, &e5Ph3)
-var sDVr2 = f("collectorId", &icWLi, nil, &t63, ks, &eDVr2)
+var sDVr2 = f("collectorId", &icWLi, nil, &t94, ks, &eDVr2)
 var s3Xdf = f("name", &i7iQg, nil, nil, ks, &e3Xdf)
-var ssTcx = f("kubernetesClusterRole", &iQzmp, &mQzmp, &t64, kU, &esTcx)
+var ssTcx = f("kubernetesClusterRole", &iQzmp, &mQzmp, &t95, kU, &esTcx)
 var sEoNf = s(&iEoNf, &mEoNf, nil, kT, &eEoNf)
 var sAIL5 = f("collectorId", &icWLi, nil, nil, ks, &eAIL5)
 var sU93w = f("collectorArn", &ivPM3, nil, nil, ks, &eU93w)
 var sKkf8 = f("type", &igdu1, &mgdu1, nil, ke, &eKkf8)
 var sDjle = f("status", &iBsGC, &mBsGC, nil, ke, &eDjle)
 var srwdJ = f("configRecorderArn", &imEkd, nil, nil, ks, &erwdJ)
-var sGiAs = f("kubernetesClusterRoleArn", &iWvMy, nil, &t64, ks, &eGiAs)
-var sVdnR = f("createdAt", &pTimestamp, nil, &t54, kt, &eVdnR)
-var sYHx9 = f("updatedAt", &pTimestamp, nil, &t54, kt, &eYHx9)
+var sGiAs = f("kubernetesClusterRoleArn", &iWvMy, nil, &t95, ks, &eGiAs)
+var sVdnR = f("createdAt", &pTimestamp, nil, &t85, kt, &eVdnR)
+var sYHx9 = f("updatedAt", &pTimestamp, nil, &t85, kt, &eYHx9)
 var sdUbk = s(&idUbk, &mdUbk, nil, kT, &edUbk)
-var sv58u = f("environmentId", &iRgdw, nil, &t63, ks, &ev58u)
+var sv58u = f("environmentId", &iRgdw, nil, &t94, ks, &ev58u)
 var svxQW = f("name", &iGJ2L, nil, nil, ks, &evxQW)
 var smqGt = f("configuration", &iWw3H, &mWw3H, nil, kT, &emqGt)
 var sPg7Y = s(&iPg7Y, &mPg7Y, nil, kT, &ePg7Y)
@@ -3213,11 +5132,11 @@ var sJJWY = f("environmentArn", &ipmZy, nil, nil, ks, &eJJWY)
 var skjFf = f("name", &iGJ2L, nil, nil, ks, &ekjFf)
 var sGTcu = f("status", &iNfkR, &mNfkR, nil, ke, &eGTcu)
 var sWXel = f("statusMessage", &iEQFj, nil, nil, ks, &eWXel)
-var sA6x9 = f("statusUpdatedAt", &pTimestamp, nil, &t54, kt, &eA6x9)
-var soiPx = f("createdAt", &pTimestamp, nil, &t54, kt, &eoiPx)
+var sA6x9 = f("statusUpdatedAt", &pTimestamp, nil, &t85, kt, &eA6x9)
+var soiPx = f("createdAt", &pTimestamp, nil, &t85, kt, &eoiPx)
 var s9eOy = f("configuration", &i9e7x, &m9e7x, nil, kT, &e9eOy)
 var sAKuk = s(&iAKuk, &mAKuk, nil, kT, &eAKuk)
-var slnHy = f("integrationId", &iDPdd, nil, &t63, ks, &elnHy)
+var slnHy = f("integrationId", &iDPdd, nil, &t94, ks, &elnHy)
 var sULSI = f("providerConfiguration", &inxzh, &mnxzh, nil, kU, &eULSI)
 var sWgs0 = s(&iWgs0, &mWgs0, nil, kT, &eWgs0)
 var sbj8e = f("integrationId", &iDPdd, nil, nil, ks, &ebj8e)
@@ -3225,29 +5144,111 @@ var sYL0p = f("integrationArn", &izFPX, nil, nil, ks, &eYL0p)
 var sMhxf = f("name", &iOMjA, nil, nil, ks, &eMhxf)
 var sduvk = f("integrationType", &isLIZ, &msLIZ, nil, ke, &eduvk)
 var skDeY = f("providerDetails", &ipP3j, &mpP3j, nil, kU, &ekDeY)
-var sB4BV = f("createdAt", &pTimestamp, nil, &t54, kt, &eB4BV)
-var sxcXj = f("updatedAt", &pTimestamp, nil, &t54, kt, &excXj)
+var sB4BV = f("createdAt", &pTimestamp, nil, &t85, kt, &eB4BV)
+var sxcXj = f("updatedAt", &pTimestamp, nil, &t85, kt, &excXj)
+var sBV2z = s(&iBV2z, &mBV2z, nil, kT, &eBV2z)
+var s3epo = f("findingId", &pString, nil, &t94, ks, &e3epo)
+var ssRDy = f("environmentId", &pString, nil, nil, ks, &esRDy)
+var sD5Ug = f("riskLevel", &ic8Js, &mc8Js, nil, ke, &eD5Ug)
+var s7LXW = f("status", &ieMfu, &meMfu, nil, ke, &e7LXW)
+var sY61d = f("customerNote", &iobij, nil, &t88, ks, &eY61d)
+var sFZNS = f("name", &pString, nil, nil, ks, &eFZNS)
+var s6mQb = f("description", &iCAPL, nil, &t88, ks, &e6mQb)
+var siGtn = f("riskType", &pString, nil, nil, ks, &eiGtn)
+var sUWx3 = f("riskScore", &pString, nil, nil, ks, &eUWx3)
+var sW7FG = f("attackScript", &ioO8z, nil, &t88, ks, &eW7FG)
+var sMlbt = f("reasoning", &iJW4I, nil, &t88, ks, &eMlbt)
+var sjVdr = s(&ijVdr, nil, nil, kT, &ejVdr)
+var smJRU = s(&imJRU, &mmJRU, nil, kT, &emJRU)
+var soW94 = f("pentestId", &pString, nil, &t94, ks, &eoW94)
+var sPZ4F = f("title", &pString, nil, nil, ks, &ePZ4F)
+var sRX8R = f("assets", &iM6oz, &mM6oz, nil, kT, &eRX8R)
+var sfC77 = f("excludeRiskTypes", &iGjBt, &mGjBt, nil, kL, &efC77)
+var sm0yM = f("serviceRole", &i0NpG, nil, nil, ks, &em0yM)
+var sj7yh = f("logConfig", &iD8ot, &mD8ot, nil, kT, &ej7yh)
+var sWvfL = f("environmentId", &pString, nil, nil, ks, &eWvfL)
+var serpE = f("networkTrafficConfig", &i8vyt, &m8vyt, nil, kT, &eerpE)
+var svb7l = f("codeRemediationStrategy", &iNquz, &mNquz, nil, ke, &evb7l)
+var s4XNk = f("threatModelingStrategy", &i5ZFg, &m5ZFg, nil, ke, &e4XNk)
+var sDDGp = f("cleanUpStrategy", &iIFQl, &mIFQl, nil, ke, &eDDGp)
+var s8jgG = f("disableManagedSkills", &iL7Q8, &mL7Q8, nil, kL, &e8jgG)
+var s3iZv = f("vpcConfig", &iBMQu, &mBMQu, nil, kT, &e3iZv)
+var sZqxl = f("maxTaskHours", &pDouble, nil, nil, kx, &eZqxl)
+var sgCFl = s(&igCFl, &mgCFl, nil, kT, &egCFl)
+var sidcK = f("environmentId", &pString, nil, nil, ks, &eidcK)
+var sz8P1 = f("integrationId", &iqOrZ, nil, nil, ks, &ez8P1)
+var skeae = f("items", &iX7TS, &mX7TS, nil, kL, &ekeae)
+var sEvUR = s(&iEvUR, nil, nil, kT, &eEvUR)
+var swsOD = s(&iwsOD, &mwsOD, nil, kT, &ewsOD)
+var sidbU = f("pentestId", &pString, nil, nil, ks, &eidbU)
+var sPGD6 = f("title", &pString, nil, nil, ks, &ePGD6)
+var svn9r = f("createdAt", &pTimestamp, nil, &t85, kt, &evn9r)
+var sTXa5 = f("updatedAt", &pTimestamp, nil, &t85, kt, &eTXa5)
+var sC4BL = f("assets", &iM6oz, &mM6oz, nil, kT, &eC4BL)
+var sB4zy = f("excludeRiskTypes", &iGjBt, &mGjBt, nil, kL, &eB4zy)
+var syB3I = f("logConfig", &iD8ot, &mD8ot, nil, kT, &eyB3I)
+var sl20p = f("environmentId", &pString, nil, nil, ks, &el20p)
+var sV33s = f("serviceRole", &i0NpG, nil, nil, ks, &eV33s)
+var sunbE = f("cleanUpStrategy", &iIFQl, &mIFQl, nil, ke, &eunbE)
+var sIiZo = f("maxTaskHours", &pDouble, nil, nil, kx, &eIiZo)
 var sjbRl = s(&ijbRl, &mjbRl, nil, kT, &ejbRl)
-var sXQvC = f("id", &iXbXR, nil, &t63, ks, &eXQvC)
+var sXQvC = f("id", &iXbXR, nil, &t94, ks, &eXQvC)
 var sDEg5 = f("exception", &iqMd4, &mqMd4, nil, kT, &eDEg5)
 var sFb4S = s(&iFb4S, &mFb4S, nil, kT, &eFb4S)
 var sdNRM = f("id", &iXbXR, nil, nil, ks, &edNRM)
 var s4rYd = f("arn", &iCvUo, nil, nil, ks, &e4rYd)
 var smHEq = f("exception", &iqMd4, &mqMd4, nil, kT, &emHEq)
 var sKP77 = f("status", &iTEPV, &mTEPV, nil, ke, &eKP77)
-var scNzT = f("createdAt", &pTimestamp, nil, &t54, kt, &ecNzT)
-var sAXLO = f("updatedAt", &pTimestamp, nil, &t54, kt, &eAXLO)
+var scNzT = f("createdAt", &pTimestamp, nil, &t85, kt, &ecNzT)
+var sAXLO = f("updatedAt", &pTimestamp, nil, &t85, kt, &eAXLO)
 var snVPu = s(&inVPu, &mnVPu, nil, kT, &enVPu)
-var sUaDB = f("id", &iIkLb, nil, &t63, ks, &eUaDB)
+var sUaDB = f("id", &iIkLb, nil, &t94, ks, &eUaDB)
 var s9s6f = f("policy", &iuk51, &muk51, nil, kT, &e9s6f)
 var sLGCv = s(&iLGCv, &mLGCv, nil, kT, &eLGCv)
 var sJYcN = f("id", &iIkLb, nil, nil, ks, &eJYcN)
 var stYcc = f("arn", &iE8uE, nil, nil, ks, &etYcc)
 var sDzIN = f("policy", &iuk51, &muk51, nil, kT, &eDzIN)
-var saX7P = f("createdAt", &pTimestamp, nil, &t54, kt, &eaX7P)
-var s6ZF1 = f("updatedAt", &pTimestamp, nil, &t54, kt, &e6ZF1)
+var saX7P = f("createdAt", &pTimestamp, nil, &t85, kt, &eaX7P)
+var s6ZF1 = f("updatedAt", &pTimestamp, nil, &t85, kt, &e6ZF1)
+var s3Llw = s(&i3Llw, &m3Llw, nil, kT, &e3Llw)
+var suQhf = f("targetDomainId", &iLll4, nil, &t94, ks, &euQhf)
+var shoyd = f("verificationMethod", &ivt2M, &mvt2M, nil, ke, &ehoyd)
+var sj8eF = s(&ij8eF, &mj8eF, nil, kT, &ej8eF)
+var soaoG = f("targetDomainId", &iLll4, nil, nil, ks, &eoaoG)
+var sdxOn = f("domainName", &pString, nil, nil, ks, &edxOn)
+var shH8G = f("verificationStatus", &iLWXA, &mLWXA, nil, ke, &ehH8G)
+var seY0V = f("verificationStatusReason", &pString, nil, nil, ks, &eeY0V)
+var spwrg = f("verificationDetails", &iG5iy, &mG5iy, nil, kT, &epwrg)
+var sLYRC = f("createdAt", &pTimestamp, nil, &t85, kt, &eLYRC)
+var sHYqD = f("verifiedAt", &pTimestamp, nil, &t85, kt, &eHYqD)
+var sqGGV = s(&iqGGV, &mqGGV, nil, kT, &eqGGV)
+var sJkwR = f("targetDomainId", &iLll4, nil, nil, ks, &eJkwR)
+var sQxye = s(&iQxye, &mQxye, nil, kT, &eQxye)
+var swiqe = f("targetDomainId", &iLll4, nil, nil, ks, &ewiqe)
+var swACy = f("domainName", &pString, nil, nil, ks, &ewACy)
+var sm7o7 = f("createdAt", &pTimestamp, nil, &t85, kt, &em7o7)
+var sBMK2 = f("updatedAt", &pTimestamp, nil, &t85, kt, &eBMK2)
+var srml8 = f("verifiedAt", &pTimestamp, nil, &t85, kt, &erml8)
+var swZGo = f("status", &iLWXA, &mLWXA, nil, ke, &ewZGo)
+var s4677 = f("verificationStatusReason", &pString, nil, nil, ks, &e4677)
 
 var AssociateCollector = &sVuzu
+
+var BatchDeletePentests = &snPVi
+
+var BatchGetPentestFindings = &s8vqs
+
+var BatchGetPentestJobs = &s7wKY
+
+var BatchGetPentestJobTasks = &s2ukO
+
+var BatchGetPentests = &sMpzQ
+
+var BatchGetPentestThreatModelRuns = &sRG8Q
+
+var BatchGetPentestThreats = &s2L0v
+
+var BatchGetTargetDomains = &sAKFT
 
 var CreateCodeFinding = &sedx8
 
@@ -3261,9 +5262,13 @@ var CreateIntegration = &ssuGd
 
 var CreatePackageDecision = &s8eb0
 
+var CreatePentest = &sdM0s
+
 var CreateSupplyChainPolicy = &sdgjk
 
 var CreateSupplyChainPolicyException = &swK5X
+
+var CreateTargetDomain = &stPYk
 
 var DeleteCollector = &sf2lR
 
@@ -3274,6 +5279,8 @@ var DeleteIntegration = &sTmWI
 var DeleteSupplyChainPolicy = &sJXJH
 
 var DeleteSupplyChainPolicyException = &sjoYm
+
+var DeleteTargetDomain = &saBSF
 
 var DisassociateCollector = &s7tos
 
@@ -3327,15 +5334,45 @@ var ListIntegrations = &sOdIE
 
 var ListPackageDecisions = &s8Okz
 
+var ListPentestActorMessages = &sOqhA
+
+var ListPentestDiscoveredEndpoints = &szFoL
+
+var ListPentestFindings = &sB0Hj
+
+var ListPentestIntegratedResources = &s6zLA
+
+var ListPentestJobs = &sGZIf
+
+var ListPentestJobTasks = &sXE99
+
+var ListPentests = &sQY70
+
+var ListPentestThreatModelRuns = &s9Byo
+
+var ListPentestThreats = &skMHi
+
 var ListSupplyChainPolicies = &sOSbH
 
 var ListSupplyChainPolicyExceptions = &sLhGD
 
 var ListTagsForResource = &sM9Sf
 
+var ListTargetDomains = &sf9BJ
+
 var PutResourcePolicy = &soTjO
 
 var StartIntegrationAuthorization = &snBpv
+
+var StartPentestCodeRemediation = &sZB7P
+
+var StartPentestJob = &saxFS
+
+var StartPentestThreatModelRun = &s6HmG
+
+var StopPentestJob = &sU6Zk
+
+var StopPentestThreatModelRun = &s59pB
 
 var TagResource = &sTF9d
 
@@ -3347,9 +5384,19 @@ var UpdateEnvironment = &sAwjC
 
 var UpdateIntegration = &sRArM
 
+var UpdatePentest = &sD40o
+
+var UpdatePentestFinding = &sJCBE
+
+var UpdatePentestIntegratedResources = &su5Vz
+
 var UpdateSupplyChainPolicy = &suH7e
 
 var UpdateSupplyChainPolicyException = &sfSch
+
+var UpdateTargetDomain = &sVuEk
+
+var VerifyTargetDomain = &sQn4g
 
 var _Continuum = &sCZG0
 
@@ -3524,6 +5571,7 @@ var CreateCodeConfiguration_environmentConfiguration = &sMz8r
 
 var CreateEnvironmentConfiguration = &sPfEQ
 var CreateEnvironmentConfiguration_codeConfiguration = &sXcuD
+var CreateEnvironmentConfiguration_pentestConfiguration = &s0b3B
 
 var _CveId = &sMG7H
 
@@ -3551,6 +5599,13 @@ var DecisionReason = &sz8GC
 var DecisionReason_NO_DENY_MATCH = &sSkRn
 var DecisionReason_MALICIOUS_PACKAGE = &szE7C
 var DecisionReason_POLICY_RULE_MATCHED = &sO42b
+
+var DeletePentestFailure = &swdvg
+var DeletePentestFailure_pentestId = &sa5ND
+var DeletePentestFailure_reason = &s9xxW
+
+var _DeletePentestFailureList = &sYo1t
+var _DeletePentestFailureList_member = &sajkC
 
 var DeliveredChangeRequest = &sir6D
 var DeliveredChangeRequest_state = &sZleH
@@ -3692,6 +5747,11 @@ var _DomainName = &svlIr
 var _DomainNames = &sjACA
 var _DomainNames_member = &seaX7
 
+var DomainVerificationMethod = &svt2M
+var DomainVerificationMethod_DNS_TXT = &sPPYt
+var DomainVerificationMethod_HTTP_ROUTE = &sJywC
+var DomainVerificationMethod_PRIVATE_VPC = &sZF78
+
 var _Ecosystem = &s8uZh
 
 var EnforcementMode = &sVCnp
@@ -3710,6 +5770,7 @@ var EnvironmentConfiguration_issueBudget = &sIKRN
 
 var EnvironmentConfigurationDetails = &s9e7x
 var EnvironmentConfigurationDetails_codeConfiguration = &svOm9
+var EnvironmentConfigurationDetails_pentestConfiguration = &sSX3h
 
 var _EnvironmentId = &sRgdw
 
@@ -4311,6 +6372,773 @@ var PatchFormat_GIT_MAILBOX_PATCH = &sqaN7
 var PatchFormat_GIT_BINARY_DIFF = &st67P
 var PatchFormat_GIT_DIFF = &s0M6M
 
+var Pentest = &sJesF
+var Pentest_pentestId = &sU7tg
+var Pentest_title = &sM43N
+var Pentest_createdAt = &soaZa
+var Pentest_updatedAt = &sI8nm
+var Pentest_assets = &s7cYz
+var Pentest_excludeRiskTypes = &ssZe9
+var Pentest_serviceRole = &sLpMi
+var Pentest_logConfig = &saLSF
+var Pentest_vpcConfig = &sqNV4
+var Pentest_environmentId = &sXDoT
+var Pentest_networkTrafficConfig = &sdECy
+var Pentest_codeRemediationStrategy = &sxJOe
+var Pentest_threatModelingStrategy = &sDRC4
+var Pentest_cleanUpStrategy = &sW2YW
+var Pentest_disableManagedSkills = &sCcru
+var Pentest_maxTaskHours = &sxOop
+
+var PentestActor = &s0z4g
+var PentestActor_identifier = &snlZ1
+var PentestActor_uris = &sn1Sp
+var PentestActor_authentication = &sGcel
+var PentestActor_description = &siwXq
+var PentestActor_enableEmailMfa = &stWAE
+var PentestActor_mfaForwardingAddress = &sFAFo
+
+var _PentestActorList = &stERH
+var _PentestActorList_member = &s5ya4
+
+var PentestActorMessage = &sbzTU
+var PentestActorMessage_sender = &scks4
+var PentestActorMessage_subject = &sYQJ3
+var PentestActorMessage_body = &snJpn
+var PentestActorMessage_receivedAt = &sd7io
+
+var _PentestActorMessageList = &s3vA7
+var _PentestActorMessageList_member = &sk5k3
+
+var PentestAssets = &sM6oz
+var PentestAssets_endpoints = &soxf2
+var PentestAssets_actors = &smwtp
+var PentestAssets_documents = &sg1XC
+var PentestAssets_sourceCode = &sVsuk
+var PentestAssets_integratedRepositories = &scAGa
+var PentestAssets_trustedCaCertificates = &sBaWq
+var PentestAssets_clientCertificates = &sdX1W
+
+var PentestAuthentication = &suYhI
+var PentestAuthentication_providerType = &sf5pr
+var PentestAuthentication_value = &sktPn
+
+var PentestAuthenticationProviderType = &sBvgw
+var PentestAuthenticationProviderType_SECRETS_MANAGER = &s4OYE
+var PentestAuthenticationProviderType_AWS_LAMBDA = &s3NoC
+var PentestAuthenticationProviderType_AWS_IAM_ROLE = &s9zX1
+
+var PentestAwsResources = &skjOa
+var PentestAwsResources_vpcs = &sxGpn
+var PentestAwsResources_logGroups = &s6OwR
+var PentestAwsResources_s3Buckets = &s2WhA
+var PentestAwsResources_secretArns = &sQ2FP
+var PentestAwsResources_lambdaFunctionArns = &seEhb
+var PentestAwsResources_iamRoles = &sQi0b
+
+var _PentestCaCertificatePem = &sEhZh
+
+var PentestCaCertificateSource = &sD7Jx
+var PentestCaCertificateSource_inlinePem = &sn7Fo
+var PentestCaCertificateSource_s3Location = &sDb7Q
+
+var PentestCategory = &sQNDz
+var PentestCategory_name = &ssXEn
+var PentestCategory_isPrimary = &sRuEK
+
+var _PentestCategoryList = &s9o4A
+var _PentestCategoryList_member = &sM0sr
+
+var PentestCleanUpStrategy = &sIFQl
+var PentestCleanUpStrategy_BEST_EFFORT_DELETE = &sZaNk
+var PentestCleanUpStrategy_RETAIN_ALL = &sCara
+
+var PentestClientCertificate = &sOm3a
+var PentestClientCertificate_name = &sf5Lo
+var PentestClientCertificate_secretArn = &sdcQQ
+var PentestClientCertificate_origins = &s1R3a
+
+var _PentestClientCertificateList = &sQwQO
+var _PentestClientCertificateList_member = &sqRSK
+
+var _PentestClientCertificateName = &sD3NC
+
+var _PentestClientCertificateOriginList = &svQOR
+var _PentestClientCertificateOriginList_member = &s6mKl
+
+var PentestCloudWatchLog = &sD8ot
+var PentestCloudWatchLog_logGroup = &sPLyg
+var PentestCloudWatchLog_logStream = &salsL
+
+var PentestCodeRemediationJobStatus = &sm85e
+var PentestCodeRemediationJobStatus_IN_PROGRESS = &sgg0Y
+var PentestCodeRemediationJobStatus_COMPLETED = &snUqE
+var PentestCodeRemediationJobStatus_FAILED = &s6Tqq
+var PentestCodeRemediationJobStatus_NO_CHANGE_REQUIRED = &sOrb9
+var PentestCodeRemediationJobStatus_UNKNOWN = &sBkeN
+
+var PentestCodeRemediationStrategy = &sNquz
+var PentestCodeRemediationStrategy_AUTOMATIC = &sRtNZ
+var PentestCodeRemediationStrategy_DISABLED = &srY1H
+
+var PentestCodeRemediationTask = &saLX5
+var PentestCodeRemediationTask_status = &s9PZp
+var PentestCodeRemediationTask_statusReason = &sm0Zh
+var PentestCodeRemediationTask_taskDetails = &ssnx1
+
+var PentestCodeRemediationTaskDetails = &ssEFt
+var PentestCodeRemediationTaskDetails_repoName = &sVnms
+var PentestCodeRemediationTaskDetails_codeDiffLink = &s5lFf
+var PentestCodeRemediationTaskDetails_pullRequestLink = &sDA2M
+var PentestCodeRemediationTaskDetails_status = &sYP1j
+var PentestCodeRemediationTaskDetails_statusCode = &sJorp
+var PentestCodeRemediationTaskDetails_statusReason = &snEAN
+
+var _PentestCodeRemediationTaskDetailsList = &sNG38
+var _PentestCodeRemediationTaskDetailsList_member = &sFEmM
+
+var PentestCodeRemediationTaskStatus = &s9GEr
+var PentestCodeRemediationTaskStatus_IN_PROGRESS = &sRkOk
+var PentestCodeRemediationTaskStatus_COMPLETED = &sATpl
+var PentestCodeRemediationTaskStatus_FAILED = &sMZ1C
+
+var PentestConfidenceLevel = &sFIvZ
+var PentestConfidenceLevel_LOW = &soVof
+var PentestConfidenceLevel_MEDIUM = &sMQMM
+var PentestConfidenceLevel_HIGH = &shCE1
+var PentestConfidenceLevel_UNCONFIRMED = &syz1T
+var PentestConfidenceLevel_FALSE_POSITIVE = &sQoGK
+
+var PentestConfigurationDetails = &sYcjL
+var PentestConfigurationDetails_awsResources = &sTEcW
+var PentestConfigurationDetails_targetDomainIds = &s4jnv
+var PentestConfigurationDetails_updatedAt = &s6inC
+
+var PentestConfigurationInput = &seDB8
+var PentestConfigurationInput_awsResources = &s1WUy
+var PentestConfigurationInput_targetDomainIds = &s6QS3
+
+var PentestContextType = &sxAvq
+var PentestContextType_ERROR = &sDtIH
+var PentestContextType_CLIENT_ERROR = &sNi35
+var PentestContextType_WARNING = &sWjD7
+var PentestContextType_INFO = &sMwfA
+
+var PentestCustomHeader = &sekT9
+var PentestCustomHeader_name = &sqagD
+var PentestCustomHeader_value = &smh95
+
+var _PentestCustomHeaderList = &szCif
+var _PentestCustomHeaderList_member = &sVGut
+
+var PentestDiscoveredEndpoint = &sVKLJ
+var PentestDiscoveredEndpoint_uri = &sGMHd
+var PentestDiscoveredEndpoint_pentestJobId = &sCCA7
+var PentestDiscoveredEndpoint_taskId = &s6w6o
+var PentestDiscoveredEndpoint_environmentId = &s2wH2
+var PentestDiscoveredEndpoint_evidence = &sNkIh
+var PentestDiscoveredEndpoint_operation = &sUtQP
+var PentestDiscoveredEndpoint_description = &slkse
+
+var _PentestDiscoveredEndpointList = &srEE8
+var _PentestDiscoveredEndpointList_member = &sAEpK
+
+var PentestDocumentInfo = &sqUpe
+var PentestDocumentInfo_s3Location = &s2XPw
+
+var _PentestDocumentList = &sdqs0
+var _PentestDocumentList_member = &sO50i
+
+var PentestEndpoint = &sGrx7
+var PentestEndpoint_uri = &spnUP
+
+var _PentestEndpointList = &sh7uM
+var _PentestEndpointList_member = &sxNLL
+
+var PentestErrorCode = &sf1AP
+var PentestErrorCode_CLIENT_ERROR = &s1XpI
+var PentestErrorCode_INTERNAL_ERROR = &sBbWk
+var PentestErrorCode_STOPPED_BY_USER = &smNjN
+
+var PentestErrorInformation = &sMNd0
+var PentestErrorInformation_code = &srjqq
+var PentestErrorInformation_message = &sBle6
+
+var PentestExecutionContext = &samlG
+var PentestExecutionContext_contextType = &str9h
+var PentestExecutionContext_context = &se0Rr
+var PentestExecutionContext_timestamp = &s7DZW
+
+var _PentestExecutionContextList = &skc4t
+var _PentestExecutionContextList_member = &sCG9j
+
+var PentestFinding = &sWowT
+var PentestFinding_environmentId = &s8eFC
+var PentestFinding_findingId = &sXeop
+var PentestFinding_pentestId = &sfFdY
+var PentestFinding_pentestJobId = &sbwg5
+var PentestFinding_taskId = &sCFlm
+var PentestFinding_name = &sJt22
+var PentestFinding_description = &seM79
+var PentestFinding_status = &sYLRH
+var PentestFinding_riskType = &sEZ9A
+var PentestFinding_riskLevel = &s1iNa
+var PentestFinding_riskScore = &sOEAK
+var PentestFinding_reasoning = &sphFg
+var PentestFinding_confidence = &smmPf
+var PentestFinding_attackScript = &sDGrn
+var PentestFinding_codeRemediationTask = &s2XAD
+var PentestFinding_lastUpdatedBy = &sUuNr
+var PentestFinding_createdAt = &ssMuW
+var PentestFinding_updatedAt = &sjHPH
+var PentestFinding_remediationCode = &sFIzL
+var PentestFinding_customerNote = &szv2Z
+var PentestFinding_verificationScript = &sn1Pt
+var PentestFinding_validationStatus = &sNaDt
+var PentestFinding_alignmentRationale = &sMBWf
+var PentestFinding_originalFindingId = &sWgy7
+var PentestFinding_revalidationJobIds = &soF93
+
+var _PentestFindingIdList = &sINdS
+var _PentestFindingIdList_member = &s4UN4
+
+var _PentestFindingList = &sGCCZ
+var _PentestFindingList_member = &spuX8
+
+var PentestFindingStatus = &seMfu
+var PentestFindingStatus_ACTIVE = &sluP2
+var PentestFindingStatus_RESOLVED = &shUBl
+var PentestFindingStatus_ACCEPTED = &sInge
+var PentestFindingStatus_FALSE_POSITIVE = &sT2AR
+
+var PentestFindingSummary = &shoV9
+var PentestFindingSummary_findingId = &sPEhQ
+var PentestFindingSummary_environmentId = &sQJAL
+var PentestFindingSummary_pentestId = &sfxVO
+var PentestFindingSummary_pentestJobId = &sniZk
+var PentestFindingSummary_name = &somzh
+var PentestFindingSummary_status = &sZwju
+var PentestFindingSummary_riskType = &s4ZfX
+var PentestFindingSummary_riskLevel = &sfqmu
+var PentestFindingSummary_confidence = &s0jHB
+var PentestFindingSummary_createdAt = &sdbAm
+var PentestFindingSummary_updatedAt = &s5XVa
+var PentestFindingSummary_validationStatus = &sqJ2z
+
+var _PentestFindingSummaryList = &sN3Ip
+var _PentestFindingSummaryList_member = &sWS3h
+
+var PentestFindingValidationStatus = &s7sfy
+var PentestFindingValidationStatus_CONFIRMED = &saevx
+var PentestFindingValidationStatus_NOT_REPRODUCED = &sQ3o5
+var PentestFindingValidationStatus_VALIDATION_FAILED = &sA4gA
+var PentestFindingValidationStatus_VALIDATING = &sxvSp
+var PentestFindingValidationStatus_NOT_VALIDATED = &sCAAz
+
+var _PentestGitHubBranch = &srqy0
+
+var _PentestGitHubOwner = &sSBil
+
+var PentestGitHubRepositoryMetadata = &skn4X
+var PentestGitHubRepositoryMetadata_name = &sDtk7
+var PentestGitHubRepositoryMetadata_providerResourceId = &sdZu9
+var PentestGitHubRepositoryMetadata_owner = &sfK9W
+var PentestGitHubRepositoryMetadata_reference = &sUFKb
+var PentestGitHubRepositoryMetadata_instanceUrl = &sPrT6
+var PentestGitHubRepositoryMetadata_accessType = &s09Uy
+
+var PentestGitHubRepositoryResource = &srPwj
+var PentestGitHubRepositoryResource_name = &sfCw0
+var PentestGitHubRepositoryResource_providerResourceId = &s0mGK
+var PentestGitHubRepositoryResource_owner = &s75Jt
+
+var PentestGitHubResourceCapabilities = &s40hW
+var PentestGitHubResourceCapabilities_remediateCode = &sziHr
+
+var _PentestGitLabBranch = &sz9DA
+
+var _PentestGitLabNamespace = &sL3TA
+
+var PentestGitLabRepositoryMetadata = &s7RAf
+var PentestGitLabRepositoryMetadata_name = &sU9DN
+var PentestGitLabRepositoryMetadata_providerResourceId = &sxtSj
+var PentestGitLabRepositoryMetadata_namespace = &sZwr4
+var PentestGitLabRepositoryMetadata_reference = &sE2OZ
+var PentestGitLabRepositoryMetadata_instanceUrl = &szuJk
+var PentestGitLabRepositoryMetadata_accessType = &swjqA
+
+var PentestGitLabRepositoryResource = &sUgIw
+var PentestGitLabRepositoryResource_name = &syGqi
+var PentestGitLabRepositoryResource_providerResourceId = &sGBeH
+var PentestGitLabRepositoryResource_namespace = &sZg3u
+
+var PentestGitLabResourceCapabilities = &sg1td
+var PentestGitLabResourceCapabilities_remediateCode = &sI0K4
+
+var _PentestIamRoleArn = &s5PeI
+
+var _PentestIamRoleArns = &sSV3P
+var _PentestIamRoleArns_member = &smvCw
+
+var _PentestIdList = &sAxNE
+var _PentestIdList_member = &s4y5Z
+
+var _PentestInstanceUrl = &s0akz
+
+var PentestIntegratedRepository = &s2JxS
+var PentestIntegratedRepository_integrationId = &sDluR
+var PentestIntegratedRepository_providerResourceId = &srdfI
+var PentestIntegratedRepository_branch = &seeAI
+
+var _PentestIntegratedRepositoryList = &sqz5O
+var _PentestIntegratedRepositoryList_member = &sSQYX
+
+var PentestIntegratedResource = &sSjME
+var PentestIntegratedResource_githubRepository = &s2B04
+var PentestIntegratedResource_gitlabRepository = &sYQ1t
+
+var PentestIntegratedResourceInputItem = &sVIgy
+var PentestIntegratedResourceInputItem_resource = &s9vZA
+var PentestIntegratedResourceInputItem_capabilities = &sRIRH
+
+var _PentestIntegratedResourceInputItemList = &sX7TS
+var _PentestIntegratedResourceInputItemList_member = &sZeIn
+
+var PentestIntegratedResourceMetadata = &s5tBA
+var PentestIntegratedResourceMetadata_githubRepository = &sfMRh
+var PentestIntegratedResourceMetadata_gitlabRepository = &s83r4
+
+var PentestIntegratedResourceSummary = &spsue
+var PentestIntegratedResourceSummary_integrationId = &snaKs
+var PentestIntegratedResourceSummary_resource = &s13D7
+var PentestIntegratedResourceSummary_capabilities = &sZMPD
+
+var _PentestIntegratedResourceSummaryList = &sXzUj
+var _PentestIntegratedResourceSummaryList_member = &scCLR
+
+var _PentestIntegrationId = &sqOrZ
+
+var PentestJob = &syDQR
+var PentestJob_endpoints = &szjBJ
+var PentestJob_actors = &sb3US
+var PentestJob_documents = &sQ17x
+var PentestJob_sourceCode = &sfcYk
+var PentestJob_executionContext = &sZUMO
+var PentestJob_trustedCaCertificates = &sQi3x
+var PentestJob_clientCertificates = &sQlmN
+var PentestJob_steps = &sCM2d
+var PentestJob_pentestJobId = &sVs9O
+var PentestJob_pentestId = &sgFMu
+var PentestJob_status = &srH9b
+var PentestJob_createdAt = &syk1F
+var PentestJob_updatedAt = &sMgJ4
+var PentestJob_title = &sbL8p
+var PentestJob_excludeRiskTypes = &sX7tU
+var PentestJob_serviceRole = &srNb1
+var PentestJob_logConfig = &sXfT4
+var PentestJob_vpcConfig = &spBMO
+var PentestJob_networkTrafficConfig = &sLPYO
+var PentestJob_overview = &sjnua
+var PentestJob_errorInformation = &swule
+var PentestJob_integratedRepositories = &sXU64
+var PentestJob_codeRemediationStrategy = &s0CpY
+var PentestJob_cleanUpStrategy = &sDOba
+var PentestJob_maxTaskHours = &slDE6
+var PentestJob_disableManagedSkills = &sPoik
+var PentestJob_jobType = &spmq0
+var PentestJob_selectedFindingIds = &sFdH4
+var PentestJob_pentestThreatModelRunId = &syd8w
+
+var _PentestJobIdList = &sVZu9
+var _PentestJobIdList_member = &s7BHK
+
+var _PentestJobList = &sG1Qx
+var _PentestJobList_member = &sArlQ
+
+var PentestJobStatus = &sPmaC
+var PentestJobStatus_IN_PROGRESS = &sAc8V
+var PentestJobStatus_STOPPING = &sm7sd
+var PentestJobStatus_STOPPED = &sK7PK
+var PentestJobStatus_FAILED = &sVQe3
+var PentestJobStatus_COMPLETED = &sQ7bB
+
+var PentestJobSummary = &sQWlQ
+var PentestJobSummary_pentestJobId = &s5ERb
+var PentestJobSummary_pentestId = &szNE3
+var PentestJobSummary_title = &s1UIE
+var PentestJobSummary_status = &sMMf8
+var PentestJobSummary_createdAt = &sjcnm
+var PentestJobSummary_updatedAt = &sRmkH
+var PentestJobSummary_jobType = &s6FgY
+
+var _PentestJobSummaryList = &s79cH
+var _PentestJobSummaryList_member = &sd3aO
+
+var PentestJobType = &sHvSV
+var PentestJobType_FULL = &slMog
+var PentestJobType_REVALIDATION = &sIUkU
+
+var _PentestLambdaFunctionArn = &sUihB
+
+var _PentestLambdaFunctionArns = &s3qSm
+var _PentestLambdaFunctionArns_member = &saPK2
+
+var _PentestList = &sh0la
+var _PentestList_member = &sl2Dc
+
+var _PentestLogGroupArn = &sqEwo
+
+var _PentestLogGroupArns = &sXtSu
+var _PentestLogGroupArns_member = &s3r8o
+
+var PentestLogLocation = &sEt1j
+var PentestLogLocation_logType = &sB6AM
+var PentestLogLocation_cloudWatchLog = &sOj9G
+
+var PentestLogType = &s374p
+var PentestLogType_CLOUDWATCH = &sDUZK
+
+var PentestNetworkTrafficConfig = &s8vyt
+var PentestNetworkTrafficConfig_rules = &sreoF
+var PentestNetworkTrafficConfig_customHeaders = &sH4DI
+
+var PentestNetworkTrafficRule = &s3Be6
+var PentestNetworkTrafficRule_effect = &sqE4L
+var PentestNetworkTrafficRule_pattern = &sMIKS
+var PentestNetworkTrafficRule_networkTrafficRuleType = &sEAaV
+
+var PentestNetworkTrafficRuleEffect = &s3I7V
+var PentestNetworkTrafficRuleEffect_ALLOW = &s00UB
+var PentestNetworkTrafficRuleEffect_DENY = &sjq07
+
+var _PentestNetworkTrafficRuleList = &sOt2d
+var _PentestNetworkTrafficRuleList_member = &s1Y7J
+
+var PentestNetworkTrafficRuleType = &swqYj
+var PentestNetworkTrafficRuleType_URL = &sMH3B
+
+var PentestProviderResourceCapabilities = &sNTCq
+var PentestProviderResourceCapabilities_github = &s3vjg
+var PentestProviderResourceCapabilities_gitlab = &sKqcV
+
+var _PentestProviderResourceId = &sqx2A
+
+var PentestRepositoryAccessType = &s1g5P
+var PentestRepositoryAccessType_PRIVATE = &sK1sP
+var PentestRepositoryAccessType_PUBLIC = &shvxu
+
+var PentestResourceType = &s9BZr
+var PentestResourceType_CODE_REPOSITORY = &s80ba
+
+var PentestRiskLevel = &sc8Js
+var PentestRiskLevel_LOW = &sAuTL
+var PentestRiskLevel_MEDIUM = &sZXf1
+var PentestRiskLevel_HIGH = &sdXqT
+var PentestRiskLevel_CRITICAL = &sH2N8
+var PentestRiskLevel_INFORMATIONAL = &sOTXA
+var PentestRiskLevel_UNKNOWN = &sgpIT
+
+var PentestRiskType = &sPV1t
+var PentestRiskType_CROSS_SITE_SCRIPTING = &sIxUO
+var PentestRiskType_DEFAULT_CREDENTIALS = &s52LK
+var PentestRiskType_INSECURE_DIRECT_OBJECT_REFERENCE = &smDy6
+var PentestRiskType_PRIVILEGE_ESCALATION = &sqU4N
+var PentestRiskType_SERVER_SIDE_TEMPLATE_INJECTION = &srgvt
+var PentestRiskType_COMMAND_INJECTION = &sxpEy
+var PentestRiskType_CODE_INJECTION = &slpIz
+var PentestRiskType_SQL_INJECTION = &sMzsw
+var PentestRiskType_ARBITRARY_FILE_UPLOAD = &swOBl
+var PentestRiskType_INSECURE_DESERIALIZATION = &shnfX
+var PentestRiskType_LOCAL_FILE_INCLUSION = &sKYKh
+var PentestRiskType_INFORMATION_DISCLOSURE = &srr7c
+var PentestRiskType_PATH_TRAVERSAL = &sQ08L
+var PentestRiskType_SERVER_SIDE_REQUEST_FORGERY = &s6eLx
+var PentestRiskType_JSON_WEB_TOKEN_VULNERABILITIES = &sedWp
+var PentestRiskType_XML_EXTERNAL_ENTITY = &sGKCm
+var PentestRiskType_FILE_DELETION = &suwlf
+var PentestRiskType_OTHER = &sOlEj
+var PentestRiskType_GRAPHQL_VULNERABILITIES = &sZ110
+var PentestRiskType_BUSINESS_LOGIC_VULNERABILITIES = &sdcsE
+var PentestRiskType_CRYPTOGRAPHIC_VULNERABILITIES = &sdfro
+var PentestRiskType_DENIAL_OF_SERVICE = &sD9B8
+var PentestRiskType_FILE_ACCESS = &s2Wly
+var PentestRiskType_FILE_CREATION = &sdQzv
+var PentestRiskType_DATABASE_MODIFICATION = &s4gbX
+var PentestRiskType_DATABASE_ACCESS = &spAw4
+var PentestRiskType_OUTBOUND_SERVICE_REQUEST = &sPB8T
+var PentestRiskType_UNKNOWN = &stmrL
+
+var _PentestRiskTypeList = &sGjBt
+var _PentestRiskTypeList_member = &s2U3w
+
+var _PentestS3BucketArn = &sfrNy
+
+var _PentestS3BucketArns = &sJavv
+var _PentestS3BucketArns_member = &spphy
+
+var _PentestSecretArn = &sp23S
+
+var _PentestSecretArns = &stGMW
+var _PentestSecretArns_member = &sAGc4
+
+var _PentestSecurityGroupArn = &sjaqX
+
+var _PentestSecurityGroupArns = &sDkTH
+var _PentestSecurityGroupArns_member = &sb0Ny
+
+var _PentestServiceRole = &s0NpG
+
+var PentestSkillType = &swmBB
+var PentestSkillType_FINDING_PERSONALIZATION = &scHL1
+var PentestSkillType_LOGIN_OPTIMIZATION = &sECO1
+
+var _PentestSkillTypeList = &sL7Q8
+var _PentestSkillTypeList_member = &sT6lV
+
+var PentestSourceCodeRepository = &szPin
+var PentestSourceCodeRepository_s3Location = &s6Pbz
+
+var _PentestSourceCodeRepositoryList = &stftA
+var _PentestSourceCodeRepositoryList_member = &sgIrf
+
+var PentestStep = &smfc4
+var PentestStep_name = &sGYLi
+var PentestStep_status = &sMUED
+var PentestStep_createdAt = &sAv6B
+var PentestStep_updatedAt = &seZYD
+
+var _PentestStepList = &sfNBr
+var _PentestStepList_member = &s1q9P
+
+var PentestStepName = &sfJsK
+var PentestStepName_PREFLIGHT = &sUHeG
+var PentestStepName_STATIC_ANALYSIS = &sTWIe
+var PentestStepName_PENTEST = &ssQaj
+var PentestStepName_FINALIZING = &s94tB
+
+var PentestStepStatus = &syrcJ
+var PentestStepStatus_NOT_STARTED = &s5wwt
+var PentestStepStatus_IN_PROGRESS = &sAgew
+var PentestStepStatus_COMPLETED = &seS3W
+var PentestStepStatus_FAILED = &s6smD
+var PentestStepStatus_STOPPED = &s34B6
+
+var _PentestSubnetArn = &sboq7
+
+var _PentestSubnetArns = &skmSY
+var _PentestSubnetArns_member = &s2y9u
+
+var PentestSummary = &sOfP7
+var PentestSummary_pentestId = &scRPq
+var PentestSummary_environmentId = &sckMF
+var PentestSummary_title = &sApAf
+var PentestSummary_createdAt = &s72uQ
+var PentestSummary_updatedAt = &sC7fv
+
+var _PentestSummaryList = &sq89L
+var _PentestSummaryList_member = &sEZEA
+
+var _PentestTargetDomainId = &spBZO
+
+var _PentestTargetDomainIds = &sfRIB
+var _PentestTargetDomainIds_member = &sj4iI
+
+var PentestTask = &stMSj
+var PentestTask_categories = &sH5yV
+var PentestTask_taskId = &smbsD
+var PentestTask_environmentId = &skMm5
+var PentestTask_pentestId = &sjg7Z
+var PentestTask_pentestJobId = &sd5hn
+var PentestTask_title = &sAXVQ
+var PentestTask_description = &s5lJQ
+var PentestTask_riskType = &sCy2p
+var PentestTask_createdAt = &stLRt
+var PentestTask_updatedAt = &stqk4
+var PentestTask_executionStatus = &smCGl
+var PentestTask_logsLocation = &sUxgV
+var PentestTask_taskHours = &sE14S
+
+var PentestTaskExecutionStatus = &sy59x
+var PentestTaskExecutionStatus_IN_PROGRESS = &sJL5B
+var PentestTaskExecutionStatus_ABORTED = &sCJuj
+var PentestTaskExecutionStatus_COMPLETED = &szBJD
+var PentestTaskExecutionStatus_INTERNAL_ERROR = &sKdeX
+var PentestTaskExecutionStatus_FAILED = &sj0So
+
+var _PentestTaskIdList = &sUd9u
+var _PentestTaskIdList_member = &sEWP1
+
+var _PentestTaskList = &sBKiB
+var _PentestTaskList_member = &sXYZR
+
+var PentestTaskSummary = &sfcqw
+var PentestTaskSummary_taskId = &s1ZGa
+var PentestTaskSummary_pentestId = &s7rV3
+var PentestTaskSummary_pentestJobId = &swmqx
+var PentestTaskSummary_environmentId = &soimx
+var PentestTaskSummary_title = &sAXs6
+var PentestTaskSummary_riskType = &sbvxM
+var PentestTaskSummary_executionStatus = &sa2tk
+var PentestTaskSummary_createdAt = &sByeX
+var PentestTaskSummary_updatedAt = &seefD
+var PentestTaskSummary_taskHours = &s3vYM
+
+var _PentestTaskSummaryList = &s1LSn
+var _PentestTaskSummaryList_member = &skV3b
+
+var PentestThreat = &sCIbk
+var PentestThreat_threatId = &sT2wg
+var PentestThreat_pentestThreatModelRunId = &shw9w
+var PentestThreat_title = &sdc2t
+var PentestThreat_statement = &sInXQ
+var PentestThreat_severity = &s3xEc
+var PentestThreat_status = &sEBz5
+var PentestThreat_threatSource = &smpfj
+var PentestThreat_prerequisites = &sXb2H
+var PentestThreat_threatAction = &sGEXE
+var PentestThreat_threatImpact = &sIO3E
+var PentestThreat_impactedAssets = &suxWF
+var PentestThreat_anchor = &s9G5g
+var PentestThreat_evidence = &sRbG7
+var PentestThreat_stride = &sW1Hx
+var PentestThreat_recommendation = &sQgiN
+var PentestThreat_createdBy = &s5wjl
+var PentestThreat_createdAt = &sU7qc
+var PentestThreat_updatedAt = &sSr85
+
+var PentestThreatActor = &sapgk
+var PentestThreatActor_CUSTOMER = &sZYHj
+var PentestThreatActor_AGENT = &sICkK
+
+var PentestThreatAnchorShape = &soUdT
+var PentestThreatAnchorShape_kind = &sQlEW
+var PentestThreatAnchorShape_id = &sWfDb
+
+var _PentestThreatEvidenceList = &skTpT
+var _PentestThreatEvidenceList_member = &s1WNz
+
+var PentestThreatEvidenceShape = &szmy0
+var PentestThreatEvidenceShape_packageId = &s8Fgr
+var PentestThreatEvidenceShape_path = &soY3r
+
+var _PentestThreatIdList = &sT0RU
+var _PentestThreatIdList_member = &stmeG
+
+var _PentestThreatList = &scXnq
+var _PentestThreatList_member = &svu8y
+
+var PentestThreatModelingStrategy = &s5ZFg
+var PentestThreatModelingStrategy_DISABLED = &soVoC
+var PentestThreatModelingStrategy_ONCE = &sjMef
+var PentestThreatModelingStrategy_EVERY_RUN = &seLMO
+
+var PentestThreatModelRun = &s88wp
+var PentestThreatModelRun_pentestThreatModelRunId = &sHxEf
+var PentestThreatModelRun_pentestId = &s10xs
+var PentestThreatModelRun_environmentId = &sdcxo
+var PentestThreatModelRun_title = &sdOBB
+var PentestThreatModelRun_status = &sKNRv
+var PentestThreatModelRun_createdAt = &sCeL2
+var PentestThreatModelRun_updatedAt = &sEgxB
+var PentestThreatModelRun_executionStartTime = &s1Ruu
+var PentestThreatModelRun_executionEndTime = &sVSnQ
+var PentestThreatModelRun_sourceCode = &s03vs
+var PentestThreatModelRun_integratedRepositories = &sdLlb
+var PentestThreatModelRun_documents = &sIxt9
+var PentestThreatModelRun_errorInformation = &skDsJ
+var PentestThreatModelRun_systemOverview = &sJqxo
+
+var _PentestThreatModelRunIdList = &swGCy
+var _PentestThreatModelRunIdList_member = &sngm4
+
+var _PentestThreatModelRunList = &sVRkO
+var _PentestThreatModelRunList_member = &sr2Gg
+
+var PentestThreatModelRunSummary = &sLN9V
+var PentestThreatModelRunSummary_pentestThreatModelRunId = &soM3d
+var PentestThreatModelRunSummary_pentestId = &s6B8K
+var PentestThreatModelRunSummary_environmentId = &svXB8
+var PentestThreatModelRunSummary_title = &sDd65
+var PentestThreatModelRunSummary_status = &sKatR
+var PentestThreatModelRunSummary_createdAt = &srzI0
+var PentestThreatModelRunSummary_updatedAt = &s0HW4
+
+var _PentestThreatModelRunSummaryList = &ss8D5
+var _PentestThreatModelRunSummaryList_member = &saQPp
+
+var PentestThreatSeverity = &sLmlB
+var PentestThreatSeverity_CRITICAL = &sAJxF
+var PentestThreatSeverity_HIGH = &sJ6gM
+var PentestThreatSeverity_MEDIUM = &s1ZDT
+var PentestThreatSeverity_LOW = &sUIRZ
+var PentestThreatSeverity_INFO = &sVV2q
+
+var PentestThreatStatus = &sZA9a
+var PentestThreatStatus_OPEN = &sVwwl
+var PentestThreatStatus_RESOLVED = &sNMgD
+var PentestThreatStatus_DISMISSED = &sx3Ig
+
+var PentestThreatSummary = &s5gOg
+var PentestThreatSummary_threatId = &s4LaC
+var PentestThreatSummary_pentestThreatModelRunId = &suCfs
+var PentestThreatSummary_title = &sAQhi
+var PentestThreatSummary_statement = &svDZe
+var PentestThreatSummary_severity = &sSwI3
+var PentestThreatSummary_status = &swLhg
+var PentestThreatSummary_stride = &skT5r
+var PentestThreatSummary_createdBy = &sUoxl
+var PentestThreatSummary_createdAt = &s1XXI
+var PentestThreatSummary_updatedAt = &sIsRo
+
+var _PentestThreatSummaryList = &sqf58
+var _PentestThreatSummaryList_member = &sS3ix
+
+var PentestTrustedCaCertificate = &s8noM
+var PentestTrustedCaCertificate_source = &shN6d
+
+var _PentestTrustedCaCertificateList = &sfqkZ
+var _PentestTrustedCaCertificateList_member = &sKMnE
+
+var PentestVerificationScript = &s2m8V
+var PentestVerificationScript_scriptType = &sM4Zv
+var PentestVerificationScript_scriptUrl = &sfEXQ
+var PentestVerificationScript_instructions = &sNjFU
+var PentestVerificationScript_envVars = &sTMwG
+
+var PentestVerificationScriptEnvVar = &s9sLh
+var PentestVerificationScriptEnvVar_name = &s5t8Y
+var PentestVerificationScriptEnvVar_value = &sRlBy
+
+var _PentestVerificationScriptEnvVarList = &srSHf
+var _PentestVerificationScriptEnvVarList_member = &snkef
+
+var PentestVpc = &sQLgV
+var PentestVpc_vpcArn = &snzji
+var PentestVpc_securityGroupArns = &sJWld
+var PentestVpc_subnetArns = &sjwX5
+
+var _PentestVpcArn = &sQDmT
+
+var PentestVpcConfig = &sBMQu
+var PentestVpcConfig_vpcArn = &sJlGg
+var PentestVpcConfig_securityGroupArns = &ssAKn
+var PentestVpcConfig_subnetArns = &spDeo
+
+var _PentestVpcConfigSecurityGroupArn = &srHBa
+
+var _PentestVpcConfigSecurityGroupArns = &sjEoX
+var _PentestVpcConfigSecurityGroupArns_member = &s3SnC
+
+var _PentestVpcConfigSubnetArn = &sPrDD
+
+var _PentestVpcConfigSubnetArns = &svuTg
+var _PentestVpcConfigSubnetArns_member = &sCrVq
+
+var _PentestVpcConfigVpcArn = &sRFyc
+
+var _PentestVpcs = &sJyCi
+var _PentestVpcs_member = &saMgD
+
 var PerFindingResult = &szeQd
 var PerFindingResult_findingId = &sBVxk
 var PerFindingResult_exploitable = &s4ljT
@@ -4410,6 +7238,8 @@ var ProviderDetails_github = &s1DPT
 var ProviderDetails_gitlab = &sRCyq
 var ProviderDetails_s3 = &s1WIl
 
+var _ProviderResourceName = &sCVQC
+
 var ReasoningStep = &sPv6m
 var ReasoningStep_step = &svNni
 var ReasoningStep_claim = &sciXV
@@ -4498,6 +7328,53 @@ var ScanStatus_WAITING_FOR_SCAN = &sFEmB
 var ScanStatus_SCANNING = &s3GIi
 var ScanStatus_SUCCEEDED = &sh1Pp
 var ScanStatus_FAILED = &s0A4v
+
+var _SensitiveAlignmentRationale = &seTWE
+
+var _SensitiveAuthenticationValue = &sD0h6
+
+var _SensitiveCodeDiffLink = &s3MQf
+
+var _SensitiveCustomerNote = &sobij
+
+var _SensitiveEmailAddress = &sdp6z
+
+var _SensitiveEndpointEvidence = &s1RPu
+
+var _SensitiveEnvironmentVariableValue = &sGxCr
+
+var _SensitiveExecutionContext = &ss6W0
+
+var _SensitiveExploitCode = &soO8z
+
+var _SensitiveFindingReasoning = &sJW4I
+
+var _SensitiveHeaderValue = &sX13m
+
+var _SensitiveJobOverview = &sP0Aq
+
+var _SensitiveMessageBody = &sVYag
+
+var _SensitiveMessageSender = &swTmS
+
+var _SensitiveMessageSubject = &svq9h
+
+var _SensitiveRemediationCode = &s1frm
+
+var _SensitiveScriptInstructions = &swkzP
+
+var _SensitiveScriptUrl = &sn1F6
+
+var _SensitiveSystemOverview = &sNniF
+
+var _SensitiveTaskDescription = &swRsI
+
+var _SensitiveThreatText = &s5Mwk
+
+var _SensitiveThreatTextList = &sokEt
+var _SensitiveThreatTextList_member = &sKpJd
+
+var _SensitiveVulnerabilityDescription = &sCAPL
 
 var _ServicePrincipal = &sIfy4
 
@@ -4623,6 +7500,20 @@ var SignalTargetValueDimension_missingInfo = &sDCTr
 
 var _SourceFindingId = &srfFU
 
+var StrideCategory = &sMn17
+var StrideCategory_SPOOFING = &sNsMo
+var StrideCategory_TAMPERING = &snNJO
+var StrideCategory_REPUDIATION = &sGhc8
+var StrideCategory_INFORMATION_DISCLOSURE = &s46LR
+var StrideCategory_DENIAL_OF_SERVICE = &sLVBg
+var StrideCategory_ELEVATION_OF_PRIVILEGE = &szVwo
+
+var _StrideCategoryList = &sNyRt
+var _StrideCategoryList_member = &sS1nl
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
 var SupplyChainPolicy = &suk51
 var SupplyChainPolicy_name = &sYLX2
 var SupplyChainPolicy_description = &s2tEZ
@@ -4653,6 +7544,54 @@ var _TagMap_value = &sC7qN
 
 var _TagValue = &sH8rv
 
+var TargetDomain = &saMwP
+var TargetDomain_targetDomainId = &sjk4L
+var TargetDomain_domainName = &shHtT
+var TargetDomain_createdAt = &sDiWA
+var TargetDomain_verifiedAt = &svaaM
+var TargetDomain_verificationStatus = &sImxo
+var TargetDomain_verificationStatusReason = &s1zdU
+var TargetDomain_verificationDetails = &sOlvS
+
+var TargetDomainDnsRecordType = &sfA0O
+var TargetDomainDnsRecordType_TXT = &smChO
+
+var TargetDomainDnsVerification = &sRnFO
+var TargetDomainDnsVerification_token = &sJn74
+var TargetDomainDnsVerification_dnsRecordName = &shLqr
+var TargetDomainDnsVerification_dnsRecordType = &s6ZSe
+
+var TargetDomainHttpVerification = &sVyL7
+var TargetDomainHttpVerification_token = &s25UL
+var TargetDomainHttpVerification_routePath = &sqVD5
+
+var _TargetDomainId = &sLll4
+
+var _TargetDomainIdList = &sTqh5
+var _TargetDomainIdList_member = &s0qyP
+
+var _TargetDomainList = &sXmqL
+var _TargetDomainList_member = &s0oJ6
+
+var TargetDomainStatus = &sLWXA
+var TargetDomainStatus_PENDING = &sIhr5
+var TargetDomainStatus_VERIFIED = &sRMx9
+var TargetDomainStatus_FAILED = &sRXGs
+var TargetDomainStatus_UNREACHABLE = &s01fS
+
+var TargetDomainSummary = &sWDct
+var TargetDomainSummary_targetDomainId = &smgHZ
+var TargetDomainSummary_domainName = &stkWr
+var TargetDomainSummary_verificationStatus = &sMsKQ
+
+var _TargetDomainSummaryList = &sbKpt
+var _TargetDomainSummaryList_member = &szdoq
+
+var TargetDomainVerificationDetails = &sG5iy
+var TargetDomainVerificationDetails_method = &sOkPR
+var TargetDomainVerificationDetails_dnsTxt = &sKXAt
+var TargetDomainVerificationDetails_httpRoute = &s81Nw
+
 var ThrottlingException = &sOkKV
 var ThrottlingException_message = &sJb8b
 
@@ -4662,6 +7601,7 @@ var UpdateCodeConfiguration_environmentConfiguration = &scTU9
 
 var UpdateEnvironmentConfiguration = &sWw3H
 var UpdateEnvironmentConfiguration_codeConfiguration = &snKrf
+var UpdateEnvironmentConfiguration_pentestConfiguration = &s2pgB
 
 var UpdateProviderConfiguration = &snxzh
 var UpdateProviderConfiguration_s3 = &sslJB
@@ -4669,6 +7609,9 @@ var UpdateProviderConfiguration_s3 = &sslJB
 var UpdateS3Configuration = &svR1Z
 var UpdateS3Configuration_roleArn = &sIhsy
 var UpdateS3Configuration_externalId = &szOWh
+
+var _UriList = &sohZY
+var _UriList_member = &sZuVM
 
 var _ValidationConfidence = &s5SHI
 
@@ -4840,6 +7783,69 @@ var AssociateCollectorOutput_environmentId = &sgal6
 var AssociateCollectorOutput_environmentArn = &svV2j
 var AssociateCollectorOutput_associatedCollector = &sEcpm
 
+var BatchDeletePentestsInput = &sc2gq
+var BatchDeletePentestsInput_pentestIds = &srwWG
+var BatchDeletePentestsInput_environmentId = &scuY9
+
+var BatchDeletePentestsOutput = &sh8Ww
+var BatchDeletePentestsOutput_deleted = &sYxjC
+var BatchDeletePentestsOutput_failed = &sf86g
+
+var BatchGetPentestFindingsInput = &ssQpu
+var BatchGetPentestFindingsInput_environmentId = &s1Zol
+var BatchGetPentestFindingsInput_findingIds = &sKAfh
+
+var BatchGetPentestFindingsOutput = &ssBKC
+var BatchGetPentestFindingsOutput_findings = &sWtKh
+var BatchGetPentestFindingsOutput_notFound = &s548v
+
+var BatchGetPentestJobsInput = &s5UsH
+var BatchGetPentestJobsInput_pentestJobIds = &sYsKa
+var BatchGetPentestJobsInput_environmentId = &sRXPN
+
+var BatchGetPentestJobsOutput = &sdAd0
+var BatchGetPentestJobsOutput_pentestJobs = &sbnBK
+var BatchGetPentestJobsOutput_notFound = &ss5ve
+
+var BatchGetPentestJobTasksInput = &s6bMy
+var BatchGetPentestJobTasksInput_environmentId = &sraxv
+var BatchGetPentestJobTasksInput_taskIds = &sO7HW
+
+var BatchGetPentestJobTasksOutput = &sacFT
+var BatchGetPentestJobTasksOutput_tasks = &sumJI
+var BatchGetPentestJobTasksOutput_notFound = &sSuM3
+
+var BatchGetPentestsInput = &sEZi9
+var BatchGetPentestsInput_pentestIds = &sK34E
+var BatchGetPentestsInput_environmentId = &sIbiY
+
+var BatchGetPentestsOutput = &sZ3i5
+var BatchGetPentestsOutput_pentests = &srfu8
+var BatchGetPentestsOutput_notFound = &sjVlX
+
+var BatchGetPentestThreatModelRunsInput = &sZqCm
+var BatchGetPentestThreatModelRunsInput_pentestThreatModelRunIds = &synWP
+var BatchGetPentestThreatModelRunsInput_environmentId = &sQIfl
+
+var BatchGetPentestThreatModelRunsOutput = &sK9Xq
+var BatchGetPentestThreatModelRunsOutput_pentestThreatModelRuns = &sCPtS
+var BatchGetPentestThreatModelRunsOutput_notFound = &sdp0w
+
+var BatchGetPentestThreatsInput = &swAWh
+var BatchGetPentestThreatsInput_threatIds = &sz6Nd
+var BatchGetPentestThreatsInput_environmentId = &sIxWU
+
+var BatchGetPentestThreatsOutput = &sxyW9
+var BatchGetPentestThreatsOutput_threats = &sdcpn
+var BatchGetPentestThreatsOutput_notFound = &sVeil
+
+var BatchGetTargetDomainsInput = &sIDLi
+var BatchGetTargetDomainsInput_targetDomainIds = &sKiYu
+
+var BatchGetTargetDomainsOutput = &s3Mtf
+var BatchGetTargetDomainsOutput_targetDomains = &sampm
+var BatchGetTargetDomainsOutput_notFound = &supvQ
+
 var CreateCodeFindingInput = &sh1nR
 var CreateCodeFindingInput_environmentId = &sZhQH
 var CreateCodeFindingInput_ocsfDocument = &saLqF
@@ -4863,6 +7869,7 @@ var CreateCollectorInput = &s0fRb
 var CreateCollectorInput_type = &s99QM
 var CreateCollectorInput_kubernetesClusterRole = &skVE6
 var CreateCollectorInput_clientToken = &sEE8y
+var CreateCollectorInput_tags = &sWw08
 
 var CreateCollectorOutput = &sORPC
 var CreateCollectorOutput_collectorId = &sWlN1
@@ -4870,16 +7877,19 @@ var CreateCollectorOutput_collectorArn = &shXq3
 var CreateCollectorOutput_type = &swk8J
 var CreateCollectorOutput_status = &sUTqe
 var CreateCollectorOutput_createdAt = &s7JF6
+var CreateCollectorOutput_tags = &sRybk
 
 var CreateEnvironmentInput = &suLiS
 var CreateEnvironmentInput_name = &sS2cy
 var CreateEnvironmentInput_configuration = &sHztb
+var CreateEnvironmentInput_tags = &sz00p
 
 var CreateEnvironmentOutput = &s4o7l
 var CreateEnvironmentOutput_environmentId = &sQrD7
 var CreateEnvironmentOutput_environmentArn = &sazGp
 var CreateEnvironmentOutput_status = &sSTzy
 var CreateEnvironmentOutput_createdAt = &sYJuh
+var CreateEnvironmentOutput_tags = &sTcyp
 
 var CreateIntegrationInput = &s7qYe
 var CreateIntegrationInput_clientToken = &sxjoh
@@ -4906,6 +7916,34 @@ var CreatePackageDecisionResponse_evaluatedAction = &sCBke
 var CreatePackageDecisionResponse_enforcementAction = &s9S0O
 var CreatePackageDecisionResponse_enforcementMode = &svcPU
 var CreatePackageDecisionResponse_reason = &s2t5M
+
+var CreatePentestInput = &sGLrN
+var CreatePentestInput_title = &s8kQu
+var CreatePentestInput_assets = &slbGt
+var CreatePentestInput_excludeRiskTypes = &seUz3
+var CreatePentestInput_serviceRole = &senLx
+var CreatePentestInput_logConfig = &sr1WC
+var CreatePentestInput_environmentId = &sP04C
+var CreatePentestInput_networkTrafficConfig = &siVZN
+var CreatePentestInput_codeRemediationStrategy = &srmEU
+var CreatePentestInput_threatModelingStrategy = &smYn2
+var CreatePentestInput_cleanUpStrategy = &sGbCq
+var CreatePentestInput_disableManagedSkills = &scVwM
+var CreatePentestInput_vpcConfig = &s0FCD
+var CreatePentestInput_maxTaskHours = &spoeA
+
+var CreatePentestOutput = &sV7Ry
+var CreatePentestOutput_pentestId = &soJQm
+var CreatePentestOutput_title = &sHV6i
+var CreatePentestOutput_createdAt = &s7tpT
+var CreatePentestOutput_updatedAt = &sN8tK
+var CreatePentestOutput_assets = &sQUgM
+var CreatePentestOutput_excludeRiskTypes = &ssN7t
+var CreatePentestOutput_logConfig = &sOfgg
+var CreatePentestOutput_serviceRole = &seTNS
+var CreatePentestOutput_environmentId = &saEwk
+var CreatePentestOutput_cleanUpStrategy = &sslsw
+var CreatePentestOutput_maxTaskHours = &sr3vg
 
 var CreateSupplyChainPolicyExceptionRequest = &sreY6
 var CreateSupplyChainPolicyExceptionRequest_exception = &sSYoH
@@ -4934,6 +7972,20 @@ var CreateSupplyChainPolicyResponse_createdAt = &s6BYQ
 var CreateSupplyChainPolicyResponse_updatedAt = &sSjz9
 var CreateSupplyChainPolicyResponse_tags = &syPeP
 
+var CreateTargetDomainInput = &srNAt
+var CreateTargetDomainInput_targetDomainName = &snlDE
+var CreateTargetDomainInput_verificationMethod = &sOHHu
+var CreateTargetDomainInput_tags = &s23W5
+
+var CreateTargetDomainOutput = &sfoxj
+var CreateTargetDomainOutput_targetDomainId = &sgRTp
+var CreateTargetDomainOutput_domainName = &sDvfx
+var CreateTargetDomainOutput_verificationStatus = &sm7YI
+var CreateTargetDomainOutput_verificationStatusReason = &sfvtJ
+var CreateTargetDomainOutput_verificationDetails = &syXx0
+var CreateTargetDomainOutput_createdAt = &sTbro
+var CreateTargetDomainOutput_verifiedAt = &sAshU
+
 var DeleteCollectorInput = &sUM6h
 var DeleteCollectorInput_collectorId = &suJ7N
 
@@ -4948,6 +8000,12 @@ var DeleteSupplyChainPolicyExceptionRequest_id = &ssyte
 
 var DeleteSupplyChainPolicyRequest = &sJtIh
 var DeleteSupplyChainPolicyRequest_id = &skmMm
+
+var DeleteTargetDomainInput = &spdXx
+var DeleteTargetDomainInput_targetDomainId = &ssiZi
+
+var DeleteTargetDomainOutput = &sUUTM
+var DeleteTargetDomainOutput_targetDomainId = &sZNR3
 
 var DisassociateCollectorInput = &sPqlJ
 var DisassociateCollectorInput_environmentId = &sNevj
@@ -5074,6 +8132,7 @@ var GetCollectorOutput_configRecorderArn = &sXPJa
 var GetCollectorOutput_kubernetesClusterRoleArn = &sOZYd
 var GetCollectorOutput_createdAt = &sidyj
 var GetCollectorOutput_updatedAt = &sFWag
+var GetCollectorOutput_tags = &sLY6n
 
 var GetEnvironmentInput = &sS9JU
 var GetEnvironmentInput_environmentId = &sr3QR
@@ -5088,6 +8147,7 @@ var GetEnvironmentOutput_statusUpdatedAt = &sxh6T
 var GetEnvironmentOutput_createdAt = &sfqdu
 var GetEnvironmentOutput_updatedAt = &sF8SX
 var GetEnvironmentOutput_configuration = &sLxBE
+var GetEnvironmentOutput_tags = &s0syo
 
 var GetIntegrationInput = &s5SHu
 var GetIntegrationInput_integrationId = &sChcK
@@ -5264,6 +8324,106 @@ var ListPackageDecisionsResponse = &s8yRB
 var ListPackageDecisionsResponse_decisions = &stVOz
 var ListPackageDecisionsResponse_nextToken = &svRq1
 
+var ListPentestActorMessagesInput = &splXq
+var ListPentestActorMessagesInput_environmentId = &sRsvw
+var ListPentestActorMessagesInput_pentestId = &sUxrc
+var ListPentestActorMessagesInput_actorIdentifier = &sMYAj
+var ListPentestActorMessagesInput_maxResults = &suCAy
+var ListPentestActorMessagesInput_nextToken = &sfKkg
+
+var ListPentestActorMessagesOutput = &sSpgc
+var ListPentestActorMessagesOutput_messages = &sqKFB
+var ListPentestActorMessagesOutput_nextToken = &sfIy2
+
+var ListPentestDiscoveredEndpointsInput = &sAlnl
+var ListPentestDiscoveredEndpointsInput_maxResults = &syYoF
+var ListPentestDiscoveredEndpointsInput_pentestJobId = &sMvCu
+var ListPentestDiscoveredEndpointsInput_environmentId = &s1RPV
+var ListPentestDiscoveredEndpointsInput_prefix = &sRQoQ
+var ListPentestDiscoveredEndpointsInput_nextToken = &sjbcL
+
+var ListPentestDiscoveredEndpointsOutput = &szXXr
+var ListPentestDiscoveredEndpointsOutput_discoveredEndpoints = &slHi7
+var ListPentestDiscoveredEndpointsOutput_nextToken = &swoXs
+
+var ListPentestFindingsInput = &sCvFl
+var ListPentestFindingsInput_maxResults = &saBK6
+var ListPentestFindingsInput_pentestJobId = &sfchq
+var ListPentestFindingsInput_environmentId = &sITm2
+var ListPentestFindingsInput_nextToken = &svEdp
+var ListPentestFindingsInput_riskLevel = &sF1Bb
+var ListPentestFindingsInput_status = &sqt2r
+var ListPentestFindingsInput_confidence = &sv3qb
+var ListPentestFindingsInput_name = &sOOlg
+var ListPentestFindingsInput_riskType = &sVfRY
+
+var ListPentestFindingsOutput = &sjJym
+var ListPentestFindingsOutput_findingsSummaries = &sr2yN
+var ListPentestFindingsOutput_nextToken = &srLOm
+
+var ListPentestIntegratedResourcesInput = &sTGBl
+var ListPentestIntegratedResourcesInput_environmentId = &sDrug
+var ListPentestIntegratedResourcesInput_integrationId = &ssxY3
+var ListPentestIntegratedResourcesInput_resourceType = &sVsNg
+var ListPentestIntegratedResourcesInput_nextToken = &skrrW
+var ListPentestIntegratedResourcesInput_maxResults = &sXMpt
+
+var ListPentestIntegratedResourcesOutput = &syyGA
+var ListPentestIntegratedResourcesOutput_integratedResourceSummaries = &sEoLf
+var ListPentestIntegratedResourcesOutput_nextToken = &sl7yJ
+
+var ListPentestJobsInput = &skloX
+var ListPentestJobsInput_maxResults = &suilk
+var ListPentestJobsInput_pentestId = &sIxPO
+var ListPentestJobsInput_environmentId = &swcEB
+var ListPentestJobsInput_nextToken = &svgue
+var ListPentestJobsInput_jobType = &srzGR
+
+var ListPentestJobsOutput = &sh2di
+var ListPentestJobsOutput_pentestJobSummaries = &sZh0U
+var ListPentestJobsOutput_nextToken = &smgQq
+
+var ListPentestJobTasksInput = &sPXi1
+var ListPentestJobTasksInput_environmentId = &sPu7t
+var ListPentestJobTasksInput_maxResults = &sG7u9
+var ListPentestJobTasksInput_pentestJobId = &sO2uy
+var ListPentestJobTasksInput_stepName = &sXfG3
+var ListPentestJobTasksInput_categoryName = &syg83
+var ListPentestJobTasksInput_nextToken = &sPJXI
+
+var ListPentestJobTasksOutput = &sJV67
+var ListPentestJobTasksOutput_taskSummaries = &sWbyW
+var ListPentestJobTasksOutput_nextToken = &sv0Fn
+
+var ListPentestsInput = &sssOT
+var ListPentestsInput_maxResults = &s5rPb
+var ListPentestsInput_nextToken = &sj6Lp
+var ListPentestsInput_environmentId = &s0lHT
+
+var ListPentestsOutput = &sV3so
+var ListPentestsOutput_pentestSummaries = &sP90g
+var ListPentestsOutput_nextToken = &sdOUo
+
+var ListPentestThreatModelRunsInput = &s1cgq
+var ListPentestThreatModelRunsInput_pentestId = &sJFbr
+var ListPentestThreatModelRunsInput_environmentId = &snhYw
+var ListPentestThreatModelRunsInput_maxResults = &sU8Am
+var ListPentestThreatModelRunsInput_nextToken = &sO2l2
+
+var ListPentestThreatModelRunsOutput = &s6u9J
+var ListPentestThreatModelRunsOutput_pentestThreatModelRunSummaries = &spMO2
+var ListPentestThreatModelRunsOutput_nextToken = &sontL
+
+var ListPentestThreatsInput = &sGbs8
+var ListPentestThreatsInput_pentestThreatModelRunId = &sjYIy
+var ListPentestThreatsInput_environmentId = &sEp38
+var ListPentestThreatsInput_nextToken = &sgYLM
+var ListPentestThreatsInput_maxResults = &se1Tk
+
+var ListPentestThreatsOutput = &sVjVM
+var ListPentestThreatsOutput_threats = &sAOVG
+var ListPentestThreatsOutput_nextToken = &sMeBY
+
 var ListSupplyChainPoliciesRequest = &sSWSu
 var ListSupplyChainPoliciesRequest_policyType = &s0Ist
 var ListSupplyChainPoliciesRequest_maxResults = &sTL8r
@@ -5287,6 +8447,14 @@ var ListTagsForResourceInput_resourceArn = &sbcjk
 var ListTagsForResourceOutput = &s1Zyj
 var ListTagsForResourceOutput_tags = &s1hHY
 
+var ListTargetDomainsInput = &sho5Q
+var ListTargetDomainsInput_nextToken = &s9Iv5
+var ListTargetDomainsInput_maxResults = &sa3gD
+
+var ListTargetDomainsOutput = &ss6pn
+var ListTargetDomainsOutput_targetDomainSummaries = &s83l6
+var ListTargetDomainsOutput_nextToken = &s2Rmi
+
 var PutResourcePolicyInput = &scZFH
 var PutResourcePolicyInput_arn = &sJjEa
 var PutResourcePolicyInput_policy = &s4CHA
@@ -5306,6 +8474,53 @@ var StartIntegrationAuthorizationOutput_state = &sjH2E
 var StartIntegrationAuthorizationOutput_codeChallenge = &sQE9r
 var StartIntegrationAuthorizationOutput_codeChallengeMethod = &sNo0l
 var StartIntegrationAuthorizationOutput_expiresAt = &sYwnM
+
+var StartPentestCodeRemediationInput = &sQhrP
+var StartPentestCodeRemediationInput_environmentId = &sVuDr
+var StartPentestCodeRemediationInput_pentestJobId = &sDmtG
+var StartPentestCodeRemediationInput_findingIds = &sHTeD
+
+var StartPentestCodeRemediationOutput = &sKcNA
+
+var StartPentestJobInput = &sYQmm
+var StartPentestJobInput_environmentId = &s6AJM
+var StartPentestJobInput_pentestId = &snEgs
+var StartPentestJobInput_jobType = &sZPNV
+var StartPentestJobInput_selectedFindingIds = &sJeQ5
+
+var StartPentestJobOutput = &seGA3
+var StartPentestJobOutput_title = &sY5Xk
+var StartPentestJobOutput_status = &s33sT
+var StartPentestJobOutput_createdAt = &snK8R
+var StartPentestJobOutput_updatedAt = &sXr1V
+var StartPentestJobOutput_pentestId = &sl25g
+var StartPentestJobOutput_pentestJobId = &sW5tk
+var StartPentestJobOutput_environmentId = &s8SS2
+
+var StartPentestThreatModelRunInput = &s8JaS
+var StartPentestThreatModelRunInput_environmentId = &sO1Ht
+var StartPentestThreatModelRunInput_pentestId = &s2jLB
+
+var StartPentestThreatModelRunOutput = &s2E26
+var StartPentestThreatModelRunOutput_pentestThreatModelRunId = &svreC
+var StartPentestThreatModelRunOutput_pentestId = &sAV7q
+var StartPentestThreatModelRunOutput_environmentId = &sBJAs
+var StartPentestThreatModelRunOutput_title = &sUadS
+var StartPentestThreatModelRunOutput_status = &swWLU
+var StartPentestThreatModelRunOutput_createdAt = &scFtx
+var StartPentestThreatModelRunOutput_updatedAt = &sNxmP
+
+var StopPentestJobInput = &s6T3Q
+var StopPentestJobInput_environmentId = &s1zFb
+var StopPentestJobInput_pentestJobId = &s1urF
+
+var StopPentestJobOutput = &sOhzS
+
+var StopPentestThreatModelRunInput = &slItu
+var StopPentestThreatModelRunInput_environmentId = &sKrj2
+var StopPentestThreatModelRunInput_pentestThreatModelRunId = &sDKw0
+
+var StopPentestThreatModelRunOutput = &sMcPS
 
 var TagResourceInput = &sC116
 var TagResourceInput_resourceArn = &ssAPj
@@ -5362,6 +8577,57 @@ var UpdateIntegrationOutput_providerDetails = &skDeY
 var UpdateIntegrationOutput_createdAt = &sB4BV
 var UpdateIntegrationOutput_updatedAt = &sxcXj
 
+var UpdatePentestFindingInput = &sBV2z
+var UpdatePentestFindingInput_findingId = &s3epo
+var UpdatePentestFindingInput_environmentId = &ssRDy
+var UpdatePentestFindingInput_riskLevel = &sD5Ug
+var UpdatePentestFindingInput_status = &s7LXW
+var UpdatePentestFindingInput_customerNote = &sY61d
+var UpdatePentestFindingInput_name = &sFZNS
+var UpdatePentestFindingInput_description = &s6mQb
+var UpdatePentestFindingInput_riskType = &siGtn
+var UpdatePentestFindingInput_riskScore = &sUWx3
+var UpdatePentestFindingInput_attackScript = &sW7FG
+var UpdatePentestFindingInput_reasoning = &sMlbt
+
+var UpdatePentestFindingOutput = &sjVdr
+
+var UpdatePentestInput = &smJRU
+var UpdatePentestInput_pentestId = &soW94
+var UpdatePentestInput_title = &sPZ4F
+var UpdatePentestInput_assets = &sRX8R
+var UpdatePentestInput_excludeRiskTypes = &sfC77
+var UpdatePentestInput_serviceRole = &sm0yM
+var UpdatePentestInput_logConfig = &sj7yh
+var UpdatePentestInput_environmentId = &sWvfL
+var UpdatePentestInput_networkTrafficConfig = &serpE
+var UpdatePentestInput_codeRemediationStrategy = &svb7l
+var UpdatePentestInput_threatModelingStrategy = &s4XNk
+var UpdatePentestInput_cleanUpStrategy = &sDDGp
+var UpdatePentestInput_disableManagedSkills = &s8jgG
+var UpdatePentestInput_vpcConfig = &s3iZv
+var UpdatePentestInput_maxTaskHours = &sZqxl
+
+var UpdatePentestIntegratedResourcesInput = &sgCFl
+var UpdatePentestIntegratedResourcesInput_environmentId = &sidcK
+var UpdatePentestIntegratedResourcesInput_integrationId = &sz8P1
+var UpdatePentestIntegratedResourcesInput_items = &skeae
+
+var UpdatePentestIntegratedResourcesOutput = &sEvUR
+
+var UpdatePentestOutput = &swsOD
+var UpdatePentestOutput_pentestId = &sidbU
+var UpdatePentestOutput_title = &sPGD6
+var UpdatePentestOutput_createdAt = &svn9r
+var UpdatePentestOutput_updatedAt = &sTXa5
+var UpdatePentestOutput_assets = &sC4BL
+var UpdatePentestOutput_excludeRiskTypes = &sB4zy
+var UpdatePentestOutput_logConfig = &syB3I
+var UpdatePentestOutput_environmentId = &sl20p
+var UpdatePentestOutput_serviceRole = &sV33s
+var UpdatePentestOutput_cleanUpStrategy = &sunbE
+var UpdatePentestOutput_maxTaskHours = &sIiZo
+
 var UpdateSupplyChainPolicyExceptionRequest = &sjbRl
 var UpdateSupplyChainPolicyExceptionRequest_id = &sXQvC
 var UpdateSupplyChainPolicyExceptionRequest_exception = &sDEg5
@@ -5384,5 +8650,30 @@ var UpdateSupplyChainPolicyResponse_arn = &stYcc
 var UpdateSupplyChainPolicyResponse_policy = &sDzIN
 var UpdateSupplyChainPolicyResponse_createdAt = &saX7P
 var UpdateSupplyChainPolicyResponse_updatedAt = &s6ZF1
+
+var UpdateTargetDomainInput = &s3Llw
+var UpdateTargetDomainInput_targetDomainId = &suQhf
+var UpdateTargetDomainInput_verificationMethod = &shoyd
+
+var UpdateTargetDomainOutput = &sj8eF
+var UpdateTargetDomainOutput_targetDomainId = &soaoG
+var UpdateTargetDomainOutput_domainName = &sdxOn
+var UpdateTargetDomainOutput_verificationStatus = &shH8G
+var UpdateTargetDomainOutput_verificationStatusReason = &seY0V
+var UpdateTargetDomainOutput_verificationDetails = &spwrg
+var UpdateTargetDomainOutput_createdAt = &sLYRC
+var UpdateTargetDomainOutput_verifiedAt = &sHYqD
+
+var VerifyTargetDomainInput = &sqGGV
+var VerifyTargetDomainInput_targetDomainId = &sJkwR
+
+var VerifyTargetDomainOutput = &sQxye
+var VerifyTargetDomainOutput_targetDomainId = &swiqe
+var VerifyTargetDomainOutput_domainName = &swACy
+var VerifyTargetDomainOutput_createdAt = &sm7o7
+var VerifyTargetDomainOutput_updatedAt = &sBMK2
+var VerifyTargetDomainOutput_verifiedAt = &srml8
+var VerifyTargetDomainOutput_status = &swZGo
+var VerifyTargetDomainOutput_verificationStatusReason = &s4677
 
 var Continuum = &smithy.ServiceSchema{Schema: &sCZG0, Version: "2022-07-26"}

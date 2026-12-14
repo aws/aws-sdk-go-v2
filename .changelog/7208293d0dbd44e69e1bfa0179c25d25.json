@@ -1,0 +1,8 @@
+{
+    "id": "7208293d-0dbd-44e6-9e1b-fa0179c25d25",
+    "type": "feature",
+    "description": "Documentation update release for AWS service",
+    "modules": [
+        "service/detective"
+    ]
+}

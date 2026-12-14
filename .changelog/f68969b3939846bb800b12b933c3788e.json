@@ -1,0 +1,8 @@
+{
+    "id": "f68969b3-9398-46bb-800b-12b933c3788e",
+    "type": "feature",
+    "description": "Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules.",
+    "modules": [
+        "service/networkfirewall"
+    ]
+}

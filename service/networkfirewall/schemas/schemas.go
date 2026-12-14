@@ -160,10 +160,15 @@ var e75O7,
 	e0BPq, eThG4, eAn0J, ehMOe, eweza,
 	eir5M, e19la, eqgoS,
 	eQ1Hj, eaSfR, eg7Wk,
+	eIB5T, emtpj,
+	e31i5, ek8NI,
 	epVbA,
+	euKNE,
+	e07wV, eUJ28, e2XpV, e9fno,
+	ewobS, eqUsP,
 	emB80, eMUtN,
 	enfaC,
-	eueFT, eWJf4, e84s7,
+	eueFT, eWJf4, e84s7, e4FFw,
 	eGL2W, ecM6b,
 	endTf, exSqa, eKotJ,
 	eVeol,
@@ -733,7 +738,12 @@ var iUr9M = n("ContainerAssociations")
 var i0BPq = n("ContainerAssociationStatus")
 var iir5M = n("ContainerAssociationSummary")
 var iQ1Hj = n("ContainerAttribute")
+var iIB5T = n("ContainerAttributeFilterGroup")
+var i31i5 = n("ContainerAttributeFilterGroups")
 var ipVbA = n("ContainerAttributeKey")
+var iuKNE = n("ContainerAttributeNegated")
+var i07wV = n("ContainerAttributePredicate")
+var iwobS = n("ContainerAttributePredicates")
 var imB80 = n("ContainerAttributes")
 var infaC = n("ContainerAttributeValue")
 var iueFT = n("ContainerMonitoringConfiguration")
@@ -1217,8 +1227,12 @@ var mUr9M = l(&sksLT)
 var m0BPq = l(&sThG4, &sAn0J, &shMOe, &sweza)
 var mir5M = l(&s19la, &sqgoS)
 var mQ1Hj = l(&saSfR, &sg7Wk)
+var mIB5T = l(&smtpj)
+var m31i5 = l(&sk8NI)
+var m07wV = l(&sUJ28, &s2XpV, &s9fno)
+var mwobS = l(&sqUsP)
 var mmB80 = l(&sMUtN)
-var mueFT = l(&sWJf4, &s84s7)
+var mueFT = l(&sWJf4, &s84s7, &s4FFw)
 var mGL2W = l(&scM6b)
 var mndTf = l(&sxSqa, &sKotJ)
 var mmq7H = l(&sHHeD)
@@ -1934,13 +1948,25 @@ var sqgoS = f("Name", &iSKtp, nil, nil, ks, &eqgoS)
 var sQ1Hj = s(&iQ1Hj, &mQ1Hj, nil, kT, &eQ1Hj)
 var saSfR = f("Key", &ipVbA, nil, nil, ks, &eaSfR)
 var sg7Wk = f("Value", &infaC, nil, nil, ks, &eg7Wk)
+var sIB5T = s(&iIB5T, &mIB5T, nil, kT, &eIB5T)
+var smtpj = f("AttributeFilters", &iwobS, &mwobS, nil, kL, &emtpj)
+var s31i5 = s(&i31i5, &m31i5, nil, kL, &e31i5)
+var sk8NI = f("member", &iIB5T, &mIB5T, nil, kT, &ek8NI)
 var spVbA = s(&ipVbA, nil, nil, ks, &epVbA)
+var suKNE = s(&iuKNE, nil, nil, kz, &euKNE)
+var s07wV = s(&i07wV, &m07wV, nil, kT, &e07wV)
+var sUJ28 = f("Key", &ipVbA, nil, nil, ks, &eUJ28)
+var s2XpV = f("Value", &infaC, nil, nil, ks, &e2XpV)
+var s9fno = f("Negated", &iuKNE, nil, nil, kz, &e9fno)
+var swobS = s(&iwobS, &mwobS, nil, kL, &ewobS)
+var sqUsP = f("member", &i07wV, &m07wV, nil, kT, &eqUsP)
 var smB80 = s(&imB80, &mmB80, nil, kL, &emB80)
 var sMUtN = f("member", &iQ1Hj, &mQ1Hj, nil, kT, &eMUtN)
 var snfaC = s(&infaC, nil, nil, ks, &enfaC)
 var sueFT = s(&iueFT, &mueFT, nil, kT, &eueFT)
 var sWJf4 = f("ClusterArn", &iL3Ec, nil, nil, ks, &eWJf4)
 var s84s7 = f("AttributeFilters", &imB80, &mmB80, nil, kL, &e84s7)
+var s4FFw = f("AttributeFilterGroups", &i31i5, &m31i5, nil, kL, &e4FFw)
 var sGL2W = s(&iGL2W, &mGL2W, nil, kL, &eGL2W)
 var scM6b = f("member", &iueFT, &mueFT, nil, kT, &ecM6b)
 var sndTf = s(&indTf, &mndTf, nil, ke, &endTf)
@@ -4069,7 +4095,23 @@ var ContainerAttribute = &sQ1Hj
 var ContainerAttribute_Key = &saSfR
 var ContainerAttribute_Value = &sg7Wk
 
+var ContainerAttributeFilterGroup = &sIB5T
+var ContainerAttributeFilterGroup_AttributeFilters = &smtpj
+
+var _ContainerAttributeFilterGroups = &s31i5
+var _ContainerAttributeFilterGroups_member = &sk8NI
+
 var _ContainerAttributeKey = &spVbA
+
+var _ContainerAttributeNegated = &suKNE
+
+var ContainerAttributePredicate = &s07wV
+var ContainerAttributePredicate_Key = &sUJ28
+var ContainerAttributePredicate_Value = &s2XpV
+var ContainerAttributePredicate_Negated = &s9fno
+
+var _ContainerAttributePredicates = &swobS
+var _ContainerAttributePredicates_member = &sqUsP
 
 var _ContainerAttributes = &smB80
 var _ContainerAttributes_member = &sMUtN
@@ -4079,6 +4121,7 @@ var _ContainerAttributeValue = &snfaC
 var ContainerMonitoringConfiguration = &sueFT
 var ContainerMonitoringConfiguration_ClusterArn = &sWJf4
 var ContainerMonitoringConfiguration_AttributeFilters = &s84s7
+var ContainerMonitoringConfiguration_AttributeFilterGroups = &s4FFw
 
 var _ContainerMonitoringConfigurations = &sGL2W
 var _ContainerMonitoringConfigurations_member = &scM6b

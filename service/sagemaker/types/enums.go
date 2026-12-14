@@ -3370,6 +3370,27 @@ func (DataSourceName) Values() []DataSourceName {
 	}
 }
 
+type DcgmMetricLevel string
+
+// Enum values for DcgmMetricLevel
+const (
+	DcgmMetricLevelDisabled DcgmMetricLevel = "DISABLED"
+	DcgmMetricLevelBasic    DcgmMetricLevel = "BASIC"
+	DcgmMetricLevelAdvanced DcgmMetricLevel = "ADVANCED"
+)
+
+// Values returns all known values for DcgmMetricLevel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DcgmMetricLevel) Values() []DcgmMetricLevel {
+	return []DcgmMetricLevel{
+		"DISABLED",
+		"BASIC",
+		"ADVANCED",
+	}
+}
+
 type DeepHealthCheckType string
 
 // Enum values for DeepHealthCheckType
@@ -4309,6 +4330,27 @@ func (HomeEfsFileSystemCreation) Values() []HomeEfsFileSystemCreation {
 	return []HomeEfsFileSystemCreation{
 		"Enabled",
 		"Disabled",
+	}
+}
+
+type HostMetricLevel string
+
+// Enum values for HostMetricLevel
+const (
+	HostMetricLevelDisabled HostMetricLevel = "DISABLED"
+	HostMetricLevelBasic    HostMetricLevel = "BASIC"
+	HostMetricLevelAdvanced HostMetricLevel = "ADVANCED"
+)
+
+// Values returns all known values for HostMetricLevel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (HostMetricLevel) Values() []HostMetricLevel {
+	return []HostMetricLevel{
+		"DISABLED",
+		"BASIC",
+		"ADVANCED",
 	}
 }
 
@@ -7208,6 +7250,44 @@ func (MoveClusterNodesErrorCode) Values() []MoveClusterNodesErrorCode {
 		"InvalidNodeStatus",
 		"NodeIdInUse",
 		"NodeInstanceTypeMismatch",
+	}
+}
+
+type NcclMetricLevel string
+
+// Enum values for NcclMetricLevel
+const (
+	NcclMetricLevelDisabled NcclMetricLevel = "DISABLED"
+	NcclMetricLevelEnabled  NcclMetricLevel = "ENABLED"
+)
+
+// Values returns all known values for NcclMetricLevel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NcclMetricLevel) Values() []NcclMetricLevel {
+	return []NcclMetricLevel{
+		"DISABLED",
+		"ENABLED",
+	}
+}
+
+type NetworkMetricLevel string
+
+// Enum values for NetworkMetricLevel
+const (
+	NetworkMetricLevelDisabled NetworkMetricLevel = "DISABLED"
+	NetworkMetricLevelEnabled  NetworkMetricLevel = "ENABLED"
+)
+
+// Values returns all known values for NetworkMetricLevel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkMetricLevel) Values() []NetworkMetricLevel {
+	return []NetworkMetricLevel{
+		"DISABLED",
+		"ENABLED",
 	}
 }
 

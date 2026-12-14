@@ -42,27 +42,18 @@ func (c *Client) CreateCodeFinding(ctx context.Context, params *CreateCodeFindin
 // Specifies the environment and the finding document to ingest.
 type CreateCodeFindingInput struct {
 
-	// The environment to ingest the finding into.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// The OCSF finding document to ingest, verbatim. Must declare a class_uid
-	// Continuum supports (2002 Vulnerability Finding, or 2007 Application Security
-	// Posture Finding) and validate against the vendored OCSF JSON Schema for that
-	// class, including the Continuum overlay requirements that finding_info.uid be
-	// present and that vulnerabilities[0].affected_code[0].file identify the code
-	// location. With several repositories in the environment, the file path must begin
-	// with the repository name. Maximum size 256 KB. Stored verbatim and normalized
-	// into the typed Finding members returned by GetCodeFinding. GetCodeFinding does
-	// not return the document itself.
+	// The ocsf Document.
 	//
 	// This member is required.
 	OcsfDocument document.Interface
 
-	// Caller-provided idempotency token. A retry with the same token and an identical
-	// finding document replays the original result; the same token with different
-	// content is rejected.
+	// A unique, case-sensitive identifier that you provide to ensure the idempotency
+	// of the request.
 	ClientToken *string
 
 	noSmithyDocumentSerde
@@ -90,29 +81,30 @@ func (v *CreateCodeFindingInput) SerializeMembers(s smithy.ShapeSerializer) {
 // finding.
 type CreateCodeFindingOutput struct {
 
-	// The timestamp when the finding was ingested.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The ARN of the ingested finding.
+	// The Amazon Resource Name (ARN) of the finding.
 	//
 	// This member is required.
 	FindingArn *string
 
-	// The unique identifier assigned to the finding.
+	// The identifier of the finding.
 	//
 	// This member is required.
 	FindingId *string
 
-	// The finding's current lifecycle status -- SUBMITTED for a newly ingested
-	// finding, or the finding's present status when an idempotent retry replays an
-	// already-processed finding.
+	// The lifecycle status of a finding as it moves through Continuum's processing
+	// pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is
+	// promoted into a separate Issue (not yet implemented), which owns the subsequent
+	// remediation lifecycle; the finding's own status does not change after that.
 	//
 	// This member is required.
 	Status types.FindingStatus
 
-	// The title extracted from the submitted document. Always populated at ingestion.
+	// The title.
 	//
 	// This member is required.
 	Title *string

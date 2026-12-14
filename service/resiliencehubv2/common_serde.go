@@ -1191,6 +1191,24 @@ func serializeTestSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v
 	s.CloseList()
 }
 
+func serializeTestTemplateActionInputsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.TestTemplateActionInput) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeTestTemplateActionStartAfterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeTestTemplateParameterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.TestTemplateParameter) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1202,6 +1220,16 @@ func serializeTestTemplateParameterList(s smithy.ShapeSerializer, schema *smithy
 }
 
 func serializeTestTemplateSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.TestTemplateSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeTestTemplateVersionSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.TestTemplateVersionSummary) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -2502,6 +2530,49 @@ func deserializeTestSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	})
 }
 
+func deserializeTestTemplateActionInputsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.TestTemplateActionInput) error {
+	*v = make([]types.TestTemplateActionInput, 0)
+	var vv types.TestTemplateActionInput
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.TestTemplateActionInput
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.TestTemplateActionInput{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeTestTemplateActionStartAfterList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeTestTemplateParameterList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.TestTemplateParameter) error {
 	*v = make([]types.TestTemplateParameter, 0)
 	var vv types.TestTemplateParameter
@@ -2537,6 +2608,28 @@ func deserializeTestTemplateSummaryList(d smithy.ShapeDeserializer, s *smithy.Sc
 		}
 
 		vv = types.TestTemplateSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeTestTemplateVersionSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.TestTemplateVersionSummary) error {
+	*v = make([]types.TestTemplateVersionSummary, 0)
+	var vv types.TestTemplateVersionSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.TestTemplateVersionSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.TestTemplateVersionSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -2677,6 +2770,15 @@ func serializeTestRunEventAttributes(s smithy.ShapeSerializer, schema *smithy.Sc
 	s.CloseMap()
 }
 
+func serializeTestTemplateActionParameters(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteString(schema.MapValue(), string(vv))
+	}
+	s.CloseMap()
+}
+
 func deserializeEksLabelMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
 	*v = make(map[string]string)
 	var vv string
@@ -2763,6 +2865,27 @@ func deserializeTestParameters(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 }
 
 func deserializeTestRunEventAttributes(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
+	*v = make(map[string]string)
+	var vv string
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
+
+		if err := d.ReadString(s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializeTestTemplateActionParameters(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {

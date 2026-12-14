@@ -369,6 +369,36 @@ func TestCheckRequestSnapshot_CreateContainerAssociation(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+				},
 			},
 			{
 				ClusterArn: ptr.String("__ClusterArn__"),
@@ -380,6 +410,36 @@ func TestCheckRequestSnapshot_CreateContainerAssociation(t *testing.T) {
 					{
 						Key:   ptr.String("__Key__"),
 						Value: ptr.String("__Value__"),
+					},
+				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
 					},
 				},
 			},
@@ -3450,6 +3510,36 @@ func TestCheckRequestSnapshot_UpdateContainerAssociation(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+				},
 			},
 			{
 				ClusterArn: ptr.String("__ClusterArn__"),
@@ -3461,6 +3551,36 @@ func TestCheckRequestSnapshot_UpdateContainerAssociation(t *testing.T) {
 					{
 						Key:   ptr.String("__Key__"),
 						Value: ptr.String("__Value__"),
+					},
+				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
 					},
 				},
 			},
@@ -5285,6 +5405,36 @@ func TestUpdateRequestSnapshot_CreateContainerAssociation(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+				},
 			},
 			{
 				ClusterArn: ptr.String("__ClusterArn__"),
@@ -5296,6 +5446,36 @@ func TestUpdateRequestSnapshot_CreateContainerAssociation(t *testing.T) {
 					{
 						Key:   ptr.String("__Key__"),
 						Value: ptr.String("__Value__"),
+					},
+				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
 					},
 				},
 			},
@@ -8366,6 +8546,36 @@ func TestUpdateRequestSnapshot_UpdateContainerAssociation(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+				},
 			},
 			{
 				ClusterArn: ptr.String("__ClusterArn__"),
@@ -8377,6 +8587,36 @@ func TestUpdateRequestSnapshot_UpdateContainerAssociation(t *testing.T) {
 					{
 						Key:   ptr.String("__Key__"),
 						Value: ptr.String("__Value__"),
+					},
+				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
 					},
 				},
 			},

@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Lists Continuum integrations owned by the forwarded customer account.
+// Lists the integrations in your account in descending integrationId order.
 func (c *Client) ListIntegrations(ctx context.Context, params *ListIntegrationsInput, optFns ...func(*Options)) (*ListIntegrationsOutput, error) {
 	if params == nil {
 		params = &ListIntegrationsInput{}
@@ -30,10 +30,12 @@ func (c *Client) ListIntegrations(ctx context.Context, params *ListIntegrationsI
 // Specifies pagination parameters for listing integrations.
 type ListIntegrationsInput struct {
 
-	// Maximum number of integrations to return per page.
+	// The maximum number of results to return in a single call. Must be between 1 and
+	// 100.
 	MaxResults *int32
 
-	// Pagination token returned by a previous call. Omit for the first request.
+	// A pagination token returned by a previous call, used to retrieve the next page
+	// of results.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -57,12 +59,13 @@ func (v *ListIntegrationsInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains the list of integration summaries and an optional pagination token.
 type ListIntegrationsOutput struct {
 
-	// The integrations in the account, ordered by integrationId descending.
+	// The items.
 	//
 	// This member is required.
 	Items []types.IntegrationSummary
 
-	// Pagination token for the next page. Absent when there are no more results.
+	// A pagination token returned by a previous call, used to retrieve the next page
+	// of results.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.
@@ -137,7 +140,8 @@ func (c *Client) addOperationListIntegrationsMiddlewares(stack *middleware.Stack
 
 // ListIntegrationsPaginatorOptions is the paginator options for ListIntegrations
 type ListIntegrationsPaginatorOptions struct {
-	// Maximum number of integrations to return per page.
+	// The maximum number of results to return in a single call. Must be between 1 and
+	// 100.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

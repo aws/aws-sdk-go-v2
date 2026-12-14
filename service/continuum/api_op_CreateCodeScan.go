@@ -43,22 +43,13 @@ func (c *Client) CreateCodeScan(ctx context.Context, params *CreateCodeScanInput
 
 type CreateCodeScanInput struct {
 
-	// Environment to scan.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// An optional token identifying one scan request for this environment. SDKs
-	// generate a token when omitted. If a request reaches the service without a token,
-	// the service generates one for that request, so each request without a token
-	// starts a new scan. To retry a request after a lost response, supply the same
-	// token on the same environment; once a request with that token has succeeded, a
-	// retry returns the original scan. Concurrent requests with the same token, or a
-	// retry after a request that failed partway through, can leave an additional scan,
-	// which may end FAILED as superseded. A token is bound to its scan for as long as
-	// the service retains the scan's build record, with no shorter expiry. Deleting
-	// the environment makes the binding inaccessible: a later request with the token
-	// returns ResourceNotFoundException.
+	// A unique, case-sensitive identifier that you provide to ensure the idempotency
+	// of the request.
 	ClientToken *string
 
 	noSmithyDocumentSerde
@@ -81,8 +72,7 @@ func (v *CreateCodeScanInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type CreateCodeScanOutput struct {
 
-	// The scan run this request created, or the scan run a previous request with the
-	// same clientToken already accepted.
+	// The scan.
 	//
 	// This member is required.
 	Scan *types.CodeScanSummary

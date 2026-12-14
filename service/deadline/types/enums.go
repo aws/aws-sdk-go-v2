@@ -1494,6 +1494,7 @@ const (
 	UsageGroupByFieldUsageType      UsageGroupByField = "USAGE_TYPE"
 	UsageGroupByFieldInstanceType   UsageGroupByField = "INSTANCE_TYPE"
 	UsageGroupByFieldLicenseProduct UsageGroupByField = "LICENSE_PRODUCT"
+	UsageGroupByFieldRegion         UsageGroupByField = "REGION"
 )
 
 // Values returns all known values for UsageGroupByField. Note that this can be
@@ -1509,6 +1510,7 @@ func (UsageGroupByField) Values() []UsageGroupByField {
 		"USAGE_TYPE",
 		"INSTANCE_TYPE",
 		"LICENSE_PRODUCT",
+		"REGION",
 	}
 }
 

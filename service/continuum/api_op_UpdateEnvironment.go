@@ -13,8 +13,8 @@ import (
 
 // Updates the customer-controlled mutable properties of an environment. Only the
 // name, the environment's S3 integration source and repository selections, its
-// scan frequency, its network policy, its patch creation policy, its focus mode,
-// and its pentest configuration can be changed.
+// scan frequency, its network policy, and its patch creation policy can be
+// changed.
 func (c *Client) UpdateEnvironment(ctx context.Context, params *UpdateEnvironmentInput, optFns ...func(*Options)) (*UpdateEnvironmentOutput, error) {
 	if params == nil {
 		params = &UpdateEnvironmentInput{}
@@ -40,15 +40,15 @@ func (c *Client) UpdateEnvironment(ctx context.Context, params *UpdateEnvironmen
 // after it; findings created before it are unaffected.
 type UpdateEnvironmentInput struct {
 
-	// The unique identifier of the environment to update.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// Type-specific configuration changes. Omission preserves the configuration.
+	// The configuration.
 	Configuration *types.UpdateEnvironmentConfiguration
 
-	// The new customer-visible name.
+	// The name of the resource.
 	Name *string
 
 	noSmithyDocumentSerde
@@ -78,46 +78,42 @@ func (v *UpdateEnvironmentInput) SerializeMembers(s smithy.ShapeSerializer) {
 // read its source and environment configuration.
 type UpdateEnvironmentOutput struct {
 
-	// Type-specific state, including Collector details, the latest scan, and the
-	// pentest configuration. Read source and operating-policy settings through
-	// GetEnvironment.
+	// The configuration.
 	//
 	// This member is required.
 	Configuration *types.EnvironmentConfigurationDetails
 
-	// The timestamp when the environment was created. Uses the existing
-	// GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The ARN of the updated environment.
+	// The Amazon Resource Name (ARN) of the environment.
 	//
 	// This member is required.
 	EnvironmentArn *string
 
-	// The unique identifier of the updated environment.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// The current customer-visible name of the environment.
+	// The name of the resource.
 	//
 	// This member is required.
 	Name *string
 
-	// The current operational status of the environment.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status types.EnvironmentStatus
 
-	// The timestamp when the status last transitioned. Uses the existing
-	// GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
+	// The status Updated At.
 	//
 	// This member is required.
 	StatusUpdatedAt *time.Time
 
-	// Human-readable details about the current status.
+	// The status Message.
 	StatusMessage *string
 
 	// Metadata pertaining to the operation's result.

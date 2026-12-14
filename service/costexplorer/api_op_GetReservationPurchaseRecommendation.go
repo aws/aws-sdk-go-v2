@@ -85,9 +85,9 @@ type GetReservationPurchaseRecommendationInput struct {
 	//   - Specify the ProductAttributes field to define a filter that acts on the
 	//   product attributes of supported services, such as Amazon Bedrock. Only
 	//   GetCostAndUsage , GetCostAndUsageWithResources , GetDimensionValues (in the
-	//   COST_AND_USAGE context), GetTags , and GetCostCategories support
-	//   ProductAttributes . For the supported services, keys and SERVICE filter rules,
-	//   see [ProductAttributeValues]ProductAttributeValues .
+	//   COST_AND_USAGE context), GetTags , GetCostCategories , and CostCategoryRule
+	//   support ProductAttributes . For the supported services, keys and SERVICE
+	//   filter rules, see [ProductAttributeValues]ProductAttributeValues .
 	//
 	//   - For each filter type, you can set the dimension name and values for the
 	//   filters that you plan to use.

@@ -3048,6 +3048,23 @@ func validateAcceleratorTotalMemoryMiBRange(v *types.AcceleratorTotalMemoryMiBRa
 	}
 }
 
+func validateAdditionalFleetRegions(v []types.RegionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AdditionalFleetRegions"}
+	for i := range v {
+		if err := validateRegionConfiguration(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAttachments(v *types.Attachments) error {
 	if v == nil {
 		return nil
@@ -3838,6 +3855,11 @@ func validateJobAttachmentSettings(v *types.JobAttachmentSettings) error {
 	if v.RootPrefix == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RootPrefix"))
 	}
+	if v.MultiRegionSettings != nil {
+		if err := validateMultiRegionJobAttachmentSettings(v.MultiRegionSettings); err != nil {
+			invalidParams.AddNested("MultiRegionSettings", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -3986,6 +4008,44 @@ func validateMemoryMiBRange(v *types.MemoryMiBRange) error {
 	}
 }
 
+func validateMultiRegionConfiguration(v types.MultiRegionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MultiRegionConfiguration"}
+	switch uv := v.(type) {
+	case *types.MultiRegionConfigurationMemberRegionSelection:
+		if err := validateRegionSelectionConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[regionSelection]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMultiRegionJobAttachmentSettings(v *types.MultiRegionJobAttachmentSettings) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MultiRegionJobAttachmentSettings"}
+	if v.Regions == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Regions"))
+	} else if v.Regions != nil {
+		if err := validateRegionalJobAttachmentSettings(v.Regions); err != nil {
+			invalidParams.AddNested("Regions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateParameterFilterExpression(v *types.ParameterFilterExpression) error {
 	if v == nil {
 		return nil
@@ -4050,6 +4110,78 @@ func validatePosixUser(v *types.PosixUser) error {
 	}
 	if v.Group == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Group"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRegionalJobAttachmentSetting(v *types.RegionalJobAttachmentSetting) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RegionalJobAttachmentSetting"}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if v.S3BucketName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("S3BucketName"))
+	}
+	if v.RootPrefix == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RootPrefix"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRegionalJobAttachmentSettings(v []types.RegionalJobAttachmentSetting) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RegionalJobAttachmentSettings"}
+	for i := range v {
+		if err := validateRegionalJobAttachmentSetting(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRegionConfiguration(v *types.RegionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RegionConfiguration"}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRegionSelectionConfiguration(v *types.RegionSelectionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RegionSelectionConfiguration"}
+	if v.Regions == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Regions"))
+	} else if v.Regions != nil {
+		if err := validateAdditionalFleetRegions(v.Regions); err != nil {
+			invalidParams.AddNested("Regions", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4242,6 +4374,11 @@ func validateServiceManagedEc2FleetConfiguration(v *types.ServiceManagedEc2Fleet
 	if v.PersistentVolumeConfiguration != nil {
 		if err := validatePersistentVolumeConfiguration(v.PersistentVolumeConfiguration); err != nil {
 			invalidParams.AddNested("PersistentVolumeConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.MultiRegionConfiguration != nil {
+		if err := validateMultiRegionConfiguration(v.MultiRegionConfiguration); err != nil {
+			invalidParams.AddNested("MultiRegionConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

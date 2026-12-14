@@ -95,7 +95,7 @@ var edXRj,
 	e400Z, eFwpA, eJBvI,
 	eIaP2, eJon5, eKiSP,
 	ed1sX,
-	e6UDD, e8Q0p, e1UW4, ePZy8, eT4bh,
+	e6UDD, e8Q0p, e1UW4, ePZy8, eT4bh, eSIbM, eRzPH,
 	earUL, eAJlP, ewZMo, eWtUE, eEp4F, eU2HG, ebzdR, eMZtx, enKxn,
 	exfwZ,
 	eQASj,
@@ -111,6 +111,7 @@ var edXRj,
 	ebvE6, eMul9, e4M0a, eFHOj,
 	egAiU, erIEa, ei9j3, eg4wL, ehnaw, eLob0, eXRdk, ehoGr, e1UEM,
 	e2RHo, eTWbb,
+	eooNp, eaW6o,
 	e6bdd,
 	eYY6H,
 	emJ3H,
@@ -122,14 +123,16 @@ var edXRj,
 	e1Lvp,
 	ex85s,
 	e2TG2,
-	eCMEb,
+	eRIPK, erPS1, eCX77, eR3yD, egphy,
 	euEqy, eJ3GO, ecs3u,
 	e336Y, e8eQR, eOjwH, eyR1h,
 	eX9fo,
 	eUr8T, eKcfL, eSftP, eMTan, ebVut, emxFa, eZ7TY, eVTOJ, e5SU1, evn1Y,
 	eAZdr, eq4w4, eHHVs, eqFLm,
 	e0SHM, eaSM0, eHA9g, egaEj, efaIB, eKntE,
-	eqvWt, ePIJE, e0N6g, enmyJ, eLXVc, eleKM,
+	eWu7Q, et9Zy, egxgA,
+	eSwrV, exsmq, e4kcR,
+	eqvWt, ePIJE, e0N6g, enmyJ, eLXVc, eleKM, eU1yy, eI6ao,
 	eaptV,
 	eIXDI,
 	eqZvp, egG7V, e2ChO,
@@ -138,6 +141,7 @@ var edXRj,
 	ew10t,
 	eduw8, eEWH7,
 	eKnfw, er0mG,
+	eOPmY, eA0Zu,
 	eUuVk, elqsL, e32m1, eQbQs, e7Ki5,
 	ecBZB, eKLop, eB3Np, eRpWm,
 	eBZqB, eT5Bi, eKOCk, eaL25, eMGXa,
@@ -187,7 +191,7 @@ var edXRj,
 	eaupK, eOi8Z, efV2R,
 	ein10, efRly,
 	edVVm, e5hRK, em68z,
-	esa5S,
+	eHgzZ, elPWN, e4W8P, ewQc0, e5X9r,
 	eB3kw,
 	ekDNw, egVkz, edUkQ, eH8oE, eQrSZ,
 	eEZlf, eclPe, eHUCB, eSB8I, eyvR7, eJVYe, eBHac,
@@ -196,12 +200,17 @@ var edXRj,
 	eylOG, erfx5, eyCAI,
 	eva2k, eHLZg, eS2o9,
 	eQI9W, ehast, ehKt3,
-	eKvZp,
+	e7thS, eJM9s, ejrTS, ezn89,
 	eYimQ, e3z77, evkcv, eIOaF,
+	eAfeR, ewVvd, e2IzG, eChRD,
+	end9G, eo5Xh, eQg3i, elHtd,
+	e0kUF, e0J38,
+	ezEju, esjgt,
+	eeyJs,
 	eLczC, et2IA, ePi89, e0OLX, e1Cdb,
 	eLIcE, ePxrS, eYdER, eglb9,
 	ebw48, e4OQU, eGX1H, eDWuy, ecoTm,
-	eXWgY, eBzI7, eXdy0, efKyS,
+	eXWgY, eBzI7, eXdy0, efKyS, espTD,
 	eIPEI, ea5RB, eDwqB, eTsuh,
 	eQDOW, eBF7z, ehOlA, eWczL, e23Dq,
 	ejRqJ, eN1Qv, eBcpq, eMqwU, ePVbG,
@@ -211,15 +220,15 @@ var edXRj,
 	eKmTM, epGi9, eSNDz, ei9lH, eu6q1, e7tda, e4RHe, eCNpa,
 	e4BXM, eM8IO, eeunH, eaFF1, eyKUE, eYZ6r, ex40X, eHa0V, eRnpp, eEK2L,
 	eusjl, eNBXD, eG7QJ, ejaZ0, eASuc,
-	eXmFH, eH3Lp, e1IxQ, eGoF1,
+	eXmFH, eH3Lp, e1IxQ, eGoF1, eZUtW,
 	eOwCE, eza42, eiZ7v, eDfS8, eAJNk, ep3jw, ei7TJ, e2Zik,
 	eoxa5, eDsSp, eHe2g, ej7BI, e5ver, ee86C, eBbOy,
 	ea4Qz, eMMpe, etKqX, emMAL, ermqk, esg3r, eED4F, eSdQn,
 	eCB6L, ez4pJ, eUhRM, ezBcg,
 	eISvm, eLGYZ, eYcWM, e0cWf,
 	eSKhq, eyIfV,
-	eUeOB, e8VTj, eSU27, eEITZ, eeCm2, eSwG3, eyjD0, eRo2J, eleoP, e57yW, esXbI,
-	eTU1n, eskXJ, esBAS, ewyvA,
+	eUeOB, e8VTj, eSU27, eEITZ, eeCm2, eSwG3, eyjD0, eRo2J, eleoP, e57yW, esXbI, eRq3F, esYQf,
+	eTU1n, eskXJ, esBAS, ewyvA, eUYZy,
 	eYRIU, eGZ1n, eRijz, evRBW, eIr8y, e6Aix, ewARv,
 	eESDO, eBBtT, ebatj, egnUc,
 	ehxGi, eqt3n, eYjtF, eBMrt, e3Vyy,
@@ -304,6 +313,7 @@ var ihbY1 = n("Ibm3624PinVerification")
 var ibvE6 = n("Ibm3624RandomPin")
 var igAiU = n("IncomingDiffieHellmanTr31KeyBlock")
 var i2RHo = n("IncomingKeyMaterial")
+var iooNp = n("IncomingZkaPekDerivationAttributes")
 var i6bdd = n("InitializationVectorType")
 var iYY6H = n("IntegerRangeBetween0And6")
 var imJ3H = n("IntegerRangeBetween3And5Type")
@@ -315,13 +325,15 @@ var i1Ehx = n("KekValidationResponse")
 var i1Lvp = n("KeyArn")
 var ix85s = n("KeyArnOrKeyAliasType")
 var i2TG2 = n("KeyCheckValue")
-var iCMEb = n("KeyCheckValueAlgorithm")
+var iRIPK = n("KeyCheckValueAlgorithm")
 var iuEqy = n("KeyDerivationFunction")
 var i336Y = n("KeyDerivationHashAlgorithm")
 var iX9fo = n("KeyMaterial")
 var iUr8T = n("MacAlgorithm")
 var iAZdr = n("MacAlgorithmDukpt")
 var i0SHM = n("MacAlgorithmEmv")
+var iWu7Q = n("MacAlgorithmZkaGenerate")
+var iSwrV = n("MacAlgorithmZkaVerify")
 var iqvWt = n("MacAttributes")
 var iaptV = n("MacOutputType")
 var iIXDI = n("MacType")
@@ -331,6 +343,7 @@ var iEDME = n("MessageDataType")
 var iw10t = n("NumberLengthEquals2")
 var iduw8 = n("OutgoingKeyMaterial")
 var iKnfw = n("OutgoingTr31KeyBlock")
+var iOPmY = n("OutgoingZkaPekDerivationAttributes")
 var iUuVk = n("PaddingType")
 var icBZB = n("PinBlockFormatForEmvPinChange")
 var iBZqB = n("PinBlockFormatForPinData")
@@ -380,7 +393,7 @@ var iOfYK = n("ValidationException")
 var iaupK = n("ValidationExceptionField")
 var iin10 = n("ValidationExceptionFieldList")
 var idVVm = n("VerificationFailedException")
-var isa5S = n("VerificationFailedReason")
+var iHgzZ = n("VerificationFailedReason")
 var iB3kw = n("VerificationValueType")
 var ikDNw = n("VisaAmexDerivationOutputs")
 var iEZlf = n("VisaAttributes")
@@ -389,8 +402,13 @@ var i9HYQ = n("VisaPinVerification")
 var iylOG = n("VisaPinVerificationValue")
 var iva2k = n("WrappedKey")
 var iQI9W = n("WrappedKeyMaterial")
-var iKvZp = n("WrappedKeyMaterialFormat")
+var i7thS = n("WrappedKeyMaterialFormat")
 var iYimQ = n("WrappedWorkingKey")
+var iAfeR = n("ZkaDecryptAttributes")
+var ind9G = n("ZkaEncryptAttributes")
+var i0kUF = n("ZkaEncryptionMode")
+var izEju = n("ZkaMacAlgorithm")
+var ieyJs = n("ZkaRandomValue")
 var iLczC = n("DecryptDataInput")
 var iLIcE = n("DecryptDataOutput")
 var ibw48 = n("EncryptDataInput")
@@ -512,7 +530,7 @@ var m8NoS = l(&s863R, &sUL3u, &sr4R5, &sk5HV, &sUZUA, &srWCz, &sLjFJ)
 var mJHIp = l(&sWAGe, &s70dE, &sdeWD, &sxt3e, &sRr4H, &sCjKk)
 var m400Z = l(&sFwpA, &sJBvI)
 var mIaP2 = l(&sJon5, &sKiSP)
-var m6UDD = l(&s8Q0p, &s1UW4, &sPZy8, &sT4bh)
+var m6UDD = l(&s8Q0p, &s1UW4, &sPZy8, &sT4bh, &sSIbM, &sRzPH)
 var marUL = l(&sAJlP, &swZMo, &sWtUE, &sEp4F, &sU2HG, &sbzdR, &sMZtx, &snKxn)
 var mbshT = l(&sC8Tz, &s2igB, &sJFmT)
 var mgeP1 = l(&sBKn0, &sLehw, &sYHya, &sblW1)
@@ -521,19 +539,24 @@ var mhbY1 = l(&sGUXr, &sfu7l, &sIv96, &s6hfA)
 var mbvE6 = l(&sMul9, &s4M0a, &sFHOj)
 var mgAiU = l(&srIEa, &si9j3, &sg4wL, &shnaw, &sLob0, &sXRdk, &shoGr, &s1UEM)
 var m2RHo = l(&sTWbb)
+var mooNp = l(&saW6o)
 var mw1MU = l(&svx6u)
 var m5WeT = l(&syaRC, &ss5h5)
 var m1Ehx = l(&slVP2)
+var mRIPK = l(&srPS1, &sCX77, &sR3yD, &sgphy)
 var muEqy = l(&sJ3GO, &scs3u)
 var m336Y = l(&s8eQR, &sOjwH, &syR1h)
 var mUr8T = lh(&hUr8T, &sKcfL, &sSftP, &sMTan, &sbVut, &smxFa, &sZ7TY, &sVTOJ, &s5SU1, &svn1Y)
 var mAZdr = l(&sq4w4, &sHHVs, &sqFLm)
 var m0SHM = l(&saSM0, &sHA9g, &sgaEj, &sfaIB, &sKntE)
-var mqvWt = l(&sPIJE, &s0N6g, &snmyJ, &sLXVc, &sleKM)
+var mWu7Q = l(&st9Zy, &sgxgA)
+var mSwrV = l(&sxsmq, &s4kcR)
+var mqvWt = l(&sPIJE, &s0N6g, &snmyJ, &sLXVc, &sleKM, &sU1yy, &sI6ao)
 var mqZvp = l(&sgG7V, &s2ChO)
 var mEJ5I = l(&sulvW, &sZg3Z, &sVvC1, &sxCEp)
 var mduw8 = l(&sEWH7)
 var mKnfw = l(&sr0mG)
+var mOPmY = l(&sA0Zu)
 var mUuVk = l(&slqsL, &s32m1, &sQbQs, &s7Ki5)
 var mcBZB = l(&sKLop, &sB3Np, &sRpWm)
 var mBZqB = l(&sT5Bi, &sKOCk, &saL25, &sMGXa)
@@ -565,6 +588,7 @@ var mOfYK = l(&sCVAt, &sgzqr)
 var maupK = l(&sOi8Z, &sfV2R)
 var min10 = l(&sfRly)
 var mdVVm = l(&s5hRK, &sm68z)
+var mHgzZ = l(&slPWN, &s4W8P, &swQc0, &s5X9r)
 var mkDNw = l(&sgVkz, &sdUkQ, &sH8oE, &sQrSZ)
 var mEZlf = l(&sclPe, &sHUCB, &sSB8I, &syvR7, &sJVYe, &sBHac)
 var m30nd = l(&sr5K2)
@@ -572,11 +596,16 @@ var m9HYQ = l(&supv5, &sWxIY)
 var mylOG = l(&srfx5, &syCAI)
 var mva2k = l(&sHLZg, &sS2o9)
 var mQI9W = l(&shast, &shKt3)
+var m7thS = l(&sJM9s, &sjrTS, &szn89)
 var mYimQ = l(&s3z77, &svkcv, &sIOaF)
+var mAfeR = l(&swVvd, &s2IzG, &sChRD)
+var mnd9G = l(&so5Xh, &sQg3i, &slHtd)
+var m0kUF = l(&s0J38)
+var mzEju = l(&ssjgt)
 var mLczC = l(&st2IA, &sPi89, &s0OLX, &s1Cdb)
 var mLIcE = l(&sPxrS, &sYdER, &sglb9)
 var mbw48 = l(&s4OQU, &sGX1H, &sDWuy, &scoTm)
-var mXWgY = l(&sBzI7, &sXdy0, &sfKyS)
+var mXWgY = l(&sBzI7, &sXdy0, &sfKyS, &sspTD)
 var mIPEI = l(&sa5RB, &sDwqB, &sTsuh)
 var mQDOW = l(&sBF7z, &shOlA, &sWczL, &s23Dq)
 var mjRqJ = l(&sN1Qv, &sBcpq, &sMqwU, &sPVbG)
@@ -586,15 +615,15 @@ var mXwfd = l(&sTQU9, &sVCTm, &s8ppf)
 var mKmTM = l(&spGi9, &sSNDz, &si9lH, &su6q1, &s7tda, &s4RHe, &sCNpa)
 var m4BXM = lh(&h4BXM, &sM8IO, &seunH, &saFF1, &syKUE, &sYZ6r, &sx40X, &sHa0V, &sRnpp, &sEK2L)
 var musjl = l(&sNBXD, &sG7QJ, &sjaZ0, &sASuc)
-var mXmFH = l(&sH3Lp, &s1IxQ, &sGoF1)
+var mXmFH = l(&sH3Lp, &s1IxQ, &sGoF1, &sZUtW)
 var mOwCE = l(&sza42, &siZ7v, &sDfS8, &sAJNk, &sp3jw, &si7TJ, &s2Zik)
 var moxa5 = l(&sDsSp, &sHe2g, &sj7BI, &s5ver, &se86C, &sBbOy)
 var ma4Qz = l(&sMMpe, &stKqX, &smMAL, &srmqk, &ssg3r, &sED4F, &sSdQn)
 var mCB6L = l(&sz4pJ, &sUhRM, &szBcg)
 var mISvm = l(&sLGYZ, &sYcWM, &s0cWf)
 var mSKhq = l(&syIfV)
-var mUeOB = lh(&hUeOB, &s8VTj, &sSU27, &sEITZ, &seCm2, &sSwG3, &syjD0, &sRo2J, &sleoP, &s57yW, &ssXbI)
-var mTU1n = l(&sskXJ, &ssBAS, &swyvA)
+var mUeOB = lh(&hUeOB, &s8VTj, &sSU27, &sEITZ, &seCm2, &sSwG3, &syjD0, &sRo2J, &sleoP, &s57yW, &ssXbI, &sRq3F, &ssYQf)
+var mTU1n = l(&sskXJ, &ssBAS, &swyvA, &sUYZy)
 var mYRIU = l(&sGZ1n, &sRijz, &svRBW, &sIr8y, &s6Aix, &swARv)
 var mESDO = l(&sBBtT, &sbatj, &sgnUc)
 var mhxGi = l(&sqt3n, &sYjtF, &sBMrt, &s3Vyy)
@@ -617,8 +646,8 @@ var h4BXM = smithy.MemberHash{Seed: 2, Slots: []uint16{
 	0, 0, 0, 2, 0, 0, 4, 0,
 }}
 var hUeOB = smithy.MemberHash{Seed: 5, Slots: []uint16{
-	0, 0, 0, 9, 0, 0, 10, 1, 0, 6, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 3,
-	0, 8, 0, 0, 2, 0, 0, 4,
+	0, 0, 0, 9, 0, 0, 10, 1, 0, 6, 7, 0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 5, 0, 3,
+	0, 8, 11, 0, 2, 0, 0, 4,
 }}
 var hK7cM = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 2, 5, 4, 0, 3, 0, 8, 0, 0,
@@ -796,6 +825,8 @@ var s8Q0p = f("Symmetric", &i9hw5, &m9hw5, nil, kT, &e8Q0p)
 var s1UW4 = f("Asymmetric", &iOTQU, &mOTQU, nil, kT, &e1UW4)
 var sPZy8 = f("Dukpt", &iuVRD, &muVRD, nil, kT, &ePZy8)
 var sT4bh = f("Emv", &iJHIp, &mJHIp, nil, kT, &eT4bh)
+var sSIbM = f("ZkaEncrypt", &ind9G, &mnd9G, nil, kT, &eSIbM)
+var sRzPH = f("ZkaDecrypt", &iAfeR, &mAfeR, nil, kT, &eRzPH)
 var sarUL = s(&iarUL, &marUL, nil, ke, &earUL)
 var sAJlP = f("ECB", &pUnit, nil, nil, kT, &eAJlP)
 var swZMo = f("CBC", &pUnit, nil, nil, kT, &ewZMo)
@@ -846,6 +877,8 @@ var shoGr = f("DerivationData", &iI3bA, &mI3bA, nil, kU, &ehoGr)
 var s1UEM = f("WrappedKeyBlock", &i60gB, nil, &t17, ks, &e1UEM)
 var s2RHo = s(&i2RHo, &m2RHo, nil, kU, &e2RHo)
 var sTWbb = f("DiffieHellmanTr31KeyBlock", &igAiU, &mgAiU, nil, kT, &eTWbb)
+var sooNp = s(&iooNp, &mooNp, nil, kT, &eooNp)
+var saW6o = f("RandomValue", &ieyJs, nil, &t17, ks, &eaW6o)
 var s6bdd = s(&i6bdd, nil, &t18, ks, &e6bdd)
 var sYY6H = s(&iYY6H, nil, nil, ki, &eYY6H)
 var smJ3H = s(&imJ3H, nil, nil, ki, &emJ3H)
@@ -861,7 +894,11 @@ var slVP2 = f("RandomKeySend", &ibsND, nil, &t17, ks, &elVP2)
 var s1Lvp = s(&i1Lvp, nil, nil, ks, &e1Lvp)
 var sx85s = s(&ix85s, nil, nil, ks, &ex85s)
 var s2TG2 = s(&i2TG2, nil, nil, ks, &e2TG2)
-var sCMEb = s(&iCMEb, nil, nil, ks, &eCMEb)
+var sRIPK = s(&iRIPK, &mRIPK, nil, ke, &eRIPK)
+var srPS1 = f("CMAC", &pUnit, nil, nil, kT, &erPS1)
+var sCX77 = f("ANSI_X9_24", &pUnit, nil, nil, kT, &eCX77)
+var sR3yD = f("HMAC", &pUnit, nil, nil, kT, &eR3yD)
+var sgphy = f("SHA_1", &pUnit, nil, nil, kT, &egphy)
 var suEqy = s(&iuEqy, &muEqy, nil, ke, &euEqy)
 var sJ3GO = f("NIST_SP800", &pUnit, nil, nil, kT, &eJ3GO)
 var scs3u = f("ANSI_X963", &pUnit, nil, nil, kT, &ecs3u)
@@ -890,12 +927,20 @@ var sHA9g = f("PrimaryAccountNumber", &iIl9f, nil, &t17, ks, &eHA9g)
 var sgaEj = f("PanSequenceNumber", &iw10t, nil, nil, ks, &egaEj)
 var sfaIB = f("SessionKeyDerivationMode", &ivBnL, &mvBnL, nil, ke, &efaIB)
 var sKntE = f("SessionKeyDerivationValue", &if38K, &mf38K, nil, kU, &eKntE)
+var sWu7Q = s(&iWu7Q, &mWu7Q, nil, kT, &eWu7Q)
+var st9Zy = f("Algorithm", &izEju, &mzEju, nil, ke, &et9Zy)
+var sgxgA = f("RandomValue", &ieyJs, nil, &t17, ks, &egxgA)
+var sSwrV = s(&iSwrV, &mSwrV, nil, kT, &eSwrV)
+var sxsmq = f("Algorithm", &izEju, &mzEju, nil, ke, &exsmq)
+var s4kcR = f("RandomValue", &ieyJs, nil, &t17, ks, &e4kcR)
 var sqvWt = s(&iqvWt, &mqvWt, nil, kU, &eqvWt)
 var sPIJE = f("Algorithm", &iUr8T, &mUr8T, nil, ke, &ePIJE)
 var s0N6g = f("EmvMac", &i0SHM, &m0SHM, nil, kT, &e0N6g)
 var snmyJ = f("DukptIso9797Algorithm1", &iAZdr, &mAZdr, nil, kT, &enmyJ)
 var sLXVc = f("DukptIso9797Algorithm3", &iAZdr, &mAZdr, nil, kT, &eLXVc)
 var sleKM = f("DukptCmac", &iAZdr, &mAZdr, nil, kT, &eleKM)
+var sU1yy = f("ZkaGenerate", &iWu7Q, &mWu7Q, nil, kT, &eU1yy)
+var sI6ao = f("ZkaVerify", &iSwrV, &mSwrV, nil, kT, &eI6ao)
 var saptV = s(&iaptV, nil, &t18, ks, &eaptV)
 var sIXDI = s(&iIXDI, nil, &t18, ks, &eIXDI)
 var sqZvp = s(&iqZvp, &mqZvp, nil, ke, &eqZvp)
@@ -912,6 +957,8 @@ var sduw8 = s(&iduw8, &mduw8, nil, kU, &eduw8)
 var sEWH7 = f("Tr31KeyBlock", &iKnfw, &mKnfw, nil, kT, &eEWH7)
 var sKnfw = s(&iKnfw, &mKnfw, nil, kT, &eKnfw)
 var sr0mG = f("WrappingKeyIdentifier", &ix85s, nil, nil, ks, &er0mG)
+var sOPmY = s(&iOPmY, &mOPmY, nil, kT, &eOPmY)
+var sA0Zu = f("RandomValue", &ieyJs, nil, &t17, ks, &eA0Zu)
 var sUuVk = s(&iUuVk, &mUuVk, nil, ke, &eUuVk)
 var slqsL = f("PKCS1", &pUnit, nil, nil, kT, &elqsL)
 var s32m1 = f("OAEP_SHA1", &pUnit, nil, nil, kT, &e32m1)
@@ -1051,9 +1098,13 @@ var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
 var sin10 = s(&iin10, &min10, nil, kL, &ein10)
 var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
 var sdVVm = s(&idVVm, &mdVVm, &t23, kT, &edVVm)
-var s5hRK = f("Reason", &isa5S, nil, nil, ks, &e5hRK)
+var s5hRK = f("Reason", &iHgzZ, &mHgzZ, nil, ke, &e5hRK)
 var sm68z = f("Message", &pString, nil, nil, ks, &em68z)
-var ssa5S = s(&isa5S, nil, nil, ks, &esa5S)
+var sHgzZ = s(&iHgzZ, &mHgzZ, nil, ke, &eHgzZ)
+var slPWN = f("INVALID_MAC", &pUnit, nil, nil, kT, &elPWN)
+var s4W8P = f("INVALID_PIN", &pUnit, nil, nil, kT, &e4W8P)
+var swQc0 = f("INVALID_VALIDATION_DATA", &pUnit, nil, nil, kT, &ewQc0)
+var s5X9r = f("INVALID_AUTH_REQUEST_CRYPTOGRAM", &pUnit, nil, nil, kT, &e5X9r)
 var sB3kw = s(&iB3kw, nil, &t18, ks, &eB3kw)
 var skDNw = s(&ikDNw, &mkDNw, nil, kT, &ekDNw)
 var sgVkz = f("AuthorizationRequestKeyArn", &i1Lvp, nil, nil, ks, &egVkz)
@@ -1077,15 +1128,31 @@ var srfx5 = f("EncryptedPinBlock", &id1sX, nil, &t17, ks, &erfx5)
 var syCAI = f("PinVerificationKeyIndex", &iYY6H, nil, nil, ki, &eyCAI)
 var sva2k = s(&iva2k, &mva2k, nil, kT, &eva2k)
 var sHLZg = f("WrappedKeyMaterial", &iQI9W, &mQI9W, nil, kU, &eHLZg)
-var sS2o9 = f("KeyCheckValueAlgorithm", &iCMEb, nil, nil, ks, &eS2o9)
+var sS2o9 = f("KeyCheckValueAlgorithm", &iRIPK, &mRIPK, nil, ke, &eS2o9)
 var sQI9W = s(&iQI9W, &mQI9W, nil, kU, &eQI9W)
 var shast = f("Tr31KeyBlock", &i60gB, nil, &t17, ks, &ehast)
 var shKt3 = f("DiffieHellmanSymmetricKey", &imbFQ, &mmbFQ, nil, kT, &ehKt3)
-var sKvZp = s(&iKvZp, nil, nil, ks, &eKvZp)
+var s7thS = s(&i7thS, &m7thS, nil, ke, &e7thS)
+var sJM9s = f("KEY_CRYPTOGRAM", &pUnit, nil, nil, kT, &eJM9s)
+var sjrTS = f("TR31_KEY_BLOCK", &pUnit, nil, nil, kT, &ejrTS)
+var szn89 = f("TR34_KEY_BLOCK", &pUnit, nil, nil, kT, &ezn89)
 var sYimQ = s(&iYimQ, &mYimQ, nil, kT, &eYimQ)
 var s3z77 = f("WrappedKeyMaterial", &iX9fo, nil, &t17, ks, &e3z77)
 var svkcv = f("KeyCheckValue", &i2TG2, nil, nil, ks, &evkcv)
-var sIOaF = f("WrappedKeyMaterialFormat", &iKvZp, nil, nil, ks, &eIOaF)
+var sIOaF = f("WrappedKeyMaterialFormat", &i7thS, &m7thS, nil, ke, &eIOaF)
+var sAfeR = s(&iAfeR, &mAfeR, nil, kT, &eAfeR)
+var swVvd = f("Mode", &i0kUF, &m0kUF, nil, ke, &ewVvd)
+var s2IzG = f("RandomValue", &ieyJs, nil, &t17, ks, &e2IzG)
+var sChRD = f("InitializationVector", &i6bdd, nil, &t17, ks, &eChRD)
+var snd9G = s(&ind9G, &mnd9G, nil, kT, &end9G)
+var so5Xh = f("Mode", &i0kUF, &m0kUF, nil, ke, &eo5Xh)
+var sQg3i = f("RandomValue", &ieyJs, nil, &t17, ks, &eQg3i)
+var slHtd = f("InitializationVector", &i6bdd, nil, &t17, ks, &elHtd)
+var s0kUF = s(&i0kUF, &m0kUF, nil, ke, &e0kUF)
+var s0J38 = f("CBC", &pUnit, nil, nil, kT, &e0J38)
+var szEju = s(&izEju, &mzEju, nil, ke, &ezEju)
+var ssjgt = f("ISO9797_ALGORITHM3", &pUnit, nil, nil, kT, &esjgt)
+var seyJs = s(&ieyJs, nil, &t18, ks, &eeyJs)
 var sLczC = s(&iLczC, &mLczC, nil, kT, &eLczC)
 var st2IA = f("KeyIdentifier", &ix85s, nil, &t24, ks, &et2IA)
 var sPi89 = f("CipherText", &iJNuy, nil, &t17, ks, &ePi89)
@@ -1104,6 +1171,7 @@ var sXWgY = s(&iXWgY, &mXWgY, nil, kT, &eXWgY)
 var sBzI7 = f("KeyArn", &i1Lvp, nil, nil, ks, &eBzI7)
 var sXdy0 = f("KeyCheckValue", &i2TG2, nil, nil, ks, &eXdy0)
 var sfKyS = f("CipherText", &iJNuy, nil, &t17, ks, &efKyS)
+var sspTD = f("RandomValue", &ieyJs, nil, &t17, ks, &espTD)
 var sIPEI = s(&iIPEI, &mIPEI, nil, kT, &eIPEI)
 var sa5RB = f("KeyIdentifier", &ix85s, nil, nil, ks, &ea5RB)
 var sDwqB = f("KekValidationType", &ilwp4, &mlwp4, nil, kU, &eDwqB)
@@ -1158,6 +1226,7 @@ var sXmFH = s(&iXmFH, &mXmFH, nil, kT, &eXmFH)
 var sH3Lp = f("KeyArn", &i1Lvp, nil, nil, ks, &eH3Lp)
 var s1IxQ = f("KeyCheckValue", &i2TG2, nil, nil, ks, &e1IxQ)
 var sGoF1 = f("Mac", &iaptV, nil, &t17, ks, &eGoF1)
+var sZUtW = f("RandomValue", &ieyJs, nil, &t17, ks, &eZUtW)
 var sOwCE = s(&iOwCE, &mOwCE, nil, kT, &eOwCE)
 var sza42 = f("GenerationKeyIdentifier", &ix85s, nil, nil, ks, &eza42)
 var siZ7v = f("EncryptionKeyIdentifier", &ix85s, nil, nil, ks, &eiZ7v)
@@ -1188,7 +1257,7 @@ var szBcg = f("CipherText", &iJNuy, nil, &t17, ks, &ezBcg)
 var sISvm = s(&iISvm, &mISvm, nil, kT, &eISvm)
 var sLGYZ = f("IncomingKeyMaterial", &i2RHo, &m2RHo, nil, kU, &eLGYZ)
 var sYcWM = f("OutgoingKeyMaterial", &iduw8, &mduw8, nil, kU, &eYcWM)
-var s0cWf = f("KeyCheckValueAlgorithm", &iCMEb, nil, nil, ks, &e0cWf)
+var s0cWf = f("KeyCheckValueAlgorithm", &iRIPK, &mRIPK, nil, ke, &e0cWf)
 var sSKhq = s(&iSKhq, &mSKhq, nil, kT, &eSKhq)
 var syIfV = f("WrappedKey", &iYimQ, &mYimQ, nil, kT, &eyIfV)
 var sUeOB = s(&iUeOB, &mUeOB, nil, kT, &eUeOB)
@@ -1202,10 +1271,13 @@ var sRo2J = f("OutgoingDukptAttributes", &iq03e, &mq03e, nil, kT, &eRo2J)
 var sleoP = f("IncomingWrappedKey", &iva2k, &mva2k, nil, kT, &eleoP)
 var s57yW = f("OutgoingWrappedKey", &iva2k, &mva2k, nil, kT, &e57yW)
 var ssXbI = f("IncomingAs2805Attributes", &iOWVs, &mOWVs, nil, kT, &esXbI)
+var sRq3F = f("IncomingZkaAttributes", &iooNp, &mooNp, nil, kT, &eRq3F)
+var ssYQf = f("OutgoingZkaAttributes", &iOPmY, &mOPmY, nil, kT, &esYQf)
 var sTU1n = s(&iTU1n, &mTU1n, nil, kT, &eTU1n)
 var sskXJ = f("PinBlock", &id1sX, nil, &t17, ks, &eskXJ)
 var ssBAS = f("KeyArn", &i1Lvp, nil, nil, ks, &esBAS)
 var swyvA = f("KeyCheckValue", &i2TG2, nil, nil, ks, &ewyvA)
+var sUYZy = f("RandomValue", &ieyJs, nil, &t17, ks, &eUYZy)
 var sYRIU = s(&iYRIU, &mYRIU, nil, kT, &eYRIU)
 var sGZ1n = f("KeyIdentifier", &ix85s, nil, nil, ks, &eGZ1n)
 var sRijz = f("TransactionData", &in1wB, nil, &t17, ks, &eRijz)
@@ -1480,6 +1552,8 @@ var EncryptionDecryptionAttributes_Symmetric = &s8Q0p
 var EncryptionDecryptionAttributes_Asymmetric = &s1UW4
 var EncryptionDecryptionAttributes_Dukpt = &sPZy8
 var EncryptionDecryptionAttributes_Emv = &sT4bh
+var EncryptionDecryptionAttributes_ZkaEncrypt = &sSIbM
+var EncryptionDecryptionAttributes_ZkaDecrypt = &sRzPH
 
 var EncryptionMode = &sarUL
 var EncryptionMode_ECB = &sAJlP
@@ -1546,6 +1620,9 @@ var IncomingDiffieHellmanTr31KeyBlock_WrappedKeyBlock = &s1UEM
 var IncomingKeyMaterial = &s2RHo
 var IncomingKeyMaterial_DiffieHellmanTr31KeyBlock = &sTWbb
 
+var IncomingZkaPekDerivationAttributes = &sooNp
+var IncomingZkaPekDerivationAttributes_RandomValue = &saW6o
+
 var _InitializationVectorType = &s6bdd
 
 var _IntegerRangeBetween0And6 = &sYY6H
@@ -1572,7 +1649,11 @@ var _KeyArnOrKeyAliasType = &sx85s
 
 var _KeyCheckValue = &s2TG2
 
-var _KeyCheckValueAlgorithm = &sCMEb
+var KeyCheckValueAlgorithm = &sRIPK
+var KeyCheckValueAlgorithm_CMAC = &srPS1
+var KeyCheckValueAlgorithm_ANSI_X9_24 = &sCX77
+var KeyCheckValueAlgorithm_HMAC = &sR3yD
+var KeyCheckValueAlgorithm_SHA_1 = &sgphy
 
 var KeyDerivationFunction = &suEqy
 var KeyDerivationFunction_NIST_SP800 = &sJ3GO
@@ -1608,12 +1689,22 @@ var MacAlgorithmEmv_PanSequenceNumber = &sgaEj
 var MacAlgorithmEmv_SessionKeyDerivationMode = &sfaIB
 var MacAlgorithmEmv_SessionKeyDerivationValue = &sKntE
 
+var MacAlgorithmZkaGenerate = &sWu7Q
+var MacAlgorithmZkaGenerate_Algorithm = &st9Zy
+var MacAlgorithmZkaGenerate_RandomValue = &sgxgA
+
+var MacAlgorithmZkaVerify = &sSwrV
+var MacAlgorithmZkaVerify_Algorithm = &sxsmq
+var MacAlgorithmZkaVerify_RandomValue = &s4kcR
+
 var MacAttributes = &sqvWt
 var MacAttributes_Algorithm = &sPIJE
 var MacAttributes_EmvMac = &s0N6g
 var MacAttributes_DukptIso9797Algorithm1 = &snmyJ
 var MacAttributes_DukptIso9797Algorithm3 = &sLXVc
 var MacAttributes_DukptCmac = &sleKM
+var MacAttributes_ZkaGenerate = &sU1yy
+var MacAttributes_ZkaVerify = &sI6ao
 
 var _MacOutputType = &saptV
 
@@ -1638,6 +1729,9 @@ var OutgoingKeyMaterial_Tr31KeyBlock = &sEWH7
 
 var OutgoingTr31KeyBlock = &sKnfw
 var OutgoingTr31KeyBlock_WrappingKeyIdentifier = &sr0mG
+
+var OutgoingZkaPekDerivationAttributes = &sOPmY
+var OutgoingZkaPekDerivationAttributes_RandomValue = &sA0Zu
 
 var PaddingType = &sUuVk
 var PaddingType_PKCS1 = &slqsL
@@ -1829,7 +1923,11 @@ var VerificationFailedException = &sdVVm
 var VerificationFailedException_Reason = &s5hRK
 var VerificationFailedException_Message = &sm68z
 
-var _VerificationFailedReason = &ssa5S
+var VerificationFailedReason = &sHgzZ
+var VerificationFailedReason_INVALID_MAC = &slPWN
+var VerificationFailedReason_INVALID_PIN = &s4W8P
+var VerificationFailedReason_INVALID_VALIDATION_DATA = &swQc0
+var VerificationFailedReason_INVALID_AUTH_REQUEST_CRYPTOGRAM = &s5X9r
 
 var _VerificationValueType = &sB3kw
 
@@ -1866,12 +1964,33 @@ var WrappedKeyMaterial = &sQI9W
 var WrappedKeyMaterial_Tr31KeyBlock = &shast
 var WrappedKeyMaterial_DiffieHellmanSymmetricKey = &shKt3
 
-var _WrappedKeyMaterialFormat = &sKvZp
+var WrappedKeyMaterialFormat = &s7thS
+var WrappedKeyMaterialFormat_KEY_CRYPTOGRAM = &sJM9s
+var WrappedKeyMaterialFormat_TR31_KEY_BLOCK = &sjrTS
+var WrappedKeyMaterialFormat_TR34_KEY_BLOCK = &szn89
 
 var WrappedWorkingKey = &sYimQ
 var WrappedWorkingKey_WrappedKeyMaterial = &s3z77
 var WrappedWorkingKey_KeyCheckValue = &svkcv
 var WrappedWorkingKey_WrappedKeyMaterialFormat = &sIOaF
+
+var ZkaDecryptAttributes = &sAfeR
+var ZkaDecryptAttributes_Mode = &swVvd
+var ZkaDecryptAttributes_RandomValue = &s2IzG
+var ZkaDecryptAttributes_InitializationVector = &sChRD
+
+var ZkaEncryptAttributes = &snd9G
+var ZkaEncryptAttributes_Mode = &so5Xh
+var ZkaEncryptAttributes_RandomValue = &sQg3i
+var ZkaEncryptAttributes_InitializationVector = &slHtd
+
+var ZkaEncryptionMode = &s0kUF
+var ZkaEncryptionMode_CBC = &s0J38
+
+var ZkaMacAlgorithm = &szEju
+var ZkaMacAlgorithm_ISO9797_ALGORITHM3 = &ssjgt
+
+var _ZkaRandomValue = &seyJs
 
 var DecryptDataInput = &sLczC
 var DecryptDataInput_KeyIdentifier = &st2IA
@@ -1894,6 +2013,7 @@ var EncryptDataOutput = &sXWgY
 var EncryptDataOutput_KeyArn = &sBzI7
 var EncryptDataOutput_KeyCheckValue = &sXdy0
 var EncryptDataOutput_CipherText = &sfKyS
+var EncryptDataOutput_RandomValue = &sspTD
 
 var GenerateAs2805KekValidationInput = &sIPEI
 var GenerateAs2805KekValidationInput_KeyIdentifier = &sa5RB
@@ -1958,6 +2078,7 @@ var GenerateMacOutput = &sXmFH
 var GenerateMacOutput_KeyArn = &sH3Lp
 var GenerateMacOutput_KeyCheckValue = &s1IxQ
 var GenerateMacOutput_Mac = &sGoF1
+var GenerateMacOutput_RandomValue = &sZUtW
 
 var GeneratePinDataInput = &sOwCE
 var GeneratePinDataInput_GenerationKeyIdentifier = &sza42
@@ -2009,11 +2130,14 @@ var TranslatePinDataInput_OutgoingDukptAttributes = &sRo2J
 var TranslatePinDataInput_IncomingWrappedKey = &sleoP
 var TranslatePinDataInput_OutgoingWrappedKey = &s57yW
 var TranslatePinDataInput_IncomingAs2805Attributes = &ssXbI
+var TranslatePinDataInput_IncomingZkaAttributes = &sRq3F
+var TranslatePinDataInput_OutgoingZkaAttributes = &ssYQf
 
 var TranslatePinDataOutput = &sTU1n
 var TranslatePinDataOutput_PinBlock = &sskXJ
 var TranslatePinDataOutput_KeyArn = &ssBAS
 var TranslatePinDataOutput_KeyCheckValue = &swyvA
+var TranslatePinDataOutput_RandomValue = &sUYZy
 
 var VerifyAuthRequestCryptogramInput = &sYRIU
 var VerifyAuthRequestCryptogramInput_KeyIdentifier = &sGZ1n

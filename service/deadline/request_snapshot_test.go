@@ -1277,6 +1277,20 @@ func TestCheckRequestSnapshot_CreateQueue(t *testing.T) {
 		JobAttachmentSettings: &types.JobAttachmentSettings{
 			S3BucketName: ptr.String("__S3BucketName__"),
 			RootPrefix:   ptr.String("__RootPrefix__"),
+			MultiRegionSettings: &types.MultiRegionJobAttachmentSettings{
+				Regions: []types.RegionalJobAttachmentSetting{
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+				},
+			},
 		},
 		RoleArn: ptr.String("__RoleArn__"),
 		JobRunAsUser: &types.JobRunAsUser{
@@ -4284,6 +4298,20 @@ func TestCheckRequestSnapshot_UpdateQueue(t *testing.T) {
 		JobAttachmentSettings: &types.JobAttachmentSettings{
 			S3BucketName: ptr.String("__S3BucketName__"),
 			RootPrefix:   ptr.String("__RootPrefix__"),
+			MultiRegionSettings: &types.MultiRegionJobAttachmentSettings{
+				Regions: []types.RegionalJobAttachmentSetting{
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+				},
+			},
 		},
 		RoleArn: ptr.String("__RoleArn__"),
 		JobRunAsUser: &types.JobRunAsUser{
@@ -5776,6 +5804,20 @@ func TestUpdateRequestSnapshot_CreateQueue(t *testing.T) {
 		JobAttachmentSettings: &types.JobAttachmentSettings{
 			S3BucketName: ptr.String("__S3BucketName__"),
 			RootPrefix:   ptr.String("__RootPrefix__"),
+			MultiRegionSettings: &types.MultiRegionJobAttachmentSettings{
+				Regions: []types.RegionalJobAttachmentSetting{
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+				},
+			},
 		},
 		RoleArn: ptr.String("__RoleArn__"),
 		JobRunAsUser: &types.JobRunAsUser{
@@ -8783,6 +8825,20 @@ func TestUpdateRequestSnapshot_UpdateQueue(t *testing.T) {
 		JobAttachmentSettings: &types.JobAttachmentSettings{
 			S3BucketName: ptr.String("__S3BucketName__"),
 			RootPrefix:   ptr.String("__RootPrefix__"),
+			MultiRegionSettings: &types.MultiRegionJobAttachmentSettings{
+				Regions: []types.RegionalJobAttachmentSetting{
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+					{
+						Region:       ptr.String("__Region__"),
+						S3BucketName: ptr.String("__S3BucketName__"),
+						RootPrefix:   ptr.String("__RootPrefix__"),
+					},
+				},
+			},
 		},
 		RoleArn: ptr.String("__RoleArn__"),
 		JobRunAsUser: &types.JobRunAsUser{

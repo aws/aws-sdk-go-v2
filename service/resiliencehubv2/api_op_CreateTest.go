@@ -51,6 +51,12 @@ type CreateTestInput struct {
 	// The stop conditions for the test.
 	StopConditions []types.StopCondition
 
+	// The version of a custom test template to create the test from. If you don't
+	// specify a version, the test uses the latest version. Member accounts can use
+	// only the latest version of a shared test template, and recommended test
+	// templates have only version 1.
+	TestTemplateVersion *string
+
 	noSmithyDocumentSerde
 }
 
@@ -80,6 +86,9 @@ func (v *CreateTestInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.CreateTestRequest_testTemplateArn, *v.TestTemplateArn)
+	}
+	if v.TestTemplateVersion != nil {
+		s.WriteString(schemas.CreateTestRequest_testTemplateVersion, *v.TestTemplateVersion)
 	}
 }
 

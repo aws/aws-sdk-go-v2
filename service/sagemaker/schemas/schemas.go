@@ -1183,6 +1183,8 @@ var eNPrG,
 	ee3Ml, e2Q1G,
 	eVaEN, egJQl, ezXR3, eeF5N,
 	ehxzl, eAGnh, e5pbo,
+	ekekg, eVAjD, e1K6i, ekKvb,
+	eOcYK, eBU5u,
 	eZFpE, esPjL, eNjhE, eNrY6, eyouT,
 	esw0n, ebyNl, ekrDI, ez71N, eV8gf, e9jSE, euXPp, eunSA,
 	eEFzk, e9vnK,
@@ -1219,6 +1221,7 @@ var eNPrG,
 	edvTb,
 	eOe74, ehLLH, e3LHs, eSUay, eMCuZ,
 	e0NoJ, e3iRA, ekLKf, eN6V7, evXS8,
+	eU9wt, ehckA, ev4Ll, ev2pI, epx1d,
 	eESkr, eRvPy, exQmA, elaUp,
 	eluBn,
 	enlTQ, eyCFS, e19DJ, eSzcy, eENvT, eDd07, euYYH,
@@ -1536,6 +1539,8 @@ var eNPrG,
 	epSjU, eXYXs, eXAVZ,
 	e79HL, eNKu5, eSMhJ,
 	eoQdS,
+	ecykz, eVzPN, efkl8, ezRK5,
+	egCZ2, eAhfS,
 	eEiff, eTH4k,
 	eQXG9,
 	e6mGb, e3Ya9, eoPVu, e66UW, egww4, esr5E, eOGf7, exAkq, eX0ro, eRn2R, eJg9X, ewrdk, eJLXD, eoE3v, e0y4A, edCBS, eJTfc, eqj8H, ekTBR, eLqwr, eu8pY, esKnk, eJ34q, eSOi4,
@@ -2207,6 +2212,8 @@ var eNPrG,
 	eiyTg,
 	eWXuj, eDerl,
 	elh2C,
+	eWbEA, emyjs, emtEW,
+	eTn3D, eEQVS,
 	eSc5V, eWhQj, eyjJU,
 	ecMcZ,
 	ezCwu, e10kr,
@@ -2216,6 +2223,8 @@ var eNPrG,
 	eG08f, eONkw,
 	eYuME, exi1W, eDO9k, eHs3E,
 	egh5O,
+	eG2tb, e6YV1, eO8LV,
+	eb9AH, eTC9n,
 	eEW8R,
 	e9SYl, eQVWb, epWRA, e4JCH, eUXLe, eA3a1,
 	enm5j, e9cxA,
@@ -3228,7 +3237,7 @@ var eNPrG,
 	eWzzz, erROm,
 	eKiG8, eoyxy, eJvet, evuKn, ewoxh,
 	e2yV6, eQSOR,
-	eSmBJ, e8ClB, e9ZLE, ealNM, eyVfb, eIkM7, eDqx0, eIIiq, eaeek, ea4J7, ekmJb, eevKU, eK0Qg, ek1JU, emf9J, eXKLZ, ee8RU, ezxAQ, em958, eJK2q, el519, ep8AC, edlOE, eDYPL, eWQat, e7Wv7, eGX3S, eleKc, ezJz8,
+	eSmBJ, e8ClB, e9ZLE, ealNM, eyVfb, eIkM7, eDqx0, eIIiq, eaeek, ea4J7, ekmJb, eevKU, eK0Qg, ek1JU, emf9J, eXKLZ, ee8RU, ezxAQ, em958, eJK2q, el519, ep8AC, edlOE, eDYPL, eWQat, e7Wv7, eGX3S, eleKc, ezJz8, ewHKl,
 	e0sg2, eLO53,
 	e6CS0, etYQy, eZDhm, eLAGI, enOlT,
 	en4GV, eZkoG,
@@ -3495,7 +3504,7 @@ var eNPrG,
 	eiIDD, eVcAB,
 	edFoF, ertNB,
 	eegeX, eu9Or,
-	e1wpk, eHDbS, eeQjv, eeh1k, es66Z, e0nGv, ebBGB, e8pKx, eFqnM, e7bsD, ewohD, etw6E, e6lRt, ewvz7, eahCo, e9nhJ, eRPE1, eqYuc, eY2nf, ePzD0, eB5Qx, eH3fb, el0QD, eNBSF, eZfsT, esZ01, e6Jva, egyri, ePv4b, e09Vi, e7cXF, eUqA1, eVhT6, eN1Le, eoA13, e5qDu, eJCmu, eb9a4, ex55e, eOG17, eIkh7, eJ5Y0, ea7N7, eSG70, erc0U, eH40u, eqApp, eWxbM, eQ07r, ehBdB, eIwQD,
+	e1wpk, eHDbS, eeQjv, eeh1k, es66Z, e0nGv, ebBGB, e8pKx, eFqnM, e7bsD, ewohD, etw6E, e6lRt, ewvz7, eahCo, e9nhJ, eRPE1, eqYuc, eY2nf, ePzD0, eB5Qx, eH3fb, el0QD, eNBSF, eZfsT, esZ01, e6Jva, egyri, ePv4b, e09Vi, e7cXF, eUqA1, eVhT6, eN1Le, eoA13, e5qDu, eJCmu, eb9a4, ex55e, eOG17, eIkh7, eJ5Y0, ea7N7, eSG70, erc0U, eH40u, eqApp, eWxbM, eQ07r, ehBdB, eIwQD, eMWPj,
 	eshvx, e451T, eh1i9, ebtdv,
 	eKwS6, e870t, eyjpE,
 	edQ7V, ekGqI,
@@ -5055,6 +5064,8 @@ var imu5F = n("DatasetDefinition")
 var ie3Ml = n("DatasetSource")
 var iVaEN = n("DataSource")
 var ihxzl = n("DataSourceName")
+var ikekg = n("DcgmMetricLevel")
+var iOcYK = n("DcgmMetrics")
 var iZFpE = n("DebugHookConfig")
 var isw0n = n("DebugRuleConfiguration")
 var iEFzk = n("DebugRuleConfigurations")
@@ -5091,6 +5102,7 @@ var izSqC = n("DestinationResourceArn")
 var idvTb = n("DestinationS3Uri")
 var iOe74 = n("DetailedAlgorithmStatus")
 var i0NoJ = n("DetailedModelPackageStatus")
+var iU9wt = n("DetailedObservabilityConfig")
 var iESkr = n("Device")
 var iluBn = n("DeviceArn")
 var inlTQ = n("DeviceDeploymentStatus")
@@ -5408,6 +5420,8 @@ var iPTHW = n("HolidayConfigAttributes")
 var ipSjU = n("HomeEfsFileSystemCreation")
 var i79HL = n("HookParameters")
 var ioQdS = n("Horovod")
+var icykz = n("HostMetricLevel")
+var igCZ2 = n("HostMetrics")
 var iEiff = n("HubAccessConfig")
 var iQXG9 = n("HubArn")
 var i6mGb = n("HubContent")
@@ -6079,6 +6093,8 @@ var ijL6i = n("MoveClusterNodesErrorList")
 var iiyTg = n("MoveClusterNodesInstanceCount")
 var iWXuj = n("MultiModelConfig")
 var ilh2C = n("NameContains")
+var iWbEA = n("NcclMetricLevel")
+var iTn3D = n("NcclMetrics")
 var iSc5V = n("NeoVpcConfig")
 var icMcZ = n("NeoVpcSecurityGroupId")
 var izCwu = n("NeoVpcSecurityGroupIds")
@@ -6088,6 +6104,8 @@ var iNU6l = n("NestedFilters")
 var iG08f = n("NestedFiltersList")
 var iYuME = n("NetworkConfig")
 var igh5O = n("NetworkInterfaceId")
+var iG2tb = n("NetworkMetricLevel")
+var ib9AH = n("NetworkMetrics")
 var iEW8R = n("NextToken")
 var i9SYl = n("NodeAdditionResult")
 var inm5j = n("NodeAdditionResultList")
@@ -8288,6 +8306,8 @@ var mmu5F = l(&sDab2, &szx8D, &sgG9F, &sirms, &s5BoD)
 var me3Ml = l(&s2Q1G)
 var mVaEN = l(&sgJQl, &szXR3, &seF5N)
 var mhxzl = l(&sAGnh, &s5pbo)
+var mkekg = l(&sVAjD, &s1K6i, &skKvb)
+var mOcYK = l(&sBU5u)
 var mZFpE = l(&ssPjL, &sNjhE, &sNrY6, &syouT)
 var msw0n = l(&sbyNl, &skrDI, &sz71N, &sV8gf, &s9jSE, &suXPp, &sunSA)
 var mEFzk = l(&s9vnK)
@@ -8316,6 +8336,7 @@ var mQg6S = l(&sxYNI, &s0Iuy)
 var mhUsB = l(&sFBmb)
 var mOe74 = l(&shLLH, &s3LHs, &sSUay, &sMCuZ)
 var m0NoJ = l(&s3iRA, &skLKf, &sN6V7, &svXS8)
+var mU9wt = l(&shckA, &sv4Ll, &sv2pI, &spx1d)
 var mESkr = l(&sRvPy, &sxQmA, &slaUp)
 var mnlTQ = l(&syCFS, &s19DJ, &sSzcy, &sENvT, &sDd07, &suYYH)
 var mXUlG = l(&sVUKX)
@@ -8513,6 +8534,8 @@ var mm23j = l(&s5zVs)
 var mPTHW = l(&sXjYd)
 var mpSjU = l(&sXYXs, &sXAVZ)
 var m79HL = l(&sNKu5, &sSMhJ)
+var mcykz = l(&sVzPN, &sfkl8, &szRK5)
+var mgCZ2 = l(&sAhfS)
 var mEiff = l(&sTH4k)
 var m6mGb = lh(&h6mGb, &s3Ya9, &soPVu, &s66UW, &sgww4, &ssr5E, &sOGf7, &sxAkq, &sX0ro, &sRn2R, &sJg9X, &swrdk, &sJLXD, &soE3v, &s0y4A, &sdCBS, &sJTfc, &sqj8H, &skTBR, &sLqwr, &su8pY, &ssKnk, &sJ34q, &sSOi4)
 var mV18R = l(&sQiim, &smZfW)
@@ -8957,12 +8980,16 @@ var mnxMg = l(&sZXJm, &sT4QX, &sfFMY)
 var mO8hj = l(&siec2, &sV7L2, &sGwz0, &siDHC)
 var mjL6i = l(&sohcc)
 var mWXuj = l(&sDerl)
+var mWbEA = l(&smyjs, &smtEW)
+var mTn3D = l(&sEQVS)
 var mSc5V = l(&sWhQj, &syjJU)
 var mzCwu = l(&s10kr)
 var m4Yk4 = l(&swCkl)
 var mNU6l = l(&sbUjV, &so6bH)
 var mG08f = l(&sONkw)
 var mYuME = l(&sxi1W, &sDO9k, &sHs3E)
+var mG2tb = l(&s6YV1, &sO8LV)
+var mb9AH = l(&sTC9n)
 var m9SYl = l(&sQVWb, &spWRA, &s4JCH, &sUXLe, &sA3a1)
 var mnm5j = l(&s9cxA)
 var moKkH = l(&sfJuS, &s5zw4)
@@ -9678,7 +9705,7 @@ var mJLzs = l(&sg35o, &skzm5, &sZw6B, &sK5BW, &s43cg, &sb6dG, &stV76)
 var mWzzz = l(&srROm)
 var mKiG8 = l(&soyxy, &sJvet, &svuKn, &swoxh)
 var m2yV6 = l(&sQSOR)
-var mSmBJ = lh(&hSmBJ, &s8ClB, &s9ZLE, &salNM, &syVfb, &sIkM7, &sDqx0, &sIIiq, &saeek, &sa4J7, &skmJb, &sevKU, &sK0Qg, &sk1JU, &smf9J, &sXKLZ, &se8RU, &szxAQ, &sm958, &sJK2q, &sl519, &sp8AC, &sdlOE, &sDYPL, &sWQat, &s7Wv7, &sGX3S, &sleKc, &szJz8)
+var mSmBJ = lh(&hSmBJ, &s8ClB, &s9ZLE, &salNM, &syVfb, &sIkM7, &sDqx0, &sIIiq, &saeek, &sa4J7, &skmJb, &sevKU, &sK0Qg, &sk1JU, &smf9J, &sXKLZ, &se8RU, &szxAQ, &sm958, &sJK2q, &sl519, &sp8AC, &sdlOE, &sDYPL, &sWQat, &s7Wv7, &sGX3S, &sleKc, &szJz8, &swHKl)
 var m0sg2 = l(&sLO53)
 var m6CS0 = l(&stYQy, &sZDhm, &sLAGI, &snOlT)
 var mn4GV = l(&sZkoG)
@@ -9933,7 +9960,7 @@ var mjwFP = l(&sIqqc, &sQyBv, &sNIDS, &sT8zo, &szbyX, &sGRwc)
 var miIDD = l(&sVcAB)
 var mdFoF = l(&srtNB)
 var megeX = l(&su9Or)
-var m1wpk = lh(&h1wpk, &sHDbS, &seQjv, &seh1k, &ss66Z, &s0nGv, &sbBGB, &s8pKx, &sFqnM, &s7bsD, &swohD, &stw6E, &s6lRt, &swvz7, &sahCo, &s9nhJ, &sRPE1, &sqYuc, &sY2nf, &sPzD0, &sB5Qx, &sH3fb, &sl0QD, &sNBSF, &sZfsT, &ssZ01, &s6Jva, &sgyri, &sPv4b, &s09Vi, &s7cXF, &sUqA1, &sVhT6, &sN1Le, &soA13, &s5qDu, &sJCmu, &sb9a4, &sx55e, &sOG17, &sIkh7, &sJ5Y0, &sa7N7, &sSG70, &src0U, &sH40u, &sqApp, &sWxbM, &sQ07r, &shBdB, &sIwQD)
+var m1wpk = lh(&h1wpk, &sHDbS, &seQjv, &seh1k, &ss66Z, &s0nGv, &sbBGB, &s8pKx, &sFqnM, &s7bsD, &swohD, &stw6E, &s6lRt, &swvz7, &sahCo, &s9nhJ, &sRPE1, &sqYuc, &sY2nf, &sPzD0, &sB5Qx, &sH3fb, &sl0QD, &sNBSF, &sZfsT, &ssZ01, &s6Jva, &sgyri, &sPv4b, &s09Vi, &s7cXF, &sUqA1, &sVhT6, &sN1Le, &soA13, &s5qDu, &sJCmu, &sb9a4, &sx55e, &sOG17, &sIkh7, &sJ5Y0, &sa7N7, &sSG70, &src0U, &sH40u, &sqApp, &sWxbM, &sQ07r, &shBdB, &sIwQD, &sMWPj)
 var mshvx = l(&s451T, &sh1i9, &sbtdv)
 var mKwS6 = l(&s870t, &syjpE)
 var mdQ7V = l(&skGqI)
@@ -11682,10 +11709,10 @@ var hdrG9 = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 0, 0, 10, 0, 3, 0, 0, 0, 0, 9, 0, 2, 0, 0, 0, 0, 11, 0, 7, 5, 0, 0, 0,
 	8, 0, 0, 6, 4, 1, 0, 0,
 }}
-var hSmBJ = smithy.MemberHash{Seed: 3491, Slots: []uint16{
-	0, 0, 0, 21, 0, 28, 4, 0, 24, 0, 18, 0, 0, 25, 27, 0, 5, 0, 12, 22, 20, 2, 0, 0,
-	0, 0, 0, 3, 13, 6, 14, 7, 26, 8, 0, 0, 0, 0, 0, 9, 0, 0, 11, 0, 17, 1, 0, 16,
-	0, 15, 0, 0, 10, 0, 0, 0, 0, 0, 19, 0, 23, 0, 0, 0,
+var hSmBJ = smithy.MemberHash{Seed: 3916, Slots: []uint16{
+	20, 0, 0, 27, 0, 18, 23, 25, 0, 0, 24, 14, 26, 0, 0, 29, 1, 0, 28, 22, 7, 4, 0, 0,
+	2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 8, 9, 16, 6, 3, 21, 10, 0, 0, 13, 0,
+	0, 15, 5, 0, 0, 0, 0, 11, 0, 0, 19, 0, 0, 0, 12, 0,
 }}
 var hQwOp = smithy.MemberHash{Seed: 12, Slots: []uint16{
 	0, 9, 10, 5, 0, 13, 0, 8, 0, 0, 6, 2, 1, 0, 0, 3, 7, 11, 14, 0, 0, 0, 0, 4,
@@ -11925,13 +11952,18 @@ var hceJa = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	9, 13, 0, 0, 8, 0, 0, 0, 0, 11, 10, 3, 0, 12, 0, 0, 0, 5, 0, 7, 0, 0, 2, 0,
 	0, 6, 0, 0, 4, 1, 0, 0,
 }}
-var h1wpk = smithy.MemberHash{Seed: 42261, Slots: []uint16{
-	0, 21, 16, 0, 37, 0, 45, 47, 0, 15, 0, 3, 2, 0, 36, 0, 0, 19, 40, 0, 0, 9, 0, 0,
-	33, 0, 43, 0, 0, 23, 0, 12, 0, 29, 7, 27, 0, 0, 0, 0, 31, 22, 0, 0, 0, 0, 38, 0,
-	32, 5, 10, 0, 46, 0, 48, 0, 0, 0, 24, 0, 0, 0, 6, 18, 0, 49, 0, 0, 0, 0, 35, 0,
-	8, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 14, 25, 42, 11, 41, 39, 0, 30, 13, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 44, 0, 26, 0, 50, 0, 0, 0, 0, 0, 0, 0, 28, 4, 34, 0,
-	0, 17, 0, 20, 0, 0, 0, 0,
+var h1wpk = smithy.MemberHash{Seed: 247, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 44, 0, 23, 0, 25, 49, 0, 0, 32, 0, 40, 43, 0, 0, 45, 0, 0,
+	0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 42, 0, 0, 0, 0, 1, 0, 34, 0, 0, 0,
+	0, 0, 6, 38, 0, 31, 5, 0, 0, 0, 51, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 10, 0,
+	0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0,
+	33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 39,
+	22, 0, 0, 0, 0, 0, 0, 0, 0, 26, 0, 0, 0, 0, 17, 14, 0, 0, 0, 15, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 37, 0, 0, 0, 0, 46, 0, 35, 28, 0, 0,
+	0, 47, 50, 0, 0, 0, 0, 0, 0, 27, 0, 11, 0, 0, 0, 0, 0, 9, 48, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 41, 36, 29, 7, 0, 3, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 0, 16, 19, 0,
+	0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 }}
 var hk9kE = smithy.MemberHash{Seed: 49, Slots: []uint16{
 	0, 0, 0, 0, 7, 17, 0, 0, 0, 2, 0, 0, 0, 0, 0, 9, 0, 0, 0, 16, 0, 1, 15, 0,
@@ -15209,6 +15241,12 @@ var seF5N = f("DatasetSource", &ie3Ml, &me3Ml, nil, kT, &eeF5N)
 var shxzl = s(&ihxzl, &mhxzl, nil, ke, &ehxzl)
 var sAGnh = f("SalesforceGenie", &pUnit, nil, nil, kT, &eAGnh)
 var s5pbo = f("Snowflake", &pUnit, nil, nil, kT, &e5pbo)
+var skekg = s(&ikekg, &mkekg, nil, ke, &ekekg)
+var sVAjD = f("DISABLED", &pUnit, nil, nil, kT, &eVAjD)
+var s1K6i = f("BASIC", &pUnit, nil, nil, kT, &e1K6i)
+var skKvb = f("ADVANCED", &pUnit, nil, nil, kT, &ekKvb)
+var sOcYK = s(&iOcYK, &mOcYK, nil, kT, &eOcYK)
+var sBU5u = f("MetricLevel", &ikekg, &mkekg, nil, ke, &eBU5u)
 var sZFpE = s(&iZFpE, &mZFpE, nil, kT, &eZFpE)
 var ssPjL = f("LocalPath", &iYwN5, nil, nil, ks, &esPjL)
 var sNjhE = f("S3OutputPath", &io8vO, nil, nil, ks, &eNjhE)
@@ -15318,6 +15356,11 @@ var s3iRA = f("NOT_STARTED", &pUnit, nil, nil, kT, &e3iRA)
 var skLKf = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ekLKf)
 var sN6V7 = f("COMPLETED", &pUnit, nil, nil, kT, &eN6V7)
 var svXS8 = f("FAILED", &pUnit, nil, nil, kT, &evXS8)
+var sU9wt = s(&iU9wt, &mU9wt, nil, kT, &eU9wt)
+var shckA = f("DcgmMetrics", &iOcYK, &mOcYK, nil, kT, &ehckA)
+var sv4Ll = f("HostMetrics", &igCZ2, &mgCZ2, nil, kT, &ev4Ll)
+var sv2pI = f("NcclMetrics", &iTn3D, &mTn3D, nil, kT, &ev2pI)
+var spx1d = f("NetworkMetrics", &ib9AH, &mb9AH, nil, kT, &epx1d)
 var sESkr = s(&iESkr, &mESkr, nil, kT, &eESkr)
 var sRvPy = f("DeviceName", &isalA, nil, nil, ks, &eRvPy)
 var sxQmA = f("Description", &iz6XE, nil, nil, ks, &exQmA)
@@ -16207,6 +16250,12 @@ var s79HL = s(&i79HL, &m79HL, nil, kM, &e79HL)
 var sNKu5 = f("key", &io1vH, nil, nil, ks, &eNKu5)
 var sSMhJ = f("value", &i1qEm, nil, nil, ks, &eSMhJ)
 var soQdS = s(&ioQdS, nil, nil, kz, &eoQdS)
+var scykz = s(&icykz, &mcykz, nil, ke, &ecykz)
+var sVzPN = f("DISABLED", &pUnit, nil, nil, kT, &eVzPN)
+var sfkl8 = f("BASIC", &pUnit, nil, nil, kT, &efkl8)
+var szRK5 = f("ADVANCED", &pUnit, nil, nil, kT, &ezRK5)
+var sgCZ2 = s(&igCZ2, &mgCZ2, nil, kT, &egCZ2)
+var sAhfS = f("MetricLevel", &icykz, &mcykz, nil, ke, &eAhfS)
 var sEiff = s(&iEiff, &mEiff, nil, kT, &eEiff)
 var sTH4k = f("HubContentArn", &iwU7u, nil, nil, ks, &eTH4k)
 var sQXG9 = s(&iQXG9, nil, nil, ks, &eQXG9)
@@ -18518,6 +18567,11 @@ var siyTg = s(&iiyTg, nil, nil, ki, &eiyTg)
 var sWXuj = s(&iWXuj, &mWXuj, nil, kT, &eWXuj)
 var sDerl = f("ModelCacheSetting", &io8B6, &mo8B6, nil, ke, &eDerl)
 var slh2C = s(&ilh2C, nil, nil, ks, &elh2C)
+var sWbEA = s(&iWbEA, &mWbEA, nil, ke, &eWbEA)
+var smyjs = f("DISABLED", &pUnit, nil, nil, kT, &emyjs)
+var smtEW = f("ENABLED", &pUnit, nil, nil, kT, &emtEW)
+var sTn3D = s(&iTn3D, &mTn3D, nil, kT, &eTn3D)
+var sEQVS = f("MetricLevel", &iWbEA, &mWbEA, nil, ke, &eEQVS)
 var sSc5V = s(&iSc5V, &mSc5V, nil, kT, &eSc5V)
 var sWhQj = f("SecurityGroupIds", &izCwu, &mzCwu, nil, kL, &eWhQj)
 var syjJU = f("Subnets", &i4Yk4, &m4Yk4, nil, kL, &eyjJU)
@@ -18537,6 +18591,11 @@ var sxi1W = f("EnableInterContainerTrafficEncryption", &iQ92R, nil, nil, kz, &ex
 var sDO9k = f("EnableNetworkIsolation", &iQ92R, nil, nil, kz, &eDO9k)
 var sHs3E = f("VpcConfig", &iCMDq, &mCMDq, nil, kT, &eHs3E)
 var sgh5O = s(&igh5O, nil, nil, ks, &egh5O)
+var sG2tb = s(&iG2tb, &mG2tb, nil, ke, &eG2tb)
+var s6YV1 = f("DISABLED", &pUnit, nil, nil, kT, &e6YV1)
+var sO8LV = f("ENABLED", &pUnit, nil, nil, kT, &eO8LV)
+var sb9AH = s(&ib9AH, &mb9AH, nil, kT, &eb9AH)
+var sTC9n = f("MetricLevel", &iG2tb, &mG2tb, nil, ke, &eTC9n)
 var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
 var s9SYl = s(&i9SYl, &m9SYl, nil, kT, &e9SYl)
 var sQVWb = f("NodeLogicalId", &iW05c, nil, nil, ks, &eQVWb)
@@ -23076,6 +23135,7 @@ var s7Wv7 = f("SessionChainingConfig", &ig2Xc, &mg2Xc, nil, kT, &e7Wv7)
 var sGX3S = f("ServerlessJobConfig", &iKAHl, &mKAHl, nil, kT, &eGX3S)
 var sleKc = f("MlflowConfig", &iO1Rs, &mO1Rs, nil, kT, &eleKc)
 var szJz8 = f("ModelPackageConfig", &iVlc9, &mVlc9, nil, kT, &ezJz8)
+var swHKl = f("DetailedObservabilityConfig", &iU9wt, &mU9wt, nil, kT, &ewHKl)
 var s0sg2 = s(&i0sg2, &m0sg2, nil, kT, &e0sg2)
 var sLO53 = f("TrainingJobArn", &irDr9, nil, nil, ks, &eLO53)
 var s6CS0 = s(&i6CS0, &m6CS0, nil, kT, &e6CS0)
@@ -24582,6 +24642,7 @@ var sWxbM = f("ModelPackageConfig", &iVlc9, &mVlc9, nil, kT, &eWxbM)
 var sQ07r = f("MlflowDetails", &iNrYl, &mNrYl, nil, kT, &eQ07r)
 var shBdB = f("ProgressInfo", &i0MZI, &m0MZI, nil, kT, &ehBdB)
 var sIwQD = f("OutputModelPackageArn", &iqSzX, nil, nil, ks, &eIwQD)
+var sMWPj = f("DetailedObservabilityConfig", &iU9wt, &mU9wt, nil, kT, &eMWPj)
 var sshvx = s(&ishvx, &mshvx, nil, kT, &eshvx)
 var s451T = f("TrainingPlanArn", &iIGF6, nil, nil, ks, &e451T)
 var sh1i9 = f("NextToken", &iEW8R, nil, nil, ks, &eh1i9)
@@ -30844,6 +30905,14 @@ var DataSourceName = &shxzl
 var DataSourceName_SalesforceGenie = &sAGnh
 var DataSourceName_Snowflake = &s5pbo
 
+var DcgmMetricLevel = &skekg
+var DcgmMetricLevel_DISABLED = &sVAjD
+var DcgmMetricLevel_BASIC = &s1K6i
+var DcgmMetricLevel_ADVANCED = &skKvb
+
+var DcgmMetrics = &sOcYK
+var DcgmMetrics_MetricLevel = &sBU5u
+
 var DebugHookConfig = &sZFpE
 var DebugHookConfig_LocalPath = &ssPjL
 var DebugHookConfig_S3OutputPath = &sNjhE
@@ -30988,6 +31057,12 @@ var DetailedModelPackageStatus_NOT_STARTED = &s3iRA
 var DetailedModelPackageStatus_IN_PROGRESS = &skLKf
 var DetailedModelPackageStatus_COMPLETED = &sN6V7
 var DetailedModelPackageStatus_FAILED = &svXS8
+
+var DetailedObservabilityConfig = &sU9wt
+var DetailedObservabilityConfig_DcgmMetrics = &shckA
+var DetailedObservabilityConfig_HostMetrics = &sv4Ll
+var DetailedObservabilityConfig_NcclMetrics = &sv2pI
+var DetailedObservabilityConfig_NetworkMetrics = &spx1d
 
 var Device = &sESkr
 var Device_DeviceName = &sRvPy
@@ -32194,6 +32269,14 @@ var _HookParameters_key = &sNKu5
 var _HookParameters_value = &sSMhJ
 
 var _Horovod = &soQdS
+
+var HostMetricLevel = &scykz
+var HostMetricLevel_DISABLED = &sVzPN
+var HostMetricLevel_BASIC = &sfkl8
+var HostMetricLevel_ADVANCED = &szRK5
+
+var HostMetrics = &sgCZ2
+var HostMetrics_MetricLevel = &sAhfS
 
 var HubAccessConfig = &sEiff
 var HubAccessConfig_HubContentArn = &sTH4k
@@ -35177,6 +35260,13 @@ var MultiModelConfig_ModelCacheSetting = &sDerl
 
 var _NameContains = &slh2C
 
+var NcclMetricLevel = &sWbEA
+var NcclMetricLevel_DISABLED = &smyjs
+var NcclMetricLevel_ENABLED = &smtEW
+
+var NcclMetrics = &sTn3D
+var NcclMetrics_MetricLevel = &sEQVS
+
 var NeoVpcConfig = &sSc5V
 var NeoVpcConfig_SecurityGroupIds = &sWhQj
 var NeoVpcConfig_Subnets = &syjJU
@@ -35204,6 +35294,13 @@ var NetworkConfig_EnableNetworkIsolation = &sDO9k
 var NetworkConfig_VpcConfig = &sHs3E
 
 var _NetworkInterfaceId = &sgh5O
+
+var NetworkMetricLevel = &sG2tb
+var NetworkMetricLevel_DISABLED = &s6YV1
+var NetworkMetricLevel_ENABLED = &sO8LV
+
+var NetworkMetrics = &sb9AH
+var NetworkMetrics_MetricLevel = &sTC9n
 
 var _NextToken = &sEW8R
 
@@ -40756,6 +40853,7 @@ var CreateTrainingJobRequest_SessionChainingConfig = &s7Wv7
 var CreateTrainingJobRequest_ServerlessJobConfig = &sGX3S
 var CreateTrainingJobRequest_MlflowConfig = &sleKc
 var CreateTrainingJobRequest_ModelPackageConfig = &szJz8
+var CreateTrainingJobRequest_DetailedObservabilityConfig = &swHKl
 
 var CreateTrainingJobResponse = &s0sg2
 var CreateTrainingJobResponse_TrainingJobArn = &sLO53
@@ -42529,6 +42627,7 @@ var DescribeTrainingJobResponse_ModelPackageConfig = &sWxbM
 var DescribeTrainingJobResponse_MlflowDetails = &sQ07r
 var DescribeTrainingJobResponse_ProgressInfo = &shBdB
 var DescribeTrainingJobResponse_OutputModelPackageArn = &sIwQD
+var DescribeTrainingJobResponse_DetailedObservabilityConfig = &sMWPj
 
 var DescribeTrainingPlanExtensionHistoryRequest = &sshvx
 var DescribeTrainingPlanExtensionHistoryRequest_TrainingPlanArn = &s451T

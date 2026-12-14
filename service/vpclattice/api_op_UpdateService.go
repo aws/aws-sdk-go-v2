@@ -51,6 +51,13 @@ type UpdateServiceInput struct {
 	// they reach that limit.
 	IdleTimeoutSeconds *int32
 
+	// The maximum amount of time, in seconds, that a request to the service can take,
+	// including a streamed response, before VPC Lattice ends it. The valid range is 60
+	// to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is
+	// 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and
+	// has no effect on TLS passthrough listeners.
+	MaxRequestDurationSeconds *int32
+
 	noSmithyDocumentSerde
 }
 
@@ -69,6 +76,9 @@ func (v *UpdateServiceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.IdleTimeoutSeconds != nil {
 		s.WriteInt32(schemas.UpdateServiceRequest_idleTimeoutSeconds, *v.IdleTimeoutSeconds)
+	}
+	if v.MaxRequestDurationSeconds != nil {
+		s.WriteInt32(schemas.UpdateServiceRequest_maxRequestDurationSeconds, *v.MaxRequestDurationSeconds)
 	}
 	if v.ServiceIdentifier != nil {
 		s.WriteString(schemas.UpdateServiceRequest_serviceIdentifier, *v.ServiceIdentifier)
@@ -90,6 +100,9 @@ func (v *UpdateServiceInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpdateServiceRequest_idleTimeoutSeconds:
 			v.IdleTimeoutSeconds = new(int32)
 			return d.ReadInt32(schemas.UpdateServiceRequest_idleTimeoutSeconds, v.IdleTimeoutSeconds)
+		case schemas.UpdateServiceRequest_maxRequestDurationSeconds:
+			v.MaxRequestDurationSeconds = new(int32)
+			return d.ReadInt32(schemas.UpdateServiceRequest_maxRequestDurationSeconds, v.MaxRequestDurationSeconds)
 		case schemas.UpdateServiceRequest_serviceIdentifier:
 			v.ServiceIdentifier = new(string)
 			return d.ReadString(schemas.UpdateServiceRequest_serviceIdentifier, v.ServiceIdentifier)
@@ -118,6 +131,10 @@ type UpdateServiceOutput struct {
 	// The amount of time, in seconds, that a connection can remain idle before VPC
 	// Lattice closes it.
 	IdleTimeoutSeconds *int32
+
+	// The maximum amount of time, in seconds, that a request to the service can take
+	// before VPC Lattice ends it.
+	MaxRequestDurationSeconds *int32
 
 	// The name of the service.
 	Name *string
@@ -153,6 +170,9 @@ func (v *UpdateServiceOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IdleTimeoutSeconds != nil {
 		s.WriteInt32(schemas.UpdateServiceResponse_idleTimeoutSeconds, *v.IdleTimeoutSeconds)
 	}
+	if v.MaxRequestDurationSeconds != nil {
+		s.WriteInt32(schemas.UpdateServiceResponse_maxRequestDurationSeconds, *v.MaxRequestDurationSeconds)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.UpdateServiceResponse_name, *v.Name)
 	}
@@ -182,6 +202,9 @@ func (v *UpdateServiceOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpdateServiceResponse_idleTimeoutSeconds:
 			v.IdleTimeoutSeconds = new(int32)
 			return d.ReadInt32(schemas.UpdateServiceResponse_idleTimeoutSeconds, v.IdleTimeoutSeconds)
+		case schemas.UpdateServiceResponse_maxRequestDurationSeconds:
+			v.MaxRequestDurationSeconds = new(int32)
+			return d.ReadInt32(schemas.UpdateServiceResponse_maxRequestDurationSeconds, v.MaxRequestDurationSeconds)
 		case schemas.UpdateServiceResponse_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.UpdateServiceResponse_name, v.Name)

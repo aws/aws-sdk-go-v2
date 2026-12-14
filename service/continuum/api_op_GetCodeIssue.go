@@ -30,12 +30,12 @@ func (c *Client) GetCodeIssue(ctx context.Context, params *GetCodeIssueInput, op
 // Specifies the issue to retrieve.
 type GetCodeIssueInput struct {
 
-	// The environment that owns the issue.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// The unique identifier of the issue to retrieve.
+	// The identifier of the issue.
 	//
 	// This member is required.
 	IssueId *string
@@ -61,89 +61,74 @@ func (v *GetCodeIssueInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains the current state and details of the requested issue.
 type GetCodeIssueOutput struct {
 
-	// The timestamp when the issue was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The findings that motivated this issue. Bare identifiers only -- a caller
-	// authorized for GetCodeIssue is not necessarily authorized to read finding
-	// detail; call GetCodeFinding for that. Every referenced finding is included
-	// regardless of origin (both CustomerUploaded and ContinuumScanner).
+	// The finding Ids.
 	//
 	// This member is required.
 	FindingIds []string
 
-	// The ARN of the issue.
+	// The Amazon Resource Name (ARN) of the issue.
 	//
 	// This member is required.
 	IssueArn *string
 
-	// The unique identifier of the issue.
+	// The identifier of the issue.
 	//
 	// This member is required.
 	IssueId *string
 
-	// The name of the issue.
+	// The name of the resource.
 	//
 	// This member is required.
 	Name *string
 
-	// The current lifecycle status of the issue.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status types.IssueStatus
 
-	// The timestamp when the status or phase last changed.
+	// The status Updated At.
 	//
 	// This member is required.
 	StatusUpdatedAt *time.Time
 
-	// A free-form synopsis of the issue.
+	// The synopsis.
 	//
 	// This member is required.
 	Synopsis *string
 
-	// The likelihood that this issue is a true positive, expressed as a percentage
-	// (0-100).
+	// The confidence.
 	Confidence *int32
 
-	// Whether the issue has any attached evidence (formerly 'artifacts': tool output,
-	// remediation proposals, patches). NONE = no evidence; AVAILABLE = at least one
-	// evidence item exists. Computed at read time.
+	// The evidence Availability.
 	EvidenceAvailability types.IssueEvidenceAvailability
 
-	// Customer delivery of the issue's patches, summarized from its PATCH artifacts
-	// at read time. Absent when no patch has a destination delivery.
+	// The patch Delivery.
 	PatchDelivery *types.IssuePatchDelivery
 
-	// The part of the workflow the issue is in. Present when status is IN_PROGRESS,
-	// and when status is FAILED and the failing phase is known.
+	// The phase.
 	Phase types.IssuePhase
 
-	// Current severity: the FindingSeverity seed at create, overwritten by the
-	// authoritative severity that prioritization assigns after validation.
+	// The severity.
 	Severity types.IssueSeverity
 
-	// The justification for the current severity. Always leads with a customer-facing
-	// basis clause synthesized from how the severity was determined (e.g. "Severity
-	// from finding.", "Severity from Continuum system."); when prioritization has run,
-	// its own reasoning follows. Issues created before the basis clause was introduced
-	// return their original reasoning without it.
+	// The severity Reasoning.
 	SeverityReasoning *string
 
-	// Customer-facing explanation of statusReason. Present only when status is FAILED.
+	// The status Message.
 	StatusMessage *string
 
-	// Why the issue failed. Present only when status is FAILED.
+	// The status Reason.
 	StatusReason types.IssueStatusReason
 
-	// The remediation completion summary, when the green stage has run.
+	// The summary.
 	Summary *string
 
-	// The timestamp when any field of the issue last changed. Advances on every
-	// mutation (including score-only updates that do not transition status), so it is
-	// greater than or equal to statusUpdatedAt.
+	// The timestamp when the resource was last updated.
 	UpdatedAt *time.Time
 
 	// Metadata pertaining to the operation's result.

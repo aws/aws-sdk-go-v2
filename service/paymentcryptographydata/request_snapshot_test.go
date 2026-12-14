@@ -650,6 +650,12 @@ func TestCheckRequestSnapshot_TranslatePinData(t *testing.T) {
 			SystemTraceAuditNumber: ptr.String("__SystemTraceAuditNumber__"),
 			TransactionAmount:      ptr.String("__TransactionAmount__"),
 		},
+		IncomingZkaAttributes: &types.IncomingZkaPekDerivationAttributes{
+			RandomValue: ptr.String("__RandomValue__"),
+		},
+		OutgoingZkaAttributes: &types.OutgoingZkaPekDerivationAttributes{
+			RandomValue: ptr.String("__RandomValue__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1274,6 +1280,12 @@ func TestUpdateRequestSnapshot_TranslatePinData(t *testing.T) {
 		IncomingAs2805Attributes: &types.As2805PekDerivationAttributes{
 			SystemTraceAuditNumber: ptr.String("__SystemTraceAuditNumber__"),
 			TransactionAmount:      ptr.String("__TransactionAmount__"),
+		},
+		IncomingZkaAttributes: &types.IncomingZkaPekDerivationAttributes{
+			RandomValue: ptr.String("__RandomValue__"),
+		},
+		OutgoingZkaAttributes: &types.OutgoingZkaPekDerivationAttributes{
+			RandomValue: ptr.String("__RandomValue__"),
 		},
 	}
 	body := &bytes.Buffer{}

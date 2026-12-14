@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Lists the leaderboards in the caller's account and Region.
+// Lists the leaderboards in your account in the current Region.
 func (c *Client) ListLeaderboards(ctx context.Context, params *ListLeaderboardsInput, optFns ...func(*Options)) (*ListLeaderboardsOutput, error) {
 	if params == nil {
 		params = &ListLeaderboardsInput{}

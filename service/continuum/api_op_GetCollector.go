@@ -30,7 +30,7 @@ func (c *Client) GetCollector(ctx context.Context, params *GetCollectorInput, op
 // Specifies the Collector to retrieve.
 type GetCollectorInput struct {
 
-	// The unique identifier of the Collector to retrieve.
+	// The identifier of the collector.
 	//
 	// This member is required.
 	CollectorId *string
@@ -53,42 +53,44 @@ func (v *GetCollectorInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains the current state of the Collector.
 type GetCollectorOutput struct {
 
-	// The ARN of the Collector.
+	// The Amazon Resource Name (ARN) of the collector.
 	//
 	// This member is required.
 	CollectorArn *string
 
-	// The unique identifier of the Collector.
+	// The identifier of the collector.
 	//
 	// This member is required.
 	CollectorId *string
 
-	// The timestamp when the Collector was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The current lifecycle status.
+	// The current status of the resource.
 	//
 	// This member is required.
 	Status types.CollectorStatus
 
-	// The source collected by this Collector.
+	// The type.
 	//
 	// This member is required.
 	Type types.CollectorType
 
-	// The time of the last successful UpdateCollector call, returned at whole-second
-	// precision in the same date-time format as createdAt.
+	// The timestamp when the resource was last updated.
 	//
 	// This member is required.
 	UpdatedAt *time.Time
 
-	// The ARN of the provisioned AWS Config Recorder.
+	// The Amazon Resource Name (ARN) of the config Recorder.
 	ConfigRecorderArn *string
 
-	// IAM role used to collect Kubernetes cluster metadata.
+	// The Amazon Resource Name (ARN) of the kubernetes Cluster Role.
 	KubernetesClusterRoleArn *string
+
+	// The tags on the Collector.
+	Tags map[string]string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -120,6 +122,9 @@ func (v *GetCollectorOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.GetCollectorOutput_status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.GetCollectorOutput_tags, v.Tags)
 	}
 	if v.Type != "" {
 		s.WriteString(schemas.GetCollectorOutput_type, string(v.Type))
@@ -153,6 +158,8 @@ func (v *GetCollectorOutput) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = types.CollectorStatus(ev)
 			return nil
+		case schemas.GetCollectorOutput_tags:
+			return deserializeTagMap(d, schemas.GetCollectorOutput_tags, &v.Tags)
 		case schemas.GetCollectorOutput_type:
 			var ev string
 			if err := d.ReadString(schemas.GetCollectorOutput_type, &ev); err != nil {

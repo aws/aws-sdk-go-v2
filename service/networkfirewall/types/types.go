@@ -908,9 +908,146 @@ func (v *ContainerAttribute) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A group of key-value filters used in container association monitoring
+// configurations to narrow which containers are tracked. A container matches the
+// group only if it matches every filter in the group.
+type ContainerAttributeFilterGroup struct {
+
+	// The filters in this group. A container matches the group only if it matches
+	// every filter in the list. You can specify 1 to 10 filters.
+	AttributeFilters []ContainerAttributePredicate
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContainerAttributeFilterGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerAttributeFilterGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerAttributeFilterGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeFilters != nil {
+		serializeContainerAttributePredicates(s, schemas.ContainerAttributeFilterGroup_AttributeFilters, v.AttributeFilters)
+	}
+}
+func (v *ContainerAttributeFilterGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerAttributeFilterGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerAttributeFilterGroup_AttributeFilters:
+			return deserializeContainerAttributePredicates(d, schemas.ContainerAttributeFilterGroup_AttributeFilters, &v.AttributeFilters)
+		}
+		return nil
+	})
+}
+
+// A key-value filter pair used in container association filter groups to narrow
+// which containers are tracked. The key must match exactly. The value can be an
+// exact value or a wildcard pattern. To exclude containers that match the value,
+// set Negated to true .
+type ContainerAttributePredicate struct {
+
+	// The attribute key to filter on. For Amazon EKS, specify namespace to filter by
+	// namespace, or specify a Kubernetes label key. For Amazon ECS, specify a
+	// container instance attribute name. Keys don't support wildcards.
+	//
+	// Valid characters are letters, numbers, spaces, hyphens ( - ), underscores ( _ ),
+	// periods ( . ), forward slashes ( / ), and colons ( : ).
+	//
+	// This member is required.
+	Key *string
+
+	// The attribute value to match. You can specify an exact value, such as
+	// payments-api , or a wildcard pattern, such as payments-* .
+	//
+	// Valid characters are letters, numbers, spaces, hyphens ( - ), underscores ( _ ),
+	// periods ( . ), forward slashes ( / ), colons ( : ), asterisks ( * ), and
+	// backslashes ( \ ).
+	//
+	// Network Firewall evaluates the value using the following rules:
+	//
+	//   - An asterisk ( * ) matches zero or more characters. For example, payments-*
+	//   matches payments- , payments-api , and payments-api-v2 , and *-prod matches
+	//   web-prod .
+	//
+	//   - The pattern must match the entire value. For example, payments-* doesn't
+	//   match my-payments-api . To match a value that contains payments anywhere, use
+	//   *payments* .
+	//
+	//   - Matching is case sensitive. For example, Payments-* doesn't match
+	//   payments-api .
+	//
+	//   - To match a literal asterisk, escape it with a backslash ( \* ). To match a
+	//   literal backslash, use \\ . A backslash followed by any other character
+	//   matches a literal backslash followed by that character.
+	//
+	//   - A wildcard pattern matches only containers that have the attribute. For
+	//   example, a filter with key app and value * matches every container that has an
+	//   app label, but doesn't match a container without an app label.
+	//
+	//   - A value that doesn't contain * or \ matches only that exact value.
+	//
+	// A value can contain at most 10 unescaped asterisks. Escaped asterisks ( \* )
+	// don't count toward this limit. A value can't end with a single unescaped
+	// backslash.
+	//
+	// This member is required.
+	Value *string
+
+	// Specifies whether to exclude containers that match the filter. If false , a
+	// container matches when it has the attribute key and its value matches Value . If
+	// true , a container matches when it has the attribute key and its value doesn't
+	// match Value . The default is false .
+	//
+	// A container that doesn't have the attribute key doesn't match the filter,
+	// whether or not the filter is negated. For example, a container without an app
+	// label matches neither app equal to payments nor app not equal to payments .
+	//
+	// You can't use a negated filter to match containers that don't have an
+	// attribute. For example, a negated filter with key app and value * doesn't match
+	// any containers.
+	Negated *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContainerAttributePredicate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContainerAttributePredicate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContainerAttributePredicate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.ContainerAttributePredicate_Key, *v.Key)
+	}
+	if v.Negated != nil {
+		s.WriteBool(schemas.ContainerAttributePredicate_Negated, *v.Negated)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.ContainerAttributePredicate_Value, *v.Value)
+	}
+}
+func (v *ContainerAttributePredicate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContainerAttributePredicate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContainerAttributePredicate_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.ContainerAttributePredicate_Key, v.Key)
+		case schemas.ContainerAttributePredicate_Negated:
+			v.Negated = new(bool)
+			return d.ReadBool(schemas.ContainerAttributePredicate_Negated, v.Negated)
+		case schemas.ContainerAttributePredicate_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.ContainerAttributePredicate_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // Contains the monitoring configuration for a single cluster in a container
-// association. Specifies the cluster ARN and optional attribute filters to narrow
-// which containers are tracked.
+// association. Specifies the cluster ARN and either optional attribute filters or
+// optional attribute filter groups to narrow which containers are tracked.
 type ContainerMonitoringConfiguration struct {
 
 	// The ARN of the Amazon ECS or Amazon EKS cluster to monitor. The cluster must be
@@ -919,9 +1056,22 @@ type ContainerMonitoringConfiguration struct {
 	// This member is required.
 	ClusterArn *string
 
-	// Key-value pairs that filter which containers are tracked. For Amazon EKS, you
+	// Specifies groups of key-value filters that select which containers Network
+	// Firewall tracks. Network Firewall tracks a container if it matches every filter
+	// in at least one group. You can specify up to 10 groups. You can specify either
+	// AttributeFilters or AttributeFilterGroups , but not both. For Amazon EKS, you
 	// can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by
 	// container instance attributes (EC2 launch type only).
+	//
+	// Attribute values can contain wildcard patterns, for example payments-* .
+	// Attribute keys must match exactly.
+	AttributeFilterGroups []ContainerAttributeFilterGroup
+
+	// Specifies key-value pairs that filter which containers Network Firewall tracks.
+	// Network Firewall tracks a container only if it matches every filter in the list.
+	// You can specify either AttributeFilters or AttributeFilterGroups , but not both.
+	// For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon
+	// ECS, you can filter by container instance attributes (EC2 launch type only).
 	//
 	// Attribute values can contain wildcard patterns, for example payments-* .
 	// Attribute keys must match exactly.
@@ -937,6 +1087,9 @@ func (v *ContainerMonitoringConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ContainerMonitoringConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttributeFilterGroups != nil {
+		serializeContainerAttributeFilterGroups(s, schemas.ContainerMonitoringConfiguration_AttributeFilterGroups, v.AttributeFilterGroups)
+	}
 	if v.AttributeFilters != nil {
 		serializeContainerAttributes(s, schemas.ContainerMonitoringConfiguration_AttributeFilters, v.AttributeFilters)
 	}
@@ -947,6 +1100,8 @@ func (v *ContainerMonitoringConfiguration) SerializeMembers(s smithy.ShapeSerial
 func (v *ContainerMonitoringConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ContainerMonitoringConfiguration, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.ContainerMonitoringConfiguration_AttributeFilterGroups:
+			return deserializeContainerAttributeFilterGroups(d, schemas.ContainerMonitoringConfiguration_AttributeFilterGroups, &v.AttributeFilterGroups)
 		case schemas.ContainerMonitoringConfiguration_AttributeFilters:
 			return deserializeContainerAttributes(d, schemas.ContainerMonitoringConfiguration_AttributeFilters, &v.AttributeFilters)
 		case schemas.ContainerMonitoringConfiguration_ClusterArn:

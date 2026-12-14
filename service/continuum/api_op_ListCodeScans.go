@@ -29,7 +29,7 @@ func (c *Client) ListCodeScans(ctx context.Context, params *ListCodeScansInput, 
 
 type ListCodeScansInput struct {
 
-	// Environment whose scans to list.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
@@ -63,7 +63,7 @@ func (v *ListCodeScansInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type ListCodeScansOutput struct {
 
-	// Customer-visible scans ordered by scanRunId descending.
+	// The scans.
 	//
 	// This member is required.
 	Scans []types.CodeScanSummary

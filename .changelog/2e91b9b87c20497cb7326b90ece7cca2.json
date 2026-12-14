@@ -1,0 +1,8 @@
+{
+    "id": "2e91b9b8-7c20-497c-b732-6b90ece7cca2",
+    "type": "feature",
+    "description": "Documentation update release for AWS service",
+    "modules": [
+        "service/kinesisanalyticsv2"
+    ]
+}

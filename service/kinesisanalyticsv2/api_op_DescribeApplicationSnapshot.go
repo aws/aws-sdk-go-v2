@@ -33,7 +33,7 @@ type DescribeApplicationSnapshotInput struct {
 	// This member is required.
 	ApplicationName *string
 
-	// The identifier of an application snapshot. You can retrieve this value using .
+	// The identifier of an application snapshot. You can retrieve this value using ListApplicationSnapshots.
 	//
 	// This member is required.
 	SnapshotName *string

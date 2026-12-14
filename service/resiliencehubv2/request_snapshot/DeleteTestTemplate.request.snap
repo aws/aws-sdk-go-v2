@@ -1,0 +1,5 @@
+POST /v2/delete-test-template
+
+Content-Type: application/json
+
+{"testTemplateArn":"__TestTemplateArn__"}

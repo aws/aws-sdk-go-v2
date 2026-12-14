@@ -28,7 +28,7 @@ func (c *Client) DeleteEnvironment(ctx context.Context, params *DeleteEnvironmen
 // Specifies the environment to delete.
 type DeleteEnvironmentInput struct {
 
-	// The unique identifier of the environment to delete.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string

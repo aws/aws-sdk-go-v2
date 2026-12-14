@@ -1,0 +1,5 @@
+POST /v2/update-test-template
+
+Content-Type: application/json
+
+{"description":"__Description__","sharingEnabled":true,"testTemplateArn":"__TestTemplateArn__"}

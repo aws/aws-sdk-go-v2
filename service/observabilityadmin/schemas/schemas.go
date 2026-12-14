@@ -354,7 +354,12 @@ var esLTM,
 	erU8g, eB0uI, eQv0F, eOgrC,
 	eFaBU, eR6T5,
 	eOfYK, ed9Ix, e7siI,
-	egV8J, eLAxs, eftjT, eO9m7,
+	egV8J, eLAxs, eftjT, eO9m7, egOBv,
+	e2EIl, es0eZ, enV7z, eqW5M,
+	epLeT, eivD1, e6W7Q,
+	ebHaq, eKGRz,
+	e3mKm,
+	eTIbn, eZz9v,
 	eqxqG, eHcxo, ePakC, eNXve,
 	edNdm, eyiIs,
 	eTBsd, eLe0I, elInH, eMHz8,
@@ -771,6 +776,11 @@ var irU8g = n("ValidationError")
 var iFaBU = n("ValidationErrors")
 var iOfYK = n("ValidationException")
 var igV8J = n("VPCFlowLogParameters")
+var i2EIl = n("VPCFlowLogTagFieldResourceType")
+var ipLeT = n("VPCFlowLogTagFieldSpecification")
+var ibHaq = n("VPCFlowLogTagFieldSpecifications")
+var i3mKm = n("VPCFlowLogTagKey")
+var iTIbn = n("VPCFlowLogTagKeys")
 var iqxqG = n("WAFLoggingParameters")
 var idNdm = n("WAFLogType")
 var iTBsd = n("CreateCentralizationRuleForOrganizationInput")
@@ -1247,7 +1257,11 @@ var mrBxz = l(&suCcj)
 var mrU8g = l(&sB0uI, &sQv0F, &sOgrC)
 var mFaBU = l(&sR6T5)
 var mOfYK = l(&sd9Ix, &s7siI)
-var mgV8J = l(&sLAxs, &sftjT, &sO9m7)
+var mgV8J = l(&sLAxs, &sftjT, &sO9m7, &sgOBv)
+var m2EIl = l(&ss0eZ, &snV7z, &sqW5M)
+var mpLeT = l(&sivD1, &s6W7Q)
+var mbHaq = l(&sKGRz)
+var mTIbn = l(&sZz9v)
 var mqxqG = l(&sHcxo, &sPakC, &sNXve)
 var mdNdm = l(&syiIs)
 var mTBsd = l(&sLe0I, &slInH, &sMHz8)
@@ -2161,6 +2175,19 @@ var sgV8J = s(&igV8J, &mgV8J, nil, kT, &egV8J)
 var sLAxs = f("LogFormat", &pString, nil, nil, ks, &eLAxs)
 var sftjT = f("TrafficType", &pString, nil, nil, ks, &eftjT)
 var sO9m7 = f("MaxAggregationInterval", &pInteger, nil, nil, ki, &eO9m7)
+var sgOBv = f("TagFieldSpecifications", &ibHaq, &mbHaq, nil, kL, &egOBv)
+var s2EIl = s(&i2EIl, &m2EIl, nil, ke, &e2EIl)
+var ss0eZ = f("NETWORK_INTERFACE", &pUnit, nil, nil, kT, &es0eZ)
+var snV7z = f("INSTANCE", &pUnit, nil, nil, kT, &enV7z)
+var sqW5M = f("AUTO_SCALING_GROUP", &pUnit, nil, nil, kT, &eqW5M)
+var spLeT = s(&ipLeT, &mpLeT, nil, kT, &epLeT)
+var sivD1 = f("ResourceType", &i2EIl, &m2EIl, nil, ke, &eivD1)
+var s6W7Q = f("TagKeys", &iTIbn, &mTIbn, nil, kL, &e6W7Q)
+var sbHaq = s(&ibHaq, &mbHaq, nil, kL, &ebHaq)
+var sKGRz = f("member", &ipLeT, &mpLeT, nil, kT, &eKGRz)
+var s3mKm = s(&i3mKm, nil, nil, ks, &e3mKm)
+var sTIbn = s(&iTIbn, &mTIbn, nil, kL, &eTIbn)
+var sZz9v = f("member", &i3mKm, nil, nil, ks, &eZz9v)
 var sqxqG = s(&iqxqG, &mqxqG, nil, kT, &eqxqG)
 var sHcxo = f("RedactedFields", &iOVC5, &mOVC5, nil, kL, &eHcxo)
 var sPakC = f("LoggingFilter", &iPuJp, &mPuJp, nil, kT, &ePakC)
@@ -3599,6 +3626,24 @@ var VPCFlowLogParameters = &sgV8J
 var VPCFlowLogParameters_LogFormat = &sLAxs
 var VPCFlowLogParameters_TrafficType = &sftjT
 var VPCFlowLogParameters_MaxAggregationInterval = &sO9m7
+var VPCFlowLogParameters_TagFieldSpecifications = &sgOBv
+
+var VPCFlowLogTagFieldResourceType = &s2EIl
+var VPCFlowLogTagFieldResourceType_NETWORK_INTERFACE = &ss0eZ
+var VPCFlowLogTagFieldResourceType_INSTANCE = &snV7z
+var VPCFlowLogTagFieldResourceType_AUTO_SCALING_GROUP = &sqW5M
+
+var VPCFlowLogTagFieldSpecification = &spLeT
+var VPCFlowLogTagFieldSpecification_ResourceType = &sivD1
+var VPCFlowLogTagFieldSpecification_TagKeys = &s6W7Q
+
+var _VPCFlowLogTagFieldSpecifications = &sbHaq
+var _VPCFlowLogTagFieldSpecifications_member = &sKGRz
+
+var _VPCFlowLogTagKey = &s3mKm
+
+var _VPCFlowLogTagKeys = &sTIbn
+var _VPCFlowLogTagKeys_member = &sZz9v
 
 var WAFLoggingParameters = &sqxqG
 var WAFLoggingParameters_RedactedFields = &sHcxo

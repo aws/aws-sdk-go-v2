@@ -795,6 +795,24 @@ func serializeValidationErrors(s smithy.ShapeSerializer, schema *smithy.Schema, 
 	s.CloseList()
 }
 
+func serializeVPCFlowLogTagFieldSpecifications(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.VPCFlowLogTagFieldSpecification) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeVPCFlowLogTagKeys(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func deserializeAccountIdentifiers(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
 	*v = make([]string, 0)
 	var vv string
@@ -1803,6 +1821,49 @@ func deserializeValidationErrors(d smithy.ShapeDeserializer, s *smithy.Schema, v
 
 		vv = types.ValidationError{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeVPCFlowLogTagFieldSpecifications(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.VPCFlowLogTagFieldSpecification) error {
+	*v = make([]types.VPCFlowLogTagFieldSpecification, 0)
+	var vv types.VPCFlowLogTagFieldSpecification
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.VPCFlowLogTagFieldSpecification
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.VPCFlowLogTagFieldSpecification{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeVPCFlowLogTagKeys(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 

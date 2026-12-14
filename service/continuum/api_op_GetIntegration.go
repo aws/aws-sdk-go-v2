@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// Reads a Continuum integration owned by the forwarded customer account.
+// Retrieves information about an integration.
 func (c *Client) GetIntegration(ctx context.Context, params *GetIntegrationInput, optFns ...func(*Options)) (*GetIntegrationOutput, error) {
 	if params == nil {
 		params = &GetIntegrationInput{}
@@ -30,7 +30,7 @@ func (c *Client) GetIntegration(ctx context.Context, params *GetIntegrationInput
 // Specifies the integration to retrieve.
 type GetIntegrationInput struct {
 
-	// The unique identifier of the integration to retrieve.
+	// The identifier of the integration.
 	//
 	// This member is required.
 	IntegrationId *string
@@ -53,17 +53,17 @@ func (v *GetIntegrationInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains metadata for the requested integration.
 type GetIntegrationOutput struct {
 
-	// The timestamp when the integration was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The ARN of the integration.
+	// The Amazon Resource Name (ARN) of the integration.
 	//
 	// This member is required.
 	IntegrationArn *string
 
-	// The unique identifier of the integration.
+	// The identifier of the integration.
 	//
 	// This member is required.
 	IntegrationId *string
@@ -73,25 +73,28 @@ type GetIntegrationOutput struct {
 	// This member is required.
 	IntegrationType types.IntegrationType
 
-	// The name of the integration.
+	// The name of the resource.
 	//
 	// This member is required.
 	Name *string
 
-	// Provider-specific details for the integration.
+	// Provider-specific details for an integration. Only one member will be present.
 	//
 	// This member is required.
 	ProviderDetails types.ProviderDetails
 
-	// The timestamp when the integration was last updated.
+	// The timestamp when the resource was last updated.
 	//
 	// This member is required.
 	UpdatedAt *time.Time
 
-	// Customer managed KMS key ID, if the integration was created with one.
+	// Identifies a customer managed KMS key. On create, accepts a key ID, key ARN,
+	// alias name, or alias ARN. On read, the service returns the resolved key ARN.
 	KmsKeyId *string
 
-	// The tags on the integration.
+	// The tags on a resource, as a map of tag keys to tag values. A resource carries
+	// at most 50 tags of your own, plus up to 3 aws:cloudformation: tags when a
+	// CloudFormation stack creates it.
 	Tags map[string]string
 
 	// Metadata pertaining to the operation's result.

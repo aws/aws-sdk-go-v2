@@ -145,6 +145,94 @@ func ExampleKubernetesClusterRoleUpdate_outputUsage() {
 var _ *types.RemoveKubernetesClusterRole
 var _ *types.KubernetesClusterRoleConfiguration
 
+func ExamplePentestCaCertificateSource_outputUsage() {
+	var union types.PentestCaCertificateSource
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PentestCaCertificateSourceMemberInlinePem:
+		_ = v.Value // Value is string
+
+	case *types.PentestCaCertificateSourceMemberS3Location:
+		_ = v.Value // Value is string
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *string
+var _ *string
+
+func ExamplePentestIntegratedResource_outputUsage() {
+	var union types.PentestIntegratedResource
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PentestIntegratedResourceMemberGithubRepository:
+		_ = v.Value // Value is types.PentestGitHubRepositoryResource
+
+	case *types.PentestIntegratedResourceMemberGitlabRepository:
+		_ = v.Value // Value is types.PentestGitLabRepositoryResource
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.PentestGitHubRepositoryResource
+var _ *types.PentestGitLabRepositoryResource
+
+func ExamplePentestIntegratedResourceMetadata_outputUsage() {
+	var union types.PentestIntegratedResourceMetadata
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PentestIntegratedResourceMetadataMemberGithubRepository:
+		_ = v.Value // Value is types.PentestGitHubRepositoryMetadata
+
+	case *types.PentestIntegratedResourceMetadataMemberGitlabRepository:
+		_ = v.Value // Value is types.PentestGitLabRepositoryMetadata
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.PentestGitLabRepositoryMetadata
+var _ *types.PentestGitHubRepositoryMetadata
+
+func ExamplePentestProviderResourceCapabilities_outputUsage() {
+	var union types.PentestProviderResourceCapabilities
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PentestProviderResourceCapabilitiesMemberGithub:
+		_ = v.Value // Value is types.PentestGitHubResourceCapabilities
+
+	case *types.PentestProviderResourceCapabilitiesMemberGitlab:
+		_ = v.Value // Value is types.PentestGitLabResourceCapabilities
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.PentestGitHubResourceCapabilities
+var _ *types.PentestGitLabResourceCapabilities
+
 func ExamplePolicyListEntry_outputUsage() {
 	var union types.PolicyListEntry
 	// type switches can be used to check the union value

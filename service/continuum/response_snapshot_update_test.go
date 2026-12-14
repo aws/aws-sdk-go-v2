@@ -171,6 +171,1650 @@ func TestUpdateResponseSnapshot_AssociateCollector(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_BatchDeletePentests(t *testing.T) {
+	want := &BatchDeletePentestsOutput{
+		Deleted: []types.Pentest{
+			{
+				PentestId: ptr.String("__PentestId__"),
+				Title:     ptr.String("__Title__"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Assets: &types.PentestAssets{
+					Endpoints: []types.PentestEndpoint{
+						{
+							Uri: ptr.String("__Uri__"),
+						},
+						{
+							Uri: ptr.String("__Uri__"),
+						},
+					},
+					Actors: []types.PentestActor{
+						{
+							Identifier: ptr.String("__Identifier__"),
+							Uris: []string{
+								"__Member__",
+								"__Member__",
+							},
+							Authentication: &types.PentestAuthentication{
+								ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+								Value:        ptr.String("__Value__"),
+							},
+							Description:          ptr.String("__Description__"),
+							EnableEmailMfa:       ptr.Bool(true),
+							MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+						},
+						{
+							Identifier: ptr.String("__Identifier__"),
+							Uris: []string{
+								"__Member__",
+								"__Member__",
+							},
+							Authentication: &types.PentestAuthentication{
+								ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+								Value:        ptr.String("__Value__"),
+							},
+							Description:          ptr.String("__Description__"),
+							EnableEmailMfa:       ptr.Bool(true),
+							MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+						},
+					},
+					Documents: []types.PentestDocumentInfo{
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+					},
+					SourceCode: []types.PentestSourceCodeRepository{
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+					},
+					IntegratedRepositories: []types.PentestIntegratedRepository{
+						{
+							IntegrationId:      ptr.String("__IntegrationId__"),
+							ProviderResourceId: ptr.String("__ProviderResourceId__"),
+							Branch:             ptr.String("__Branch__"),
+						},
+						{
+							IntegrationId:      ptr.String("__IntegrationId__"),
+							ProviderResourceId: ptr.String("__ProviderResourceId__"),
+							Branch:             ptr.String("__Branch__"),
+						},
+					},
+					TrustedCaCertificates: []types.PentestTrustedCaCertificate{
+						{
+							Source: &types.PentestCaCertificateSourceMemberInlinePem{
+								Value: "__PentestCaCertificateSourceMemberInlinePem__",
+							},
+						},
+						{
+							Source: &types.PentestCaCertificateSourceMemberInlinePem{
+								Value: "__PentestCaCertificateSourceMemberInlinePem__",
+							},
+						},
+					},
+					ClientCertificates: []types.PentestClientCertificate{
+						{
+							Name:      ptr.String("__Name__"),
+							SecretArn: ptr.String("__SecretArn__"),
+							Origins: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Name:      ptr.String("__Name__"),
+							SecretArn: ptr.String("__SecretArn__"),
+							Origins: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+				},
+				ExcludeRiskTypes: []types.PentestRiskType{
+					types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+					types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+				},
+				ServiceRole: ptr.String("__ServiceRole__"),
+				LogConfig: &types.PentestCloudWatchLog{
+					LogGroup:  ptr.String("__LogGroup__"),
+					LogStream: ptr.String("__LogStream__"),
+				},
+				VpcConfig: &types.PentestVpcConfig{
+					VpcArn: ptr.String("__VpcArn__"),
+					SecurityGroupArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SubnetArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				EnvironmentId: ptr.String("__EnvironmentId__"),
+				NetworkTrafficConfig: &types.PentestNetworkTrafficConfig{
+					Rules: []types.PentestNetworkTrafficRule{
+						{
+							Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+							Pattern:                ptr.String("__Pattern__"),
+							NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+						},
+						{
+							Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+							Pattern:                ptr.String("__Pattern__"),
+							NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+						},
+					},
+					CustomHeaders: []types.PentestCustomHeader{
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				CodeRemediationStrategy: types.PentestCodeRemediationStrategy("AUTOMATIC"),
+				ThreatModelingStrategy:  types.PentestThreatModelingStrategy("DISABLED"),
+				CleanUpStrategy:         types.PentestCleanUpStrategy("BEST_EFFORT_DELETE"),
+				DisableManagedSkills: []types.PentestSkillType{
+					types.PentestSkillType("FINDING_PERSONALIZATION"),
+					types.PentestSkillType("FINDING_PERSONALIZATION"),
+				},
+				MaxTaskHours: ptr.Float64(1.0),
+			},
+			{
+				PentestId: ptr.String("__PentestId__"),
+				Title:     ptr.String("__Title__"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Assets: &types.PentestAssets{
+					Endpoints: []types.PentestEndpoint{
+						{
+							Uri: ptr.String("__Uri__"),
+						},
+						{
+							Uri: ptr.String("__Uri__"),
+						},
+					},
+					Actors: []types.PentestActor{
+						{
+							Identifier: ptr.String("__Identifier__"),
+							Uris: []string{
+								"__Member__",
+								"__Member__",
+							},
+							Authentication: &types.PentestAuthentication{
+								ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+								Value:        ptr.String("__Value__"),
+							},
+							Description:          ptr.String("__Description__"),
+							EnableEmailMfa:       ptr.Bool(true),
+							MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+						},
+						{
+							Identifier: ptr.String("__Identifier__"),
+							Uris: []string{
+								"__Member__",
+								"__Member__",
+							},
+							Authentication: &types.PentestAuthentication{
+								ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+								Value:        ptr.String("__Value__"),
+							},
+							Description:          ptr.String("__Description__"),
+							EnableEmailMfa:       ptr.Bool(true),
+							MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+						},
+					},
+					Documents: []types.PentestDocumentInfo{
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+					},
+					SourceCode: []types.PentestSourceCodeRepository{
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+					},
+					IntegratedRepositories: []types.PentestIntegratedRepository{
+						{
+							IntegrationId:      ptr.String("__IntegrationId__"),
+							ProviderResourceId: ptr.String("__ProviderResourceId__"),
+							Branch:             ptr.String("__Branch__"),
+						},
+						{
+							IntegrationId:      ptr.String("__IntegrationId__"),
+							ProviderResourceId: ptr.String("__ProviderResourceId__"),
+							Branch:             ptr.String("__Branch__"),
+						},
+					},
+					TrustedCaCertificates: []types.PentestTrustedCaCertificate{
+						{
+							Source: &types.PentestCaCertificateSourceMemberInlinePem{
+								Value: "__PentestCaCertificateSourceMemberInlinePem__",
+							},
+						},
+						{
+							Source: &types.PentestCaCertificateSourceMemberInlinePem{
+								Value: "__PentestCaCertificateSourceMemberInlinePem__",
+							},
+						},
+					},
+					ClientCertificates: []types.PentestClientCertificate{
+						{
+							Name:      ptr.String("__Name__"),
+							SecretArn: ptr.String("__SecretArn__"),
+							Origins: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Name:      ptr.String("__Name__"),
+							SecretArn: ptr.String("__SecretArn__"),
+							Origins: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+				},
+				ExcludeRiskTypes: []types.PentestRiskType{
+					types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+					types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+				},
+				ServiceRole: ptr.String("__ServiceRole__"),
+				LogConfig: &types.PentestCloudWatchLog{
+					LogGroup:  ptr.String("__LogGroup__"),
+					LogStream: ptr.String("__LogStream__"),
+				},
+				VpcConfig: &types.PentestVpcConfig{
+					VpcArn: ptr.String("__VpcArn__"),
+					SecurityGroupArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SubnetArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				EnvironmentId: ptr.String("__EnvironmentId__"),
+				NetworkTrafficConfig: &types.PentestNetworkTrafficConfig{
+					Rules: []types.PentestNetworkTrafficRule{
+						{
+							Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+							Pattern:                ptr.String("__Pattern__"),
+							NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+						},
+						{
+							Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+							Pattern:                ptr.String("__Pattern__"),
+							NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+						},
+					},
+					CustomHeaders: []types.PentestCustomHeader{
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				CodeRemediationStrategy: types.PentestCodeRemediationStrategy("AUTOMATIC"),
+				ThreatModelingStrategy:  types.PentestThreatModelingStrategy("DISABLED"),
+				CleanUpStrategy:         types.PentestCleanUpStrategy("BEST_EFFORT_DELETE"),
+				DisableManagedSkills: []types.PentestSkillType{
+					types.PentestSkillType("FINDING_PERSONALIZATION"),
+					types.PentestSkillType("FINDING_PERSONALIZATION"),
+				},
+				MaxTaskHours: ptr.Float64(1.0),
+			},
+		},
+		Failed: []types.DeletePentestFailure{
+			{
+				PentestId: ptr.String("__PentestId__"),
+				Reason:    ptr.String("__Reason__"),
+			},
+			{
+				PentestId: ptr.String("__PentestId__"),
+				Reason:    ptr.String("__Reason__"),
+			},
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.BatchDeletePentests, schemas.BatchDeletePentestsOutput, schemas.BatchDeletePentestsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchDeletePentests.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetPentestFindings(t *testing.T) {
+	want := &BatchGetPentestFindingsOutput{
+		Findings: []types.PentestFinding{
+			{
+				EnvironmentId: ptr.String("__EnvironmentId__"),
+				FindingId:     ptr.String("__FindingId__"),
+				PentestId:     ptr.String("__PentestId__"),
+				PentestJobId:  ptr.String("__PentestJobId__"),
+				TaskId:        ptr.String("__TaskId__"),
+				Name:          ptr.String("__Name__"),
+				Description:   ptr.String("__Description__"),
+				Status:        types.PentestFindingStatus("ACTIVE"),
+				RiskType:      ptr.String("__RiskType__"),
+				RiskLevel:     types.PentestRiskLevel("LOW"),
+				RiskScore:     ptr.String("__RiskScore__"),
+				Reasoning:     ptr.String("__Reasoning__"),
+				Confidence:    types.PentestConfidenceLevel("LOW"),
+				AttackScript:  ptr.String("__AttackScript__"),
+				CodeRemediationTask: &types.PentestCodeRemediationTask{
+					Status:       types.PentestCodeRemediationTaskStatus("IN_PROGRESS"),
+					StatusReason: ptr.String("__StatusReason__"),
+					TaskDetails: []types.PentestCodeRemediationTaskDetails{
+						{
+							RepoName:        ptr.String("__RepoName__"),
+							CodeDiffLink:    ptr.String("__CodeDiffLink__"),
+							PullRequestLink: ptr.String("__PullRequestLink__"),
+							Status:          types.PentestCodeRemediationJobStatus("IN_PROGRESS"),
+							StatusCode:      ptr.String("__StatusCode__"),
+							StatusReason:    ptr.String("__StatusReason__"),
+						},
+						{
+							RepoName:        ptr.String("__RepoName__"),
+							CodeDiffLink:    ptr.String("__CodeDiffLink__"),
+							PullRequestLink: ptr.String("__PullRequestLink__"),
+							Status:          types.PentestCodeRemediationJobStatus("IN_PROGRESS"),
+							StatusCode:      ptr.String("__StatusCode__"),
+							StatusReason:    ptr.String("__StatusReason__"),
+						},
+					},
+				},
+				LastUpdatedBy:   ptr.String("__LastUpdatedBy__"),
+				CreatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				RemediationCode: ptr.String("__RemediationCode__"),
+				CustomerNote:    ptr.String("__CustomerNote__"),
+				VerificationScript: &types.PentestVerificationScript{
+					ScriptType:   ptr.String("__ScriptType__"),
+					ScriptUrl:    ptr.String("__ScriptUrl__"),
+					Instructions: ptr.String("__Instructions__"),
+					EnvVars: []types.PentestVerificationScriptEnvVar{
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				ValidationStatus:   types.PentestFindingValidationStatus("CONFIRMED"),
+				AlignmentRationale: ptr.String("__AlignmentRationale__"),
+				OriginalFindingId:  ptr.String("__OriginalFindingId__"),
+				RevalidationJobIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				EnvironmentId: ptr.String("__EnvironmentId__"),
+				FindingId:     ptr.String("__FindingId__"),
+				PentestId:     ptr.String("__PentestId__"),
+				PentestJobId:  ptr.String("__PentestJobId__"),
+				TaskId:        ptr.String("__TaskId__"),
+				Name:          ptr.String("__Name__"),
+				Description:   ptr.String("__Description__"),
+				Status:        types.PentestFindingStatus("ACTIVE"),
+				RiskType:      ptr.String("__RiskType__"),
+				RiskLevel:     types.PentestRiskLevel("LOW"),
+				RiskScore:     ptr.String("__RiskScore__"),
+				Reasoning:     ptr.String("__Reasoning__"),
+				Confidence:    types.PentestConfidenceLevel("LOW"),
+				AttackScript:  ptr.String("__AttackScript__"),
+				CodeRemediationTask: &types.PentestCodeRemediationTask{
+					Status:       types.PentestCodeRemediationTaskStatus("IN_PROGRESS"),
+					StatusReason: ptr.String("__StatusReason__"),
+					TaskDetails: []types.PentestCodeRemediationTaskDetails{
+						{
+							RepoName:        ptr.String("__RepoName__"),
+							CodeDiffLink:    ptr.String("__CodeDiffLink__"),
+							PullRequestLink: ptr.String("__PullRequestLink__"),
+							Status:          types.PentestCodeRemediationJobStatus("IN_PROGRESS"),
+							StatusCode:      ptr.String("__StatusCode__"),
+							StatusReason:    ptr.String("__StatusReason__"),
+						},
+						{
+							RepoName:        ptr.String("__RepoName__"),
+							CodeDiffLink:    ptr.String("__CodeDiffLink__"),
+							PullRequestLink: ptr.String("__PullRequestLink__"),
+							Status:          types.PentestCodeRemediationJobStatus("IN_PROGRESS"),
+							StatusCode:      ptr.String("__StatusCode__"),
+							StatusReason:    ptr.String("__StatusReason__"),
+						},
+					},
+				},
+				LastUpdatedBy:   ptr.String("__LastUpdatedBy__"),
+				CreatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				RemediationCode: ptr.String("__RemediationCode__"),
+				CustomerNote:    ptr.String("__CustomerNote__"),
+				VerificationScript: &types.PentestVerificationScript{
+					ScriptType:   ptr.String("__ScriptType__"),
+					ScriptUrl:    ptr.String("__ScriptUrl__"),
+					Instructions: ptr.String("__Instructions__"),
+					EnvVars: []types.PentestVerificationScriptEnvVar{
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				ValidationStatus:   types.PentestFindingValidationStatus("CONFIRMED"),
+				AlignmentRationale: ptr.String("__AlignmentRationale__"),
+				OriginalFindingId:  ptr.String("__OriginalFindingId__"),
+				RevalidationJobIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		NotFound: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetPentestFindings, schemas.BatchGetPentestFindingsOutput, schemas.BatchGetPentestFindingsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetPentestFindings.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetPentestJobTasks(t *testing.T) {
+	want := &BatchGetPentestJobTasksOutput{
+		Tasks: []types.PentestTask{
+			{
+				Categories: []types.PentestCategory{
+					{
+						Name:      ptr.String("__Name__"),
+						IsPrimary: ptr.Bool(true),
+					},
+					{
+						Name:      ptr.String("__Name__"),
+						IsPrimary: ptr.Bool(true),
+					},
+				},
+				TaskId:          ptr.String("__TaskId__"),
+				EnvironmentId:   ptr.String("__EnvironmentId__"),
+				PentestId:       ptr.String("__PentestId__"),
+				PentestJobId:    ptr.String("__PentestJobId__"),
+				Title:           ptr.String("__Title__"),
+				Description:     ptr.String("__Description__"),
+				RiskType:        types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+				CreatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExecutionStatus: types.PentestTaskExecutionStatus("IN_PROGRESS"),
+				LogsLocation: &types.PentestLogLocation{
+					LogType: types.PentestLogType("CLOUDWATCH"),
+					CloudWatchLog: &types.PentestCloudWatchLog{
+						LogGroup:  ptr.String("__LogGroup__"),
+						LogStream: ptr.String("__LogStream__"),
+					},
+				},
+				TaskHours: ptr.Float64(1.0),
+			},
+			{
+				Categories: []types.PentestCategory{
+					{
+						Name:      ptr.String("__Name__"),
+						IsPrimary: ptr.Bool(true),
+					},
+					{
+						Name:      ptr.String("__Name__"),
+						IsPrimary: ptr.Bool(true),
+					},
+				},
+				TaskId:          ptr.String("__TaskId__"),
+				EnvironmentId:   ptr.String("__EnvironmentId__"),
+				PentestId:       ptr.String("__PentestId__"),
+				PentestJobId:    ptr.String("__PentestJobId__"),
+				Title:           ptr.String("__Title__"),
+				Description:     ptr.String("__Description__"),
+				RiskType:        types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+				CreatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExecutionStatus: types.PentestTaskExecutionStatus("IN_PROGRESS"),
+				LogsLocation: &types.PentestLogLocation{
+					LogType: types.PentestLogType("CLOUDWATCH"),
+					CloudWatchLog: &types.PentestCloudWatchLog{
+						LogGroup:  ptr.String("__LogGroup__"),
+						LogStream: ptr.String("__LogStream__"),
+					},
+				},
+				TaskHours: ptr.Float64(1.0),
+			},
+		},
+		NotFound: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetPentestJobTasks, schemas.BatchGetPentestJobTasksOutput, schemas.BatchGetPentestJobTasksOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetPentestJobTasks.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetPentestJobs(t *testing.T) {
+	want := &BatchGetPentestJobsOutput{
+		PentestJobs: []types.PentestJob{
+			{
+				Endpoints: []types.PentestEndpoint{
+					{
+						Uri: ptr.String("__Uri__"),
+					},
+					{
+						Uri: ptr.String("__Uri__"),
+					},
+				},
+				Actors: []types.PentestActor{
+					{
+						Identifier: ptr.String("__Identifier__"),
+						Uris: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Authentication: &types.PentestAuthentication{
+							ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+							Value:        ptr.String("__Value__"),
+						},
+						Description:          ptr.String("__Description__"),
+						EnableEmailMfa:       ptr.Bool(true),
+						MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+					},
+					{
+						Identifier: ptr.String("__Identifier__"),
+						Uris: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Authentication: &types.PentestAuthentication{
+							ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+							Value:        ptr.String("__Value__"),
+						},
+						Description:          ptr.String("__Description__"),
+						EnableEmailMfa:       ptr.Bool(true),
+						MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+					},
+				},
+				Documents: []types.PentestDocumentInfo{
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+				},
+				SourceCode: []types.PentestSourceCodeRepository{
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+				},
+				ExecutionContext: []types.PentestExecutionContext{
+					{
+						ContextType: types.PentestContextType("ERROR"),
+						Context:     ptr.String("__Context__"),
+						Timestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+					{
+						ContextType: types.PentestContextType("ERROR"),
+						Context:     ptr.String("__Context__"),
+						Timestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+				TrustedCaCertificates: []types.PentestTrustedCaCertificate{
+					{
+						Source: &types.PentestCaCertificateSourceMemberInlinePem{
+							Value: "__PentestCaCertificateSourceMemberInlinePem__",
+						},
+					},
+					{
+						Source: &types.PentestCaCertificateSourceMemberInlinePem{
+							Value: "__PentestCaCertificateSourceMemberInlinePem__",
+						},
+					},
+				},
+				ClientCertificates: []types.PentestClientCertificate{
+					{
+						Name:      ptr.String("__Name__"),
+						SecretArn: ptr.String("__SecretArn__"),
+						Origins: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Name:      ptr.String("__Name__"),
+						SecretArn: ptr.String("__SecretArn__"),
+						Origins: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				Steps: []types.PentestStep{
+					{
+						Name:      types.PentestStepName("PREFLIGHT"),
+						Status:    types.PentestStepStatus("NOT_STARTED"),
+						CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+					{
+						Name:      types.PentestStepName("PREFLIGHT"),
+						Status:    types.PentestStepStatus("NOT_STARTED"),
+						CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+				PentestJobId: ptr.String("__PentestJobId__"),
+				PentestId:    ptr.String("__PentestId__"),
+				Status:       types.PentestJobStatus("IN_PROGRESS"),
+				CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Title:        ptr.String("__Title__"),
+				ExcludeRiskTypes: []types.PentestRiskType{
+					types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+					types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+				},
+				ServiceRole: ptr.String("__ServiceRole__"),
+				LogConfig: &types.PentestCloudWatchLog{
+					LogGroup:  ptr.String("__LogGroup__"),
+					LogStream: ptr.String("__LogStream__"),
+				},
+				VpcConfig: &types.PentestVpcConfig{
+					VpcArn: ptr.String("__VpcArn__"),
+					SecurityGroupArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SubnetArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				NetworkTrafficConfig: &types.PentestNetworkTrafficConfig{
+					Rules: []types.PentestNetworkTrafficRule{
+						{
+							Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+							Pattern:                ptr.String("__Pattern__"),
+							NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+						},
+						{
+							Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+							Pattern:                ptr.String("__Pattern__"),
+							NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+						},
+					},
+					CustomHeaders: []types.PentestCustomHeader{
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				Overview: ptr.String("__Overview__"),
+				ErrorInformation: &types.PentestErrorInformation{
+					Code:    types.PentestErrorCode("CLIENT_ERROR"),
+					Message: ptr.String("__Message__"),
+				},
+				IntegratedRepositories: []types.PentestIntegratedRepository{
+					{
+						IntegrationId:      ptr.String("__IntegrationId__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Branch:             ptr.String("__Branch__"),
+					},
+					{
+						IntegrationId:      ptr.String("__IntegrationId__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Branch:             ptr.String("__Branch__"),
+					},
+				},
+				CodeRemediationStrategy: types.PentestCodeRemediationStrategy("AUTOMATIC"),
+				CleanUpStrategy:         types.PentestCleanUpStrategy("BEST_EFFORT_DELETE"),
+				MaxTaskHours:            ptr.Float64(1.0),
+				DisableManagedSkills: []types.PentestSkillType{
+					types.PentestSkillType("FINDING_PERSONALIZATION"),
+					types.PentestSkillType("FINDING_PERSONALIZATION"),
+				},
+				JobType: types.PentestJobType("FULL"),
+				SelectedFindingIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+			},
+			{
+				Endpoints: []types.PentestEndpoint{
+					{
+						Uri: ptr.String("__Uri__"),
+					},
+					{
+						Uri: ptr.String("__Uri__"),
+					},
+				},
+				Actors: []types.PentestActor{
+					{
+						Identifier: ptr.String("__Identifier__"),
+						Uris: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Authentication: &types.PentestAuthentication{
+							ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+							Value:        ptr.String("__Value__"),
+						},
+						Description:          ptr.String("__Description__"),
+						EnableEmailMfa:       ptr.Bool(true),
+						MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+					},
+					{
+						Identifier: ptr.String("__Identifier__"),
+						Uris: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Authentication: &types.PentestAuthentication{
+							ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+							Value:        ptr.String("__Value__"),
+						},
+						Description:          ptr.String("__Description__"),
+						EnableEmailMfa:       ptr.Bool(true),
+						MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+					},
+				},
+				Documents: []types.PentestDocumentInfo{
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+				},
+				SourceCode: []types.PentestSourceCodeRepository{
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+				},
+				ExecutionContext: []types.PentestExecutionContext{
+					{
+						ContextType: types.PentestContextType("ERROR"),
+						Context:     ptr.String("__Context__"),
+						Timestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+					{
+						ContextType: types.PentestContextType("ERROR"),
+						Context:     ptr.String("__Context__"),
+						Timestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+				TrustedCaCertificates: []types.PentestTrustedCaCertificate{
+					{
+						Source: &types.PentestCaCertificateSourceMemberInlinePem{
+							Value: "__PentestCaCertificateSourceMemberInlinePem__",
+						},
+					},
+					{
+						Source: &types.PentestCaCertificateSourceMemberInlinePem{
+							Value: "__PentestCaCertificateSourceMemberInlinePem__",
+						},
+					},
+				},
+				ClientCertificates: []types.PentestClientCertificate{
+					{
+						Name:      ptr.String("__Name__"),
+						SecretArn: ptr.String("__SecretArn__"),
+						Origins: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Name:      ptr.String("__Name__"),
+						SecretArn: ptr.String("__SecretArn__"),
+						Origins: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				Steps: []types.PentestStep{
+					{
+						Name:      types.PentestStepName("PREFLIGHT"),
+						Status:    types.PentestStepStatus("NOT_STARTED"),
+						CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+					{
+						Name:      types.PentestStepName("PREFLIGHT"),
+						Status:    types.PentestStepStatus("NOT_STARTED"),
+						CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+				PentestJobId: ptr.String("__PentestJobId__"),
+				PentestId:    ptr.String("__PentestId__"),
+				Status:       types.PentestJobStatus("IN_PROGRESS"),
+				CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Title:        ptr.String("__Title__"),
+				ExcludeRiskTypes: []types.PentestRiskType{
+					types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+					types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+				},
+				ServiceRole: ptr.String("__ServiceRole__"),
+				LogConfig: &types.PentestCloudWatchLog{
+					LogGroup:  ptr.String("__LogGroup__"),
+					LogStream: ptr.String("__LogStream__"),
+				},
+				VpcConfig: &types.PentestVpcConfig{
+					VpcArn: ptr.String("__VpcArn__"),
+					SecurityGroupArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SubnetArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				NetworkTrafficConfig: &types.PentestNetworkTrafficConfig{
+					Rules: []types.PentestNetworkTrafficRule{
+						{
+							Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+							Pattern:                ptr.String("__Pattern__"),
+							NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+						},
+						{
+							Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+							Pattern:                ptr.String("__Pattern__"),
+							NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+						},
+					},
+					CustomHeaders: []types.PentestCustomHeader{
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				Overview: ptr.String("__Overview__"),
+				ErrorInformation: &types.PentestErrorInformation{
+					Code:    types.PentestErrorCode("CLIENT_ERROR"),
+					Message: ptr.String("__Message__"),
+				},
+				IntegratedRepositories: []types.PentestIntegratedRepository{
+					{
+						IntegrationId:      ptr.String("__IntegrationId__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Branch:             ptr.String("__Branch__"),
+					},
+					{
+						IntegrationId:      ptr.String("__IntegrationId__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Branch:             ptr.String("__Branch__"),
+					},
+				},
+				CodeRemediationStrategy: types.PentestCodeRemediationStrategy("AUTOMATIC"),
+				CleanUpStrategy:         types.PentestCleanUpStrategy("BEST_EFFORT_DELETE"),
+				MaxTaskHours:            ptr.Float64(1.0),
+				DisableManagedSkills: []types.PentestSkillType{
+					types.PentestSkillType("FINDING_PERSONALIZATION"),
+					types.PentestSkillType("FINDING_PERSONALIZATION"),
+				},
+				JobType: types.PentestJobType("FULL"),
+				SelectedFindingIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+			},
+		},
+		NotFound: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetPentestJobs, schemas.BatchGetPentestJobsOutput, schemas.BatchGetPentestJobsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetPentestJobs.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetPentestThreatModelRuns(t *testing.T) {
+	want := &BatchGetPentestThreatModelRunsOutput{
+		PentestThreatModelRuns: []types.PentestThreatModelRun{
+			{
+				PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+				PentestId:               ptr.String("__PentestId__"),
+				EnvironmentId:           ptr.String("__EnvironmentId__"),
+				Title:                   ptr.String("__Title__"),
+				Status:                  types.PentestJobStatus("IN_PROGRESS"),
+				CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExecutionStartTime:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExecutionEndTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SourceCode: []types.PentestSourceCodeRepository{
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+				},
+				IntegratedRepositories: []types.PentestIntegratedRepository{
+					{
+						IntegrationId:      ptr.String("__IntegrationId__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Branch:             ptr.String("__Branch__"),
+					},
+					{
+						IntegrationId:      ptr.String("__IntegrationId__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Branch:             ptr.String("__Branch__"),
+					},
+				},
+				Documents: []types.PentestDocumentInfo{
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+				},
+				ErrorInformation: &types.PentestErrorInformation{
+					Code:    types.PentestErrorCode("CLIENT_ERROR"),
+					Message: ptr.String("__Message__"),
+				},
+				SystemOverview: ptr.String("__SystemOverview__"),
+			},
+			{
+				PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+				PentestId:               ptr.String("__PentestId__"),
+				EnvironmentId:           ptr.String("__EnvironmentId__"),
+				Title:                   ptr.String("__Title__"),
+				Status:                  types.PentestJobStatus("IN_PROGRESS"),
+				CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExecutionStartTime:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExecutionEndTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SourceCode: []types.PentestSourceCodeRepository{
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+				},
+				IntegratedRepositories: []types.PentestIntegratedRepository{
+					{
+						IntegrationId:      ptr.String("__IntegrationId__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Branch:             ptr.String("__Branch__"),
+					},
+					{
+						IntegrationId:      ptr.String("__IntegrationId__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Branch:             ptr.String("__Branch__"),
+					},
+				},
+				Documents: []types.PentestDocumentInfo{
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+					{
+						S3Location: ptr.String("__S3Location__"),
+					},
+				},
+				ErrorInformation: &types.PentestErrorInformation{
+					Code:    types.PentestErrorCode("CLIENT_ERROR"),
+					Message: ptr.String("__Message__"),
+				},
+				SystemOverview: ptr.String("__SystemOverview__"),
+			},
+		},
+		NotFound: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetPentestThreatModelRuns, schemas.BatchGetPentestThreatModelRunsOutput, schemas.BatchGetPentestThreatModelRunsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetPentestThreatModelRuns.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetPentestThreats(t *testing.T) {
+	want := &BatchGetPentestThreatsOutput{
+		Threats: []types.PentestThreat{
+			{
+				ThreatId:                ptr.String("__ThreatId__"),
+				PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+				Title:                   ptr.String("__Title__"),
+				Statement:               ptr.String("__Statement__"),
+				Severity:                types.PentestThreatSeverity("CRITICAL"),
+				Status:                  types.PentestThreatStatus("OPEN"),
+				ThreatSource:            ptr.String("__ThreatSource__"),
+				Prerequisites:           ptr.String("__Prerequisites__"),
+				ThreatAction:            ptr.String("__ThreatAction__"),
+				ThreatImpact:            ptr.String("__ThreatImpact__"),
+				ImpactedAssets: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Anchor: &types.PentestThreatAnchorShape{
+					Kind: ptr.String("__Kind__"),
+					Id:   ptr.String("__Id__"),
+				},
+				Evidence: []types.PentestThreatEvidenceShape{
+					{
+						PackageId: ptr.String("__PackageId__"),
+						Path:      ptr.String("__Path__"),
+					},
+					{
+						PackageId: ptr.String("__PackageId__"),
+						Path:      ptr.String("__Path__"),
+					},
+				},
+				Stride: []types.StrideCategory{
+					types.StrideCategory("SPOOFING"),
+					types.StrideCategory("SPOOFING"),
+				},
+				Recommendation: ptr.String("__Recommendation__"),
+				CreatedBy:      types.PentestThreatActor("CUSTOMER"),
+				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ThreatId:                ptr.String("__ThreatId__"),
+				PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+				Title:                   ptr.String("__Title__"),
+				Statement:               ptr.String("__Statement__"),
+				Severity:                types.PentestThreatSeverity("CRITICAL"),
+				Status:                  types.PentestThreatStatus("OPEN"),
+				ThreatSource:            ptr.String("__ThreatSource__"),
+				Prerequisites:           ptr.String("__Prerequisites__"),
+				ThreatAction:            ptr.String("__ThreatAction__"),
+				ThreatImpact:            ptr.String("__ThreatImpact__"),
+				ImpactedAssets: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Anchor: &types.PentestThreatAnchorShape{
+					Kind: ptr.String("__Kind__"),
+					Id:   ptr.String("__Id__"),
+				},
+				Evidence: []types.PentestThreatEvidenceShape{
+					{
+						PackageId: ptr.String("__PackageId__"),
+						Path:      ptr.String("__Path__"),
+					},
+					{
+						PackageId: ptr.String("__PackageId__"),
+						Path:      ptr.String("__Path__"),
+					},
+				},
+				Stride: []types.StrideCategory{
+					types.StrideCategory("SPOOFING"),
+					types.StrideCategory("SPOOFING"),
+				},
+				Recommendation: ptr.String("__Recommendation__"),
+				CreatedBy:      types.PentestThreatActor("CUSTOMER"),
+				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NotFound: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetPentestThreats, schemas.BatchGetPentestThreatsOutput, schemas.BatchGetPentestThreatsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetPentestThreats.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetPentests(t *testing.T) {
+	want := &BatchGetPentestsOutput{
+		Pentests: []types.Pentest{
+			{
+				PentestId: ptr.String("__PentestId__"),
+				Title:     ptr.String("__Title__"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Assets: &types.PentestAssets{
+					Endpoints: []types.PentestEndpoint{
+						{
+							Uri: ptr.String("__Uri__"),
+						},
+						{
+							Uri: ptr.String("__Uri__"),
+						},
+					},
+					Actors: []types.PentestActor{
+						{
+							Identifier: ptr.String("__Identifier__"),
+							Uris: []string{
+								"__Member__",
+								"__Member__",
+							},
+							Authentication: &types.PentestAuthentication{
+								ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+								Value:        ptr.String("__Value__"),
+							},
+							Description:          ptr.String("__Description__"),
+							EnableEmailMfa:       ptr.Bool(true),
+							MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+						},
+						{
+							Identifier: ptr.String("__Identifier__"),
+							Uris: []string{
+								"__Member__",
+								"__Member__",
+							},
+							Authentication: &types.PentestAuthentication{
+								ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+								Value:        ptr.String("__Value__"),
+							},
+							Description:          ptr.String("__Description__"),
+							EnableEmailMfa:       ptr.Bool(true),
+							MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+						},
+					},
+					Documents: []types.PentestDocumentInfo{
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+					},
+					SourceCode: []types.PentestSourceCodeRepository{
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+					},
+					IntegratedRepositories: []types.PentestIntegratedRepository{
+						{
+							IntegrationId:      ptr.String("__IntegrationId__"),
+							ProviderResourceId: ptr.String("__ProviderResourceId__"),
+							Branch:             ptr.String("__Branch__"),
+						},
+						{
+							IntegrationId:      ptr.String("__IntegrationId__"),
+							ProviderResourceId: ptr.String("__ProviderResourceId__"),
+							Branch:             ptr.String("__Branch__"),
+						},
+					},
+					TrustedCaCertificates: []types.PentestTrustedCaCertificate{
+						{
+							Source: &types.PentestCaCertificateSourceMemberInlinePem{
+								Value: "__PentestCaCertificateSourceMemberInlinePem__",
+							},
+						},
+						{
+							Source: &types.PentestCaCertificateSourceMemberInlinePem{
+								Value: "__PentestCaCertificateSourceMemberInlinePem__",
+							},
+						},
+					},
+					ClientCertificates: []types.PentestClientCertificate{
+						{
+							Name:      ptr.String("__Name__"),
+							SecretArn: ptr.String("__SecretArn__"),
+							Origins: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Name:      ptr.String("__Name__"),
+							SecretArn: ptr.String("__SecretArn__"),
+							Origins: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+				},
+				ExcludeRiskTypes: []types.PentestRiskType{
+					types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+					types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+				},
+				ServiceRole: ptr.String("__ServiceRole__"),
+				LogConfig: &types.PentestCloudWatchLog{
+					LogGroup:  ptr.String("__LogGroup__"),
+					LogStream: ptr.String("__LogStream__"),
+				},
+				VpcConfig: &types.PentestVpcConfig{
+					VpcArn: ptr.String("__VpcArn__"),
+					SecurityGroupArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SubnetArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				EnvironmentId: ptr.String("__EnvironmentId__"),
+				NetworkTrafficConfig: &types.PentestNetworkTrafficConfig{
+					Rules: []types.PentestNetworkTrafficRule{
+						{
+							Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+							Pattern:                ptr.String("__Pattern__"),
+							NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+						},
+						{
+							Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+							Pattern:                ptr.String("__Pattern__"),
+							NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+						},
+					},
+					CustomHeaders: []types.PentestCustomHeader{
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				CodeRemediationStrategy: types.PentestCodeRemediationStrategy("AUTOMATIC"),
+				ThreatModelingStrategy:  types.PentestThreatModelingStrategy("DISABLED"),
+				CleanUpStrategy:         types.PentestCleanUpStrategy("BEST_EFFORT_DELETE"),
+				DisableManagedSkills: []types.PentestSkillType{
+					types.PentestSkillType("FINDING_PERSONALIZATION"),
+					types.PentestSkillType("FINDING_PERSONALIZATION"),
+				},
+				MaxTaskHours: ptr.Float64(1.0),
+			},
+			{
+				PentestId: ptr.String("__PentestId__"),
+				Title:     ptr.String("__Title__"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Assets: &types.PentestAssets{
+					Endpoints: []types.PentestEndpoint{
+						{
+							Uri: ptr.String("__Uri__"),
+						},
+						{
+							Uri: ptr.String("__Uri__"),
+						},
+					},
+					Actors: []types.PentestActor{
+						{
+							Identifier: ptr.String("__Identifier__"),
+							Uris: []string{
+								"__Member__",
+								"__Member__",
+							},
+							Authentication: &types.PentestAuthentication{
+								ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+								Value:        ptr.String("__Value__"),
+							},
+							Description:          ptr.String("__Description__"),
+							EnableEmailMfa:       ptr.Bool(true),
+							MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+						},
+						{
+							Identifier: ptr.String("__Identifier__"),
+							Uris: []string{
+								"__Member__",
+								"__Member__",
+							},
+							Authentication: &types.PentestAuthentication{
+								ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+								Value:        ptr.String("__Value__"),
+							},
+							Description:          ptr.String("__Description__"),
+							EnableEmailMfa:       ptr.Bool(true),
+							MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+						},
+					},
+					Documents: []types.PentestDocumentInfo{
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+					},
+					SourceCode: []types.PentestSourceCodeRepository{
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+						{
+							S3Location: ptr.String("__S3Location__"),
+						},
+					},
+					IntegratedRepositories: []types.PentestIntegratedRepository{
+						{
+							IntegrationId:      ptr.String("__IntegrationId__"),
+							ProviderResourceId: ptr.String("__ProviderResourceId__"),
+							Branch:             ptr.String("__Branch__"),
+						},
+						{
+							IntegrationId:      ptr.String("__IntegrationId__"),
+							ProviderResourceId: ptr.String("__ProviderResourceId__"),
+							Branch:             ptr.String("__Branch__"),
+						},
+					},
+					TrustedCaCertificates: []types.PentestTrustedCaCertificate{
+						{
+							Source: &types.PentestCaCertificateSourceMemberInlinePem{
+								Value: "__PentestCaCertificateSourceMemberInlinePem__",
+							},
+						},
+						{
+							Source: &types.PentestCaCertificateSourceMemberInlinePem{
+								Value: "__PentestCaCertificateSourceMemberInlinePem__",
+							},
+						},
+					},
+					ClientCertificates: []types.PentestClientCertificate{
+						{
+							Name:      ptr.String("__Name__"),
+							SecretArn: ptr.String("__SecretArn__"),
+							Origins: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Name:      ptr.String("__Name__"),
+							SecretArn: ptr.String("__SecretArn__"),
+							Origins: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+				},
+				ExcludeRiskTypes: []types.PentestRiskType{
+					types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+					types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+				},
+				ServiceRole: ptr.String("__ServiceRole__"),
+				LogConfig: &types.PentestCloudWatchLog{
+					LogGroup:  ptr.String("__LogGroup__"),
+					LogStream: ptr.String("__LogStream__"),
+				},
+				VpcConfig: &types.PentestVpcConfig{
+					VpcArn: ptr.String("__VpcArn__"),
+					SecurityGroupArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SubnetArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				EnvironmentId: ptr.String("__EnvironmentId__"),
+				NetworkTrafficConfig: &types.PentestNetworkTrafficConfig{
+					Rules: []types.PentestNetworkTrafficRule{
+						{
+							Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+							Pattern:                ptr.String("__Pattern__"),
+							NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+						},
+						{
+							Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+							Pattern:                ptr.String("__Pattern__"),
+							NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+						},
+					},
+					CustomHeaders: []types.PentestCustomHeader{
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Name:  ptr.String("__Name__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				CodeRemediationStrategy: types.PentestCodeRemediationStrategy("AUTOMATIC"),
+				ThreatModelingStrategy:  types.PentestThreatModelingStrategy("DISABLED"),
+				CleanUpStrategy:         types.PentestCleanUpStrategy("BEST_EFFORT_DELETE"),
+				DisableManagedSkills: []types.PentestSkillType{
+					types.PentestSkillType("FINDING_PERSONALIZATION"),
+					types.PentestSkillType("FINDING_PERSONALIZATION"),
+				},
+				MaxTaskHours: ptr.Float64(1.0),
+			},
+		},
+		NotFound: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetPentests, schemas.BatchGetPentestsOutput, schemas.BatchGetPentestsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetPentests.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_BatchGetTargetDomains(t *testing.T) {
+	want := &BatchGetTargetDomainsOutput{
+		TargetDomains: []types.TargetDomain{
+			{
+				TargetDomainId:           ptr.String("__TargetDomainId__"),
+				DomainName:               ptr.String("__DomainName__"),
+				CreatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				VerifiedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				VerificationStatus:       types.TargetDomainStatus("PENDING"),
+				VerificationStatusReason: ptr.String("__VerificationStatusReason__"),
+				VerificationDetails: &types.TargetDomainVerificationDetails{
+					Method: types.DomainVerificationMethod("DNS_TXT"),
+					DnsTxt: &types.TargetDomainDnsVerification{
+						Token:         ptr.String("__Token__"),
+						DnsRecordName: ptr.String("__DnsRecordName__"),
+						DnsRecordType: types.TargetDomainDnsRecordType("TXT"),
+					},
+					HttpRoute: &types.TargetDomainHttpVerification{
+						Token:     ptr.String("__Token__"),
+						RoutePath: ptr.String("__RoutePath__"),
+					},
+				},
+			},
+			{
+				TargetDomainId:           ptr.String("__TargetDomainId__"),
+				DomainName:               ptr.String("__DomainName__"),
+				CreatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				VerifiedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				VerificationStatus:       types.TargetDomainStatus("PENDING"),
+				VerificationStatusReason: ptr.String("__VerificationStatusReason__"),
+				VerificationDetails: &types.TargetDomainVerificationDetails{
+					Method: types.DomainVerificationMethod("DNS_TXT"),
+					DnsTxt: &types.TargetDomainDnsVerification{
+						Token:         ptr.String("__Token__"),
+						DnsRecordName: ptr.String("__DnsRecordName__"),
+						DnsRecordType: types.TargetDomainDnsRecordType("TXT"),
+					},
+					HttpRoute: &types.TargetDomainHttpVerification{
+						Token:     ptr.String("__Token__"),
+						RoutePath: ptr.String("__RoutePath__"),
+					},
+				},
+			},
+		},
+		NotFound: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetTargetDomains, schemas.BatchGetTargetDomainsOutput, schemas.BatchGetTargetDomainsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetTargetDomains.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateCodeFinding(t *testing.T) {
 	want := &CreateCodeFindingOutput{
 		FindingId:  ptr.String("__FindingId__"),
@@ -238,6 +1882,9 @@ func TestUpdateResponseSnapshot_CreateCollector(t *testing.T) {
 		Type:         types.CollectorType("AWS_COLLECTOR"),
 		Status:       types.CollectorStatus("ACTIVE"),
 		CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
 	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.CreateCollector, schemas.CreateCollectorOutput, schemas.CreateCollectorOutput)
@@ -265,6 +1912,9 @@ func TestUpdateResponseSnapshot_CreateEnvironment(t *testing.T) {
 		EnvironmentArn: ptr.String("__EnvironmentArn__"),
 		Status:         types.EnvironmentStatus("ACTIVE"),
 		CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
 	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.CreateEnvironment, schemas.CreateEnvironmentOutput, schemas.CreateEnvironmentOutput)
@@ -341,6 +1991,143 @@ func TestUpdateResponseSnapshot_CreatePackageDecision(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CreatePackageDecision.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreatePentest(t *testing.T) {
+	want := &CreatePentestOutput{
+		PentestId: ptr.String("__PentestId__"),
+		Title:     ptr.String("__Title__"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Assets: &types.PentestAssets{
+			Endpoints: []types.PentestEndpoint{
+				{
+					Uri: ptr.String("__Uri__"),
+				},
+				{
+					Uri: ptr.String("__Uri__"),
+				},
+			},
+			Actors: []types.PentestActor{
+				{
+					Identifier: ptr.String("__Identifier__"),
+					Uris: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Authentication: &types.PentestAuthentication{
+						ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+						Value:        ptr.String("__Value__"),
+					},
+					Description:          ptr.String("__Description__"),
+					EnableEmailMfa:       ptr.Bool(true),
+					MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+				},
+				{
+					Identifier: ptr.String("__Identifier__"),
+					Uris: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Authentication: &types.PentestAuthentication{
+						ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+						Value:        ptr.String("__Value__"),
+					},
+					Description:          ptr.String("__Description__"),
+					EnableEmailMfa:       ptr.Bool(true),
+					MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+				},
+			},
+			Documents: []types.PentestDocumentInfo{
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+			},
+			SourceCode: []types.PentestSourceCodeRepository{
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+			},
+			IntegratedRepositories: []types.PentestIntegratedRepository{
+				{
+					IntegrationId:      ptr.String("__IntegrationId__"),
+					ProviderResourceId: ptr.String("__ProviderResourceId__"),
+					Branch:             ptr.String("__Branch__"),
+				},
+				{
+					IntegrationId:      ptr.String("__IntegrationId__"),
+					ProviderResourceId: ptr.String("__ProviderResourceId__"),
+					Branch:             ptr.String("__Branch__"),
+				},
+			},
+			TrustedCaCertificates: []types.PentestTrustedCaCertificate{
+				{
+					Source: &types.PentestCaCertificateSourceMemberInlinePem{
+						Value: "__PentestCaCertificateSourceMemberInlinePem__",
+					},
+				},
+				{
+					Source: &types.PentestCaCertificateSourceMemberInlinePem{
+						Value: "__PentestCaCertificateSourceMemberInlinePem__",
+					},
+				},
+			},
+			ClientCertificates: []types.PentestClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		ExcludeRiskTypes: []types.PentestRiskType{
+			types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+			types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+		},
+		LogConfig: &types.PentestCloudWatchLog{
+			LogGroup:  ptr.String("__LogGroup__"),
+			LogStream: ptr.String("__LogStream__"),
+		},
+		ServiceRole:     ptr.String("__ServiceRole__"),
+		EnvironmentId:   ptr.String("__EnvironmentId__"),
+		CleanUpStrategy: types.PentestCleanUpStrategy("BEST_EFFORT_DELETE"),
+		MaxTaskHours:    ptr.Float64(1.0),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.CreatePentest, schemas.CreatePentestOutput, schemas.CreatePentestOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreatePentest.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -492,6 +2279,47 @@ func TestUpdateResponseSnapshot_CreateSupplyChainPolicyException(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateTargetDomain(t *testing.T) {
+	want := &CreateTargetDomainOutput{
+		TargetDomainId:           ptr.String("__TargetDomainId__"),
+		DomainName:               ptr.String("__DomainName__"),
+		VerificationStatus:       types.TargetDomainStatus("PENDING"),
+		VerificationStatusReason: ptr.String("__VerificationStatusReason__"),
+		VerificationDetails: &types.TargetDomainVerificationDetails{
+			Method: types.DomainVerificationMethod("DNS_TXT"),
+			DnsTxt: &types.TargetDomainDnsVerification{
+				Token:         ptr.String("__Token__"),
+				DnsRecordName: ptr.String("__DnsRecordName__"),
+				DnsRecordType: types.TargetDomainDnsRecordType("TXT"),
+			},
+			HttpRoute: &types.TargetDomainHttpVerification{
+				Token:     ptr.String("__Token__"),
+				RoutePath: ptr.String("__RoutePath__"),
+			},
+		},
+		CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		VerifiedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.CreateTargetDomain, schemas.CreateTargetDomainOutput, schemas.CreateTargetDomainOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateTargetDomain.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteCollector(t *testing.T) {
 	want := &DeleteCollectorOutput{}
 	proto := restjson1.New(schemas.Continuum)
@@ -598,6 +2426,30 @@ func TestUpdateResponseSnapshot_DeleteSupplyChainPolicyException(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteSupplyChainPolicyException.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteTargetDomain(t *testing.T) {
+	want := &DeleteTargetDomainOutput{
+		TargetDomainId: ptr.String("__TargetDomainId__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteTargetDomain, schemas.DeleteTargetDomainOutput, schemas.DeleteTargetDomainOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteTargetDomain.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1235,6 +3087,9 @@ func TestUpdateResponseSnapshot_GetCollector(t *testing.T) {
 		KubernetesClusterRoleArn: ptr.String("__KubernetesClusterRoleArn__"),
 		CreatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
 	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.GetCollector, schemas.GetCollectorOutput, schemas.GetCollectorOutput)
@@ -1343,6 +3198,62 @@ func TestUpdateResponseSnapshot_GetEnvironment(t *testing.T) {
 					FailureStage:   types.ScanFailureStage("SUBMITTED"),
 				},
 			},
+			PentestConfiguration: &types.PentestConfigurationDetails{
+				AwsResources: &types.PentestAwsResources{
+					Vpcs: []types.PentestVpc{
+						{
+							VpcArn: ptr.String("__VpcArn__"),
+							SecurityGroupArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+							SubnetArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							VpcArn: ptr.String("__VpcArn__"),
+							SecurityGroupArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+							SubnetArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogGroups: []string{
+						"__Member__",
+						"__Member__",
+					},
+					S3Buckets: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SecretArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					LambdaFunctionArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					IamRoles: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				TargetDomainIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
 		},
 	}
 	proto := restjson1.New(schemas.Continuum)
@@ -2254,6 +4165,438 @@ func TestUpdateResponseSnapshot_ListPackageDecisions(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListPentestActorMessages(t *testing.T) {
+	want := &ListPentestActorMessagesOutput{
+		Messages: []types.PentestActorMessage{
+			{
+				Sender:     ptr.String("__Sender__"),
+				Subject:    ptr.String("__Subject__"),
+				Body:       ptr.String("__Body__"),
+				ReceivedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Sender:     ptr.String("__Sender__"),
+				Subject:    ptr.String("__Subject__"),
+				Body:       ptr.String("__Body__"),
+				ReceivedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListPentestActorMessages, schemas.ListPentestActorMessagesOutput, schemas.ListPentestActorMessagesOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPentestActorMessages.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListPentestDiscoveredEndpoints(t *testing.T) {
+	want := &ListPentestDiscoveredEndpointsOutput{
+		DiscoveredEndpoints: []types.PentestDiscoveredEndpoint{
+			{
+				Uri:           ptr.String("__Uri__"),
+				PentestJobId:  ptr.String("__PentestJobId__"),
+				TaskId:        ptr.String("__TaskId__"),
+				EnvironmentId: ptr.String("__EnvironmentId__"),
+				Evidence:      ptr.String("__Evidence__"),
+				Operation:     ptr.String("__Operation__"),
+				Description:   ptr.String("__Description__"),
+			},
+			{
+				Uri:           ptr.String("__Uri__"),
+				PentestJobId:  ptr.String("__PentestJobId__"),
+				TaskId:        ptr.String("__TaskId__"),
+				EnvironmentId: ptr.String("__EnvironmentId__"),
+				Evidence:      ptr.String("__Evidence__"),
+				Operation:     ptr.String("__Operation__"),
+				Description:   ptr.String("__Description__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListPentestDiscoveredEndpoints, schemas.ListPentestDiscoveredEndpointsOutput, schemas.ListPentestDiscoveredEndpointsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPentestDiscoveredEndpoints.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListPentestFindings(t *testing.T) {
+	want := &ListPentestFindingsOutput{
+		FindingsSummaries: []types.PentestFindingSummary{
+			{
+				FindingId:        ptr.String("__FindingId__"),
+				EnvironmentId:    ptr.String("__EnvironmentId__"),
+				PentestId:        ptr.String("__PentestId__"),
+				PentestJobId:     ptr.String("__PentestJobId__"),
+				Name:             ptr.String("__Name__"),
+				Status:           types.PentestFindingStatus("ACTIVE"),
+				RiskType:         ptr.String("__RiskType__"),
+				RiskLevel:        types.PentestRiskLevel("LOW"),
+				Confidence:       types.PentestConfidenceLevel("LOW"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ValidationStatus: types.PentestFindingValidationStatus("CONFIRMED"),
+			},
+			{
+				FindingId:        ptr.String("__FindingId__"),
+				EnvironmentId:    ptr.String("__EnvironmentId__"),
+				PentestId:        ptr.String("__PentestId__"),
+				PentestJobId:     ptr.String("__PentestJobId__"),
+				Name:             ptr.String("__Name__"),
+				Status:           types.PentestFindingStatus("ACTIVE"),
+				RiskType:         ptr.String("__RiskType__"),
+				RiskLevel:        types.PentestRiskLevel("LOW"),
+				Confidence:       types.PentestConfidenceLevel("LOW"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ValidationStatus: types.PentestFindingValidationStatus("CONFIRMED"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListPentestFindings, schemas.ListPentestFindingsOutput, schemas.ListPentestFindingsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPentestFindings.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListPentestIntegratedResources(t *testing.T) {
+	want := &ListPentestIntegratedResourcesOutput{
+		IntegratedResourceSummaries: []types.PentestIntegratedResourceSummary{
+			{
+				IntegrationId: ptr.String("__IntegrationId__"),
+				Resource: &types.PentestIntegratedResourceMetadataMemberGithubRepository{
+					Value: types.PentestGitHubRepositoryMetadata{
+						Name:               ptr.String("__Name__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Owner:              ptr.String("__Owner__"),
+						Reference:          ptr.String("__Reference__"),
+						InstanceUrl:        ptr.String("__InstanceUrl__"),
+						AccessType:         types.PentestRepositoryAccessType("PRIVATE"),
+					},
+				},
+				Capabilities: &types.PentestProviderResourceCapabilitiesMemberGithub{
+					Value: types.PentestGitHubResourceCapabilities{
+						RemediateCode: ptr.Bool(true),
+					},
+				},
+			},
+			{
+				IntegrationId: ptr.String("__IntegrationId__"),
+				Resource: &types.PentestIntegratedResourceMetadataMemberGithubRepository{
+					Value: types.PentestGitHubRepositoryMetadata{
+						Name:               ptr.String("__Name__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Owner:              ptr.String("__Owner__"),
+						Reference:          ptr.String("__Reference__"),
+						InstanceUrl:        ptr.String("__InstanceUrl__"),
+						AccessType:         types.PentestRepositoryAccessType("PRIVATE"),
+					},
+				},
+				Capabilities: &types.PentestProviderResourceCapabilitiesMemberGithub{
+					Value: types.PentestGitHubResourceCapabilities{
+						RemediateCode: ptr.Bool(true),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListPentestIntegratedResources, schemas.ListPentestIntegratedResourcesOutput, schemas.ListPentestIntegratedResourcesOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPentestIntegratedResources.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListPentestJobTasks(t *testing.T) {
+	want := &ListPentestJobTasksOutput{
+		TaskSummaries: []types.PentestTaskSummary{
+			{
+				TaskId:          ptr.String("__TaskId__"),
+				PentestId:       ptr.String("__PentestId__"),
+				PentestJobId:    ptr.String("__PentestJobId__"),
+				EnvironmentId:   ptr.String("__EnvironmentId__"),
+				Title:           ptr.String("__Title__"),
+				RiskType:        types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+				ExecutionStatus: types.PentestTaskExecutionStatus("IN_PROGRESS"),
+				CreatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TaskHours:       ptr.Float64(1.0),
+			},
+			{
+				TaskId:          ptr.String("__TaskId__"),
+				PentestId:       ptr.String("__PentestId__"),
+				PentestJobId:    ptr.String("__PentestJobId__"),
+				EnvironmentId:   ptr.String("__EnvironmentId__"),
+				Title:           ptr.String("__Title__"),
+				RiskType:        types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+				ExecutionStatus: types.PentestTaskExecutionStatus("IN_PROGRESS"),
+				CreatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TaskHours:       ptr.Float64(1.0),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListPentestJobTasks, schemas.ListPentestJobTasksOutput, schemas.ListPentestJobTasksOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPentestJobTasks.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListPentestJobs(t *testing.T) {
+	want := &ListPentestJobsOutput{
+		PentestJobSummaries: []types.PentestJobSummary{
+			{
+				PentestJobId: ptr.String("__PentestJobId__"),
+				PentestId:    ptr.String("__PentestId__"),
+				Title:        ptr.String("__Title__"),
+				Status:       types.PentestJobStatus("IN_PROGRESS"),
+				CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				JobType:      types.PentestJobType("FULL"),
+			},
+			{
+				PentestJobId: ptr.String("__PentestJobId__"),
+				PentestId:    ptr.String("__PentestId__"),
+				Title:        ptr.String("__Title__"),
+				Status:       types.PentestJobStatus("IN_PROGRESS"),
+				CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				JobType:      types.PentestJobType("FULL"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListPentestJobs, schemas.ListPentestJobsOutput, schemas.ListPentestJobsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPentestJobs.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListPentestThreatModelRuns(t *testing.T) {
+	want := &ListPentestThreatModelRunsOutput{
+		PentestThreatModelRunSummaries: []types.PentestThreatModelRunSummary{
+			{
+				PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+				PentestId:               ptr.String("__PentestId__"),
+				EnvironmentId:           ptr.String("__EnvironmentId__"),
+				Title:                   ptr.String("__Title__"),
+				Status:                  types.PentestJobStatus("IN_PROGRESS"),
+				CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+				PentestId:               ptr.String("__PentestId__"),
+				EnvironmentId:           ptr.String("__EnvironmentId__"),
+				Title:                   ptr.String("__Title__"),
+				Status:                  types.PentestJobStatus("IN_PROGRESS"),
+				CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListPentestThreatModelRuns, schemas.ListPentestThreatModelRunsOutput, schemas.ListPentestThreatModelRunsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPentestThreatModelRuns.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListPentestThreats(t *testing.T) {
+	want := &ListPentestThreatsOutput{
+		Threats: []types.PentestThreatSummary{
+			{
+				ThreatId:                ptr.String("__ThreatId__"),
+				PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+				Title:                   ptr.String("__Title__"),
+				Statement:               ptr.String("__Statement__"),
+				Severity:                types.PentestThreatSeverity("CRITICAL"),
+				Status:                  types.PentestThreatStatus("OPEN"),
+				Stride: []types.StrideCategory{
+					types.StrideCategory("SPOOFING"),
+					types.StrideCategory("SPOOFING"),
+				},
+				CreatedBy: types.PentestThreatActor("CUSTOMER"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ThreatId:                ptr.String("__ThreatId__"),
+				PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+				Title:                   ptr.String("__Title__"),
+				Statement:               ptr.String("__Statement__"),
+				Severity:                types.PentestThreatSeverity("CRITICAL"),
+				Status:                  types.PentestThreatStatus("OPEN"),
+				Stride: []types.StrideCategory{
+					types.StrideCategory("SPOOFING"),
+					types.StrideCategory("SPOOFING"),
+				},
+				CreatedBy: types.PentestThreatActor("CUSTOMER"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListPentestThreats, schemas.ListPentestThreatsOutput, schemas.ListPentestThreatsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPentestThreats.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListPentests(t *testing.T) {
+	want := &ListPentestsOutput{
+		PentestSummaries: []types.PentestSummary{
+			{
+				PentestId:     ptr.String("__PentestId__"),
+				EnvironmentId: ptr.String("__EnvironmentId__"),
+				Title:         ptr.String("__Title__"),
+				CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				PentestId:     ptr.String("__PentestId__"),
+				EnvironmentId: ptr.String("__EnvironmentId__"),
+				Title:         ptr.String("__Title__"),
+				CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListPentests, schemas.ListPentestsOutput, schemas.ListPentestsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPentests.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListSupplyChainPolicies(t *testing.T) {
 	want := &ListSupplyChainPoliciesOutput{
 		Policies: []types.PolicyListEntry{
@@ -2380,6 +4723,42 @@ func TestUpdateResponseSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListTargetDomains(t *testing.T) {
+	want := &ListTargetDomainsOutput{
+		TargetDomainSummaries: []types.TargetDomainSummary{
+			{
+				TargetDomainId:     ptr.String("__TargetDomainId__"),
+				DomainName:         ptr.String("__DomainName__"),
+				VerificationStatus: types.TargetDomainStatus("PENDING"),
+			},
+			{
+				TargetDomainId:     ptr.String("__TargetDomainId__"),
+				DomainName:         ptr.String("__DomainName__"),
+				VerificationStatus: types.TargetDomainStatus("PENDING"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListTargetDomains, schemas.ListTargetDomainsOutput, schemas.ListTargetDomainsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListTargetDomains.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_PutResourcePolicy(t *testing.T) {
 	want := &PutResourcePolicyOutput{
 		Arn:        ptr.String("__Arn__"),
@@ -2429,6 +4808,132 @@ func TestUpdateResponseSnapshot_StartIntegrationAuthorization(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("StartIntegrationAuthorization.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StartPentestCodeRemediation(t *testing.T) {
+	want := &StartPentestCodeRemediationOutput{}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.StartPentestCodeRemediation, schemas.StartPentestCodeRemediationOutput, schemas.StartPentestCodeRemediationOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StartPentestCodeRemediation.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StartPentestJob(t *testing.T) {
+	want := &StartPentestJobOutput{
+		Title:         ptr.String("__Title__"),
+		Status:        types.PentestJobStatus("IN_PROGRESS"),
+		CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		PentestId:     ptr.String("__PentestId__"),
+		PentestJobId:  ptr.String("__PentestJobId__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.StartPentestJob, schemas.StartPentestJobOutput, schemas.StartPentestJobOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StartPentestJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StartPentestThreatModelRun(t *testing.T) {
+	want := &StartPentestThreatModelRunOutput{
+		PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+		PentestId:               ptr.String("__PentestId__"),
+		EnvironmentId:           ptr.String("__EnvironmentId__"),
+		Title:                   ptr.String("__Title__"),
+		Status:                  types.PentestJobStatus("IN_PROGRESS"),
+		CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.StartPentestThreatModelRun, schemas.StartPentestThreatModelRunOutput, schemas.StartPentestThreatModelRunOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StartPentestThreatModelRun.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StopPentestJob(t *testing.T) {
+	want := &StopPentestJobOutput{}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.StopPentestJob, schemas.StopPentestJobOutput, schemas.StopPentestJobOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StopPentestJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StopPentestThreatModelRun(t *testing.T) {
+	want := &StopPentestThreatModelRunOutput{}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.StopPentestThreatModelRun, schemas.StopPentestThreatModelRunOutput, schemas.StopPentestThreatModelRunOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StopPentestThreatModelRun.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2572,6 +5077,59 @@ func TestUpdateResponseSnapshot_UpdateEnvironment(t *testing.T) {
 					FailureStage:   types.ScanFailureStage("SUBMITTED"),
 				},
 			},
+			PentestConfiguration: &types.PentestConfigurationDetails{
+				AwsResources: &types.PentestAwsResources{
+					Vpcs: []types.PentestVpc{
+						{
+							VpcArn: ptr.String("__VpcArn__"),
+							SecurityGroupArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+							SubnetArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							VpcArn: ptr.String("__VpcArn__"),
+							SecurityGroupArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+							SubnetArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogGroups: []string{
+						"__Member__",
+						"__Member__",
+					},
+					S3Buckets: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SecretArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					LambdaFunctionArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					IamRoles: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				TargetDomainIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
 		},
 	}
 	proto := restjson1.New(schemas.Continuum)
@@ -2624,6 +5182,187 @@ func TestUpdateResponseSnapshot_UpdateIntegration(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateIntegration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdatePentest(t *testing.T) {
+	want := &UpdatePentestOutput{
+		PentestId: ptr.String("__PentestId__"),
+		Title:     ptr.String("__Title__"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Assets: &types.PentestAssets{
+			Endpoints: []types.PentestEndpoint{
+				{
+					Uri: ptr.String("__Uri__"),
+				},
+				{
+					Uri: ptr.String("__Uri__"),
+				},
+			},
+			Actors: []types.PentestActor{
+				{
+					Identifier: ptr.String("__Identifier__"),
+					Uris: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Authentication: &types.PentestAuthentication{
+						ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+						Value:        ptr.String("__Value__"),
+					},
+					Description:          ptr.String("__Description__"),
+					EnableEmailMfa:       ptr.Bool(true),
+					MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+				},
+				{
+					Identifier: ptr.String("__Identifier__"),
+					Uris: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Authentication: &types.PentestAuthentication{
+						ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+						Value:        ptr.String("__Value__"),
+					},
+					Description:          ptr.String("__Description__"),
+					EnableEmailMfa:       ptr.Bool(true),
+					MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+				},
+			},
+			Documents: []types.PentestDocumentInfo{
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+			},
+			SourceCode: []types.PentestSourceCodeRepository{
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+			},
+			IntegratedRepositories: []types.PentestIntegratedRepository{
+				{
+					IntegrationId:      ptr.String("__IntegrationId__"),
+					ProviderResourceId: ptr.String("__ProviderResourceId__"),
+					Branch:             ptr.String("__Branch__"),
+				},
+				{
+					IntegrationId:      ptr.String("__IntegrationId__"),
+					ProviderResourceId: ptr.String("__ProviderResourceId__"),
+					Branch:             ptr.String("__Branch__"),
+				},
+			},
+			TrustedCaCertificates: []types.PentestTrustedCaCertificate{
+				{
+					Source: &types.PentestCaCertificateSourceMemberInlinePem{
+						Value: "__PentestCaCertificateSourceMemberInlinePem__",
+					},
+				},
+				{
+					Source: &types.PentestCaCertificateSourceMemberInlinePem{
+						Value: "__PentestCaCertificateSourceMemberInlinePem__",
+					},
+				},
+			},
+			ClientCertificates: []types.PentestClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		ExcludeRiskTypes: []types.PentestRiskType{
+			types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+			types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+		},
+		LogConfig: &types.PentestCloudWatchLog{
+			LogGroup:  ptr.String("__LogGroup__"),
+			LogStream: ptr.String("__LogStream__"),
+		},
+		EnvironmentId:   ptr.String("__EnvironmentId__"),
+		ServiceRole:     ptr.String("__ServiceRole__"),
+		CleanUpStrategy: types.PentestCleanUpStrategy("BEST_EFFORT_DELETE"),
+		MaxTaskHours:    ptr.Float64(1.0),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.UpdatePentest, schemas.UpdatePentestOutput, schemas.UpdatePentestOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdatePentest.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdatePentestFinding(t *testing.T) {
+	want := &UpdatePentestFindingOutput{}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.UpdatePentestFinding, schemas.UpdatePentestFindingOutput, schemas.UpdatePentestFindingOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdatePentestFinding.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdatePentestIntegratedResources(t *testing.T) {
+	want := &UpdatePentestIntegratedResourcesOutput{}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.UpdatePentestIntegratedResources, schemas.UpdatePentestIntegratedResourcesOutput, schemas.UpdatePentestIntegratedResourcesOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdatePentestIntegratedResources.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2769,6 +5508,77 @@ func TestUpdateResponseSnapshot_UpdateSupplyChainPolicyException(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_UpdateTargetDomain(t *testing.T) {
+	want := &UpdateTargetDomainOutput{
+		TargetDomainId:           ptr.String("__TargetDomainId__"),
+		DomainName:               ptr.String("__DomainName__"),
+		VerificationStatus:       types.TargetDomainStatus("PENDING"),
+		VerificationStatusReason: ptr.String("__VerificationStatusReason__"),
+		VerificationDetails: &types.TargetDomainVerificationDetails{
+			Method: types.DomainVerificationMethod("DNS_TXT"),
+			DnsTxt: &types.TargetDomainDnsVerification{
+				Token:         ptr.String("__Token__"),
+				DnsRecordName: ptr.String("__DnsRecordName__"),
+				DnsRecordType: types.TargetDomainDnsRecordType("TXT"),
+			},
+			HttpRoute: &types.TargetDomainHttpVerification{
+				Token:     ptr.String("__Token__"),
+				RoutePath: ptr.String("__RoutePath__"),
+			},
+		},
+		CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		VerifiedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateTargetDomain, schemas.UpdateTargetDomainOutput, schemas.UpdateTargetDomainOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateTargetDomain.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_VerifyTargetDomain(t *testing.T) {
+	want := &VerifyTargetDomainOutput{
+		TargetDomainId:           ptr.String("__TargetDomainId__"),
+		DomainName:               ptr.String("__DomainName__"),
+		CreatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		VerifiedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Status:                   types.TargetDomainStatus("PENDING"),
+		VerificationStatusReason: ptr.String("__VerificationStatusReason__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.VerifyTargetDomain, schemas.VerifyTargetDomainOutput, schemas.VerifyTargetDomainOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("VerifyTargetDomain.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	want := &types.AccessDeniedException{
 		Message: ptr.String("__Message__"),
@@ -2876,7 +5686,7 @@ func TestUpdateResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T
 		ServiceCode: ptr.String("__ServiceCode__"),
 	}
 	proto := restjson1.New(schemas.Continuum)
-	opSchema := smithy.NewOperationSchema(schemas.CreateCodeScan, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
+	opSchema := smithy.NewOperationSchema(schemas.BatchDeletePentests, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

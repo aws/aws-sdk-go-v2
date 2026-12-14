@@ -171,6 +171,7 @@ func TestUpdateResponseSnapshot_EncryptData(t *testing.T) {
 		KeyArn:        ptr.String("__KeyArn__"),
 		KeyCheckValue: ptr.String("__KeyCheckValue__"),
 		CipherText:    ptr.String("__CipherText__"),
+		RandomValue:   ptr.String("__RandomValue__"),
 	}
 	proto := restjson1.New(schemas.PaymentCryptographyDataPlane)
 	opSchema := smithy.NewOperationSchema(schemas.EncryptData, schemas.EncryptDataOutput, schemas.EncryptDataOutput)
@@ -276,6 +277,7 @@ func TestUpdateResponseSnapshot_GenerateMac(t *testing.T) {
 		KeyArn:        ptr.String("__KeyArn__"),
 		KeyCheckValue: ptr.String("__KeyCheckValue__"),
 		Mac:           ptr.String("__Mac__"),
+		RandomValue:   ptr.String("__RandomValue__"),
 	}
 	proto := restjson1.New(schemas.PaymentCryptographyDataPlane)
 	opSchema := smithy.NewOperationSchema(schemas.GenerateMac, schemas.GenerateMacOutput, schemas.GenerateMacOutput)
@@ -424,6 +426,7 @@ func TestUpdateResponseSnapshot_TranslatePinData(t *testing.T) {
 		PinBlock:      ptr.String("__PinBlock__"),
 		KeyArn:        ptr.String("__KeyArn__"),
 		KeyCheckValue: ptr.String("__KeyCheckValue__"),
+		RandomValue:   ptr.String("__RandomValue__"),
 	}
 	proto := restjson1.New(schemas.PaymentCryptographyDataPlane)
 	opSchema := smithy.NewOperationSchema(schemas.TranslatePinData, schemas.TranslatePinDataOutput, schemas.TranslatePinDataOutput)

@@ -26,6 +26,10 @@ import (
 // TR31_M7_HMAC_KEY for HMAC generation, and the key must have KeyModesOfUse set
 // to Generate .
 //
+// To generate a MAC using DK (ZKA) session key derivation, you must already have
+// a DK (ZKA) key in your account with KeyUsage set to TR31_11_ZKA_MASTER_KEY ,
+// KeyAlgorithm set to TDES_2KEY , and KeyModesOfUse set to DeriveKey .
+//
 // For information about valid keys for this operation, see [Understanding key attributes] and [Key types for specific data operations] in the Amazon
 // Web Services Payment Cryptography User Guide.
 //
@@ -72,7 +76,29 @@ type GenerateMacInput struct {
 	// This member is required.
 	MessageData *string
 
-	// The length of a MAC under generation.
+	// The length of a MAC under generation. The unit and valid values depend on the
+	// MAC algorithm:
+	//
+	//   - ISO9797_ALGORITHM1 , ISO9797_ALGORITHM3 , and CMAC with a TDES key: 8 or 16
+	//   hexadecimal characters.
+	//
+	//   - CMAC with an AES key: 8, 16, or 32 hexadecimal characters.
+	//
+	//   - AS2805_4_1 : 8 hexadecimal characters.
+	//
+	//   - DukptCmac , DukptIso9797Algorithm1 , and DukptIso9797Algorithm3 :
+	//
+	//   - TDES working key: 8 or 16 hexadecimal characters.
+	//
+	//   - AES working key: 8, 16, or 32 hexadecimal characters.
+	//
+	//   - EmvMac : 4 or 8 bytes.
+	//
+	//   - ZkaGenerate : 8 or 16 hexadecimal characters.
+	//
+	//   - HMAC: this value is currently ignored. The MAC is always the full output of
+	//   the hash algorithm: 56, 64, 96, or 128 hexadecimal characters for SHA-224,
+	//   SHA-256, SHA-384, or SHA-512.
 	MacLength *int32
 
 	noSmithyDocumentSerde
@@ -122,6 +148,12 @@ type GenerateMacOutput struct {
 	// This member is required.
 	Mac *string
 
+	// This is the random value used to derive the MAC session key. Amazon Web
+	// Services Payment Cryptography returns it only when GenerationAttributes is
+	// ZkaGenerate . If you provided a RandomValue in the request, this is the same
+	// value.
+	RandomValue *string
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -144,6 +176,9 @@ func (v *GenerateMacOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Mac != nil {
 		s.WriteString(schemas.GenerateMacOutput_Mac, *v.Mac)
 	}
+	if v.RandomValue != nil {
+		s.WriteString(schemas.GenerateMacOutput_RandomValue, *v.RandomValue)
+	}
 }
 func (v *GenerateMacOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GenerateMacOutput, func(s *smithy.Schema) error {
@@ -157,6 +192,9 @@ func (v *GenerateMacOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GenerateMacOutput_Mac:
 			v.Mac = new(string)
 			return d.ReadString(schemas.GenerateMacOutput_Mac, v.Mac)
+		case schemas.GenerateMacOutput_RandomValue:
+			v.RandomValue = new(string)
+			return d.ReadString(schemas.GenerateMacOutput_RandomValue, v.RandomValue)
 		}
 		return nil
 	})

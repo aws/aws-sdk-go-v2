@@ -38,19 +38,17 @@ func (c *Client) GetCollectorDataAccessAuthorization(ctx context.Context, params
 // Identifies the Collector whose inventory is requested.
 type GetCollectorDataAccessAuthorizationInput struct {
 
-	// The AWS account that owns the Collector.
+	// The identifier of the account.
 	//
 	// This member is required.
 	AccountId *string
 
-	// The unique identifier of the Collector.
+	// The identifier of the collector.
 	//
 	// This member is required.
 	CollectorId *string
 
-	// The full ARN of the Environment requesting the Collector's data. The
-	// Environment must be in the caller's account. Continuum supplies this value as
-	// the continuum:EnvironmentArn condition key.
+	// The Amazon Resource Name (ARN) of the environment.
 	EnvironmentArn *string
 
 	noSmithyDocumentSerde

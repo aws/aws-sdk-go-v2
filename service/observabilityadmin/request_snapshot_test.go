@@ -444,6 +444,22 @@ func TestCheckRequestSnapshot_CreateTelemetryRule(t *testing.T) {
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -706,6 +722,22 @@ func TestCheckRequestSnapshot_CreateTelemetryRuleForOrganization(t *testing.T) {
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -2551,6 +2583,22 @@ func TestCheckRequestSnapshot_UpdateTelemetryRule(t *testing.T) {
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -2810,6 +2858,22 @@ func TestCheckRequestSnapshot_UpdateTelemetryRuleForOrganization(t *testing.T) {
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -3318,6 +3382,22 @@ func TestUpdateRequestSnapshot_CreateTelemetryRule(t *testing.T) {
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -3580,6 +3660,22 @@ func TestUpdateRequestSnapshot_CreateTelemetryRuleForOrganization(t *testing.T) 
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -5425,6 +5521,22 @@ func TestUpdateRequestSnapshot_UpdateTelemetryRule(t *testing.T) {
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -5684,6 +5796,22 @@ func TestUpdateRequestSnapshot_UpdateTelemetryRuleForOrganization(t *testing.T) 
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{

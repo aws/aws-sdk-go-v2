@@ -780,15 +780,19 @@ type CostAllocationTag struct {
 	// This member is required.
 	TagKey *string
 
-	// The type of cost allocation tag. You can use AWSGenerated or UserDefined type
-	// tags. AWSGenerated type tags are tags that Amazon Web Services defines and
-	// applies to support Amazon Web Services resources for cost allocation purposes.
-	// UserDefined type tags are tags that you define, create, and apply to resources.
+	// The tag type depends on the key:
+	//
+	// AWSGenerated The key starts with aws: . Amazon Web Services defines and applies
+	// these tags to supported Amazon Web Services resources for cost allocation
+	// purposes.
+	//
+	// UserDefined The key doesn't start with aws: .
 	//
 	// This member is required.
 	Type CostAllocationTagType
 
-	// The last date that the tag was either activated or deactivated.
+	// The tag status last changed on this date. This field is empty if the tag status
+	// has never changed.
 	LastUpdatedDate *string
 
 	// The last month that the tag was used on an Amazon Web Services resource.
@@ -933,7 +937,9 @@ type CostAllocationTagStatusEntry struct {
 	// This member is required.
 	Status CostAllocationTagStatus
 
-	// The key for the cost allocation tag.
+	// The key identifies the cost allocation tag. Use the key exactly as
+	// ListCostAllocationTags returns it. Tag keys are case sensitive, and some tag
+	// types have a prefix in the key.
 	//
 	// This member is required.
 	TagKey *string
@@ -999,9 +1005,9 @@ type CostAndUsageComparison struct {
 	//   - Specify the ProductAttributes field to define a filter that acts on the
 	//   product attributes of supported services, such as Amazon Bedrock. Only
 	//   GetCostAndUsage , GetCostAndUsageWithResources , GetDimensionValues (in the
-	//   COST_AND_USAGE context), GetTags , and GetCostCategories support
-	//   ProductAttributes . For the supported services, keys and SERVICE filter rules,
-	//   see [ProductAttributeValues]ProductAttributeValues .
+	//   COST_AND_USAGE context), GetTags , GetCostCategories , and CostCategoryRule
+	//   support ProductAttributes . For the supported services, keys and SERVICE
+	//   filter rules, see [ProductAttributeValues]ProductAttributeValues .
 	//
 	//   - For each filter type, you can set the dimension name and values for the
 	//   filters that you plan to use.
@@ -1224,7 +1230,9 @@ func (v *CostCategory) Deserialize(d smithy.ShapeDeserializer) error {
 // the tag dimension and specify the tag key to use.
 type CostCategoryInheritedValueDimension struct {
 
-	// The key to extract cost category values.
+	// The key to extract cost category values. When DimensionName is TAG , you must
+	// specify DimensionKey as the tag key. The tag key can be up to 128 characters.
+	// Don't specify DimensionKey when DimensionName is LINKED_ACCOUNT_NAME .
 	DimensionKey *string
 
 	// The name of the dimension that's used to group costs.
@@ -1322,7 +1330,7 @@ func (v *CostCategoryProcessingStatus) Deserialize(d smithy.ShapeDeserializer) e
 // the Cost Category.
 //
 // You can use this information to retrieve the full cost category information
-// using DescribeCostCategory .
+// using DescribeCostCategoryDefinition .
 type CostCategoryReference struct {
 
 	// The unique identifier for your cost category.
@@ -1488,17 +1496,36 @@ type CostCategoryRule struct {
 	// dimension.
 	InheritedValue *CostCategoryInheritedValueDimension
 
-	// An [Expression] object used to categorize costs. This supports dimensions, tags, and nested
-	// expressions. Currently the only dimensions supported are LINKED_ACCOUNT ,
+	// An [Expression] object used to categorize costs. This supports dimensions, tags, cost
+	// categories, product attributes, and nested expressions. You must specify Rule
+	// for REGULAR rules. Don't specify it for INHERITED_VALUE rules.
 	//
-	// SERVICE_CODE , RECORD_TYPE , LINKED_ACCOUNT_NAME , REGION , and USAGE_TYPE .
+	// The supported dimensions are LINKED_ACCOUNT , LINKED_ACCOUNT_NAME , SERVICE ,
+	// SERVICE_CODE , RECORD_TYPE , REGION , USAGE_TYPE , and BILLING_ENTITY .
+	//
+	// SERVICE is the service name that Amazon Web Services Cost Explorer shows, such
+	// as EC2 - Other . SERVICE_CODE is the product code as shown in the Amazon Web
+	// Services Cost and Usage Report, such as AmazonEC2 . They are separate dimensions.
+	//
+	// Tags, cost categories, product attributes, and the LINKED_ACCOUNT_NAME , SERVICE
+	// , and USAGE_TYPE dimensions support the CONTAINS , STARTS_WITH , and ENDS_WITH
+	// match options. Only tags support the ABSENT match option.
+	//
+	// For the product attribute keys and how product attribute conditions match, see [Product attributes]
+	// in the Billing and Cost Management User Guide.
+	//
+	// For more information about supported dimensions and operations, see [Supported dimensions] and [Supported operations] in
+	// the Billing and Cost Management User Guide.
 	//
 	// RECORD_TYPE is a dimension used for Cost Explorer APIs, and is also supported
 	// for cost category expressions. This dimension uses different terms, depending on
 	// whether you're using the console or API/JSON editor. For a detailed comparison,
 	// see [Term Comparisons]in the Billing and Cost Management User Guide.
 	//
+	// [Supported dimensions]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-dimensions
+	// [Product attributes]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-product-attributes
 	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
+	// [Supported operations]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-ops
 	// [Term Comparisons]: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-terms
 	Rule *Expression
 
@@ -1511,7 +1538,10 @@ type CostCategoryRule struct {
 	// then choose the tag dimension and specify the tag key to use.
 	Type CostCategoryRuleType
 
-	// The default value for the cost category.
+	// The cost category value that Amazon Web Services assigns to a cost when the
+	// cost matches the Rule expression. You must specify Value for REGULAR rules.
+	// Don't specify it for INHERITED_VALUE rules. These rules take their value from
+	// InheritedValue .
 	Value *string
 
 	noSmithyDocumentSerde
@@ -1572,13 +1602,13 @@ type CostCategorySplitChargeRule struct {
 	// The method that's used to define how to split your source costs across your
 	// targets.
 	//
-	// Proportional - Allocates charges across your targets based on the proportional
+	// Proportional – Allocates charges across your targets based on the proportional
 	// weighted cost of each target.
 	//
-	// Fixed - Allocates charges across your targets based on your defined allocation
+	// Fixed – Allocates charges across your targets based on your defined allocation
 	// percentage.
 	//
-	// > Even - Allocates costs evenly across all targets.
+	// Even – Allocates costs evenly across all targets.
 	//
 	// This member is required.
 	Method CostCategorySplitChargeMethod
@@ -1598,6 +1628,11 @@ type CostCategorySplitChargeRule struct {
 
 	// The parameters for a split charge method. This is only required for the FIXED
 	// method.
+	//
+	// For the FIXED method, specify one ALLOCATION_PERCENTAGES parameter with one
+	// value for each target, in the same order as Targets . Each value must be a
+	// positive number, and the values must add up to 100. Use ALLOCATION_PERCENTAGES
+	// only with the FIXED method.
 	Parameters []CostCategorySplitChargeRuleParameter
 
 	noSmithyDocumentSerde
@@ -1653,7 +1688,8 @@ type CostCategorySplitChargeRuleParameter struct {
 	// This member is required.
 	Type CostCategorySplitChargeRuleParameterType
 
-	// The parameter values.
+	// The parameter values. For ALLOCATION_PERCENTAGES , specify one percentage for
+	// each target, in the same order as Targets . The percentages must add up to 100.
 	//
 	// This member is required.
 	Values []string
@@ -1797,9 +1833,9 @@ type CostComparisonDriver struct {
 	//   - Specify the ProductAttributes field to define a filter that acts on the
 	//   product attributes of supported services, such as Amazon Bedrock. Only
 	//   GetCostAndUsage , GetCostAndUsageWithResources , GetDimensionValues (in the
-	//   COST_AND_USAGE context), GetTags , and GetCostCategories support
-	//   ProductAttributes . For the supported services, keys and SERVICE filter rules,
-	//   see [ProductAttributeValues]ProductAttributeValues .
+	//   COST_AND_USAGE context), GetTags , GetCostCategories , and CostCategoryRule
+	//   support ProductAttributes . For the supported services, keys and SERVICE
+	//   filter rules, see [ProductAttributeValues]ProductAttributeValues .
 	//
 	//   - For each filter type, you can set the dimension name and values for the
 	//   filters that you plan to use.
@@ -3162,9 +3198,9 @@ func (v *ESInstanceDetails) Deserialize(d smithy.ShapeDeserializer) error {
 //   - Specify the ProductAttributes field to define a filter that acts on the
 //     product attributes of supported services, such as Amazon Bedrock. Only
 //     GetCostAndUsage , GetCostAndUsageWithResources , GetDimensionValues (in the
-//     COST_AND_USAGE context), GetTags , and GetCostCategories support
-//     ProductAttributes . For the supported services, keys and SERVICE filter rules,
-//     see [ProductAttributeValues]ProductAttributeValues .
+//     COST_AND_USAGE context), GetTags , GetCostCategories , and CostCategoryRule
+//     support ProductAttributes . For the supported services, keys and SERVICE
+//     filter rules, see [ProductAttributeValues]ProductAttributeValues .
 //
 //   - For each filter type, you can set the dimension name and values for the
 //     filters that you plan to use.
@@ -3245,9 +3281,11 @@ type Expression struct {
 	// of supported services, such as Amazon Bedrock, by product attributes. The
 	// following operations support this filter: GetCostAndUsage ,
 	// GetCostAndUsageWithResources , GetDimensionValues (in the COST_AND_USAGE
-	// context), GetTags , and GetCostCategories . For the supported services and keys,
-	// see [ProductAttributeValues]ProductAttributeValues .
+	// context), GetTags , and GetCostCategories . Cost category rules also support
+	// product attributes. For more information, see [CostCategoryRule]. For the supported services and
+	// keys, see [ProductAttributeValues]ProductAttributeValues .
 	//
+	// [CostCategoryRule]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html
 	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
 	ProductAttributes *ProductAttributeValues
 
@@ -3919,7 +3957,8 @@ func (v *NetworkResourceUtilization) Deserialize(d smithy.ShapeDeserializer) err
 //
 // The following operations support product attributes: GetCostAndUsage ,
 // GetCostAndUsageWithResources , GetDimensionValues (in the COST_AND_USAGE
-// context), GetTags , and GetCostCategories .
+// context), GetTags , and GetCostCategories . Cost category rules also support
+// product attributes. For more information, see [CostCategoryRule].
 //
 // Product attribute data is available for time periods that start on or after
 // September 1, 2026. Requests for earlier time periods that use product attributes
@@ -3947,6 +3986,8 @@ func (v *NetworkResourceUtilization) Deserialize(d smithy.ShapeDeserializer) err
 // For example, the following Expression filters for the costs of one model: {
 // "ProductAttributes": { "Key": "model", "Values": [ "Claude Sonnet 5" ],
 // "MatchOptions": [ "EQUALS" ] } }
+//
+// [CostCategoryRule]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html
 type ProductAttributeValues struct {
 
 	// The name of the product attribute, such as model . The keys that are available

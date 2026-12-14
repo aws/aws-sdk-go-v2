@@ -369,6 +369,7 @@ const (
 	KeyUsageTr31V1Ibm3624PinVerificationKey        KeyUsage = "TR31_V1_IBM3624_PIN_VERIFICATION_KEY"
 	KeyUsageTr31V2VisaPinVerificationKey           KeyUsage = "TR31_V2_VISA_PIN_VERIFICATION_KEY"
 	KeyUsageTr31K2Tr34AsymmetricKey                KeyUsage = "TR31_K2_TR34_ASYMMETRIC_KEY"
+	KeyUsageTr3111ZkaMasterKey                     KeyUsage = "TR31_11_ZKA_MASTER_KEY"
 )
 
 // Values returns all known values for KeyUsage. Note that this can be expanded in
@@ -401,6 +402,7 @@ func (KeyUsage) Values() []KeyUsage {
 		"TR31_V1_IBM3624_PIN_VERIFICATION_KEY",
 		"TR31_V2_VISA_PIN_VERIFICATION_KEY",
 		"TR31_K2_TR34_ASYMMETRIC_KEY",
+		"TR31_11_ZKA_MASTER_KEY",
 	}
 }
 

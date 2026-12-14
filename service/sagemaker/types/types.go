@@ -17648,6 +17648,50 @@ func (v *DataSource) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The configuration for NVIDIA GPU metrics, which SageMaker collects with NVIDIA
+// Data Center GPU Manager (DCGM).
+type DcgmMetrics struct {
+
+	// The level of NVIDIA GPU metrics to collect. Valid values:
+	//
+	//   - DISABLED : Don't collect NVIDIA GPU metrics.
+	//
+	//   - BASIC : Collect the basic set of NVIDIA GPU metrics.
+	//
+	//   - ADVANCED : Collect the basic set and additional NVIDIA GPU metrics.
+	//
+	// This member is required.
+	MetricLevel DcgmMetricLevel
+
+	noSmithyDocumentSerde
+}
+
+func (v *DcgmMetrics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DcgmMetrics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DcgmMetrics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricLevel != "" {
+		s.WriteString(schemas.DcgmMetrics_MetricLevel, string(v.MetricLevel))
+	}
+}
+func (v *DcgmMetrics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DcgmMetrics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DcgmMetrics_MetricLevel:
+			var ev string
+			if err := d.ReadString(schemas.DcgmMetrics_MetricLevel, &ev); err != nil {
+				return err
+			}
+			v.MetricLevel = DcgmMetricLevel(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Configuration information for the Amazon SageMaker Debugger hook parameters,
 // metric and tensor collections, and storage paths. To learn more about how to
 // configure the DebugHookConfig parameter, see [Use the SageMaker and Debugger Configuration API Operations to Create, Update, and Debug Your Training Job].
@@ -18577,6 +18621,106 @@ func (v *Destination) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.RoutingStatus = RoutingStatus(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration for detailed metrics that SageMaker collects from the
+// instances of a training job and publishes to Amazon CloudWatch in your account.
+// Use these metrics to find slow or failing GPUs, communication bottlenecks, and
+// network problems in distributed training. Each metric group is optional, and
+// SageMaker collects only the metric groups that you specify. Higher metric levels
+// publish more metrics.
+//
+// These are OpenTelemetry metrics, not classic CloudWatch metrics. They have no
+// namespace or dimensions, and you query them with PromQL.
+//
+// To publish the metrics, the training job's execution role must have the
+// cloudwatch:PutMetricData permission, the same permission that the training job's
+// standard metrics use. If CloudWatch rejects the metrics, for example because the
+// role lacks this permission, SageMaker drops the metrics, and the training job
+// continues.
+//
+// For the Regions where detailed metrics are available, see [Supported AWS Regions]. Detailed metrics
+// aren't supported for serverless training jobs, Amazon Nova training jobs, or
+// training jobs that use a built-in algorithm or an AWS Marketplace algorithm.
+// They also aren't supported for training jobs that another job or platform
+// creates, such as hyperparameter tuning jobs.
+//
+// If a training job uses more than one instance type, at least one of them must
+// meet a metric group's instance type requirement. Only the instances that meet it
+// collect that metric group.
+//
+// For more information, see [Amazon SageMaker AI detailed observability for training jobs].
+//
+// [Supported AWS Regions]: https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html#training-detailed-observability-regions
+// [Amazon SageMaker AI detailed observability for training jobs]: https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html
+type DetailedObservabilityConfig struct {
+
+	// The configuration for NVIDIA GPU metrics, which SageMaker collects with NVIDIA
+	// Data Center GPU Manager (DCGM). The training job must use an instance type with
+	// NVIDIA GPUs.
+	DcgmMetrics *DcgmMetrics
+
+	// The configuration for host metrics, such as CPU, memory, and disk I/O.
+	// Available on any instance type.
+	HostMetrics *HostMetrics
+
+	// The configuration for NVIDIA Collective Communications Library (NCCL) metrics.
+	// The training job must use an instance type with NVIDIA GPUs.
+	NcclMetrics *NcclMetrics
+
+	// The configuration for Elastic Fabric Adapter (EFA) network metrics. The
+	// training job must use an instance type that supports EFA.
+	NetworkMetrics *NetworkMetrics
+
+	noSmithyDocumentSerde
+}
+
+func (v *DetailedObservabilityConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DetailedObservabilityConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DetailedObservabilityConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DcgmMetrics != nil {
+		s.WriteStruct(schemas.DetailedObservabilityConfig_DcgmMetrics)
+		v.DcgmMetrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HostMetrics != nil {
+		s.WriteStruct(schemas.DetailedObservabilityConfig_HostMetrics)
+		v.HostMetrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NcclMetrics != nil {
+		s.WriteStruct(schemas.DetailedObservabilityConfig_NcclMetrics)
+		v.NcclMetrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NetworkMetrics != nil {
+		s.WriteStruct(schemas.DetailedObservabilityConfig_NetworkMetrics)
+		v.NetworkMetrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DetailedObservabilityConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DetailedObservabilityConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DetailedObservabilityConfig_DcgmMetrics:
+			v.DcgmMetrics = &DcgmMetrics{}
+			return v.DcgmMetrics.Deserialize(d)
+		case schemas.DetailedObservabilityConfig_HostMetrics:
+			v.HostMetrics = &HostMetrics{}
+			return v.HostMetrics.Deserialize(d)
+		case schemas.DetailedObservabilityConfig_NcclMetrics:
+			v.NcclMetrics = &NcclMetrics{}
+			return v.NcclMetrics.Deserialize(d)
+		case schemas.DetailedObservabilityConfig_NetworkMetrics:
+			v.NetworkMetrics = &NetworkMetrics{}
+			return v.NetworkMetrics.Deserialize(d)
 		}
 		return nil
 	})
@@ -25152,6 +25296,49 @@ func (v *HolidayConfigAttributes) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.HolidayConfigAttributes_CountryCode:
 			v.CountryCode = new(string)
 			return d.ReadString(schemas.HolidayConfigAttributes_CountryCode, v.CountryCode)
+		}
+		return nil
+	})
+}
+
+// The configuration for host metrics, such as CPU, memory, and disk I/O.
+type HostMetrics struct {
+
+	// The level of host metrics to collect. Valid values:
+	//
+	//   - DISABLED : Don't collect host metrics.
+	//
+	//   - BASIC : Collect CPU, memory, and disk I/O metrics.
+	//
+	//   - ADVANCED : Collect the basic set and additional host metrics.
+	//
+	// This member is required.
+	MetricLevel HostMetricLevel
+
+	noSmithyDocumentSerde
+}
+
+func (v *HostMetrics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HostMetrics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HostMetrics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricLevel != "" {
+		s.WriteString(schemas.HostMetrics_MetricLevel, string(v.MetricLevel))
+	}
+}
+func (v *HostMetrics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HostMetrics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HostMetrics_MetricLevel:
+			var ev string
+			if err := d.ReadString(schemas.HostMetrics_MetricLevel, &ev); err != nil {
+				return err
+			}
+			v.MetricLevel = HostMetricLevel(ev)
+			return nil
 		}
 		return nil
 	})
@@ -34886,12 +35073,12 @@ type LeaderboardCustomerModelConfig struct {
 	// This member is required.
 	ModelRef *string
 
-	// The dataset the candidate was evaluated on: the ARN of a SageMaker hub content
-	// DataSet, or the S3 URI of the dataset. Optional.
+	// The dataset that the candidate was evaluated on. Optional. Specify the ARN of a
+	// SageMaker hub content DataSet , or the Amazon S3 URI of the dataset.
 	DatasetArn *string
 
 	// Additional key-value pairs that define the candidate, such as the
-	// retrieval-augmented generation (RAG) Knowledge Base, RAG prompt template, and
+	// retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and
 	// RAG number of results. Dimensions are part of the candidate's identity: two
 	// candidates that differ only in their dimensions are distinct candidates. Each
 	// key can appear at most once.
@@ -35149,13 +35336,13 @@ func (v *LeaderboardSortMetric) Deserialize(d smithy.ShapeDeserializer) error {
 // A leaderboard in a ListLeaderboards response.
 type LeaderboardSummary struct {
 
-	// The ARN of the leaderboard.
+	// The Amazon Resource Name (ARN) of the leaderboard.
 	Arn *string
 
-	// When the leaderboard was created.
+	// The time when the leaderboard was created.
 	CreationTime *time.Time
 
-	// When the leaderboard was last modified.
+	// The time when the leaderboard was last modified.
 	LastModifiedTime *time.Time
 
 	// The name of the leaderboard.
@@ -42603,6 +42790,67 @@ func (v *MultiModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The configuration for NVIDIA Collective Communications Library (NCCL) metrics,
+// such as the duration and bus bandwidth of NCCL operations.
+//
+// For NCCL metrics, the training container must have NCCL 2.28 or later and glibc
+// 2.34 or later. The training code must not set NCCL_PROFILER_PLUGIN . SageMaker
+// can't check these requirements before the training job starts. If the container
+// doesn't meet them, the training job runs without NCCL metrics.
+//
+// SageMaker rejects the configuration if the job's Environment sets any of the
+// following variables, because only one NCCL profiler plugin can be active per
+// process:
+//
+//   - NCCL_PROFILER_PLUGIN
+//
+//   - NCCL_INSPECTOR_ENABLE
+//
+//   - NCCL_INSPECTOR_PROM_DUMP
+//
+//   - NCCL_INSPECTOR_DUMP_THREAD_INTERVAL_MICROSECONDS
+//
+//   - NCCL_INSPECTOR_DUMP_DIR
+type NcclMetrics struct {
+
+	// Whether to collect NCCL metrics. Valid values:
+	//
+	//   - DISABLED : Don't collect NCCL metrics.
+	//
+	//   - ENABLED : Collect NCCL metrics.
+	//
+	// This member is required.
+	MetricLevel NcclMetricLevel
+
+	noSmithyDocumentSerde
+}
+
+func (v *NcclMetrics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NcclMetrics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NcclMetrics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricLevel != "" {
+		s.WriteString(schemas.NcclMetrics_MetricLevel, string(v.MetricLevel))
+	}
+}
+func (v *NcclMetrics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NcclMetrics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NcclMetrics_MetricLevel:
+			var ev string
+			if err := d.ReadString(schemas.NcclMetrics_MetricLevel, &ev); err != nil {
+				return err
+			}
+			v.MetricLevel = NcclMetricLevel(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The [VpcConfig] configuration object that specifies the VPC that you want the compilation
 // jobs to connect to. For more information on controlling access to your Amazon S3
 // buckets used for compilation job, see [Give Amazon SageMaker AI Compilation Jobs Access to Resources in Your Amazon VPC].
@@ -42767,6 +43015,47 @@ func (v *NetworkConfig) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.NetworkConfig_VpcConfig:
 			v.VpcConfig = &VpcConfig{}
 			return v.VpcConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The configuration for Elastic Fabric Adapter (EFA) network metrics.
+type NetworkMetrics struct {
+
+	// Whether to collect EFA network metrics. Valid values:
+	//
+	//   - DISABLED : Don't collect EFA network metrics.
+	//
+	//   - ENABLED : Collect EFA network metrics.
+	//
+	// This member is required.
+	MetricLevel NetworkMetricLevel
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkMetrics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkMetrics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkMetrics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricLevel != "" {
+		s.WriteString(schemas.NetworkMetrics_MetricLevel, string(v.MetricLevel))
+	}
+}
+func (v *NetworkMetrics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkMetrics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkMetrics_MetricLevel:
+			var ev string
+			if err := d.ReadString(schemas.NetworkMetrics_MetricLevel, &ev); err != nil {
+				return err
+			}
+			v.MetricLevel = NetworkMetricLevel(ev)
+			return nil
 		}
 		return nil
 	})
@@ -49791,7 +50080,8 @@ type ProjectConfigDetails struct {
 	// The HTTPS clone URL of the project's source code repository.
 	RepositoryUrl *string
 
-	// Why creating the project failed. Set only when creation fails.
+	// The reason that the project failed to be created. SageMaker returns this only
+	// when project creation fails.
 	StatusMessage *string
 
 	noSmithyDocumentSerde

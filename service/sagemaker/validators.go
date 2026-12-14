@@ -11933,6 +11933,21 @@ func validateDataSource(v *types.DataSource) error {
 	}
 }
 
+func validateDcgmMetrics(v *types.DcgmMetrics) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DcgmMetrics"}
+	if len(v.MetricLevel) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricLevel"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateDebugHookConfig(v *types.DebugHookConfig) error {
 	if v == nil {
 		return nil
@@ -12220,6 +12235,38 @@ func validateDestinationList(v []types.Destination) error {
 	for i := range v {
 		if err := validateDestination(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDetailedObservabilityConfig(v *types.DetailedObservabilityConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DetailedObservabilityConfig"}
+	if v.DcgmMetrics != nil {
+		if err := validateDcgmMetrics(v.DcgmMetrics); err != nil {
+			invalidParams.AddNested("DcgmMetrics", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.HostMetrics != nil {
+		if err := validateHostMetrics(v.HostMetrics); err != nil {
+			invalidParams.AddNested("HostMetrics", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.NcclMetrics != nil {
+		if err := validateNcclMetrics(v.NcclMetrics); err != nil {
+			invalidParams.AddNested("NcclMetrics", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.NetworkMetrics != nil {
+		if err := validateNetworkMetrics(v.NetworkMetrics); err != nil {
+			invalidParams.AddNested("NetworkMetrics", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -13079,6 +13126,21 @@ func validateGlobalInferenceGatewayRouting(v *types.GlobalInferenceGatewayRoutin
 	invalidParams := smithy.InvalidParamsError{Context: "GlobalInferenceGatewayRouting"}
 	if v.Weights == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Weights"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateHostMetrics(v *types.HostMetrics) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "HostMetrics"}
+	if len(v.MetricLevel) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricLevel"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -15506,6 +15568,21 @@ func validateMonitoringStoppingCondition(v *types.MonitoringStoppingCondition) e
 	}
 }
 
+func validateNcclMetrics(v *types.NcclMetrics) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "NcclMetrics"}
+	if len(v.MetricLevel) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricLevel"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateNeoVpcConfig(v *types.NeoVpcConfig) error {
 	if v == nil {
 		return nil
@@ -15572,6 +15649,21 @@ func validateNetworkConfig(v *types.NetworkConfig) error {
 		if err := validateVpcConfig(v.VpcConfig); err != nil {
 			invalidParams.AddNested("VpcConfig", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateNetworkMetrics(v *types.NetworkMetrics) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "NetworkMetrics"}
+	if len(v.MetricLevel) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricLevel"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -21023,6 +21115,11 @@ func validateOpCreateTrainingJobInput(v *CreateTrainingJobInput) error {
 	if v.ModelPackageConfig != nil {
 		if err := validateModelPackageConfig(v.ModelPackageConfig); err != nil {
 			invalidParams.AddNested("ModelPackageConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DetailedObservabilityConfig != nil {
+		if err := validateDetailedObservabilityConfig(v.DetailedObservabilityConfig); err != nil {
+			invalidParams.AddNested("DetailedObservabilityConfig", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

@@ -212,6 +212,18 @@ func serializeEncryptionDecryptionAttributes(s smithy.ShapeSerializer, schema *s
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
+	case *types.EncryptionDecryptionAttributesMemberZkaDecrypt:
+		s.WriteUnion(schema, schemas.EncryptionDecryptionAttributes_ZkaDecrypt)
+		s.WriteStruct(schemas.EncryptionDecryptionAttributes_ZkaDecrypt)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.EncryptionDecryptionAttributesMemberZkaEncrypt:
+		s.WriteUnion(schema, schemas.EncryptionDecryptionAttributes_ZkaEncrypt)
+		s.WriteStruct(schemas.EncryptionDecryptionAttributes_ZkaEncrypt)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	}
 }
 
@@ -253,6 +265,18 @@ func serializeMacAttributes(s smithy.ShapeSerializer, schema *smithy.Schema, v t
 	case *types.MacAttributesMemberEmvMac:
 		s.WriteUnion(schema, schemas.MacAttributes_EmvMac)
 		s.WriteStruct(schemas.MacAttributes_EmvMac)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.MacAttributesMemberZkaGenerate:
+		s.WriteUnion(schema, schemas.MacAttributes_ZkaGenerate)
+		s.WriteStruct(schemas.MacAttributes_ZkaGenerate)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.MacAttributesMemberZkaVerify:
+		s.WriteUnion(schema, schemas.MacAttributes_ZkaVerify)
+		s.WriteStruct(schemas.MacAttributes_ZkaVerify)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -635,6 +659,14 @@ func deserializeEncryptionDecryptionAttributes(d smithy.ShapeDeserializer, s *sm
 			vv := &types.EncryptionDecryptionAttributesMemberSymmetric{}
 			*v = vv
 			return vv.Deserialize(d)
+		case schemas.EncryptionDecryptionAttributes_ZkaDecrypt:
+			vv := &types.EncryptionDecryptionAttributesMemberZkaDecrypt{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.EncryptionDecryptionAttributes_ZkaEncrypt:
+			vv := &types.EncryptionDecryptionAttributesMemberZkaEncrypt{}
+			*v = vv
+			return vv.Deserialize(d)
 		}
 		return nil
 	})
@@ -673,6 +705,14 @@ func deserializeMacAttributes(d smithy.ShapeDeserializer, s *smithy.Schema, v *t
 			return vv.Deserialize(d)
 		case schemas.MacAttributes_EmvMac:
 			vv := &types.MacAttributesMemberEmvMac{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.MacAttributes_ZkaGenerate:
+			vv := &types.MacAttributesMemberZkaGenerate{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.MacAttributes_ZkaVerify:
+			vv := &types.MacAttributesMemberZkaVerify{}
 			*v = vv
 			return vv.Deserialize(d)
 		}

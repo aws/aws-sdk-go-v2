@@ -30,7 +30,7 @@ func (c *Client) ListCodeIssues(ctx context.Context, params *ListCodeIssuesInput
 // Specifies the environment and pagination parameters for listing issues.
 type ListCodeIssuesInput struct {
 
-	// The environment whose issues to list.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
@@ -66,7 +66,7 @@ func (v *ListCodeIssuesInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains the list of issue summaries and an optional pagination token.
 type ListCodeIssuesOutput struct {
 
-	// The issues in the environment, ordered by issueId descending.
+	// The items.
 	//
 	// This member is required.
 	Items []types.IssueSummary

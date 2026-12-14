@@ -85,6 +85,26 @@ func serializeContainerAssociations(s smithy.ShapeSerializer, schema *smithy.Sch
 	s.CloseList()
 }
 
+func serializeContainerAttributeFilterGroups(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ContainerAttributeFilterGroup) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeContainerAttributePredicates(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ContainerAttributePredicate) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeContainerAttributes(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ContainerAttribute) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -781,6 +801,50 @@ func deserializeContainerAssociations(d smithy.ShapeDeserializer, s *smithy.Sche
 		}
 
 		vv = types.ContainerAssociationSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeContainerAttributeFilterGroups(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ContainerAttributeFilterGroup) error {
+	*v = make([]types.ContainerAttributeFilterGroup, 0)
+	var vv types.ContainerAttributeFilterGroup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ContainerAttributeFilterGroup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ContainerAttributeFilterGroup{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeContainerAttributePredicates(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ContainerAttributePredicate) error {
+	*v = make([]types.ContainerAttributePredicate, 0)
+	var vv types.ContainerAttributePredicate
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ContainerAttributePredicate
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ContainerAttributePredicate{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

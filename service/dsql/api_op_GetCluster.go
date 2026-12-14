@@ -39,9 +39,9 @@ type GetClusterInput struct {
 	Identifier *string
 
 	// Specifies whether to return a deleted cluster that you can still recover. If
-	// true , a deleted cluster is returned with the status DELETED until its recovery
-	// window closes. If you omit this parameter or specify false , a deleted cluster
-	// isn't found.
+	// true , a deleted cluster is returned with the status DELETED until its
+	// recoverableUntil time. If you omit this parameter or specify false , a deleted
+	// cluster isn't found.
 	IncludeDeleted *bool
 
 	noSmithyDocumentSerde
@@ -95,7 +95,9 @@ type GetClusterOutput struct {
 	// source is CREATING .
 	CreationProgressPercent *int32
 
-	// The time when you deleted the cluster. Present only when the status is DELETED .
+	// The last point in time that Aurora DSQL keeps data for the cluster. It's close
+	// to the time when you deleted the cluster. Present only when the status is
+	// DELETING or DELETED .
 	DeletionTime *time.Time
 
 	// The current encryption configuration details for the cluster.

@@ -11,9 +11,16 @@ import (
 	"time"
 )
 
-// Updates a Continuum integration. Only S3 integrations can be updated today;
-// GitHub integrations cannot be modified. The integration's name, provider type,
-// and bucket remain fixed.
+// Rotates the credentials used by an Amazon S3 integration. Only S3 integrations
+// can be updated; GitHub integrations cannot be modified. The integration's name,
+// provider type, and bucket remain fixed.
+//
+// The caller must have iam:PassRole permission for the supplied role, including
+// when only the external ID changes. Continuum verifies that the role can be
+// assumed with the requested external ID and can access the existing bucket before
+// saving both credentials atomically. Omitting externalId preserves its current
+// value. Repeating both current credentials leaves updatedAt unchanged, but still
+// requires authorization and access validation.
 func (c *Client) UpdateIntegration(ctx context.Context, params *UpdateIntegrationInput, optFns ...func(*Options)) (*UpdateIntegrationOutput, error) {
 	if params == nil {
 		params = &UpdateIntegrationInput{}
@@ -32,7 +39,7 @@ func (c *Client) UpdateIntegration(ctx context.Context, params *UpdateIntegratio
 // Specifies the S3 integration and the credentials to validate and save.
 type UpdateIntegrationInput struct {
 
-	// The unique identifier of the S3 integration to update.
+	// The identifier of the integration.
 	//
 	// This member is required.
 	IntegrationId *string
@@ -65,13 +72,13 @@ func (v *UpdateIntegrationInput) SerializeMembers(s smithy.ShapeSerializer) {
 // external ID is omitted.
 type UpdateIntegrationOutput struct {
 
-	// When the integration was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
 	// ARN of a Continuum integration, of the form
-	// arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.
+	// arn:{partition}:continuum:{region}:{account}:integrations/{integrationId} .
 	//
 	// This member is required.
 	IntegrationArn *string
@@ -81,22 +88,22 @@ type UpdateIntegrationOutput struct {
 	// This member is required.
 	IntegrationId *string
 
-	// Provider type for a Continuum integration.
+	// The immutable provider type for the integration.
 	//
 	// This member is required.
 	IntegrationType types.IntegrationType
 
-	// Caller-provided name of a Continuum integration.
+	// The name of the resource.
 	//
 	// This member is required.
 	Name *string
 
-	// Provider-specific details for an integration. Exactly one member is present.
+	// Provider-specific details for an integration. Only one member will be present.
 	//
 	// This member is required.
 	ProviderDetails types.ProviderDetails
 
-	// When the integration was last updated.
+	// The timestamp when the resource was last updated.
 	//
 	// This member is required.
 	UpdatedAt *time.Time

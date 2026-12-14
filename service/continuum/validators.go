@@ -30,6 +30,166 @@ func (m *validateOpAssociateCollector) HandleInitialize(ctx context.Context, in 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpBatchDeletePentests struct {
+}
+
+func (*validateOpBatchDeletePentests) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchDeletePentests) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchDeletePentestsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchDeletePentestsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetPentestFindings struct {
+}
+
+func (*validateOpBatchGetPentestFindings) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetPentestFindings) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetPentestFindingsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetPentestFindingsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetPentestJobs struct {
+}
+
+func (*validateOpBatchGetPentestJobs) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetPentestJobs) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetPentestJobsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetPentestJobsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetPentestJobTasks struct {
+}
+
+func (*validateOpBatchGetPentestJobTasks) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetPentestJobTasks) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetPentestJobTasksInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetPentestJobTasksInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetPentests struct {
+}
+
+func (*validateOpBatchGetPentests) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetPentests) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetPentestsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetPentestsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetPentestThreatModelRuns struct {
+}
+
+func (*validateOpBatchGetPentestThreatModelRuns) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetPentestThreatModelRuns) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetPentestThreatModelRunsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetPentestThreatModelRunsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetPentestThreats struct {
+}
+
+func (*validateOpBatchGetPentestThreats) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetPentestThreats) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetPentestThreatsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetPentestThreatsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetTargetDomains struct {
+}
+
+func (*validateOpBatchGetTargetDomains) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetTargetDomains) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetTargetDomainsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetTargetDomainsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateCodeFinding struct {
 }
 
@@ -150,6 +310,26 @@ func (m *validateOpCreatePackageDecision) HandleInitialize(ctx context.Context, 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreatePentest struct {
+}
+
+func (*validateOpCreatePentest) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreatePentest) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreatePentestInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreatePentestInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateSupplyChainPolicyException struct {
 }
 
@@ -185,6 +365,26 @@ func (m *validateOpCreateSupplyChainPolicy) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateSupplyChainPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateTargetDomain struct {
+}
+
+func (*validateOpCreateTargetDomain) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateTargetDomain) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateTargetDomainInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateTargetDomainInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -285,6 +485,26 @@ func (m *validateOpDeleteSupplyChainPolicy) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteSupplyChainPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteTargetDomain struct {
+}
+
+func (*validateOpDeleteTargetDomain) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteTargetDomain) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteTargetDomainInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteTargetDomainInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -730,6 +950,186 @@ func (m *validateOpListDecisionEvidence) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListPentestActorMessages struct {
+}
+
+func (*validateOpListPentestActorMessages) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListPentestActorMessages) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListPentestActorMessagesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListPentestActorMessagesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListPentestDiscoveredEndpoints struct {
+}
+
+func (*validateOpListPentestDiscoveredEndpoints) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListPentestDiscoveredEndpoints) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListPentestDiscoveredEndpointsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListPentestDiscoveredEndpointsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListPentestFindings struct {
+}
+
+func (*validateOpListPentestFindings) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListPentestFindings) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListPentestFindingsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListPentestFindingsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListPentestIntegratedResources struct {
+}
+
+func (*validateOpListPentestIntegratedResources) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListPentestIntegratedResources) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListPentestIntegratedResourcesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListPentestIntegratedResourcesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListPentestJobs struct {
+}
+
+func (*validateOpListPentestJobs) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListPentestJobs) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListPentestJobsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListPentestJobsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListPentestJobTasks struct {
+}
+
+func (*validateOpListPentestJobTasks) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListPentestJobTasks) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListPentestJobTasksInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListPentestJobTasksInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListPentests struct {
+}
+
+func (*validateOpListPentests) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListPentests) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListPentestsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListPentestsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListPentestThreatModelRuns struct {
+}
+
+func (*validateOpListPentestThreatModelRuns) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListPentestThreatModelRuns) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListPentestThreatModelRunsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListPentestThreatModelRunsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListPentestThreats struct {
+}
+
+func (*validateOpListPentestThreats) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListPentestThreats) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListPentestThreatsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListPentestThreatsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListTagsForResource struct {
 }
 
@@ -785,6 +1185,106 @@ func (m *validateOpStartIntegrationAuthorization) HandleInitialize(ctx context.C
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpStartIntegrationAuthorizationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpStartPentestCodeRemediation struct {
+}
+
+func (*validateOpStartPentestCodeRemediation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartPentestCodeRemediation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartPentestCodeRemediationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartPentestCodeRemediationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpStartPentestJob struct {
+}
+
+func (*validateOpStartPentestJob) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartPentestJob) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartPentestJobInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartPentestJobInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpStartPentestThreatModelRun struct {
+}
+
+func (*validateOpStartPentestThreatModelRun) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartPentestThreatModelRun) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartPentestThreatModelRunInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartPentestThreatModelRunInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpStopPentestJob struct {
+}
+
+func (*validateOpStopPentestJob) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStopPentestJob) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StopPentestJobInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStopPentestJobInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpStopPentestThreatModelRun struct {
+}
+
+func (*validateOpStopPentestThreatModelRun) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStopPentestThreatModelRun) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StopPentestThreatModelRunInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStopPentestThreatModelRunInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -890,6 +1390,66 @@ func (m *validateOpUpdateIntegration) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdatePentestFinding struct {
+}
+
+func (*validateOpUpdatePentestFinding) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdatePentestFinding) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdatePentestFindingInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdatePentestFindingInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdatePentest struct {
+}
+
+func (*validateOpUpdatePentest) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdatePentest) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdatePentestInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdatePentestInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdatePentestIntegratedResources struct {
+}
+
+func (*validateOpUpdatePentestIntegratedResources) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdatePentestIntegratedResources) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdatePentestIntegratedResourcesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdatePentestIntegratedResourcesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateSupplyChainPolicyException struct {
 }
 
@@ -930,8 +1490,80 @@ func (m *validateOpUpdateSupplyChainPolicy) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateTargetDomain struct {
+}
+
+func (*validateOpUpdateTargetDomain) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateTargetDomain) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateTargetDomainInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateTargetDomainInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpVerifyTargetDomain struct {
+}
+
+func (*validateOpVerifyTargetDomain) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpVerifyTargetDomain) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*VerifyTargetDomainInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpVerifyTargetDomainInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 func addOpAssociateCollectorValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssociateCollector{}, middleware.After)
+}
+
+func addOpBatchDeletePentestsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchDeletePentests{}, middleware.After)
+}
+
+func addOpBatchGetPentestFindingsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetPentestFindings{}, middleware.After)
+}
+
+func addOpBatchGetPentestJobsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetPentestJobs{}, middleware.After)
+}
+
+func addOpBatchGetPentestJobTasksValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetPentestJobTasks{}, middleware.After)
+}
+
+func addOpBatchGetPentestsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetPentests{}, middleware.After)
+}
+
+func addOpBatchGetPentestThreatModelRunsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetPentestThreatModelRuns{}, middleware.After)
+}
+
+func addOpBatchGetPentestThreatsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetPentestThreats{}, middleware.After)
+}
+
+func addOpBatchGetTargetDomainsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetTargetDomains{}, middleware.After)
 }
 
 func addOpCreateCodeFindingValidationMiddleware(stack *middleware.Stack) error {
@@ -958,12 +1590,20 @@ func addOpCreatePackageDecisionValidationMiddleware(stack *middleware.Stack) err
 	return stack.Initialize.Add(&validateOpCreatePackageDecision{}, middleware.After)
 }
 
+func addOpCreatePentestValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreatePentest{}, middleware.After)
+}
+
 func addOpCreateSupplyChainPolicyExceptionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateSupplyChainPolicyException{}, middleware.After)
 }
 
 func addOpCreateSupplyChainPolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateSupplyChainPolicy{}, middleware.After)
+}
+
+func addOpCreateTargetDomainValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateTargetDomain{}, middleware.After)
 }
 
 func addOpDeleteCollectorValidationMiddleware(stack *middleware.Stack) error {
@@ -984,6 +1624,10 @@ func addOpDeleteSupplyChainPolicyExceptionValidationMiddleware(stack *middleware
 
 func addOpDeleteSupplyChainPolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteSupplyChainPolicy{}, middleware.After)
+}
+
+func addOpDeleteTargetDomainValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteTargetDomain{}, middleware.After)
 }
 
 func addOpDisassociateCollectorValidationMiddleware(stack *middleware.Stack) error {
@@ -1074,6 +1718,42 @@ func addOpListDecisionEvidenceValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpListDecisionEvidence{}, middleware.After)
 }
 
+func addOpListPentestActorMessagesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListPentestActorMessages{}, middleware.After)
+}
+
+func addOpListPentestDiscoveredEndpointsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListPentestDiscoveredEndpoints{}, middleware.After)
+}
+
+func addOpListPentestFindingsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListPentestFindings{}, middleware.After)
+}
+
+func addOpListPentestIntegratedResourcesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListPentestIntegratedResources{}, middleware.After)
+}
+
+func addOpListPentestJobsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListPentestJobs{}, middleware.After)
+}
+
+func addOpListPentestJobTasksValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListPentestJobTasks{}, middleware.After)
+}
+
+func addOpListPentestsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListPentests{}, middleware.After)
+}
+
+func addOpListPentestThreatModelRunsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListPentestThreatModelRuns{}, middleware.After)
+}
+
+func addOpListPentestThreatsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListPentestThreats{}, middleware.After)
+}
+
 func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListTagsForResource{}, middleware.After)
 }
@@ -1084,6 +1764,26 @@ func addOpPutResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpStartIntegrationAuthorizationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStartIntegrationAuthorization{}, middleware.After)
+}
+
+func addOpStartPentestCodeRemediationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartPentestCodeRemediation{}, middleware.After)
+}
+
+func addOpStartPentestJobValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartPentestJob{}, middleware.After)
+}
+
+func addOpStartPentestThreatModelRunValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartPentestThreatModelRun{}, middleware.After)
+}
+
+func addOpStopPentestJobValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStopPentestJob{}, middleware.After)
+}
+
+func addOpStopPentestThreatModelRunValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStopPentestThreatModelRun{}, middleware.After)
 }
 
 func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
@@ -1106,12 +1806,32 @@ func addOpUpdateIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateIntegration{}, middleware.After)
 }
 
+func addOpUpdatePentestFindingValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdatePentestFinding{}, middleware.After)
+}
+
+func addOpUpdatePentestValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdatePentest{}, middleware.After)
+}
+
+func addOpUpdatePentestIntegratedResourcesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdatePentestIntegratedResources{}, middleware.After)
+}
+
 func addOpUpdateSupplyChainPolicyExceptionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateSupplyChainPolicyException{}, middleware.After)
 }
 
 func addOpUpdateSupplyChainPolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateSupplyChainPolicy{}, middleware.After)
+}
+
+func addOpUpdateTargetDomainValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateTargetDomain{}, middleware.After)
+}
+
+func addOpVerifyTargetDomainValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpVerifyTargetDomain{}, middleware.After)
 }
 
 func validateCondition(v *types.Condition) error {
@@ -1203,6 +1923,11 @@ func validateCreateEnvironmentConfiguration(v *types.CreateEnvironmentConfigurat
 	if v.CodeConfiguration != nil {
 		if err := validateCreateCodeConfiguration(v.CodeConfiguration); err != nil {
 			invalidParams.AddNested("CodeConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.PentestConfiguration != nil {
+		if err := validatePentestConfigurationInput(v.PentestConfiguration); err != nil {
+			invalidParams.AddNested("PentestConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1360,9 +2085,7 @@ func validateGitHubConfiguration(v *types.GitHubConfiguration) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "GitHubConfiguration"}
-	if v.Authorization == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Authorization"))
-	} else if v.Authorization != nil {
+	if v.Authorization != nil {
 		if err := validateGitHubAuthorizationConfiguration(v.Authorization); err != nil {
 			invalidParams.AddNested("Authorization", err.(smithy.InvalidParamsError))
 		}
@@ -1457,6 +2180,306 @@ func validatePackageIdentity(v *types.PackageIdentity) error {
 	}
 	if v.Name == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestAssets(v *types.PentestAssets) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestAssets"}
+	if v.IntegratedRepositories != nil {
+		if err := validatePentestIntegratedRepositoryList(v.IntegratedRepositories); err != nil {
+			invalidParams.AddNested("IntegratedRepositories", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.TrustedCaCertificates != nil {
+		if err := validatePentestTrustedCaCertificateList(v.TrustedCaCertificates); err != nil {
+			invalidParams.AddNested("TrustedCaCertificates", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ClientCertificates != nil {
+		if err := validatePentestClientCertificateList(v.ClientCertificates); err != nil {
+			invalidParams.AddNested("ClientCertificates", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestAwsResources(v *types.PentestAwsResources) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestAwsResources"}
+	if v.Vpcs != nil {
+		if err := validatePentestVpcs(v.Vpcs); err != nil {
+			invalidParams.AddNested("Vpcs", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestClientCertificate(v *types.PentestClientCertificate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestClientCertificate"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.SecretArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecretArn"))
+	}
+	if v.Origins == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Origins"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestClientCertificateList(v []types.PentestClientCertificate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestClientCertificateList"}
+	for i := range v {
+		if err := validatePentestClientCertificate(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestConfigurationInput(v *types.PentestConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestConfigurationInput"}
+	if v.AwsResources != nil {
+		if err := validatePentestAwsResources(v.AwsResources); err != nil {
+			invalidParams.AddNested("AwsResources", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestGitHubRepositoryResource(v *types.PentestGitHubRepositoryResource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestGitHubRepositoryResource"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Owner == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Owner"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestGitLabRepositoryResource(v *types.PentestGitLabRepositoryResource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestGitLabRepositoryResource"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Namespace == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Namespace"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestIntegratedRepository(v *types.PentestIntegratedRepository) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestIntegratedRepository"}
+	if v.IntegrationId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IntegrationId"))
+	}
+	if v.ProviderResourceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ProviderResourceId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestIntegratedRepositoryList(v []types.PentestIntegratedRepository) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestIntegratedRepositoryList"}
+	for i := range v {
+		if err := validatePentestIntegratedRepository(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestIntegratedResource(v types.PentestIntegratedResource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestIntegratedResource"}
+	switch uv := v.(type) {
+	case *types.PentestIntegratedResourceMemberGithubRepository:
+		if err := validatePentestGitHubRepositoryResource(&uv.Value); err != nil {
+			invalidParams.AddNested("[githubRepository]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.PentestIntegratedResourceMemberGitlabRepository:
+		if err := validatePentestGitLabRepositoryResource(&uv.Value); err != nil {
+			invalidParams.AddNested("[gitlabRepository]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestIntegratedResourceInputItem(v *types.PentestIntegratedResourceInputItem) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestIntegratedResourceInputItem"}
+	if v.Resource == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Resource"))
+	} else if v.Resource != nil {
+		if err := validatePentestIntegratedResource(v.Resource); err != nil {
+			invalidParams.AddNested("Resource", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestIntegratedResourceInputItemList(v []types.PentestIntegratedResourceInputItem) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestIntegratedResourceInputItemList"}
+	for i := range v {
+		if err := validatePentestIntegratedResourceInputItem(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestTrustedCaCertificate(v *types.PentestTrustedCaCertificate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestTrustedCaCertificate"}
+	if v.Source == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Source"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestTrustedCaCertificateList(v []types.PentestTrustedCaCertificate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestTrustedCaCertificateList"}
+	for i := range v {
+		if err := validatePentestTrustedCaCertificate(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestVpc(v *types.PentestVpc) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestVpc"}
+	if v.VpcArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VpcArn"))
+	}
+	if v.SecurityGroupArns == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecurityGroupArns"))
+	}
+	if v.SubnetArns == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SubnetArns"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePentestVpcs(v []types.PentestVpc) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PentestVpcs"}
+	for i := range v {
+		if err := validatePentestVpc(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1645,6 +2668,11 @@ func validateUpdateEnvironmentConfiguration(v *types.UpdateEnvironmentConfigurat
 			invalidParams.AddNested("CodeConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.PentestConfiguration != nil {
+		if err := validatePentestConfigurationInput(v.PentestConfiguration); err != nil {
+			invalidParams.AddNested("PentestConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1699,6 +2727,147 @@ func validateOpAssociateCollectorInput(v *AssociateCollectorInput) error {
 	}
 	if v.CollectorDataAccessRoleArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("CollectorDataAccessRoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchDeletePentestsInput(v *BatchDeletePentestsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchDeletePentestsInput"}
+	if v.PentestIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestIds"))
+	}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetPentestFindingsInput(v *BatchGetPentestFindingsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetPentestFindingsInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if v.FindingIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FindingIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetPentestJobsInput(v *BatchGetPentestJobsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetPentestJobsInput"}
+	if v.PentestJobIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestJobIds"))
+	}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetPentestJobTasksInput(v *BatchGetPentestJobTasksInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetPentestJobTasksInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if v.TaskIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TaskIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetPentestsInput(v *BatchGetPentestsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetPentestsInput"}
+	if v.PentestIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestIds"))
+	}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetPentestThreatModelRunsInput(v *BatchGetPentestThreatModelRunsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetPentestThreatModelRunsInput"}
+	if v.PentestThreatModelRunIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestThreatModelRunIds"))
+	}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetPentestThreatsInput(v *BatchGetPentestThreatsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetPentestThreatsInput"}
+	if v.ThreatIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ThreatIds"))
+	}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetTargetDomainsInput(v *BatchGetTargetDomainsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetTargetDomainsInput"}
+	if v.TargetDomainIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetDomainIds"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1814,6 +2983,29 @@ func validateOpCreatePackageDecisionInput(v *CreatePackageDecisionInput) error {
 	}
 }
 
+func validateOpCreatePentestInput(v *CreatePentestInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreatePentestInput"}
+	if v.Title == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Title"))
+	}
+	if v.Assets != nil {
+		if err := validatePentestAssets(v.Assets); err != nil {
+			invalidParams.AddNested("Assets", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateSupplyChainPolicyExceptionInput(v *CreateSupplyChainPolicyExceptionInput) error {
 	if v == nil {
 		return nil
@@ -1844,6 +3036,24 @@ func validateOpCreateSupplyChainPolicyInput(v *CreateSupplyChainPolicyInput) err
 		if err := validateSupplyChainPolicy(v.Policy); err != nil {
 			invalidParams.AddNested("Policy", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateTargetDomainInput(v *CreateTargetDomainInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateTargetDomainInput"}
+	if v.TargetDomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetDomainName"))
+	}
+	if len(v.VerificationMethod) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("VerificationMethod"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1919,6 +3129,21 @@ func validateOpDeleteSupplyChainPolicyInput(v *DeleteSupplyChainPolicyInput) err
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteSupplyChainPolicyInput"}
 	if v.Id == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteTargetDomainInput(v *DeleteTargetDomainInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteTargetDomainInput"}
+	if v.TargetDomainId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetDomainId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2281,6 +3506,162 @@ func validateOpListDecisionEvidenceInput(v *ListDecisionEvidenceInput) error {
 	}
 }
 
+func validateOpListPentestActorMessagesInput(v *ListPentestActorMessagesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListPentestActorMessagesInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if v.PentestId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestId"))
+	}
+	if v.ActorIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ActorIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListPentestDiscoveredEndpointsInput(v *ListPentestDiscoveredEndpointsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListPentestDiscoveredEndpointsInput"}
+	if v.PentestJobId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestJobId"))
+	}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListPentestFindingsInput(v *ListPentestFindingsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListPentestFindingsInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListPentestIntegratedResourcesInput(v *ListPentestIntegratedResourcesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListPentestIntegratedResourcesInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListPentestJobsInput(v *ListPentestJobsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListPentestJobsInput"}
+	if v.PentestId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestId"))
+	}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListPentestJobTasksInput(v *ListPentestJobTasksInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListPentestJobTasksInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if v.PentestJobId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestJobId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListPentestsInput(v *ListPentestsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListPentestsInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListPentestThreatModelRunsInput(v *ListPentestThreatModelRunsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListPentestThreatModelRunsInput"}
+	if v.PentestId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestId"))
+	}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListPentestThreatsInput(v *ListPentestThreatsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListPentestThreatsInput"}
+	if v.PentestThreatModelRunId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestThreatModelRunId"))
+	}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListTagsForResourceInput(v *ListTagsForResourceInput) error {
 	if v == nil {
 		return nil
@@ -2318,6 +3699,99 @@ func validateOpStartIntegrationAuthorizationInput(v *StartIntegrationAuthorizati
 	invalidParams := smithy.InvalidParamsError{Context: "StartIntegrationAuthorizationInput"}
 	if len(v.ProviderType) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("ProviderType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStartPentestCodeRemediationInput(v *StartPentestCodeRemediationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartPentestCodeRemediationInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if v.PentestJobId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestJobId"))
+	}
+	if v.FindingIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FindingIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStartPentestJobInput(v *StartPentestJobInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartPentestJobInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if v.PentestId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStartPentestThreatModelRunInput(v *StartPentestThreatModelRunInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartPentestThreatModelRunInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if v.PentestId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStopPentestJobInput(v *StopPentestJobInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StopPentestJobInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if v.PentestJobId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestJobId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStopPentestThreatModelRunInput(v *StopPentestThreatModelRunInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StopPentestThreatModelRunInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if v.PentestThreatModelRunId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestThreatModelRunId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2424,6 +3898,72 @@ func validateOpUpdateIntegrationInput(v *UpdateIntegrationInput) error {
 	}
 }
 
+func validateOpUpdatePentestFindingInput(v *UpdatePentestFindingInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatePentestFindingInput"}
+	if v.FindingId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FindingId"))
+	}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdatePentestInput(v *UpdatePentestInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatePentestInput"}
+	if v.PentestId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PentestId"))
+	}
+	if v.Assets != nil {
+		if err := validatePentestAssets(v.Assets); err != nil {
+			invalidParams.AddNested("Assets", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdatePentestIntegratedResourcesInput(v *UpdatePentestIntegratedResourcesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatePentestIntegratedResourcesInput"}
+	if v.EnvironmentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnvironmentId"))
+	}
+	if v.IntegrationId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IntegrationId"))
+	}
+	if v.Items == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Items"))
+	} else if v.Items != nil {
+		if err := validatePentestIntegratedResourceInputItemList(v.Items); err != nil {
+			invalidParams.AddNested("Items", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateSupplyChainPolicyExceptionInput(v *UpdateSupplyChainPolicyExceptionInput) error {
 	if v == nil {
 		return nil
@@ -2460,6 +4000,39 @@ func validateOpUpdateSupplyChainPolicyInput(v *UpdateSupplyChainPolicyInput) err
 		if err := validateSupplyChainPolicy(v.Policy); err != nil {
 			invalidParams.AddNested("Policy", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateTargetDomainInput(v *UpdateTargetDomainInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateTargetDomainInput"}
+	if v.TargetDomainId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetDomainId"))
+	}
+	if len(v.VerificationMethod) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("VerificationMethod"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpVerifyTargetDomainInput(v *VerifyTargetDomainInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VerifyTargetDomainInput"}
+	if v.TargetDomainId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetDomainId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

@@ -39,7 +39,8 @@ type ListCostCategoryDefinitionsInput struct {
 	// The date when the cost category was effective.
 	EffectiveOn *string
 
-	// The number of entries a paginated response contains.
+	// The number of entries a paginated response contains. The default is 100. To get
+	// the next page of results, use NextToken .
 	MaxResults *int32
 
 	// The token to retrieve the next set of results. Amazon Web Services provides the
@@ -163,7 +164,8 @@ func (c *Client) addOperationListCostCategoryDefinitionsMiddlewares(stack *middl
 // ListCostCategoryDefinitionsPaginatorOptions is the paginator options for
 // ListCostCategoryDefinitions
 type ListCostCategoryDefinitionsPaginatorOptions struct {
-	// The number of entries a paginated response contains.
+	// The number of entries a paginated response contains. The default is 100. To get
+	// the next page of results, use NextToken .
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

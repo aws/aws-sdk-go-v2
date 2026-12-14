@@ -824,6 +824,28 @@ func (ThirdPartyTelemetrySource) Values() []ThirdPartyTelemetrySource {
 	}
 }
 
+type VPCFlowLogTagFieldResourceType string
+
+// Enum values for VPCFlowLogTagFieldResourceType
+const (
+	VPCFlowLogTagFieldResourceTypeNetworkInterface VPCFlowLogTagFieldResourceType = "network-interface"
+	VPCFlowLogTagFieldResourceTypeInstance         VPCFlowLogTagFieldResourceType = "instance"
+	VPCFlowLogTagFieldResourceTypeAutoScalingGroup VPCFlowLogTagFieldResourceType = "auto-scaling-group"
+)
+
+// Values returns all known values for VPCFlowLogTagFieldResourceType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VPCFlowLogTagFieldResourceType) Values() []VPCFlowLogTagFieldResourceType {
+	return []VPCFlowLogTagFieldResourceType{
+		"network-interface",
+		"instance",
+		"auto-scaling-group",
+	}
+}
+
 type WAFLogType string
 
 // Enum values for WAFLogType

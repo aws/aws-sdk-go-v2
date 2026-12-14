@@ -260,7 +260,7 @@ type MessageReviewHandler struct {
 	// returned content to all users connected to the room. If denied, the message is
 	// not delivered to any user. Default: ALLOW .
 	//
-	// [Service Quotas]: https://docs.aws.amazon.com/ivs/latest/userguide/service-quotas.html
+	// [Service Quotas]: https://docs.aws.amazon.com/ivs/latest/ChatUserGuide/service-quotas.html
 	FallbackResult FallbackResult
 
 	// Identifier of the message review handler. Currently this must be an ARN of a

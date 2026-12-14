@@ -1165,6 +1165,75 @@ func validateContainerAttribute(v *types.ContainerAttribute) error {
 	}
 }
 
+func validateContainerAttributeFilterGroup(v *types.ContainerAttributeFilterGroup) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContainerAttributeFilterGroup"}
+	if v.AttributeFilters != nil {
+		if err := validateContainerAttributePredicates(v.AttributeFilters); err != nil {
+			invalidParams.AddNested("AttributeFilters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContainerAttributeFilterGroups(v []types.ContainerAttributeFilterGroup) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContainerAttributeFilterGroups"}
+	for i := range v {
+		if err := validateContainerAttributeFilterGroup(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContainerAttributePredicate(v *types.ContainerAttributePredicate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContainerAttributePredicate"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContainerAttributePredicates(v []types.ContainerAttributePredicate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContainerAttributePredicates"}
+	for i := range v {
+		if err := validateContainerAttributePredicate(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateContainerAttributes(v []types.ContainerAttribute) error {
 	if v == nil {
 		return nil
@@ -1193,6 +1262,11 @@ func validateContainerMonitoringConfiguration(v *types.ContainerMonitoringConfig
 	if v.AttributeFilters != nil {
 		if err := validateContainerAttributes(v.AttributeFilters); err != nil {
 			invalidParams.AddNested("AttributeFilters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AttributeFilterGroups != nil {
+		if err := validateContainerAttributeFilterGroups(v.AttributeFilterGroups); err != nil {
+			invalidParams.AddNested("AttributeFilterGroups", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

@@ -95,6 +95,10 @@ type GetServiceOutput struct {
 	// The date and time that the service was last updated, in ISO-8601 format.
 	LastUpdatedAt *time.Time
 
+	// The maximum amount of time, in seconds, that a request to the service can take
+	// before VPC Lattice ends it.
+	MaxRequestDurationSeconds *int32
+
 	// The name of the service.
 	Name *string
 
@@ -149,6 +153,9 @@ func (v *GetServiceOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdatedAt != nil {
 		s.WriteTime(schemas.GetServiceResponse_lastUpdatedAt, *v.LastUpdatedAt)
 	}
+	if v.MaxRequestDurationSeconds != nil {
+		s.WriteInt32(schemas.GetServiceResponse_maxRequestDurationSeconds, *v.MaxRequestDurationSeconds)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.GetServiceResponse_name, *v.Name)
 	}
@@ -196,6 +203,9 @@ func (v *GetServiceOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetServiceResponse_lastUpdatedAt:
 			v.LastUpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.GetServiceResponse_lastUpdatedAt, v.LastUpdatedAt)
+		case schemas.GetServiceResponse_maxRequestDurationSeconds:
+			v.MaxRequestDurationSeconds = new(int32)
+			return d.ReadInt32(schemas.GetServiceResponse_maxRequestDurationSeconds, v.MaxRequestDurationSeconds)
 		case schemas.GetServiceResponse_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.GetServiceResponse_name, v.Name)

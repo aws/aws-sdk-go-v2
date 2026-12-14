@@ -1688,6 +1688,11 @@ func validateTelemetryDestinationConfiguration(v *types.TelemetryDestinationConf
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "TelemetryDestinationConfiguration"}
+	if v.VPCFlowLogParameters != nil {
+		if err := validateVPCFlowLogParameters(v.VPCFlowLogParameters); err != nil {
+			invalidParams.AddNested("VPCFlowLogParameters", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.CloudtrailParameters != nil {
 		if err := validateCloudtrailParameters(v.CloudtrailParameters); err != nil {
 			invalidParams.AddNested("CloudtrailParameters", err.(smithy.InvalidParamsError))
@@ -1808,6 +1813,58 @@ func validateTelemetrySourceConfigurationInput(v types.TelemetrySourceConfigurat
 			invalidParams.AddNested("[Azure]", err.(smithy.InvalidParamsError))
 		}
 
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVPCFlowLogParameters(v *types.VPCFlowLogParameters) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VPCFlowLogParameters"}
+	if v.TagFieldSpecifications != nil {
+		if err := validateVPCFlowLogTagFieldSpecifications(v.TagFieldSpecifications); err != nil {
+			invalidParams.AddNested("TagFieldSpecifications", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVPCFlowLogTagFieldSpecification(v *types.VPCFlowLogTagFieldSpecification) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VPCFlowLogTagFieldSpecification"}
+	if len(v.ResourceType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceType"))
+	}
+	if v.TagKeys == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TagKeys"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateVPCFlowLogTagFieldSpecifications(v []types.VPCFlowLogTagFieldSpecification) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "VPCFlowLogTagFieldSpecifications"}
+	for i := range v {
+		if err := validateVPCFlowLogTagFieldSpecification(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

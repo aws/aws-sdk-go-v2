@@ -33,17 +33,17 @@ func (c *Client) GetCodeIssueArtifact(ctx context.Context, params *GetCodeIssueA
 // Specifies the artifact to retrieve.
 type GetCodeIssueArtifactInput struct {
 
-	// The unique identifier of the artifact to retrieve.
+	// The identifier of the artifact.
 	//
 	// This member is required.
 	ArtifactId *string
 
-	// The environment that owns the issue.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string
 
-	// The issue the artifact is attached to.
+	// The identifier of the issue.
 	//
 	// This member is required.
 	IssueId *string
@@ -72,43 +72,40 @@ func (v *GetCodeIssueArtifactInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains the requested artifact and its content.
 type GetCodeIssueArtifactOutput struct {
 
-	// The unique identifier of the artifact.
+	// The identifier of the artifact.
 	//
 	// This member is required.
 	ArtifactId *string
 
-	// Semantic category of the artifact.
+	// The artifact Type.
 	//
 	// This member is required.
 	ArtifactType types.IssueArtifactType
 
-	// The artifact body, projected against the shape defined for its artifactType. A
-	// type with a defined shape is returned as that structure, and anything else
-	// through IssueArtifactBody.raw .
+	// The projected body of an artifact. The active member is selected by the
+	// artifact's artifactType, and for a type that carries more than one payload kind
+	// by the stored content's own discriminator; raw carries content for types with
+	// no defined shape yet and for content that did not match its shape.
 	//
 	// This member is required.
 	Body types.IssueArtifactBody
 
-	// The timestamp when the artifact was created.
+	// The timestamp when the resource was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// MIME type the producer declared for its content.
+	// The media Type.
 	//
 	// This member is required.
 	MediaType *string
 
-	// The agent that produced the artifact.
+	// The producer.
 	//
 	// This member is required.
 	Producer *types.IssueArtifactProducerSummary
 
-	// Producer-defined structured metadata, when the producer supplied any.
-	//
-	// Returned only for an artifactType whose content has no defined shape, so that
-	// the artifact stays inspectable. For an artifactType with a defined shape, body
-	// carries the content and this member is omitted.
+	// The metadata.
 	Metadata document.Interface
 
 	// Metadata pertaining to the operation's result.

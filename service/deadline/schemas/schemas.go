@@ -182,6 +182,7 @@ var eSUVT,
 	eQHAT,
 	e9bhq, e5o9m, eQENq,
 	e8fg3, ez36d,
+	edKZY, ejPEv,
 	eiw9R,
 	evGd1, eZsO3,
 	eKm1p,
@@ -202,6 +203,7 @@ var eSUVT,
 	eHo6E, e5y4w, emAVm,
 	eVJ9F, eJAkA, eY9GP, eKphX,
 	exzzn, eFo5q, eBawt, e1r5W, estDp,
+	eWIKK,
 	eXyPp, eJYGm,
 	ek92T, e6AnK,
 	ewfxv, eogws, e9BlA, eFQ6T, emJoy, eppRe,
@@ -355,7 +357,7 @@ var eSUVT,
 	e1aPy,
 	e9OG1,
 	ehGJB, eHRe8, e2BJo,
-	eUWee, ewz2n, exjNy, e6WoI, ewoBA,
+	eUWee, ewz2n, exjNy, e6WoI, ewoBA, ekZQZ,
 	eXW48,
 	eKj5w,
 	ev5Zx,
@@ -376,7 +378,7 @@ var eSUVT,
 	e6Dlt, ef53R, eig7x,
 	eIqE5, euT6h, eR57O, eFbON,
 	eROGr, er5GT,
-	ePVkv, eTgAu, exVn9,
+	ePVkv, eTgAu, exVn9, eq0OL,
 	eNWtx, eyhPX, efByK,
 	e9KFk,
 	eDVXE,
@@ -447,6 +449,8 @@ var eSUVT,
 	eQb6q, e6ewh,
 	elp2h, ehoYZ, eqXxu, e3zTX, eLeFF, evwz2, e5ETb, eJSMn, eYbpG, eVjiN, e9U53, e0qzl, eg7uF,
 	ezXMM,
+	eesoT, eEode,
+	eGc0g, eMjhJ,
 	edMEm, eCaiU,
 	ehezb,
 	eEW8R,
@@ -496,6 +500,10 @@ var eSUVT,
 	e55aD, evF2C, eSp1S,
 	eurls,
 	esvEb,
+	eGqHZ, egKSa, ej5Lq, eyD3m,
+	etQzp, ePKCH,
+	eThEc, eEquB,
+	ejFLu, eao08,
 	eiixq, edqjK,
 	eSKtp,
 	evunP, ezfzD, eZmpz, eG52Y, eWW82,
@@ -529,7 +537,7 @@ var eSUVT,
 	eUtfC, eLJFp,
 	eQ9wZ,
 	eyMnj, eVdz7, eBFxL, eyGdT,
-	erolD, eRbqA, e2ZW0, etWpO, eExDI, eWl9l, eAnDd,
+	erolD, eRbqA, e2ZW0, etWpO, eExDI, eWl9l, eAnDd, eL7cL,
 	eSRXj, eNo6B, eje7J, e2n16, eb7QZ, ekslZ, eKwUV, eb8r3, eeHlC, el3Pc, exs6Z, epkZw,
 	eg3sM, exNi7,
 	eQDpR,
@@ -562,7 +570,7 @@ var eSUVT,
 	eUAS0, e3j2g, eDAXC,
 	e3YzQ,
 	ee46c,
-	e2fxg, e4xT8, eK0MK, ez3La, e4fMN, e15xz, eOzKP, eMNgx, e86ua, efOkE, ePb3y, exlUP, eKWz4, ehbie,
+	e2fxg, e4xT8, eK0MK, ez3La, e4fMN, e15xz, eOzKP, eMNgx, e86ua, efOkE, ePb3y, exlUP, eKWz4, ehbie, eBBHR,
 	e6B7k, edoqH,
 	eogjN, euiKn, ev0He, eXYwP, eS8wn,
 	ebS30,
@@ -644,7 +652,7 @@ var eSUVT,
 	eBadm,
 	e0vDA,
 	evDJJ, eyFti,
-	estYb, eLSbz, eShZo, eY2VN, eXfSI, eCztv, ep8oJ, eZGvY,
+	estYb, eLSbz, eShZo, eY2VN, eXfSI, eCztv, ep8oJ, eZGvY, etuXQ,
 	esftC, ebUIO, eNEXe, eQXpb, eQYMJ,
 	e6RFO, eFhJK,
 	ez04v, e6f5O,
@@ -1074,6 +1082,7 @@ var irhKV = n("AccessDeniedException")
 var iQHAT = n("AccessKeyId")
 var i9bhq = n("AcquiredLimit")
 var i8fg3 = n("AcquiredLimits")
+var idKZY = n("AdditionalFleetRegions")
 var iiw9R = n("AggregationId")
 var ivGd1 = n("AllowedStorageProfileIds")
 var iKm1p = n("AmountCapabilityName")
@@ -1094,6 +1103,7 @@ var i5bNQ = n("AttributeCapabilityValuesList")
 var iHo6E = n("AutoScalingMode")
 var iVJ9F = n("AutoScalingStatus")
 var ixzzn = n("AwsCredentials")
+var iWIKK = n("AwsRegion")
 var iXyPp = n("BatchGetJobEntityErrors")
 var ik92T = n("BatchGetJobEntityList")
 var iwfxv = n("BatchGetJobError")
@@ -1339,6 +1349,8 @@ var iRfOj = n("MonitorId")
 var iQb6q = n("MonitorSummaries")
 var ilp2h = n("MonitorSummary")
 var izXMM = n("MountPath")
+var iesoT = n("MultiRegionConfiguration")
+var iGc0g = n("MultiRegionJobAttachmentSettings")
 var idMEm = n("NestedIntStringList")
 var ihezb = n("NextItemOffset")
 var iEW8R = n("NextToken")
@@ -1388,6 +1400,10 @@ var iYm8Q = n("QueueSummary")
 var i55aD = n("RangeConstraint")
 var iurls = n("RangeExprString")
 var isvEb = n("Region")
+var iGqHZ = n("RegionalJobAttachmentSetting")
+var itQzp = n("RegionalJobAttachmentSettings")
+var iThEc = n("RegionConfiguration")
+var ijFLu = n("RegionSelectionConfiguration")
 var iiixq = n("RequiredFileSystemLocationNames")
 var iSKtp = n("ResourceName")
 var ivunP = n("ResourceNotFoundException")
@@ -2249,6 +2265,7 @@ var mkJQx = l(&s9FLQ)
 var mrhKV = l(&seVOu, &sjR2x)
 var m9bhq = l(&s5o9m, &sQENq)
 var m8fg3 = l(&sz36d)
+var mdKZY = l(&sjPEv)
 var mvGd1 = l(&sZsO3)
 var m9VtI = l(&saSAZ)
 var mH0MA = l(&sSOgh)
@@ -2389,7 +2406,7 @@ var mdBhK = l(&sZOsj)
 var mpZHM = l(&sIeQH, &s2ubc, &sOIaO, &slYh8)
 var m2ICY = l(&sD4X4, &sUDOw)
 var mhGJB = l(&sHRe8, &s2BJo)
-var mUWee = l(&swz2n, &sxjNy, &s6WoI, &swoBA)
+var mUWee = l(&swz2n, &sxjNy, &s6WoI, &swoBA, &skZQZ)
 var mCUYX = l(&slpfO)
 var mZcOk = l(&sDiXP, &sFtb8)
 var mhxh7 = l(&ssqSF)
@@ -2400,7 +2417,7 @@ var mb3uK = l(&sXkaX)
 var m6Dlt = l(&sf53R, &sig7x)
 var mIqE5 = l(&suT6h, &sR57O, &sFbON)
 var mROGr = l(&sr5GT)
-var mPVkv = l(&sTgAu, &sxVn9)
+var mPVkv = l(&sTgAu, &sxVn9, &sq0OL)
 var mNWtx = l(&syhPX, &sfByK)
 var mt1Ng = lh(&ht1Ng, &sUbxh, &sY93D, &sngLJ, &sotQH, &syftM, &slvRZ, &sIV7c, &s1QhJ, &sXygd)
 var mCzBz = l(&ssQdt, &sgPau, &sEKh1)
@@ -2446,6 +2463,8 @@ var mVtKD = l(&sjF1o, &sbU0h, &sTGmg, &s2aft)
 var m0xRe = l(&saefr)
 var mQb6q = l(&s6ewh)
 var mlp2h = lh(&hlp2h, &shoYZ, &sqXxu, &s3zTX, &sLeFF, &svwz2, &s5ETb, &sJSMn, &sYbpG, &sVjiN, &s9U53, &s0qzl, &sg7uF)
+var mesoT = l(&sEode)
+var mGc0g = l(&sMjhJ)
 var mdMEm = l(&sCaiU)
 var moAUS = l(&skAmP)
 var mjs1S = l(&s5nAE)
@@ -2477,6 +2496,10 @@ var mTJT5 = l(&sGpun, &sOA0T, &s3q0P)
 var mm6ej = l(&sB9oi)
 var mYm8Q = lh(&hYm8Q, &sONOF, &smIAX, &sCxgx, &sTSt3, &sy1Qz, &spI5L, &sUIYB, &sXbN5, &sBlrK, &sK0Cf)
 var m55aD = l(&svF2C, &sSp1S)
+var mGqHZ = l(&sgKSa, &sj5Lq, &syD3m)
+var mtQzp = l(&sPKCH)
+var mThEc = l(&sEquB)
+var mjFLu = l(&sao08)
 var miixq = l(&sdqjK)
 var mvunP = l(&szfzD, &sZmpz, &sG52Y, &sWW82)
 var mFq6O = l(&sJQjI, &s0qDB, &sEXov)
@@ -2495,7 +2518,7 @@ var m0Rhf = l(&swqjS, &sTVo5)
 var mVMUc = l(&snor9, &sKnKj)
 var mUtfC = l(&sLJFp)
 var myMnj = l(&sVdz7, &sBFxL, &syGdT)
-var mrolD = l(&sRbqA, &s2ZW0, &stWpO, &sExDI, &sWl9l, &sAnDd)
+var mrolD = l(&sRbqA, &s2ZW0, &stWpO, &sExDI, &sWl9l, &sAnDd, &sL7cL)
 var mSRXj = lh(&hSRXj, &sNo6B, &sje7J, &s2n16, &sb7QZ, &skslZ, &sKwUV, &sb8r3, &seHlC, &sl3Pc, &sxs6Z, &spkZw)
 var mg3sM = l(&sxNi7)
 var mPq9L = l(&sKG9o, &sim63)
@@ -2516,7 +2539,7 @@ var m1lrN = l(&sgUqk)
 var musPe = lh(&husPe, &sy2mY, &scOdk, &sdmXF, &s5PZ8, &ss6kx, &sJgjl, &sF3k7, &s1Zqf, &s04lG)
 var mWNFl = l(&sLmP8, &swZJE)
 var mUAS0 = l(&s3j2g, &sDAXC)
-var m2fxg = lh(&h2fxg, &s4xT8, &sK0MK, &sz3La, &s4fMN, &s15xz, &sOzKP, &sMNgx, &s86ua, &sfOkE, &sPb3y, &sxlUP, &sKWz4, &shbie)
+var m2fxg = lh(&h2fxg, &s4xT8, &sK0MK, &sz3La, &s4fMN, &s15xz, &sOzKP, &sMNgx, &s86ua, &sfOkE, &sPb3y, &sxlUP, &sKWz4, &shbie, &sBBHR)
 var m6B7k = l(&sdoqH)
 var mogjN = l(&suiKn, &sv0He, &sXYwP, &sS8wn)
 var mLxjY = l(&swMS3)
@@ -2576,7 +2599,7 @@ var mkXiA = l(&sskY7)
 var meZ9v = l(&sJ6Ir, &sDU15, &sWkaZ)
 var mf6mg = l(&sxrIq, &sx2qD, &sgaO1)
 var mvDJJ = l(&syFti)
-var mstYb = l(&sLSbz, &sShZo, &sY2VN, &sXfSI, &sCztv, &sp8oJ, &sZGvY)
+var mstYb = l(&sLSbz, &sShZo, &sY2VN, &sXfSI, &sCztv, &sp8oJ, &sZGvY, &stuXQ)
 var msftC = l(&sbUIO, &sNEXe, &sQXpb, &sQYMJ)
 var m6RFO = l(&sFhJK)
 var mz04v = l(&s6f5O)
@@ -2907,7 +2930,7 @@ var husPe = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 0, 0, 3, 0, 0, 0,
 }}
 var h2fxg = smithy.MemberHash{Seed: 11, Slots: []uint16{
-	2, 0, 7, 9, 0, 0, 0, 0, 12, 11, 6, 0, 0, 0, 0, 1, 13, 5, 0, 3, 0, 0, 0, 10,
+	2, 0, 7, 9, 0, 0, 0, 0, 12, 11, 6, 0, 0, 0, 0, 1, 13, 5, 14, 3, 0, 0, 0, 10,
 	8, 0, 0, 0, 0, 4, 0, 0,
 }}
 var hS7bU = smithy.MemberHash{Seed: 21, Slots: []uint16{
@@ -3192,6 +3215,8 @@ var s5o9m = f("limitId", &iaYcd, nil, nil, ks, &e5o9m)
 var sQENq = f("count", &im5hA, nil, nil, ki, &eQENq)
 var s8fg3 = s(&i8fg3, &m8fg3, nil, kL, &e8fg3)
 var sz36d = f("member", &i9bhq, &m9bhq, nil, kT, &ez36d)
+var sdKZY = s(&idKZY, &mdKZY, nil, kL, &edKZY)
+var sjPEv = f("member", &iThEc, &mThEc, nil, kT, &ejPEv)
 var siw9R = s(&iiw9R, nil, nil, ks, &eiw9R)
 var svGd1 = s(&ivGd1, &mvGd1, nil, kL, &evGd1)
 var sZsO3 = f("member", &iWJmw, nil, nil, ks, &eZsO3)
@@ -3245,6 +3270,7 @@ var sFo5q = f("accessKeyId", &iQHAT, nil, &t130, ks, &eFo5q)
 var sBawt = f("secretAccessKey", &iqZua, nil, &t130, ks, &eBawt)
 var s1r5W = f("sessionToken", &i0Oh5, nil, &t130, ks, &e1r5W)
 var sstDp = f("expiration", &inIVj, nil, &t131, kt, &estDp)
+var sWIKK = s(&iWIKK, nil, nil, ks, &eWIKK)
 var sXyPp = s(&iXyPp, &mXyPp, nil, kL, &eXyPp)
 var sJYGm = f("member", &ipZHM, &mpZHM, nil, kU, &eJYGm)
 var sk92T = s(&ik92T, &mk92T, nil, kL, &ek92T)
@@ -3849,6 +3875,7 @@ var swz2n = f("ipAddresses", &ieBQb, &meBQb, nil, kT, &ewz2n)
 var sxjNy = f("hostName", &i9OG1, nil, nil, ks, &exjNy)
 var s6WoI = f("ec2InstanceArn", &iLdlk, nil, nil, ks, &e6WoI)
 var swoBA = f("ec2InstanceType", &inZp0, nil, nil, ks, &ewoBA)
+var skZQZ = f("region", &iWIKK, nil, nil, ks, &ekZQZ)
 var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
 var sKj5w = s(&iKj5w, nil, nil, ks, &eKj5w)
 var sv5Zx = s(&iv5Zx, nil, nil, ks, &ev5Zx)
@@ -3887,6 +3914,7 @@ var sr5GT = f("jobId", &i00Ac, nil, nil, ks, &er5GT)
 var sPVkv = s(&iPVkv, &mPVkv, nil, kT, &ePVkv)
 var sTgAu = f("s3BucketName", &ioY9E, nil, nil, ks, &eTgAu)
 var sxVn9 = f("rootPrefix", &iHwmy, nil, nil, ks, &exVn9)
+var sq0OL = f("multiRegionSettings", &iGc0g, &mGc0g, nil, kT, &eq0OL)
 var sNWtx = s(&iNWtx, &mNWtx, nil, ke, &eNWtx)
 var syhPX = f("COPIED", &pUnit, nil, nil, kT, &eyhPX)
 var sfByK = f("VIRTUAL", &pUnit, nil, nil, kT, &efByK)
@@ -4147,6 +4175,10 @@ var s9U53 = f("createdBy", &iwEVg, nil, nil, ks, &e9U53)
 var s0qzl = f("updatedAt", &iN0WB, nil, &t132, kt, &e0qzl)
 var sg7uF = f("updatedBy", &ixlrl, nil, nil, ks, &eg7uF)
 var szXMM = s(&izXMM, nil, nil, ks, &ezXMM)
+var sesoT = s(&iesoT, &mesoT, nil, kU, &eesoT)
+var sEode = f("regionSelection", &ijFLu, &mjFLu, nil, kT, &eEode)
+var sGc0g = s(&iGc0g, &mGc0g, nil, kT, &eGc0g)
+var sMjhJ = f("regions", &itQzp, &mtQzp, nil, kL, &eMjhJ)
 var sdMEm = s(&idMEm, &mdMEm, nil, kL, &edMEm)
 var sCaiU = f("member", &iGS9B, nil, nil, ks, &eCaiU)
 var shezb = s(&ihezb, nil, nil, ki, &ehezb)
@@ -4280,6 +4312,16 @@ var svF2C = f("CONTIGUOUS", &pUnit, nil, nil, kT, &evF2C)
 var sSp1S = f("NONCONTIGUOUS", &pUnit, nil, nil, kT, &eSp1S)
 var surls = s(&iurls, nil, nil, ks, &eurls)
 var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var sGqHZ = s(&iGqHZ, &mGqHZ, nil, kT, &eGqHZ)
+var sgKSa = f("region", &iWIKK, nil, nil, ks, &egKSa)
+var sj5Lq = f("s3BucketName", &ioY9E, nil, nil, ks, &ej5Lq)
+var syD3m = f("rootPrefix", &iHwmy, nil, nil, ks, &eyD3m)
+var stQzp = s(&itQzp, &mtQzp, nil, kL, &etQzp)
+var sPKCH = f("member", &iGqHZ, &mGqHZ, nil, kT, &ePKCH)
+var sThEc = s(&iThEc, &mThEc, nil, kT, &eThEc)
+var sEquB = f("region", &iWIKK, nil, nil, ks, &eEquB)
+var sjFLu = s(&ijFLu, &mjFLu, nil, kT, &ejFLu)
+var sao08 = f("regions", &idKZY, &mdKZY, nil, kL, &eao08)
 var siixq = s(&iiixq, &miixq, nil, kL, &eiixq)
 var sdqjK = f("member", &i1WmU, nil, nil, ks, &edqjK)
 var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
@@ -4359,6 +4401,7 @@ var stWpO = f("vpcConfiguration", &iMaPT, &mMaPT, nil, kT, &etWpO)
 var sExDI = f("storageProfileId", &iWJmw, nil, nil, ks, &eExDI)
 var sWl9l = f("persistentVolumeConfiguration", &i3Jt1, &m3Jt1, nil, kT, &eWl9l)
 var sAnDd = f("autoScalingConfiguration", &iyMnj, &myMnj, nil, kT, &eAnDd)
+var sL7cL = f("multiRegionConfiguration", &iesoT, &mesoT, nil, kU, &eL7cL)
 var sSRXj = s(&iSRXj, &mSRXj, nil, kT, &eSRXj)
 var sNo6B = f("vCpuCount", &iUzMX, &mUzMX, nil, kT, &eNo6B)
 var sje7J = f("memoryMiB", &iI0tk, &mI0tk, nil, kT, &eje7J)
@@ -4486,6 +4529,7 @@ var sPb3y = f("costInUsd", &iogjN, &mogjN, nil, kT, &ePb3y)
 var sxlUP = f("runtimeInSeconds", &iogjN, &mogjN, nil, kT, &exlUP)
 var sKWz4 = f("aggregationStartTime", &inIVj, nil, &t131, kt, &eKWz4)
 var shbie = f("aggregationEndTime", &inIVj, nil, &t131, kt, &ehbie)
+var sBBHR = f("region", &iWIKK, nil, nil, ks, &eBBHR)
 var s6B7k = s(&i6B7k, &m6B7k, nil, kL, &e6B7k)
 var sdoqH = f("member", &i2fxg, &m2fxg, nil, kT, &edoqH)
 var sogjN = s(&iogjN, &mogjN, nil, kT, &eogjN)
@@ -4780,6 +4824,7 @@ var sXfSI = f("USER_ID", &pUnit, nil, nil, kT, &eXfSI)
 var sCztv = f("USAGE_TYPE", &pUnit, nil, nil, kT, &eCztv)
 var sp8oJ = f("INSTANCE_TYPE", &pUnit, nil, nil, kT, &ep8oJ)
 var sZGvY = f("LICENSE_PRODUCT", &pUnit, nil, nil, kT, &eZGvY)
+var stuXQ = f("REGION", &pUnit, nil, nil, kT, &etuXQ)
 var ssftC = s(&isftC, &msftC, nil, ke, &esftC)
 var sbUIO = f("SUM", &pUnit, nil, nil, kT, &ebUIO)
 var sNEXe = f("MIN", &pUnit, nil, nil, kT, &eNEXe)
@@ -6348,6 +6393,9 @@ var AcquiredLimit_count = &sQENq
 var _AcquiredLimits = &s8fg3
 var _AcquiredLimits_member = &sz36d
 
+var _AdditionalFleetRegions = &sdKZY
+var _AdditionalFleetRegions_member = &sjPEv
+
 var _AggregationId = &siw9R
 
 var _AllowedStorageProfileIds = &svGd1
@@ -6420,6 +6468,8 @@ var AwsCredentials_accessKeyId = &sFo5q
 var AwsCredentials_secretAccessKey = &sBawt
 var AwsCredentials_sessionToken = &s1r5W
 var AwsCredentials_expiration = &sstDp
+
+var _AwsRegion = &sWIKK
 
 var _BatchGetJobEntityErrors = &sXyPp
 var _BatchGetJobEntityErrors_member = &sJYGm
@@ -7178,6 +7228,7 @@ var HostPropertiesResponse_ipAddresses = &swz2n
 var HostPropertiesResponse_hostName = &sxjNy
 var HostPropertiesResponse_ec2InstanceArn = &s6WoI
 var HostPropertiesResponse_ec2InstanceType = &swoBA
+var HostPropertiesResponse_region = &skZQZ
 
 var _IamRoleArn = &sXW48
 
@@ -7237,6 +7288,7 @@ var JobAttachmentDetailsIdentifiers_jobId = &sr5GT
 var JobAttachmentSettings = &sPVkv
 var JobAttachmentSettings_s3BucketName = &sTgAu
 var JobAttachmentSettings_rootPrefix = &sxVn9
+var JobAttachmentSettings_multiRegionSettings = &sq0OL
 
 var JobAttachmentsFileSystem = &sNWtx
 var JobAttachmentsFileSystem_COPIED = &syhPX
@@ -7568,6 +7620,12 @@ var MonitorSummary_updatedBy = &sg7uF
 
 var _MountPath = &szXMM
 
+var MultiRegionConfiguration = &sesoT
+var MultiRegionConfiguration_regionSelection = &sEode
+
+var MultiRegionJobAttachmentSettings = &sGc0g
+var MultiRegionJobAttachmentSettings_regions = &sMjhJ
+
 var _NestedIntStringList = &sdMEm
 var _NestedIntStringList_member = &sCaiU
 
@@ -7750,6 +7808,20 @@ var _RangeExprString = &surls
 
 var _Region = &ssvEb
 
+var RegionalJobAttachmentSetting = &sGqHZ
+var RegionalJobAttachmentSetting_region = &sgKSa
+var RegionalJobAttachmentSetting_s3BucketName = &sj5Lq
+var RegionalJobAttachmentSetting_rootPrefix = &syD3m
+
+var _RegionalJobAttachmentSettings = &stQzp
+var _RegionalJobAttachmentSettings_member = &sPKCH
+
+var RegionConfiguration = &sThEc
+var RegionConfiguration_region = &sEquB
+
+var RegionSelectionConfiguration = &sjFLu
+var RegionSelectionConfiguration_regions = &sao08
+
 var _RequiredFileSystemLocationNames = &siixq
 var _RequiredFileSystemLocationNames_member = &sdqjK
 
@@ -7862,6 +7934,7 @@ var ServiceManagedEc2FleetConfiguration_vpcConfiguration = &stWpO
 var ServiceManagedEc2FleetConfiguration_storageProfileId = &sExDI
 var ServiceManagedEc2FleetConfiguration_persistentVolumeConfiguration = &sWl9l
 var ServiceManagedEc2FleetConfiguration_autoScalingConfiguration = &sAnDd
+var ServiceManagedEc2FleetConfiguration_multiRegionConfiguration = &sL7cL
 
 var ServiceManagedEc2InstanceCapabilities = &sSRXj
 var ServiceManagedEc2InstanceCapabilities_vCpuCount = &sNo6B
@@ -8022,6 +8095,7 @@ var Statistics_costInUsd = &sPb3y
 var Statistics_runtimeInSeconds = &sxlUP
 var Statistics_aggregationStartTime = &sKWz4
 var Statistics_aggregationEndTime = &shbie
+var Statistics_region = &sBBHR
 
 var _StatisticsList = &s6B7k
 var _StatisticsList_member = &sdoqH
@@ -8398,6 +8472,7 @@ var UsageGroupByField_USER_ID = &sXfSI
 var UsageGroupByField_USAGE_TYPE = &sCztv
 var UsageGroupByField_INSTANCE_TYPE = &sp8oJ
 var UsageGroupByField_LICENSE_PRODUCT = &sZGvY
+var UsageGroupByField_REGION = &stuXQ
 
 var UsageStatistic = &ssftC
 var UsageStatistic_SUM = &sbUIO

@@ -412,11 +412,11 @@ var e4krf,
 	euUuf, eHbll, edX66,
 	exWTX, eDLov, ebfbq,
 	e1a89, ebg3m,
-	eiZcg, euMKs, eStyJ, esd8n, eA3V5, e74Vq, euqbf, e7CAn, evdF7, eZ6g8, eTlSj, eiacN, eKApY, efF13, eQmhC, eh5kN, eOiSX, eM2fv, eQwzG, eg1HZ, eGci4, eiWby, e8jOP, e4xCk, efqkw, er8CM, eVGqP, eUubw, elQy9, eklsU, ePtmQ, eUSSb, eGahR, ePW6I, eMizv, ejPZ3, eqCJJ, eJWPN, eRbnX, ePzJe, exbWp, e64ET, e36Hq, eYyik, e6WJq, e0qKa, exGTL, e018m, eY5Tq, edlar, eab4L, ezsuu, e5yQ3, eZWNS, emg1L, epAaC, eB3NS, e76U3, erir4, eiRcP, e5YvN,
+	eiZcg, euMKs, eStyJ, esd8n, eA3V5, e74Vq, euqbf, e7CAn, evdF7, eZ6g8, eTlSj, eiacN, eKApY, efF13, eQmhC, eh5kN, eOiSX, eM2fv, eQwzG, eg1HZ, eGci4, eiWby, e8jOP, e4xCk, efqkw, er8CM, eVGqP, eUubw, elQy9, eklsU, ePtmQ, eUSSb, eGahR, ePW6I, eMizv, ejPZ3, eqCJJ, eJWPN, eRbnX, ePzJe, exbWp, e64ET, e36Hq, eYyik, e6WJq, e0qKa, exGTL, e018m, eY5Tq, edlar, eab4L, ezsuu, e5yQ3, eZWNS, emg1L, epAaC, eB3NS, e76U3, erir4, eiRcP, e5YvN, eI7r5,
 	e3uEE, eLD85, eEmXV,
 	eESWe, eGIzm, eI4dT, eR8Ia, enZYw,
 	eNIX4, ej1ps, e7A84,
-	eIfkW, eYVQe, eacMn, e9kHu, eJrwr, eq45C, e4sGM, ePIid, eITSh, eiFfJ, eKQTo, eqCxA, eWCXZ, eD5Cd, eaD5M, eJeLu, eSyYa, e6a0Q, exO59, eJrQu, e3hYP, eDU9x, efajo,
+	eIfkW, eYVQe, eacMn, e9kHu, eJrwr, eq45C, e4sGM, ePIid, eITSh, eiFfJ, eKQTo, eqCxA, eWCXZ, eD5Cd, eaD5M, eJeLu, eSyYa, e6a0Q, exO59, eJrQu, e3hYP, eDU9x, efajo, eBFQJ,
 	eR8DQ, e31Uq,
 	e2vzz, ejQvU,
 	exzji, edSzI, ezkzU, eQfKF,
@@ -1608,11 +1608,11 @@ var mZywp = l(&sUZ8P, &sBS1V)
 var muUuf = l(&sHbll, &sdX66)
 var mxWTX = l(&sDLov, &sbfbq)
 var m1a89 = l(&sbg3m)
-var miZcg = lh(&hiZcg, &suMKs, &sStyJ, &ssd8n, &sA3V5, &s74Vq, &suqbf, &s7CAn, &svdF7, &sZ6g8, &sTlSj, &siacN, &sKApY, &sfF13, &sQmhC, &sh5kN, &sOiSX, &sM2fv, &sQwzG, &sg1HZ, &sGci4, &siWby, &s8jOP, &s4xCk, &sfqkw, &sr8CM, &sVGqP, &sUubw, &slQy9, &sklsU, &sPtmQ, &sUSSb, &sGahR, &sPW6I, &sMizv, &sjPZ3, &sqCJJ, &sJWPN, &sRbnX, &sPzJe, &sxbWp, &s64ET, &s36Hq, &sYyik, &s6WJq, &s0qKa, &sxGTL, &s018m, &sY5Tq, &sdlar, &sab4L, &szsuu, &s5yQ3, &sZWNS, &smg1L, &spAaC, &sB3NS, &s76U3, &srir4, &siRcP, &s5YvN)
+var miZcg = lh(&hiZcg, &suMKs, &sStyJ, &ssd8n, &sA3V5, &s74Vq, &suqbf, &s7CAn, &svdF7, &sZ6g8, &sTlSj, &siacN, &sKApY, &sfF13, &sQmhC, &sh5kN, &sOiSX, &sM2fv, &sQwzG, &sg1HZ, &sGci4, &siWby, &s8jOP, &s4xCk, &sfqkw, &sr8CM, &sVGqP, &sUubw, &slQy9, &sklsU, &sPtmQ, &sUSSb, &sGahR, &sPW6I, &sMizv, &sjPZ3, &sqCJJ, &sJWPN, &sRbnX, &sPzJe, &sxbWp, &s64ET, &s36Hq, &sYyik, &s6WJq, &s0qKa, &sxGTL, &s018m, &sY5Tq, &sdlar, &sab4L, &szsuu, &s5yQ3, &sZWNS, &smg1L, &spAaC, &sB3NS, &s76U3, &srir4, &siRcP, &s5YvN, &sI7r5)
 var m3uEE = l(&sLD85, &sEmXV)
 var mESWe = l(&sGIzm, &sI4dT, &sR8Ia, &snZYw)
 var mNIX4 = l(&sj1ps, &s7A84)
-var mIfkW = lh(&hIfkW, &sYVQe, &sacMn, &s9kHu, &sJrwr, &sq45C, &s4sGM, &sPIid, &sITSh, &siFfJ, &sKQTo, &sqCxA, &sWCXZ, &sD5Cd, &saD5M, &sJeLu, &sSyYa, &s6a0Q, &sxO59, &sJrQu, &s3hYP, &sDU9x, &sfajo)
+var mIfkW = lh(&hIfkW, &sYVQe, &sacMn, &s9kHu, &sJrwr, &sq45C, &s4sGM, &sPIid, &sITSh, &siFfJ, &sKQTo, &sqCxA, &sWCXZ, &sD5Cd, &saD5M, &sJeLu, &sSyYa, &s6a0Q, &sxO59, &sJrQu, &s3hYP, &sDU9x, &sfajo, &sBFQJ)
 var mR8DQ = l(&s31Uq)
 var m2vzz = l(&sjQvU)
 var mxzji = l(&sdSzI, &szkzU, &sQfKF)
@@ -1842,23 +1842,23 @@ var hXj54 = smithy.MemberHash{Seed: 73, Slots: []uint16{
 	9, 14, 0, 0, 8, 0, 0, 0, 0, 13, 0, 6, 10, 0, 0, 0, 3, 0, 15, 0, 12, 2, 1, 0,
 	0, 0, 0, 11, 5, 0, 4, 7,
 }}
-var hiZcg = smithy.MemberHash{Seed: 3495, Slots: []uint16{
-	0, 28, 24, 35, 0, 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 12, 42, 0, 0, 0, 0, 34,
-	0, 0, 8, 0, 38, 46, 0, 0, 11, 23, 0, 0, 0, 0, 0, 37, 43, 7, 58, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 39, 0, 0, 0, 0, 0, 0, 0, 0, 25, 16, 0, 31, 0,
-	0, 32, 60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 0, 0, 26, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 52, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 2, 0,
-	0, 33, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 57, 30, 0, 0, 59, 0,
-	0, 45, 0, 36, 0, 0, 0, 0, 0, 0, 0, 44, 15, 6, 18, 0, 0, 22, 17, 0, 0, 0, 0, 0,
-	13, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 55, 0, 56, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 54, 0, 0, 3, 0, 27, 0, 0, 20, 0, 0, 40, 51,
-	21, 41, 47, 0, 0, 0, 9, 0, 0, 1, 0, 4, 14, 0, 0, 0, 0, 0, 0, 19, 0, 0, 0, 50,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+var hiZcg = smithy.MemberHash{Seed: 3894, Slots: []uint16{
+	0, 0, 0, 0, 0, 17, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 0, 0, 0, 0, 0, 0,
+	14, 8, 0, 3, 38, 0, 0, 0, 0, 0, 0, 0, 0, 23, 0, 52, 46, 0, 0, 0, 59, 0, 0, 5,
+	0, 0, 0, 0, 0, 0, 35, 54, 0, 9, 13, 18, 0, 0, 0, 0, 0, 0, 39, 31, 0, 0, 0, 43,
+	0, 15, 0, 0, 0, 0, 0, 0, 0, 42, 0, 0, 0, 19, 34, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	58, 0, 0, 6, 0, 4, 51, 12, 0, 0, 0, 0, 0, 0, 26, 0, 0, 49, 0, 0, 47, 28, 11, 0,
+	0, 0, 0, 0, 0, 0, 0, 48, 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 24, 7, 0,
+	0, 0, 0, 40, 37, 0, 0, 0, 20, 0, 0, 0, 56, 50, 0, 57, 0, 22, 0, 0, 0, 0, 0, 0,
+	0, 0, 2, 0, 25, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 61, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 30, 0, 0, 0, 0, 0, 21, 0, 0, 0, 53, 0, 0, 0, 0, 16, 10, 0, 0, 0, 0, 0,
+	0, 0, 29, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 55, 0, 0, 41, 0, 45, 27, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0,
 }}
 var hIfkW = smithy.MemberHash{Seed: 85, Slots: []uint16{
 	0, 0, 13, 0, 10, 0, 0, 0, 0, 0, 0, 0, 1, 14, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0,
 	0, 15, 11, 21, 0, 0, 0, 0, 7, 0, 0, 3, 0, 17, 0, 0, 0, 5, 20, 0, 6, 18, 12, 19,
-	0, 2, 0, 0, 16, 0, 0, 0, 0, 4, 22, 0, 0, 0, 9, 0,
+	0, 2, 0, 0, 16, 0, 0, 23, 0, 4, 22, 0, 0, 0, 9, 0,
 }}
 var hKy5j = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 5, 0, 0, 7, 2, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 6, 0, 4, 3,
@@ -3173,6 +3173,7 @@ var s76U3 = f("ACTIVE_CERTIFICATE_AUTHORITY", &pUnit, nil, nil, kT, &e76U3)
 var srir4 = f("TRUSTED_CERTIFICATE_AUTHORITIES", &pUnit, nil, nil, kT, &erir4)
 var siRcP = f("CERTIFICATE_AUTHORITY_ID", &pUnit, nil, nil, kT, &eiRcP)
 var s5YvN = f("SIGNING_STATUS", &pUnit, nil, nil, kT, &e5YvN)
+var sI7r5 = f("PREVIOUS_PLATFORM_VERSION", &pUnit, nil, nil, kT, &eI7r5)
 var s3uEE = s(&i3uEE, &m3uEE, nil, kT, &e3uEE)
 var sLD85 = f("addOrUpdateRoleMappings", &iu5we, &mu5we, nil, kL, &eLD85)
 var sEmXV = f("removeRoleMappings", &iu5we, &mu5we, nil, kL, &eEmXV)
@@ -3207,6 +3208,7 @@ var sJrQu = f("CONTROL_PLANE_EGRESS_UPDATE", &pUnit, nil, nil, kT, &eJrQu)
 var s3hYP = f("VERSION_ROLLBACK", &pUnit, nil, nil, kT, &e3hYP)
 var sDU9x = f("CONTROL_PLANE_COMPONENT_CONFIG_UPDATE", &pUnit, nil, nil, kT, &eDU9x)
 var sfajo = f("CERTIFICATE_AUTHORITY_UPDATE", &pUnit, nil, nil, kT, &efajo)
+var sBFQJ = f("PLATFORM_VERSION_UPDATE", &pUnit, nil, nil, kT, &eBFQJ)
 var sR8DQ = s(&iR8DQ, &mR8DQ, nil, kT, &eR8DQ)
 var s31Uq = f("supportType", &itmhY, &mtmhY, nil, ke, &e31Uq)
 var s2vzz = s(&i2vzz, &m2vzz, nil, kT, &e2vzz)
@@ -5456,6 +5458,7 @@ var UpdateParamType_ACTIVE_CERTIFICATE_AUTHORITY = &s76U3
 var UpdateParamType_TRUSTED_CERTIFICATE_AUTHORITIES = &srir4
 var UpdateParamType_CERTIFICATE_AUTHORITY_ID = &siRcP
 var UpdateParamType_SIGNING_STATUS = &s5YvN
+var UpdateParamType_PREVIOUS_PLATFORM_VERSION = &sI7r5
 
 var UpdateRoleMappings = &s3uEE
 var UpdateRoleMappings_addOrUpdateRoleMappings = &sLD85
@@ -5494,6 +5497,7 @@ var UpdateType_CONTROL_PLANE_EGRESS_UPDATE = &sJrQu
 var UpdateType_VERSION_ROLLBACK = &s3hYP
 var UpdateType_CONTROL_PLANE_COMPONENT_CONFIG_UPDATE = &sDU9x
 var UpdateType_CERTIFICATE_AUTHORITY_UPDATE = &sfajo
+var UpdateType_PLATFORM_VERSION_UPDATE = &sBFQJ
 
 var UpgradePolicyRequest = &sR8DQ
 var UpgradePolicyRequest_supportType = &s31Uq

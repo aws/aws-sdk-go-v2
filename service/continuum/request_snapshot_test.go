@@ -237,6 +237,253 @@ func TestCheckRequestSnapshot_AssociateCollector(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_BatchDeletePentests(t *testing.T) {
+	input := &BatchDeletePentestsInput{
+		PentestIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchDeletePentests(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchDeletePentests"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_BatchGetPentestFindings(t *testing.T) {
+	input := &BatchGetPentestFindingsInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		FindingIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetPentestFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetPentestFindings"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_BatchGetPentestJobs(t *testing.T) {
+	input := &BatchGetPentestJobsInput{
+		PentestJobIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetPentestJobs(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetPentestJobs"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_BatchGetPentestJobTasks(t *testing.T) {
+	input := &BatchGetPentestJobTasksInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		TaskIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetPentestJobTasks(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetPentestJobTasks"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_BatchGetPentests(t *testing.T) {
+	input := &BatchGetPentestsInput{
+		PentestIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetPentests(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetPentests"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_BatchGetPentestThreatModelRuns(t *testing.T) {
+	input := &BatchGetPentestThreatModelRunsInput{
+		PentestThreatModelRunIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetPentestThreatModelRuns(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetPentestThreatModelRuns"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_BatchGetPentestThreats(t *testing.T) {
+	input := &BatchGetPentestThreatsInput{
+		ThreatIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetPentestThreats(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetPentestThreats"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_BatchGetTargetDomains(t *testing.T) {
+	input := &BatchGetTargetDomainsInput{
+		TargetDomainIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetTargetDomains(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetTargetDomains"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateCodeFinding(t *testing.T) {
 	input := &CreateCodeFindingInput{
 		EnvironmentId: ptr.String("__EnvironmentId__"),
@@ -302,6 +549,9 @@ func TestCheckRequestSnapshot_CreateCollector(t *testing.T) {
 			ExternalId: ptr.String("__ExternalId__"),
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -372,6 +622,61 @@ func TestCheckRequestSnapshot_CreateEnvironment(t *testing.T) {
 					},
 				},
 			},
+			PentestConfiguration: &types.PentestConfigurationInput{
+				AwsResources: &types.PentestAwsResources{
+					Vpcs: []types.PentestVpc{
+						{
+							VpcArn: ptr.String("__VpcArn__"),
+							SecurityGroupArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+							SubnetArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							VpcArn: ptr.String("__VpcArn__"),
+							SecurityGroupArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+							SubnetArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogGroups: []string{
+						"__Member__",
+						"__Member__",
+					},
+					S3Buckets: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SecretArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					LambdaFunctionArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					IamRoles: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				TargetDomainIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
 		},
 	}
 	body := &bytes.Buffer{}
@@ -463,6 +768,184 @@ func TestCheckRequestSnapshot_CreatePackageDecision(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePackageDecision"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreatePentest(t *testing.T) {
+	input := &CreatePentestInput{
+		Title: ptr.String("__Title__"),
+		Assets: &types.PentestAssets{
+			Endpoints: []types.PentestEndpoint{
+				{
+					Uri: ptr.String("__Uri__"),
+				},
+				{
+					Uri: ptr.String("__Uri__"),
+				},
+			},
+			Actors: []types.PentestActor{
+				{
+					Identifier: ptr.String("__Identifier__"),
+					Uris: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Authentication: &types.PentestAuthentication{
+						ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+						Value:        ptr.String("__Value__"),
+					},
+					Description:          ptr.String("__Description__"),
+					EnableEmailMfa:       ptr.Bool(true),
+					MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+				},
+				{
+					Identifier: ptr.String("__Identifier__"),
+					Uris: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Authentication: &types.PentestAuthentication{
+						ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+						Value:        ptr.String("__Value__"),
+					},
+					Description:          ptr.String("__Description__"),
+					EnableEmailMfa:       ptr.Bool(true),
+					MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+				},
+			},
+			Documents: []types.PentestDocumentInfo{
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+			},
+			SourceCode: []types.PentestSourceCodeRepository{
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+			},
+			IntegratedRepositories: []types.PentestIntegratedRepository{
+				{
+					IntegrationId:      ptr.String("__IntegrationId__"),
+					ProviderResourceId: ptr.String("__ProviderResourceId__"),
+					Branch:             ptr.String("__Branch__"),
+				},
+				{
+					IntegrationId:      ptr.String("__IntegrationId__"),
+					ProviderResourceId: ptr.String("__ProviderResourceId__"),
+					Branch:             ptr.String("__Branch__"),
+				},
+			},
+			TrustedCaCertificates: []types.PentestTrustedCaCertificate{
+				{
+					Source: &types.PentestCaCertificateSourceMemberInlinePem{
+						Value: "__PentestCaCertificateSourceMemberInlinePem__",
+					},
+				},
+				{
+					Source: &types.PentestCaCertificateSourceMemberInlinePem{
+						Value: "__PentestCaCertificateSourceMemberInlinePem__",
+					},
+				},
+			},
+			ClientCertificates: []types.PentestClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		ExcludeRiskTypes: []types.PentestRiskType{
+			types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+			types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+		},
+		ServiceRole: ptr.String("__ServiceRole__"),
+		LogConfig: &types.PentestCloudWatchLog{
+			LogGroup:  ptr.String("__LogGroup__"),
+			LogStream: ptr.String("__LogStream__"),
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		NetworkTrafficConfig: &types.PentestNetworkTrafficConfig{
+			Rules: []types.PentestNetworkTrafficRule{
+				{
+					Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+					Pattern:                ptr.String("__Pattern__"),
+					NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+				},
+				{
+					Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+					Pattern:                ptr.String("__Pattern__"),
+					NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+				},
+			},
+			CustomHeaders: []types.PentestCustomHeader{
+				{
+					Name:  ptr.String("__Name__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Name:  ptr.String("__Name__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		CodeRemediationStrategy: types.PentestCodeRemediationStrategy("AUTOMATIC"),
+		ThreatModelingStrategy:  types.PentestThreatModelingStrategy("DISABLED"),
+		CleanUpStrategy:         types.PentestCleanUpStrategy("BEST_EFFORT_DELETE"),
+		DisableManagedSkills: []types.PentestSkillType{
+			types.PentestSkillType("FINDING_PERSONALIZATION"),
+			types.PentestSkillType("FINDING_PERSONALIZATION"),
+		},
+		VpcConfig: &types.PentestVpcConfig{
+			VpcArn: ptr.String("__VpcArn__"),
+			SecurityGroupArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+			SubnetArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		MaxTaskHours: ptr.Float64(1.0),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreatePentest(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePentest"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -613,6 +1096,37 @@ func TestCheckRequestSnapshot_CreateSupplyChainPolicyException(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateTargetDomain(t *testing.T) {
+	input := &CreateTargetDomainInput{
+		TargetDomainName:   ptr.String("__TargetDomainName__"),
+		VerificationMethod: types.DomainVerificationMethod("DNS_TXT"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateTargetDomain(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTargetDomain"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteCollector(t *testing.T) {
 	input := &DeleteCollectorInput{
 		CollectorId: ptr.String("__CollectorId__"),
@@ -744,6 +1258,33 @@ func TestCheckRequestSnapshot_DeleteSupplyChainPolicyException(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSupplyChainPolicyException"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteTargetDomain(t *testing.T) {
+	input := &DeleteTargetDomainInput{
+		TargetDomainId: ptr.String("__TargetDomainId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteTargetDomain(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTargetDomain"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1477,6 +2018,286 @@ func TestCheckRequestSnapshot_ListPackageDecisions(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListPentestActorMessages(t *testing.T) {
+	input := &ListPentestActorMessagesInput{
+		EnvironmentId:   ptr.String("__EnvironmentId__"),
+		PentestId:       ptr.String("__PentestId__"),
+		ActorIdentifier: ptr.String("__ActorIdentifier__"),
+		MaxResults:      ptr.Int32(1),
+		NextToken:       ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestActorMessages(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestActorMessages"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPentestDiscoveredEndpoints(t *testing.T) {
+	input := &ListPentestDiscoveredEndpointsInput{
+		MaxResults:    ptr.Int32(1),
+		PentestJobId:  ptr.String("__PentestJobId__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		Prefix:        ptr.String("__Prefix__"),
+		NextToken:     ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestDiscoveredEndpoints(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestDiscoveredEndpoints"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPentestFindings(t *testing.T) {
+	input := &ListPentestFindingsInput{
+		MaxResults:    ptr.Int32(1),
+		PentestJobId:  ptr.String("__PentestJobId__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		NextToken:     ptr.String("__NextToken__"),
+		RiskLevel:     types.PentestRiskLevel("LOW"),
+		Status:        types.PentestFindingStatus("ACTIVE"),
+		Confidence:    types.PentestConfidenceLevel("LOW"),
+		Name:          ptr.String("__Name__"),
+		RiskType:      ptr.String("__RiskType__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestFindings"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPentestIntegratedResources(t *testing.T) {
+	input := &ListPentestIntegratedResourcesInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		IntegrationId: ptr.String("__IntegrationId__"),
+		ResourceType:  types.PentestResourceType("CODE_REPOSITORY"),
+		NextToken:     ptr.String("__NextToken__"),
+		MaxResults:    ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestIntegratedResources(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestIntegratedResources"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPentestJobs(t *testing.T) {
+	input := &ListPentestJobsInput{
+		MaxResults:    ptr.Int32(1),
+		PentestId:     ptr.String("__PentestId__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		NextToken:     ptr.String("__NextToken__"),
+		JobType:       types.PentestJobType("FULL"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestJobs(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestJobs"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPentestJobTasks(t *testing.T) {
+	input := &ListPentestJobTasksInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		MaxResults:    ptr.Int32(1),
+		PentestJobId:  ptr.String("__PentestJobId__"),
+		StepName:      types.PentestStepName("PREFLIGHT"),
+		CategoryName:  ptr.String("__CategoryName__"),
+		NextToken:     ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestJobTasks(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestJobTasks"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPentests(t *testing.T) {
+	input := &ListPentestsInput{
+		MaxResults:    ptr.Int32(1),
+		NextToken:     ptr.String("__NextToken__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentests(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentests"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPentestThreatModelRuns(t *testing.T) {
+	input := &ListPentestThreatModelRunsInput{
+		PentestId:     ptr.String("__PentestId__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		MaxResults:    ptr.Int32(1),
+		NextToken:     ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestThreatModelRuns(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestThreatModelRuns"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPentestThreats(t *testing.T) {
+	input := &ListPentestThreatsInput{
+		PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+		EnvironmentId:           ptr.String("__EnvironmentId__"),
+		NextToken:               ptr.String("__NextToken__"),
+		MaxResults:              ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestThreats(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestThreats"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListSupplyChainPolicies(t *testing.T) {
 	input := &ListSupplyChainPoliciesInput{
 		PolicyType: types.SupplyChainPolicyType("CUSTOMER_MANAGED"),
@@ -1561,6 +2382,34 @@ func TestCheckRequestSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListTargetDomains(t *testing.T) {
+	input := &ListTargetDomainsInput{
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListTargetDomains(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTargetDomains"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_PutResourcePolicy(t *testing.T) {
 	input := &PutResourcePolicyInput{
 		Arn:                ptr.String("__Arn__"),
@@ -1614,6 +2463,155 @@ func TestCheckRequestSnapshot_StartIntegrationAuthorization(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartIntegrationAuthorization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_StartPentestCodeRemediation(t *testing.T) {
+	input := &StartPentestCodeRemediationInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		PentestJobId:  ptr.String("__PentestJobId__"),
+		FindingIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartPentestCodeRemediation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartPentestCodeRemediation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_StartPentestJob(t *testing.T) {
+	input := &StartPentestJobInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		PentestId:     ptr.String("__PentestId__"),
+		JobType:       types.PentestJobType("FULL"),
+		SelectedFindingIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartPentestJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartPentestJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_StartPentestThreatModelRun(t *testing.T) {
+	input := &StartPentestThreatModelRunInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		PentestId:     ptr.String("__PentestId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartPentestThreatModelRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartPentestThreatModelRun"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_StopPentestJob(t *testing.T) {
+	input := &StopPentestJobInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		PentestJobId:  ptr.String("__PentestJobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StopPentestJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopPentestJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_StopPentestThreatModelRun(t *testing.T) {
+	input := &StopPentestThreatModelRunInput{
+		EnvironmentId:           ptr.String("__EnvironmentId__"),
+		PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StopPentestThreatModelRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopPentestThreatModelRun"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1760,6 +2758,58 @@ func TestCheckRequestSnapshot_UpdateEnvironment(t *testing.T) {
 					},
 				},
 			},
+			PentestConfiguration: &types.PentestConfigurationInput{
+				AwsResources: &types.PentestAwsResources{
+					Vpcs: []types.PentestVpc{
+						{
+							VpcArn: ptr.String("__VpcArn__"),
+							SecurityGroupArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+							SubnetArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							VpcArn: ptr.String("__VpcArn__"),
+							SecurityGroupArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+							SubnetArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogGroups: []string{
+						"__Member__",
+						"__Member__",
+					},
+					S3Buckets: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SecretArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					LambdaFunctionArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					IamRoles: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				TargetDomainIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -1814,6 +2864,280 @@ func TestCheckRequestSnapshot_UpdateIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateIntegration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdatePentest(t *testing.T) {
+	input := &UpdatePentestInput{
+		PentestId: ptr.String("__PentestId__"),
+		Title:     ptr.String("__Title__"),
+		Assets: &types.PentestAssets{
+			Endpoints: []types.PentestEndpoint{
+				{
+					Uri: ptr.String("__Uri__"),
+				},
+				{
+					Uri: ptr.String("__Uri__"),
+				},
+			},
+			Actors: []types.PentestActor{
+				{
+					Identifier: ptr.String("__Identifier__"),
+					Uris: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Authentication: &types.PentestAuthentication{
+						ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+						Value:        ptr.String("__Value__"),
+					},
+					Description:          ptr.String("__Description__"),
+					EnableEmailMfa:       ptr.Bool(true),
+					MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+				},
+				{
+					Identifier: ptr.String("__Identifier__"),
+					Uris: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Authentication: &types.PentestAuthentication{
+						ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+						Value:        ptr.String("__Value__"),
+					},
+					Description:          ptr.String("__Description__"),
+					EnableEmailMfa:       ptr.Bool(true),
+					MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+				},
+			},
+			Documents: []types.PentestDocumentInfo{
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+			},
+			SourceCode: []types.PentestSourceCodeRepository{
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+			},
+			IntegratedRepositories: []types.PentestIntegratedRepository{
+				{
+					IntegrationId:      ptr.String("__IntegrationId__"),
+					ProviderResourceId: ptr.String("__ProviderResourceId__"),
+					Branch:             ptr.String("__Branch__"),
+				},
+				{
+					IntegrationId:      ptr.String("__IntegrationId__"),
+					ProviderResourceId: ptr.String("__ProviderResourceId__"),
+					Branch:             ptr.String("__Branch__"),
+				},
+			},
+			TrustedCaCertificates: []types.PentestTrustedCaCertificate{
+				{
+					Source: &types.PentestCaCertificateSourceMemberInlinePem{
+						Value: "__PentestCaCertificateSourceMemberInlinePem__",
+					},
+				},
+				{
+					Source: &types.PentestCaCertificateSourceMemberInlinePem{
+						Value: "__PentestCaCertificateSourceMemberInlinePem__",
+					},
+				},
+			},
+			ClientCertificates: []types.PentestClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		ExcludeRiskTypes: []types.PentestRiskType{
+			types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+			types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+		},
+		ServiceRole: ptr.String("__ServiceRole__"),
+		LogConfig: &types.PentestCloudWatchLog{
+			LogGroup:  ptr.String("__LogGroup__"),
+			LogStream: ptr.String("__LogStream__"),
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		NetworkTrafficConfig: &types.PentestNetworkTrafficConfig{
+			Rules: []types.PentestNetworkTrafficRule{
+				{
+					Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+					Pattern:                ptr.String("__Pattern__"),
+					NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+				},
+				{
+					Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+					Pattern:                ptr.String("__Pattern__"),
+					NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+				},
+			},
+			CustomHeaders: []types.PentestCustomHeader{
+				{
+					Name:  ptr.String("__Name__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Name:  ptr.String("__Name__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		CodeRemediationStrategy: types.PentestCodeRemediationStrategy("AUTOMATIC"),
+		ThreatModelingStrategy:  types.PentestThreatModelingStrategy("DISABLED"),
+		CleanUpStrategy:         types.PentestCleanUpStrategy("BEST_EFFORT_DELETE"),
+		DisableManagedSkills: []types.PentestSkillType{
+			types.PentestSkillType("FINDING_PERSONALIZATION"),
+			types.PentestSkillType("FINDING_PERSONALIZATION"),
+		},
+		VpcConfig: &types.PentestVpcConfig{
+			VpcArn: ptr.String("__VpcArn__"),
+			SecurityGroupArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+			SubnetArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		MaxTaskHours: ptr.Float64(1.0),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdatePentest(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdatePentest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdatePentestFinding(t *testing.T) {
+	input := &UpdatePentestFindingInput{
+		FindingId:     ptr.String("__FindingId__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		RiskLevel:     types.PentestRiskLevel("LOW"),
+		Status:        types.PentestFindingStatus("ACTIVE"),
+		CustomerNote:  ptr.String("__CustomerNote__"),
+		Name:          ptr.String("__Name__"),
+		Description:   ptr.String("__Description__"),
+		RiskType:      ptr.String("__RiskType__"),
+		RiskScore:     ptr.String("__RiskScore__"),
+		AttackScript:  ptr.String("__AttackScript__"),
+		Reasoning:     ptr.String("__Reasoning__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdatePentestFinding(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdatePentestFinding"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdatePentestIntegratedResources(t *testing.T) {
+	input := &UpdatePentestIntegratedResourcesInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		IntegrationId: ptr.String("__IntegrationId__"),
+		Items: []types.PentestIntegratedResourceInputItem{
+			{
+				Resource: &types.PentestIntegratedResourceMemberGithubRepository{
+					Value: types.PentestGitHubRepositoryResource{
+						Name:               ptr.String("__Name__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Owner:              ptr.String("__Owner__"),
+					},
+				},
+				Capabilities: &types.PentestProviderResourceCapabilitiesMemberGithub{
+					Value: types.PentestGitHubResourceCapabilities{
+						RemediateCode: ptr.Bool(true),
+					},
+				},
+			},
+			{
+				Resource: &types.PentestIntegratedResourceMemberGithubRepository{
+					Value: types.PentestGitHubRepositoryResource{
+						Name:               ptr.String("__Name__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Owner:              ptr.String("__Owner__"),
+					},
+				},
+				Capabilities: &types.PentestProviderResourceCapabilitiesMemberGithub{
+					Value: types.PentestGitHubResourceCapabilities{
+						RemediateCode: ptr.Bool(true),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdatePentestIntegratedResources(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdatePentestIntegratedResources"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1957,6 +3281,61 @@ func TestCheckRequestSnapshot_UpdateSupplyChainPolicyException(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestCheckRequestSnapshot_UpdateTargetDomain(t *testing.T) {
+	input := &UpdateTargetDomainInput{
+		TargetDomainId:     ptr.String("__TargetDomainId__"),
+		VerificationMethod: types.DomainVerificationMethod("DNS_TXT"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateTargetDomain(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateTargetDomain"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_VerifyTargetDomain(t *testing.T) {
+	input := &VerifyTargetDomainInput{
+		TargetDomainId: ptr.String("__TargetDomainId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.VerifyTargetDomain(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "VerifyTargetDomain"); err != nil {
+		t.Fatal(err)
+	}
+}
 func TestUpdateRequestSnapshot_AssociateCollector(t *testing.T) {
 	input := &AssociateCollectorInput{
 		EnvironmentId:              ptr.String("__EnvironmentId__"),
@@ -1983,6 +3362,253 @@ func TestUpdateRequestSnapshot_AssociateCollector(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateCollector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_BatchDeletePentests(t *testing.T) {
+	input := &BatchDeletePentestsInput{
+		PentestIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchDeletePentests(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchDeletePentests"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_BatchGetPentestFindings(t *testing.T) {
+	input := &BatchGetPentestFindingsInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		FindingIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetPentestFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetPentestFindings"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_BatchGetPentestJobs(t *testing.T) {
+	input := &BatchGetPentestJobsInput{
+		PentestJobIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetPentestJobs(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetPentestJobs"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_BatchGetPentestJobTasks(t *testing.T) {
+	input := &BatchGetPentestJobTasksInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		TaskIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetPentestJobTasks(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetPentestJobTasks"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_BatchGetPentests(t *testing.T) {
+	input := &BatchGetPentestsInput{
+		PentestIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetPentests(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetPentests"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_BatchGetPentestThreatModelRuns(t *testing.T) {
+	input := &BatchGetPentestThreatModelRunsInput{
+		PentestThreatModelRunIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetPentestThreatModelRuns(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetPentestThreatModelRuns"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_BatchGetPentestThreats(t *testing.T) {
+	input := &BatchGetPentestThreatsInput{
+		ThreatIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetPentestThreats(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetPentestThreats"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_BatchGetTargetDomains(t *testing.T) {
+	input := &BatchGetTargetDomainsInput{
+		TargetDomainIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetTargetDomains(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetTargetDomains"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2052,6 +3678,9 @@ func TestUpdateRequestSnapshot_CreateCollector(t *testing.T) {
 			ExternalId: ptr.String("__ExternalId__"),
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2122,6 +3751,61 @@ func TestUpdateRequestSnapshot_CreateEnvironment(t *testing.T) {
 					},
 				},
 			},
+			PentestConfiguration: &types.PentestConfigurationInput{
+				AwsResources: &types.PentestAwsResources{
+					Vpcs: []types.PentestVpc{
+						{
+							VpcArn: ptr.String("__VpcArn__"),
+							SecurityGroupArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+							SubnetArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							VpcArn: ptr.String("__VpcArn__"),
+							SecurityGroupArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+							SubnetArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogGroups: []string{
+						"__Member__",
+						"__Member__",
+					},
+					S3Buckets: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SecretArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					LambdaFunctionArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					IamRoles: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				TargetDomainIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
 		},
 	}
 	body := &bytes.Buffer{}
@@ -2213,6 +3897,184 @@ func TestUpdateRequestSnapshot_CreatePackageDecision(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePackageDecision"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreatePentest(t *testing.T) {
+	input := &CreatePentestInput{
+		Title: ptr.String("__Title__"),
+		Assets: &types.PentestAssets{
+			Endpoints: []types.PentestEndpoint{
+				{
+					Uri: ptr.String("__Uri__"),
+				},
+				{
+					Uri: ptr.String("__Uri__"),
+				},
+			},
+			Actors: []types.PentestActor{
+				{
+					Identifier: ptr.String("__Identifier__"),
+					Uris: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Authentication: &types.PentestAuthentication{
+						ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+						Value:        ptr.String("__Value__"),
+					},
+					Description:          ptr.String("__Description__"),
+					EnableEmailMfa:       ptr.Bool(true),
+					MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+				},
+				{
+					Identifier: ptr.String("__Identifier__"),
+					Uris: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Authentication: &types.PentestAuthentication{
+						ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+						Value:        ptr.String("__Value__"),
+					},
+					Description:          ptr.String("__Description__"),
+					EnableEmailMfa:       ptr.Bool(true),
+					MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+				},
+			},
+			Documents: []types.PentestDocumentInfo{
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+			},
+			SourceCode: []types.PentestSourceCodeRepository{
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+			},
+			IntegratedRepositories: []types.PentestIntegratedRepository{
+				{
+					IntegrationId:      ptr.String("__IntegrationId__"),
+					ProviderResourceId: ptr.String("__ProviderResourceId__"),
+					Branch:             ptr.String("__Branch__"),
+				},
+				{
+					IntegrationId:      ptr.String("__IntegrationId__"),
+					ProviderResourceId: ptr.String("__ProviderResourceId__"),
+					Branch:             ptr.String("__Branch__"),
+				},
+			},
+			TrustedCaCertificates: []types.PentestTrustedCaCertificate{
+				{
+					Source: &types.PentestCaCertificateSourceMemberInlinePem{
+						Value: "__PentestCaCertificateSourceMemberInlinePem__",
+					},
+				},
+				{
+					Source: &types.PentestCaCertificateSourceMemberInlinePem{
+						Value: "__PentestCaCertificateSourceMemberInlinePem__",
+					},
+				},
+			},
+			ClientCertificates: []types.PentestClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		ExcludeRiskTypes: []types.PentestRiskType{
+			types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+			types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+		},
+		ServiceRole: ptr.String("__ServiceRole__"),
+		LogConfig: &types.PentestCloudWatchLog{
+			LogGroup:  ptr.String("__LogGroup__"),
+			LogStream: ptr.String("__LogStream__"),
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		NetworkTrafficConfig: &types.PentestNetworkTrafficConfig{
+			Rules: []types.PentestNetworkTrafficRule{
+				{
+					Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+					Pattern:                ptr.String("__Pattern__"),
+					NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+				},
+				{
+					Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+					Pattern:                ptr.String("__Pattern__"),
+					NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+				},
+			},
+			CustomHeaders: []types.PentestCustomHeader{
+				{
+					Name:  ptr.String("__Name__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Name:  ptr.String("__Name__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		CodeRemediationStrategy: types.PentestCodeRemediationStrategy("AUTOMATIC"),
+		ThreatModelingStrategy:  types.PentestThreatModelingStrategy("DISABLED"),
+		CleanUpStrategy:         types.PentestCleanUpStrategy("BEST_EFFORT_DELETE"),
+		DisableManagedSkills: []types.PentestSkillType{
+			types.PentestSkillType("FINDING_PERSONALIZATION"),
+			types.PentestSkillType("FINDING_PERSONALIZATION"),
+		},
+		VpcConfig: &types.PentestVpcConfig{
+			VpcArn: ptr.String("__VpcArn__"),
+			SecurityGroupArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+			SubnetArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		MaxTaskHours: ptr.Float64(1.0),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreatePentest(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePentest"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2363,6 +4225,37 @@ func TestUpdateRequestSnapshot_CreateSupplyChainPolicyException(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateTargetDomain(t *testing.T) {
+	input := &CreateTargetDomainInput{
+		TargetDomainName:   ptr.String("__TargetDomainName__"),
+		VerificationMethod: types.DomainVerificationMethod("DNS_TXT"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateTargetDomain(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTargetDomain"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteCollector(t *testing.T) {
 	input := &DeleteCollectorInput{
 		CollectorId: ptr.String("__CollectorId__"),
@@ -2494,6 +4387,33 @@ func TestUpdateRequestSnapshot_DeleteSupplyChainPolicyException(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSupplyChainPolicyException"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteTargetDomain(t *testing.T) {
+	input := &DeleteTargetDomainInput{
+		TargetDomainId: ptr.String("__TargetDomainId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteTargetDomain(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTargetDomain"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3227,6 +5147,286 @@ func TestUpdateRequestSnapshot_ListPackageDecisions(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListPentestActorMessages(t *testing.T) {
+	input := &ListPentestActorMessagesInput{
+		EnvironmentId:   ptr.String("__EnvironmentId__"),
+		PentestId:       ptr.String("__PentestId__"),
+		ActorIdentifier: ptr.String("__ActorIdentifier__"),
+		MaxResults:      ptr.Int32(1),
+		NextToken:       ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestActorMessages(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestActorMessages"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPentestDiscoveredEndpoints(t *testing.T) {
+	input := &ListPentestDiscoveredEndpointsInput{
+		MaxResults:    ptr.Int32(1),
+		PentestJobId:  ptr.String("__PentestJobId__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		Prefix:        ptr.String("__Prefix__"),
+		NextToken:     ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestDiscoveredEndpoints(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestDiscoveredEndpoints"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPentestFindings(t *testing.T) {
+	input := &ListPentestFindingsInput{
+		MaxResults:    ptr.Int32(1),
+		PentestJobId:  ptr.String("__PentestJobId__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		NextToken:     ptr.String("__NextToken__"),
+		RiskLevel:     types.PentestRiskLevel("LOW"),
+		Status:        types.PentestFindingStatus("ACTIVE"),
+		Confidence:    types.PentestConfidenceLevel("LOW"),
+		Name:          ptr.String("__Name__"),
+		RiskType:      ptr.String("__RiskType__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestFindings"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPentestIntegratedResources(t *testing.T) {
+	input := &ListPentestIntegratedResourcesInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		IntegrationId: ptr.String("__IntegrationId__"),
+		ResourceType:  types.PentestResourceType("CODE_REPOSITORY"),
+		NextToken:     ptr.String("__NextToken__"),
+		MaxResults:    ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestIntegratedResources(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestIntegratedResources"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPentestJobs(t *testing.T) {
+	input := &ListPentestJobsInput{
+		MaxResults:    ptr.Int32(1),
+		PentestId:     ptr.String("__PentestId__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		NextToken:     ptr.String("__NextToken__"),
+		JobType:       types.PentestJobType("FULL"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestJobs(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestJobs"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPentestJobTasks(t *testing.T) {
+	input := &ListPentestJobTasksInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		MaxResults:    ptr.Int32(1),
+		PentestJobId:  ptr.String("__PentestJobId__"),
+		StepName:      types.PentestStepName("PREFLIGHT"),
+		CategoryName:  ptr.String("__CategoryName__"),
+		NextToken:     ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestJobTasks(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestJobTasks"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPentests(t *testing.T) {
+	input := &ListPentestsInput{
+		MaxResults:    ptr.Int32(1),
+		NextToken:     ptr.String("__NextToken__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentests(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentests"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPentestThreatModelRuns(t *testing.T) {
+	input := &ListPentestThreatModelRunsInput{
+		PentestId:     ptr.String("__PentestId__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		MaxResults:    ptr.Int32(1),
+		NextToken:     ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestThreatModelRuns(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestThreatModelRuns"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPentestThreats(t *testing.T) {
+	input := &ListPentestThreatsInput{
+		PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+		EnvironmentId:           ptr.String("__EnvironmentId__"),
+		NextToken:               ptr.String("__NextToken__"),
+		MaxResults:              ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPentestThreats(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPentestThreats"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListSupplyChainPolicies(t *testing.T) {
 	input := &ListSupplyChainPoliciesInput{
 		PolicyType: types.SupplyChainPolicyType("CUSTOMER_MANAGED"),
@@ -3311,6 +5511,34 @@ func TestUpdateRequestSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListTargetDomains(t *testing.T) {
+	input := &ListTargetDomainsInput{
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListTargetDomains(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTargetDomains"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_PutResourcePolicy(t *testing.T) {
 	input := &PutResourcePolicyInput{
 		Arn:                ptr.String("__Arn__"),
@@ -3364,6 +5592,155 @@ func TestUpdateRequestSnapshot_StartIntegrationAuthorization(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartIntegrationAuthorization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_StartPentestCodeRemediation(t *testing.T) {
+	input := &StartPentestCodeRemediationInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		PentestJobId:  ptr.String("__PentestJobId__"),
+		FindingIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartPentestCodeRemediation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartPentestCodeRemediation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_StartPentestJob(t *testing.T) {
+	input := &StartPentestJobInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		PentestId:     ptr.String("__PentestId__"),
+		JobType:       types.PentestJobType("FULL"),
+		SelectedFindingIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartPentestJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartPentestJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_StartPentestThreatModelRun(t *testing.T) {
+	input := &StartPentestThreatModelRunInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		PentestId:     ptr.String("__PentestId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartPentestThreatModelRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartPentestThreatModelRun"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_StopPentestJob(t *testing.T) {
+	input := &StopPentestJobInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		PentestJobId:  ptr.String("__PentestJobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StopPentestJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopPentestJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_StopPentestThreatModelRun(t *testing.T) {
+	input := &StopPentestThreatModelRunInput{
+		EnvironmentId:           ptr.String("__EnvironmentId__"),
+		PentestThreatModelRunId: ptr.String("__PentestThreatModelRunId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StopPentestThreatModelRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopPentestThreatModelRun"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3510,6 +5887,58 @@ func TestUpdateRequestSnapshot_UpdateEnvironment(t *testing.T) {
 					},
 				},
 			},
+			PentestConfiguration: &types.PentestConfigurationInput{
+				AwsResources: &types.PentestAwsResources{
+					Vpcs: []types.PentestVpc{
+						{
+							VpcArn: ptr.String("__VpcArn__"),
+							SecurityGroupArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+							SubnetArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							VpcArn: ptr.String("__VpcArn__"),
+							SecurityGroupArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+							SubnetArns: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogGroups: []string{
+						"__Member__",
+						"__Member__",
+					},
+					S3Buckets: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SecretArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					LambdaFunctionArns: []string{
+						"__Member__",
+						"__Member__",
+					},
+					IamRoles: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				TargetDomainIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -3564,6 +5993,280 @@ func TestUpdateRequestSnapshot_UpdateIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateIntegration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdatePentest(t *testing.T) {
+	input := &UpdatePentestInput{
+		PentestId: ptr.String("__PentestId__"),
+		Title:     ptr.String("__Title__"),
+		Assets: &types.PentestAssets{
+			Endpoints: []types.PentestEndpoint{
+				{
+					Uri: ptr.String("__Uri__"),
+				},
+				{
+					Uri: ptr.String("__Uri__"),
+				},
+			},
+			Actors: []types.PentestActor{
+				{
+					Identifier: ptr.String("__Identifier__"),
+					Uris: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Authentication: &types.PentestAuthentication{
+						ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+						Value:        ptr.String("__Value__"),
+					},
+					Description:          ptr.String("__Description__"),
+					EnableEmailMfa:       ptr.Bool(true),
+					MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+				},
+				{
+					Identifier: ptr.String("__Identifier__"),
+					Uris: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Authentication: &types.PentestAuthentication{
+						ProviderType: types.PentestAuthenticationProviderType("SECRETS_MANAGER"),
+						Value:        ptr.String("__Value__"),
+					},
+					Description:          ptr.String("__Description__"),
+					EnableEmailMfa:       ptr.Bool(true),
+					MfaForwardingAddress: ptr.String("__MfaForwardingAddress__"),
+				},
+			},
+			Documents: []types.PentestDocumentInfo{
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+			},
+			SourceCode: []types.PentestSourceCodeRepository{
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+				{
+					S3Location: ptr.String("__S3Location__"),
+				},
+			},
+			IntegratedRepositories: []types.PentestIntegratedRepository{
+				{
+					IntegrationId:      ptr.String("__IntegrationId__"),
+					ProviderResourceId: ptr.String("__ProviderResourceId__"),
+					Branch:             ptr.String("__Branch__"),
+				},
+				{
+					IntegrationId:      ptr.String("__IntegrationId__"),
+					ProviderResourceId: ptr.String("__ProviderResourceId__"),
+					Branch:             ptr.String("__Branch__"),
+				},
+			},
+			TrustedCaCertificates: []types.PentestTrustedCaCertificate{
+				{
+					Source: &types.PentestCaCertificateSourceMemberInlinePem{
+						Value: "__PentestCaCertificateSourceMemberInlinePem__",
+					},
+				},
+				{
+					Source: &types.PentestCaCertificateSourceMemberInlinePem{
+						Value: "__PentestCaCertificateSourceMemberInlinePem__",
+					},
+				},
+			},
+			ClientCertificates: []types.PentestClientCertificate{
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+				{
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+					Origins: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		ExcludeRiskTypes: []types.PentestRiskType{
+			types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+			types.PentestRiskType("CROSS_SITE_SCRIPTING"),
+		},
+		ServiceRole: ptr.String("__ServiceRole__"),
+		LogConfig: &types.PentestCloudWatchLog{
+			LogGroup:  ptr.String("__LogGroup__"),
+			LogStream: ptr.String("__LogStream__"),
+		},
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		NetworkTrafficConfig: &types.PentestNetworkTrafficConfig{
+			Rules: []types.PentestNetworkTrafficRule{
+				{
+					Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+					Pattern:                ptr.String("__Pattern__"),
+					NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+				},
+				{
+					Effect:                 types.PentestNetworkTrafficRuleEffect("ALLOW"),
+					Pattern:                ptr.String("__Pattern__"),
+					NetworkTrafficRuleType: types.PentestNetworkTrafficRuleType("URL"),
+				},
+			},
+			CustomHeaders: []types.PentestCustomHeader{
+				{
+					Name:  ptr.String("__Name__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Name:  ptr.String("__Name__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		CodeRemediationStrategy: types.PentestCodeRemediationStrategy("AUTOMATIC"),
+		ThreatModelingStrategy:  types.PentestThreatModelingStrategy("DISABLED"),
+		CleanUpStrategy:         types.PentestCleanUpStrategy("BEST_EFFORT_DELETE"),
+		DisableManagedSkills: []types.PentestSkillType{
+			types.PentestSkillType("FINDING_PERSONALIZATION"),
+			types.PentestSkillType("FINDING_PERSONALIZATION"),
+		},
+		VpcConfig: &types.PentestVpcConfig{
+			VpcArn: ptr.String("__VpcArn__"),
+			SecurityGroupArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+			SubnetArns: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		MaxTaskHours: ptr.Float64(1.0),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdatePentest(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdatePentest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdatePentestFinding(t *testing.T) {
+	input := &UpdatePentestFindingInput{
+		FindingId:     ptr.String("__FindingId__"),
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		RiskLevel:     types.PentestRiskLevel("LOW"),
+		Status:        types.PentestFindingStatus("ACTIVE"),
+		CustomerNote:  ptr.String("__CustomerNote__"),
+		Name:          ptr.String("__Name__"),
+		Description:   ptr.String("__Description__"),
+		RiskType:      ptr.String("__RiskType__"),
+		RiskScore:     ptr.String("__RiskScore__"),
+		AttackScript:  ptr.String("__AttackScript__"),
+		Reasoning:     ptr.String("__Reasoning__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdatePentestFinding(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdatePentestFinding"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdatePentestIntegratedResources(t *testing.T) {
+	input := &UpdatePentestIntegratedResourcesInput{
+		EnvironmentId: ptr.String("__EnvironmentId__"),
+		IntegrationId: ptr.String("__IntegrationId__"),
+		Items: []types.PentestIntegratedResourceInputItem{
+			{
+				Resource: &types.PentestIntegratedResourceMemberGithubRepository{
+					Value: types.PentestGitHubRepositoryResource{
+						Name:               ptr.String("__Name__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Owner:              ptr.String("__Owner__"),
+					},
+				},
+				Capabilities: &types.PentestProviderResourceCapabilitiesMemberGithub{
+					Value: types.PentestGitHubResourceCapabilities{
+						RemediateCode: ptr.Bool(true),
+					},
+				},
+			},
+			{
+				Resource: &types.PentestIntegratedResourceMemberGithubRepository{
+					Value: types.PentestGitHubRepositoryResource{
+						Name:               ptr.String("__Name__"),
+						ProviderResourceId: ptr.String("__ProviderResourceId__"),
+						Owner:              ptr.String("__Owner__"),
+					},
+				},
+				Capabilities: &types.PentestProviderResourceCapabilitiesMemberGithub{
+					Value: types.PentestGitHubResourceCapabilities{
+						RemediateCode: ptr.Bool(true),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdatePentestIntegratedResources(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdatePentestIntegratedResources"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3704,6 +6407,61 @@ func TestUpdateRequestSnapshot_UpdateSupplyChainPolicyException(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSupplyChainPolicyException"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateTargetDomain(t *testing.T) {
+	input := &UpdateTargetDomainInput{
+		TargetDomainId:     ptr.String("__TargetDomainId__"),
+		VerificationMethod: types.DomainVerificationMethod("DNS_TXT"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateTargetDomain(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateTargetDomain"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_VerifyTargetDomain(t *testing.T) {
+	input := &VerifyTargetDomainInput{
+		TargetDomainId: ptr.String("__TargetDomainId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.VerifyTargetDomain(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "VerifyTargetDomain"); err != nil {
 		t.Fatal(err)
 	}
 }

@@ -33,12 +33,12 @@ func (c *Client) DisassociateCollector(ctx context.Context, params *Disassociate
 // Specifies the Collector to disassociate from this Environment.
 type DisassociateCollectorInput struct {
 
-	// The ARN of the Collector to disassociate from this Environment.
+	// The Amazon Resource Name (ARN) of the collector.
 	//
 	// This member is required.
 	CollectorArn *string
 
-	// The unique identifier of the Environment whose associations are updated.
+	// The identifier of the environment.
 	//
 	// This member is required.
 	EnvironmentId *string

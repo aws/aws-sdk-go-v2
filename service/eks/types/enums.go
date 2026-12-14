@@ -1216,6 +1216,7 @@ const (
 	UpdateParamTypeTrustedCertificateAuthorities    UpdateParamType = "TrustedCertificateAuthorities"
 	UpdateParamTypeCertificateAuthorityId           UpdateParamType = "CertificateAuthorityId"
 	UpdateParamTypeSigningStatus                    UpdateParamType = "SigningStatus"
+	UpdateParamTypePreviousPlatformVersion          UpdateParamType = "PreviousPlatformVersion"
 )
 
 // Values returns all known values for UpdateParamType. Note that this can be
@@ -1284,6 +1285,7 @@ func (UpdateParamType) Values() []UpdateParamType {
 		"TrustedCertificateAuthorities",
 		"CertificateAuthorityId",
 		"SigningStatus",
+		"PreviousPlatformVersion",
 	}
 }
 
@@ -1336,6 +1338,7 @@ const (
 	UpdateTypeVersionRollback                    UpdateType = "VersionRollback"
 	UpdateTypeControlPlaneComponentConfigUpdate  UpdateType = "ControlPlaneComponentConfigUpdate"
 	UpdateTypeCertificateAuthorityUpdate         UpdateType = "CertificateAuthorityUpdate"
+	UpdateTypePlatformVersionUpdate              UpdateType = "PlatformVersionUpdate"
 )
 
 // Values returns all known values for UpdateType. Note that this can be expanded
@@ -1366,6 +1369,7 @@ func (UpdateType) Values() []UpdateType {
 		"VersionRollback",
 		"ControlPlaneComponentConfigUpdate",
 		"CertificateAuthorityUpdate",
+		"PlatformVersionUpdate",
 	}
 }
 

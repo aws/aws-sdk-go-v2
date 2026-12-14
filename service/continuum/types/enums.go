@@ -371,6 +371,27 @@ func (DeliveryStatus) Values() []DeliveryStatus {
 	}
 }
 
+type DomainVerificationMethod string
+
+// Enum values for DomainVerificationMethod
+const (
+	DomainVerificationMethodDnsTxt     DomainVerificationMethod = "DNS_TXT"
+	DomainVerificationMethodHttpRoute  DomainVerificationMethod = "HTTP_ROUTE"
+	DomainVerificationMethodPrivateVpc DomainVerificationMethod = "PRIVATE_VPC"
+)
+
+// Values returns all known values for DomainVerificationMethod. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DomainVerificationMethod) Values() []DomainVerificationMethod {
+	return []DomainVerificationMethod{
+		"DNS_TXT",
+		"HTTP_ROUTE",
+		"PRIVATE_VPC",
+	}
+}
+
 type EnforcementMode string
 
 // Enum values for EnforcementMode
@@ -782,7 +803,9 @@ type GitLabTargetType string
 
 // Enum values for GitLabTargetType
 const (
-	GitLabTargetTypeGroup   GitLabTargetType = "GROUP"
+	// The integration targets an entire GitLab group.
+	GitLabTargetTypeGroup GitLabTargetType = "GROUP"
+	// The integration targets a single GitLab project.
 	GitLabTargetTypeProject GitLabTargetType = "PROJECT"
 )
 
@@ -871,9 +894,12 @@ type IntegrationType string
 
 // Enum values for IntegrationType
 const (
+	// A GitHub.com integration.
 	IntegrationTypeGithub IntegrationType = "GITHUB"
+	// A GitLab integration.
 	IntegrationTypeGitlab IntegrationType = "GITLAB"
-	IntegrationTypeS3     IntegrationType = "S3"
+	// A customer-managed Amazon S3 integration.
+	IntegrationTypeS3 IntegrationType = "S3"
 )
 
 // Values returns all known values for IntegrationType. Note that this can be
@@ -1190,6 +1216,649 @@ func (PatchFormat) Values() []PatchFormat {
 		"GIT_MAILBOX_PATCH",
 		"GIT_BINARY_DIFF",
 		"GIT_DIFF",
+	}
+}
+
+type PentestAuthenticationProviderType string
+
+// Enum values for PentestAuthenticationProviderType
+const (
+	PentestAuthenticationProviderTypeSecretsManager PentestAuthenticationProviderType = "SECRETS_MANAGER"
+	PentestAuthenticationProviderTypeAwsLambda      PentestAuthenticationProviderType = "AWS_LAMBDA"
+	PentestAuthenticationProviderTypeAwsIamRole     PentestAuthenticationProviderType = "AWS_IAM_ROLE"
+)
+
+// Values returns all known values for PentestAuthenticationProviderType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestAuthenticationProviderType) Values() []PentestAuthenticationProviderType {
+	return []PentestAuthenticationProviderType{
+		"SECRETS_MANAGER",
+		"AWS_LAMBDA",
+		"AWS_IAM_ROLE",
+	}
+}
+
+type PentestCleanUpStrategy string
+
+// Enum values for PentestCleanUpStrategy
+const (
+	PentestCleanUpStrategyBestEffortDelete PentestCleanUpStrategy = "BEST_EFFORT_DELETE"
+	PentestCleanUpStrategyRetainAll        PentestCleanUpStrategy = "RETAIN_ALL"
+)
+
+// Values returns all known values for PentestCleanUpStrategy. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestCleanUpStrategy) Values() []PentestCleanUpStrategy {
+	return []PentestCleanUpStrategy{
+		"BEST_EFFORT_DELETE",
+		"RETAIN_ALL",
+	}
+}
+
+type PentestCodeRemediationJobStatus string
+
+// Enum values for PentestCodeRemediationJobStatus
+const (
+	PentestCodeRemediationJobStatusInProgress       PentestCodeRemediationJobStatus = "IN_PROGRESS"
+	PentestCodeRemediationJobStatusCompleted        PentestCodeRemediationJobStatus = "COMPLETED"
+	PentestCodeRemediationJobStatusFailed           PentestCodeRemediationJobStatus = "FAILED"
+	PentestCodeRemediationJobStatusNoChangeRequired PentestCodeRemediationJobStatus = "NO_CHANGE_REQUIRED"
+	PentestCodeRemediationJobStatusUnknown          PentestCodeRemediationJobStatus = "UNKNOWN"
+)
+
+// Values returns all known values for PentestCodeRemediationJobStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestCodeRemediationJobStatus) Values() []PentestCodeRemediationJobStatus {
+	return []PentestCodeRemediationJobStatus{
+		"IN_PROGRESS",
+		"COMPLETED",
+		"FAILED",
+		"NO_CHANGE_REQUIRED",
+		"UNKNOWN",
+	}
+}
+
+type PentestCodeRemediationStrategy string
+
+// Enum values for PentestCodeRemediationStrategy
+const (
+	PentestCodeRemediationStrategyAutomatic PentestCodeRemediationStrategy = "AUTOMATIC"
+	PentestCodeRemediationStrategyDisabled  PentestCodeRemediationStrategy = "DISABLED"
+)
+
+// Values returns all known values for PentestCodeRemediationStrategy. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestCodeRemediationStrategy) Values() []PentestCodeRemediationStrategy {
+	return []PentestCodeRemediationStrategy{
+		"AUTOMATIC",
+		"DISABLED",
+	}
+}
+
+type PentestCodeRemediationTaskStatus string
+
+// Enum values for PentestCodeRemediationTaskStatus
+const (
+	PentestCodeRemediationTaskStatusInProgress PentestCodeRemediationTaskStatus = "IN_PROGRESS"
+	PentestCodeRemediationTaskStatusCompleted  PentestCodeRemediationTaskStatus = "COMPLETED"
+	PentestCodeRemediationTaskStatusFailed     PentestCodeRemediationTaskStatus = "FAILED"
+)
+
+// Values returns all known values for PentestCodeRemediationTaskStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestCodeRemediationTaskStatus) Values() []PentestCodeRemediationTaskStatus {
+	return []PentestCodeRemediationTaskStatus{
+		"IN_PROGRESS",
+		"COMPLETED",
+		"FAILED",
+	}
+}
+
+type PentestConfidenceLevel string
+
+// Enum values for PentestConfidenceLevel
+const (
+	PentestConfidenceLevelLow           PentestConfidenceLevel = "LOW"
+	PentestConfidenceLevelMedium        PentestConfidenceLevel = "MEDIUM"
+	PentestConfidenceLevelHigh          PentestConfidenceLevel = "HIGH"
+	PentestConfidenceLevelUnconfirmed   PentestConfidenceLevel = "UNCONFIRMED"
+	PentestConfidenceLevelFalsePositive PentestConfidenceLevel = "FALSE_POSITIVE"
+)
+
+// Values returns all known values for PentestConfidenceLevel. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestConfidenceLevel) Values() []PentestConfidenceLevel {
+	return []PentestConfidenceLevel{
+		"LOW",
+		"MEDIUM",
+		"HIGH",
+		"UNCONFIRMED",
+		"FALSE_POSITIVE",
+	}
+}
+
+type PentestContextType string
+
+// Enum values for PentestContextType
+const (
+	PentestContextTypeError       PentestContextType = "ERROR"
+	PentestContextTypeClientError PentestContextType = "CLIENT_ERROR"
+	PentestContextTypeWarning     PentestContextType = "WARNING"
+	PentestContextTypeInfo        PentestContextType = "INFO"
+)
+
+// Values returns all known values for PentestContextType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestContextType) Values() []PentestContextType {
+	return []PentestContextType{
+		"ERROR",
+		"CLIENT_ERROR",
+		"WARNING",
+		"INFO",
+	}
+}
+
+type PentestErrorCode string
+
+// Enum values for PentestErrorCode
+const (
+	PentestErrorCodeClientError   PentestErrorCode = "CLIENT_ERROR"
+	PentestErrorCodeInternalError PentestErrorCode = "INTERNAL_ERROR"
+	PentestErrorCodeStoppedByUser PentestErrorCode = "STOPPED_BY_USER"
+)
+
+// Values returns all known values for PentestErrorCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestErrorCode) Values() []PentestErrorCode {
+	return []PentestErrorCode{
+		"CLIENT_ERROR",
+		"INTERNAL_ERROR",
+		"STOPPED_BY_USER",
+	}
+}
+
+type PentestFindingStatus string
+
+// Enum values for PentestFindingStatus
+const (
+	PentestFindingStatusActive        PentestFindingStatus = "ACTIVE"
+	PentestFindingStatusResolved      PentestFindingStatus = "RESOLVED"
+	PentestFindingStatusAccepted      PentestFindingStatus = "ACCEPTED"
+	PentestFindingStatusFalsePositive PentestFindingStatus = "FALSE_POSITIVE"
+)
+
+// Values returns all known values for PentestFindingStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestFindingStatus) Values() []PentestFindingStatus {
+	return []PentestFindingStatus{
+		"ACTIVE",
+		"RESOLVED",
+		"ACCEPTED",
+		"FALSE_POSITIVE",
+	}
+}
+
+type PentestFindingValidationStatus string
+
+// Enum values for PentestFindingValidationStatus
+const (
+	PentestFindingValidationStatusConfirmed        PentestFindingValidationStatus = "CONFIRMED"
+	PentestFindingValidationStatusNotReproduced    PentestFindingValidationStatus = "NOT_REPRODUCED"
+	PentestFindingValidationStatusValidationFailed PentestFindingValidationStatus = "VALIDATION_FAILED"
+	PentestFindingValidationStatusValidating       PentestFindingValidationStatus = "VALIDATING"
+	PentestFindingValidationStatusNotValidated     PentestFindingValidationStatus = "NOT_VALIDATED"
+)
+
+// Values returns all known values for PentestFindingValidationStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestFindingValidationStatus) Values() []PentestFindingValidationStatus {
+	return []PentestFindingValidationStatus{
+		"CONFIRMED",
+		"NOT_REPRODUCED",
+		"VALIDATION_FAILED",
+		"VALIDATING",
+		"NOT_VALIDATED",
+	}
+}
+
+type PentestJobStatus string
+
+// Enum values for PentestJobStatus
+const (
+	PentestJobStatusInProgress PentestJobStatus = "IN_PROGRESS"
+	PentestJobStatusStopping   PentestJobStatus = "STOPPING"
+	PentestJobStatusStopped    PentestJobStatus = "STOPPED"
+	PentestJobStatusFailed     PentestJobStatus = "FAILED"
+	PentestJobStatusCompleted  PentestJobStatus = "COMPLETED"
+)
+
+// Values returns all known values for PentestJobStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestJobStatus) Values() []PentestJobStatus {
+	return []PentestJobStatus{
+		"IN_PROGRESS",
+		"STOPPING",
+		"STOPPED",
+		"FAILED",
+		"COMPLETED",
+	}
+}
+
+type PentestJobType string
+
+// Enum values for PentestJobType
+const (
+	PentestJobTypeFull         PentestJobType = "FULL"
+	PentestJobTypeRevalidation PentestJobType = "REVALIDATION"
+)
+
+// Values returns all known values for PentestJobType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestJobType) Values() []PentestJobType {
+	return []PentestJobType{
+		"FULL",
+		"REVALIDATION",
+	}
+}
+
+type PentestLogType string
+
+// Enum values for PentestLogType
+const (
+	PentestLogTypeCloudwatch PentestLogType = "CLOUDWATCH"
+)
+
+// Values returns all known values for PentestLogType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestLogType) Values() []PentestLogType {
+	return []PentestLogType{
+		"CLOUDWATCH",
+	}
+}
+
+type PentestNetworkTrafficRuleEffect string
+
+// Enum values for PentestNetworkTrafficRuleEffect
+const (
+	PentestNetworkTrafficRuleEffectAllow PentestNetworkTrafficRuleEffect = "ALLOW"
+	PentestNetworkTrafficRuleEffectDeny  PentestNetworkTrafficRuleEffect = "DENY"
+)
+
+// Values returns all known values for PentestNetworkTrafficRuleEffect. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestNetworkTrafficRuleEffect) Values() []PentestNetworkTrafficRuleEffect {
+	return []PentestNetworkTrafficRuleEffect{
+		"ALLOW",
+		"DENY",
+	}
+}
+
+type PentestNetworkTrafficRuleType string
+
+// Enum values for PentestNetworkTrafficRuleType
+const (
+	PentestNetworkTrafficRuleTypeUrl PentestNetworkTrafficRuleType = "URL"
+)
+
+// Values returns all known values for PentestNetworkTrafficRuleType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestNetworkTrafficRuleType) Values() []PentestNetworkTrafficRuleType {
+	return []PentestNetworkTrafficRuleType{
+		"URL",
+	}
+}
+
+type PentestRepositoryAccessType string
+
+// Enum values for PentestRepositoryAccessType
+const (
+	// Resource is private and has restricted access.
+	PentestRepositoryAccessTypePrivate PentestRepositoryAccessType = "PRIVATE"
+	// Resource is public and openly accessible.
+	PentestRepositoryAccessTypePublic PentestRepositoryAccessType = "PUBLIC"
+)
+
+// Values returns all known values for PentestRepositoryAccessType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestRepositoryAccessType) Values() []PentestRepositoryAccessType {
+	return []PentestRepositoryAccessType{
+		"PRIVATE",
+		"PUBLIC",
+	}
+}
+
+type PentestResourceType string
+
+// Enum values for PentestResourceType
+const (
+	PentestResourceTypeCodeRepository PentestResourceType = "CODE_REPOSITORY"
+)
+
+// Values returns all known values for PentestResourceType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestResourceType) Values() []PentestResourceType {
+	return []PentestResourceType{
+		"CODE_REPOSITORY",
+	}
+}
+
+type PentestRiskLevel string
+
+// Enum values for PentestRiskLevel
+const (
+	PentestRiskLevelLow           PentestRiskLevel = "LOW"
+	PentestRiskLevelMedium        PentestRiskLevel = "MEDIUM"
+	PentestRiskLevelHigh          PentestRiskLevel = "HIGH"
+	PentestRiskLevelCritical      PentestRiskLevel = "CRITICAL"
+	PentestRiskLevelInformational PentestRiskLevel = "INFORMATIONAL"
+	PentestRiskLevelUnknown       PentestRiskLevel = "UNKNOWN"
+)
+
+// Values returns all known values for PentestRiskLevel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestRiskLevel) Values() []PentestRiskLevel {
+	return []PentestRiskLevel{
+		"LOW",
+		"MEDIUM",
+		"HIGH",
+		"CRITICAL",
+		"INFORMATIONAL",
+		"UNKNOWN",
+	}
+}
+
+type PentestRiskType string
+
+// Enum values for PentestRiskType
+const (
+	PentestRiskTypeCrossSiteScripting            PentestRiskType = "CROSS_SITE_SCRIPTING"
+	PentestRiskTypeDefaultCredentials            PentestRiskType = "DEFAULT_CREDENTIALS"
+	PentestRiskTypeInsecureDirectObjectReference PentestRiskType = "INSECURE_DIRECT_OBJECT_REFERENCE"
+	PentestRiskTypePrivilegeEscalation           PentestRiskType = "PRIVILEGE_ESCALATION"
+	PentestRiskTypeServerSideTemplateInjection   PentestRiskType = "SERVER_SIDE_TEMPLATE_INJECTION"
+	PentestRiskTypeCommandInjection              PentestRiskType = "COMMAND_INJECTION"
+	PentestRiskTypeCodeInjection                 PentestRiskType = "CODE_INJECTION"
+	PentestRiskTypeSqlInjection                  PentestRiskType = "SQL_INJECTION"
+	PentestRiskTypeArbitraryFileUpload           PentestRiskType = "ARBITRARY_FILE_UPLOAD"
+	PentestRiskTypeInsecureDeserialization       PentestRiskType = "INSECURE_DESERIALIZATION"
+	PentestRiskTypeLocalFileInclusion            PentestRiskType = "LOCAL_FILE_INCLUSION"
+	PentestRiskTypeInformationDisclosure         PentestRiskType = "INFORMATION_DISCLOSURE"
+	PentestRiskTypePathTraversal                 PentestRiskType = "PATH_TRAVERSAL"
+	PentestRiskTypeServerSideRequestForgery      PentestRiskType = "SERVER_SIDE_REQUEST_FORGERY"
+	PentestRiskTypeJsonWebTokenVulnerabilities   PentestRiskType = "JSON_WEB_TOKEN_VULNERABILITIES"
+	PentestRiskTypeXmlExternalEntity             PentestRiskType = "XML_EXTERNAL_ENTITY"
+	PentestRiskTypeFileDeletion                  PentestRiskType = "FILE_DELETION"
+	PentestRiskTypeOther                         PentestRiskType = "OTHER"
+	PentestRiskTypeGraphqlVulnerabilities        PentestRiskType = "GRAPHQL_VULNERABILITIES"
+	PentestRiskTypeBusinessLogicVulnerabilities  PentestRiskType = "BUSINESS_LOGIC_VULNERABILITIES"
+	PentestRiskTypeCryptographicVulnerabilities  PentestRiskType = "CRYPTOGRAPHIC_VULNERABILITIES"
+	PentestRiskTypeDenialOfService               PentestRiskType = "DENIAL_OF_SERVICE"
+	PentestRiskTypeFileAccess                    PentestRiskType = "FILE_ACCESS"
+	PentestRiskTypeFileCreation                  PentestRiskType = "FILE_CREATION"
+	PentestRiskTypeDatabaseModification          PentestRiskType = "DATABASE_MODIFICATION"
+	PentestRiskTypeDatabaseAccess                PentestRiskType = "DATABASE_ACCESS"
+	PentestRiskTypeOutboundServiceRequest        PentestRiskType = "OUTBOUND_SERVICE_REQUEST"
+	PentestRiskTypeUnknown                       PentestRiskType = "UNKNOWN"
+)
+
+// Values returns all known values for PentestRiskType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestRiskType) Values() []PentestRiskType {
+	return []PentestRiskType{
+		"CROSS_SITE_SCRIPTING",
+		"DEFAULT_CREDENTIALS",
+		"INSECURE_DIRECT_OBJECT_REFERENCE",
+		"PRIVILEGE_ESCALATION",
+		"SERVER_SIDE_TEMPLATE_INJECTION",
+		"COMMAND_INJECTION",
+		"CODE_INJECTION",
+		"SQL_INJECTION",
+		"ARBITRARY_FILE_UPLOAD",
+		"INSECURE_DESERIALIZATION",
+		"LOCAL_FILE_INCLUSION",
+		"INFORMATION_DISCLOSURE",
+		"PATH_TRAVERSAL",
+		"SERVER_SIDE_REQUEST_FORGERY",
+		"JSON_WEB_TOKEN_VULNERABILITIES",
+		"XML_EXTERNAL_ENTITY",
+		"FILE_DELETION",
+		"OTHER",
+		"GRAPHQL_VULNERABILITIES",
+		"BUSINESS_LOGIC_VULNERABILITIES",
+		"CRYPTOGRAPHIC_VULNERABILITIES",
+		"DENIAL_OF_SERVICE",
+		"FILE_ACCESS",
+		"FILE_CREATION",
+		"DATABASE_MODIFICATION",
+		"DATABASE_ACCESS",
+		"OUTBOUND_SERVICE_REQUEST",
+		"UNKNOWN",
+	}
+}
+
+type PentestSkillType string
+
+// Enum values for PentestSkillType
+const (
+	// Finding personalization skill that learns from customer edits.
+	PentestSkillTypeFindingPersonalization PentestSkillType = "FINDING_PERSONALIZATION"
+	// Login optimization skill that learns authentication patterns.
+	PentestSkillTypeLoginOptimization PentestSkillType = "LOGIN_OPTIMIZATION"
+)
+
+// Values returns all known values for PentestSkillType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestSkillType) Values() []PentestSkillType {
+	return []PentestSkillType{
+		"FINDING_PERSONALIZATION",
+		"LOGIN_OPTIMIZATION",
+	}
+}
+
+type PentestStepName string
+
+// Enum values for PentestStepName
+const (
+	PentestStepNamePreflight      PentestStepName = "PREFLIGHT"
+	PentestStepNameStaticAnalysis PentestStepName = "STATIC_ANALYSIS"
+	PentestStepNamePentest        PentestStepName = "PENTEST"
+	PentestStepNameFinalizing     PentestStepName = "FINALIZING"
+)
+
+// Values returns all known values for PentestStepName. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestStepName) Values() []PentestStepName {
+	return []PentestStepName{
+		"PREFLIGHT",
+		"STATIC_ANALYSIS",
+		"PENTEST",
+		"FINALIZING",
+	}
+}
+
+type PentestStepStatus string
+
+// Enum values for PentestStepStatus
+const (
+	PentestStepStatusNotStarted PentestStepStatus = "NOT_STARTED"
+	PentestStepStatusInProgress PentestStepStatus = "IN_PROGRESS"
+	PentestStepStatusCompleted  PentestStepStatus = "COMPLETED"
+	PentestStepStatusFailed     PentestStepStatus = "FAILED"
+	PentestStepStatusStopped    PentestStepStatus = "STOPPED"
+)
+
+// Values returns all known values for PentestStepStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestStepStatus) Values() []PentestStepStatus {
+	return []PentestStepStatus{
+		"NOT_STARTED",
+		"IN_PROGRESS",
+		"COMPLETED",
+		"FAILED",
+		"STOPPED",
+	}
+}
+
+type PentestTaskExecutionStatus string
+
+// Enum values for PentestTaskExecutionStatus
+const (
+	PentestTaskExecutionStatusInProgress    PentestTaskExecutionStatus = "IN_PROGRESS"
+	PentestTaskExecutionStatusAborted       PentestTaskExecutionStatus = "ABORTED"
+	PentestTaskExecutionStatusCompleted     PentestTaskExecutionStatus = "COMPLETED"
+	PentestTaskExecutionStatusInternalError PentestTaskExecutionStatus = "INTERNAL_ERROR"
+	PentestTaskExecutionStatusFailed        PentestTaskExecutionStatus = "FAILED"
+)
+
+// Values returns all known values for PentestTaskExecutionStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestTaskExecutionStatus) Values() []PentestTaskExecutionStatus {
+	return []PentestTaskExecutionStatus{
+		"IN_PROGRESS",
+		"ABORTED",
+		"COMPLETED",
+		"INTERNAL_ERROR",
+		"FAILED",
+	}
+}
+
+type PentestThreatActor string
+
+// Enum values for PentestThreatActor
+const (
+	PentestThreatActorCustomer PentestThreatActor = "CUSTOMER"
+	PentestThreatActorAgent    PentestThreatActor = "AGENT"
+)
+
+// Values returns all known values for PentestThreatActor. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestThreatActor) Values() []PentestThreatActor {
+	return []PentestThreatActor{
+		"CUSTOMER",
+		"AGENT",
+	}
+}
+
+type PentestThreatModelingStrategy string
+
+// Enum values for PentestThreatModelingStrategy
+const (
+	PentestThreatModelingStrategyDisabled PentestThreatModelingStrategy = "DISABLED"
+	PentestThreatModelingStrategyOnce     PentestThreatModelingStrategy = "ONCE"
+	PentestThreatModelingStrategyEveryRun PentestThreatModelingStrategy = "EVERY_RUN"
+)
+
+// Values returns all known values for PentestThreatModelingStrategy. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestThreatModelingStrategy) Values() []PentestThreatModelingStrategy {
+	return []PentestThreatModelingStrategy{
+		"DISABLED",
+		"ONCE",
+		"EVERY_RUN",
+	}
+}
+
+type PentestThreatSeverity string
+
+// Enum values for PentestThreatSeverity
+const (
+	PentestThreatSeverityCritical PentestThreatSeverity = "CRITICAL"
+	PentestThreatSeverityHigh     PentestThreatSeverity = "HIGH"
+	PentestThreatSeverityMedium   PentestThreatSeverity = "MEDIUM"
+	PentestThreatSeverityLow      PentestThreatSeverity = "LOW"
+	PentestThreatSeverityInfo     PentestThreatSeverity = "INFO"
+)
+
+// Values returns all known values for PentestThreatSeverity. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestThreatSeverity) Values() []PentestThreatSeverity {
+	return []PentestThreatSeverity{
+		"CRITICAL",
+		"HIGH",
+		"MEDIUM",
+		"LOW",
+		"INFO",
+	}
+}
+
+type PentestThreatStatus string
+
+// Enum values for PentestThreatStatus
+const (
+	PentestThreatStatusOpen      PentestThreatStatus = "OPEN"
+	PentestThreatStatusResolved  PentestThreatStatus = "RESOLVED"
+	PentestThreatStatusDismissed PentestThreatStatus = "DISMISSED"
+)
+
+// Values returns all known values for PentestThreatStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PentestThreatStatus) Values() []PentestThreatStatus {
+	return []PentestThreatStatus{
+		"OPEN",
+		"RESOLVED",
+		"DISMISSED",
 	}
 }
 
@@ -1542,6 +2211,33 @@ func (SignalTargetValue) Values() []SignalTargetValue {
 	}
 }
 
+type StrideCategory string
+
+// Enum values for StrideCategory
+const (
+	StrideCategorySpoofing              StrideCategory = "SPOOFING"
+	StrideCategoryTampering             StrideCategory = "TAMPERING"
+	StrideCategoryRepudiation           StrideCategory = "REPUDIATION"
+	StrideCategoryInformationDisclosure StrideCategory = "INFORMATION_DISCLOSURE"
+	StrideCategoryDenialOfService       StrideCategory = "DENIAL_OF_SERVICE"
+	StrideCategoryElevationOfPrivilege  StrideCategory = "ELEVATION_OF_PRIVILEGE"
+)
+
+// Values returns all known values for StrideCategory. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StrideCategory) Values() []StrideCategory {
+	return []StrideCategory{
+		"SPOOFING",
+		"TAMPERING",
+		"REPUDIATION",
+		"INFORMATION_DISCLOSURE",
+		"DENIAL_OF_SERVICE",
+		"ELEVATION_OF_PRIVILEGE",
+	}
+}
+
 type SupplyChainPolicyType string
 
 // Enum values for SupplyChainPolicyType
@@ -1560,6 +2256,46 @@ func (SupplyChainPolicyType) Values() []SupplyChainPolicyType {
 	return []SupplyChainPolicyType{
 		"CUSTOMER_MANAGED",
 		"SERVICE_MANAGED",
+	}
+}
+
+type TargetDomainDnsRecordType string
+
+// Enum values for TargetDomainDnsRecordType
+const (
+	TargetDomainDnsRecordTypeTxt TargetDomainDnsRecordType = "TXT"
+)
+
+// Values returns all known values for TargetDomainDnsRecordType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TargetDomainDnsRecordType) Values() []TargetDomainDnsRecordType {
+	return []TargetDomainDnsRecordType{
+		"TXT",
+	}
+}
+
+type TargetDomainStatus string
+
+// Enum values for TargetDomainStatus
+const (
+	TargetDomainStatusPending     TargetDomainStatus = "PENDING"
+	TargetDomainStatusVerified    TargetDomainStatus = "VERIFIED"
+	TargetDomainStatusFailed      TargetDomainStatus = "FAILED"
+	TargetDomainStatusUnreachable TargetDomainStatus = "UNREACHABLE"
+)
+
+// Values returns all known values for TargetDomainStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TargetDomainStatus) Values() []TargetDomainStatus {
+	return []TargetDomainStatus{
+		"PENDING",
+		"VERIFIED",
+		"FAILED",
+		"UNREACHABLE",
 	}
 }
 

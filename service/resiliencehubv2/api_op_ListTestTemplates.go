@@ -37,6 +37,10 @@ type ListTestTemplatesInput struct {
 	// Pagination token.
 	NextToken *string
 
+	// Filters the test templates by where they come from. If you don't specify a
+	// source, the operation returns test templates from all sources.
+	Source types.TestTemplateSource
+
 	noSmithyDocumentSerde
 }
 
@@ -52,6 +56,9 @@ func (v *ListTestTemplatesInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListTestTemplatesRequest_nextToken, *v.NextToken)
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.ListTestTemplatesRequest_source, string(v.Source))
 	}
 }
 

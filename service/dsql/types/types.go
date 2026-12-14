@@ -69,7 +69,9 @@ func (v *ClusterSourceDetailsMemberPointInTime) Deserialize(d smithy.ShapeDeseri
 // source can't be restored.
 type ClusterStatusReason struct {
 
-	// The reason code.
+	// The reason code. For what each code means, see [Troubleshooting point-in-time restore failures] in the Aurora DSQL User Guide.
+	//
+	// [Troubleshooting point-in-time restore failures]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures
 	//
 	// This member is required.
 	Error ClusterStatusReasonCode
@@ -387,8 +389,8 @@ type PointInTimeSource struct {
 	//   - The source cluster ARN.
 	//
 	// The source cluster must be in the same partition, Amazon Web Services Region,
-	// and account as the new cluster. You can specify a deleted cluster whose recovery
-	// window hasn't closed.
+	// and account as the new cluster. You can specify a deleted cluster until its
+	// recoverableUntil time.
 	//
 	// This member is required.
 	SourceClusterIdentifier *string
@@ -507,7 +509,8 @@ func (v *PointInTimeTargetMemberTimestamp) Deserialize(d smithy.ShapeDeserialize
 
 // Contains a cluster's point-in-time recovery settings and recovery window. You
 // can recover a cluster to any point from earliestRecoverableTime to the current
-// time. After you delete a cluster, you can recover it until recoverableUntil .
+// time. For a DELETING or DELETED cluster, that range ends at deletionTime . After
+// you delete a cluster, you can recover it until recoverableUntil .
 type RecoveryDetails struct {
 
 	// The number of days that you can recover the cluster to an earlier point in
@@ -518,12 +521,13 @@ type RecoveryDetails struct {
 	RecoveryPeriodInDays *int32
 
 	// The earliest point in time that you can recover the cluster to. Absent when
-	// recoveryPeriodInDays is 0.
+	// recoveryPeriodInDays is 0, and absent until the cluster first becomes ACTIVE .
 	EarliestRecoverableTime *time.Time
 
-	// The time when the recovery window of a deleted cluster closes: its deletion
-	// time plus its recovery period. After this time, you can no longer recover the
-	// cluster. Present only when the status is DELETED .
+	// The time until which you can restore a deleted cluster: its deletion time plus
+	// its recovery period. After this time, Aurora DSQL permanently deletes the
+	// cluster. Present only when the status is DELETING or DELETED and the cluster
+	// can still be recovered.
 	RecoverableUntil *time.Time
 
 	noSmithyDocumentSerde

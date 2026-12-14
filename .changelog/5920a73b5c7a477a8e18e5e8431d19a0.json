@@ -1,0 +1,8 @@
+{
+    "id": "5920a73b-5c7a-477a-8e18-e5e8431d19a0",
+    "type": "feature",
+    "description": "Adding support for custom test templates and on-demand test reports in AWS Resilience Hub.",
+    "modules": [
+        "service/resiliencehubv2"
+    ]
+}

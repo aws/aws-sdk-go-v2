@@ -11,9 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Lists all environments in your account in descending environmentId order. This
-// complete-inventory operation intentionally has no response filters; see the
-// input documentation for the API standards justification.
+// Lists all environments in your account in descending environmentId order.
 func (c *Client) ListEnvironments(ctx context.Context, params *ListEnvironmentsInput, optFns ...func(*Options)) (*ListEnvironmentsOutput, error) {
 	if params == nil {
 		params = &ListEnvironmentsInput{}
@@ -72,8 +70,7 @@ func (v *ListEnvironmentsInput) SerializeMembers(s smithy.ShapeSerializer) {
 // Contains environment metadata and an optional pagination token.
 type ListEnvironmentsOutput struct {
 
-	// Common metadata for the environments in the account, ordered by environmentId
-	// descending.
+	// The items.
 	//
 	// This member is required.
 	Items []types.EnvironmentListEntry

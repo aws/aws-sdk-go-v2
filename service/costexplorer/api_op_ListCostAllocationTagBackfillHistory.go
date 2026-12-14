@@ -11,7 +11,9 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Retrieves a list of your historical cost allocation tag backfill requests.
+//	Retrieves a list of your historical cost allocation tag backfill requests,
+//
+// starting with the most recent request.
 func (c *Client) ListCostAllocationTagBackfillHistory(ctx context.Context, params *ListCostAllocationTagBackfillHistoryInput, optFns ...func(*Options)) (*ListCostAllocationTagBackfillHistoryOutput, error) {
 	if params == nil {
 		params = &ListCostAllocationTagBackfillHistoryInput{}

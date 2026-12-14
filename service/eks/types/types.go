@@ -8892,6 +8892,12 @@ type Update struct {
 	Status UpdateStatus
 
 	// The type of the update.
+	//
+	// A PlatformVersionUpdate is an update that Amazon EKS applies to the platform
+	// version of your cluster. Amazon EKS starts these updates; you don't request
+	// them. The update parameters contain the Kubernetes version of the cluster (
+	// Version ), the new platform version ( PlatformVersion ), and the platform
+	// version before the update ( PreviousPlatformVersion ).
 	Type UpdateType
 
 	noSmithyDocumentSerde
@@ -9182,6 +9188,9 @@ func (v *UpdateLabelsPayload) Deserialize(d smithy.ShapeDeserializer) error {
 type UpdateParam struct {
 
 	// The keys associated with an update request.
+	//
+	// For a PlatformVersionUpdate , PreviousPlatformVersion is the platform version
+	// of the cluster before the update.
 	Type UpdateParamType
 
 	// The value of the keys submitted as part of an update request.

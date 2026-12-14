@@ -45,7 +45,8 @@ import (
 //
 // Storage classes For completed multipart uploads, GetPart does not support
 // retrieving a part from an object that is stored in the S3 Glacier Flexible
-// Retrieval storage class, the S3 Glacier Deep Archive storage class, or the S3
+// Retrieval storage class, the S3 Glacier Deep Archive storage class, or objects
+// in the Archive Access tier or Deep Archive Access tier of the S3
 // Intelligent-Tiering storage class. Such requests will return an
 // InvalidObjectState error. Restoring is not supported for GetPart . For more
 // information about storage classes, see [Using Amazon S3 storage classes]in the Amazon S3 User Guide.
@@ -320,7 +321,8 @@ type GetPartOutput struct {
 	// values listed for this header.
 	//
 	// For completed multipart uploads, GetPart doesn't support the GLACIER ,
-	// DEEP_ARCHIVE , or INTELLIGENT_TIERING storage classes.
+	// DEEP_ARCHIVE , or objects in the Archive Access tier or Deep Archive Access tier
+	// of the INTELLIGENT_TIERING storage classes.
 	StorageClass types.StorageClass
 
 	// Version ID of the object.

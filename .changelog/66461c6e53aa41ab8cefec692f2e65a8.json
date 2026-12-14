@@ -1,0 +1,8 @@
+{
+    "id": "66461c6e-53aa-41ab-8cef-ec692f2e65a8",
+    "type": "documentation",
+    "description": "Adds the SERVICE dimension and product attributes to Cost Category rules, for categorizing costs by service name and by Amazon Bedrock model, provider, inference type, and feature.",
+    "modules": [
+        "service/costexplorer"
+    ]
+}

@@ -147,6 +147,12 @@ type CreateTrainingJobInput struct {
 	// output tensors.
 	DebugRuleConfigurations []types.DebugRuleConfiguration
 
+	// The configuration for detailed metrics that SageMaker collects from the
+	// instances of the training job and publishes to Amazon CloudWatch as
+	// OpenTelemetry metrics. SageMaker collects only the metric groups that you
+	// specify.
+	DetailedObservabilityConfig *types.DetailedObservabilityConfig
+
 	// To encrypt all communications between ML compute instances in distributed
 	// training, choose True . Encryption provides greater security for distributed
 	// training, but training might take longer. How long it takes depends on the
@@ -344,6 +350,11 @@ func (v *CreateTrainingJobInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.DebugRuleConfigurations != nil {
 		serializeDebugRuleConfigurations(s, schemas.CreateTrainingJobRequest_DebugRuleConfigurations, v.DebugRuleConfigurations)
+	}
+	if v.DetailedObservabilityConfig != nil {
+		s.WriteStruct(schemas.CreateTrainingJobRequest_DetailedObservabilityConfig)
+		v.DetailedObservabilityConfig.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.EnableInterContainerTrafficEncryption != nil {
 		s.WriteBool(schemas.CreateTrainingJobRequest_EnableInterContainerTrafficEncryption, *v.EnableInterContainerTrafficEncryption)
