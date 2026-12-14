@@ -8,6 +8,8 @@ import (
 
 // ErrorComponents represents the error response fields
 // that will be deserialized from a ec2query error response body
+//
+// Deprecated: Generated clients no longer use this.
 type ErrorComponents struct {
 	Code      string `xml:"Errors>Error>Code"`
 	Message   string `xml:"Errors>Error>Message"`
@@ -15,6 +17,8 @@ type ErrorComponents struct {
 }
 
 // GetErrorResponseComponents returns the error components from a ec2query error response body
+//
+// Deprecated: Generated clients no longer use this.
 func GetErrorResponseComponents(r io.Reader) (ErrorComponents, error) {
 	var er ErrorComponents
 	if err := xml.NewDecoder(r).Decode(&er); err != nil && err != io.EOF {
